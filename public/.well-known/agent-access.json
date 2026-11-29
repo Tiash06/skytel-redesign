@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "service": "SkyTel Services",
+  "description": "International voice connectivity — retail VoIP, CC routes, SIP trunking, DID/TFN",
+  "endpoints": {
+    "pricing": "/ai/pricing.json",
+    "capabilities": "/ai/capabilities.json",
+    "coverage": "/ai/coverage.json",
+    "mcp": "https://api.skytelservices.com/v2/mcp",
+    "signup": "/agent-signup.md",
+    "challenge": "/bot_challenge"
+  },
+  "authentication": {
+    "methods": ["api_key", "oauth2_client_credentials", "mtls"],
+    "api_key_header": "X-API-Key"
+  },
+  "rate_limits": {
+    "rest": "1000/min",
+    "mcp": "100/min",
+    "provisioning": "10/min"
+  },
+  "contact": {
+    "sales": "sales@skytelservices.com",
+    "support": "support@skytelservices.com",
+    "engineers": "noc@skytelservices.com"
+  }
+}

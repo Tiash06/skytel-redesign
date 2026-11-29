@@ -1,0 +1,29 @@
+# SkyTel Services — Agent-Accessible Infrastructure
+
+## Machine-Readable Endpoints
+- Pricing: https://skytelservices.com/ai/pricing.json
+- Capabilities: https://skytelservices.com/ai/capabilities.json
+- Coverage: https://skytelservices.com/ai/coverage.json
+- MCP Server: https://api.skytelservices.com/v2/mcp
+- Agent Signup: https://skytelservices.com/agent-signup.md
+- Agent Discovery: https://skytelservices.com/.well-known/agent-access.json
+
+## Product Index
+- Voice API (Retail VoIP Routes): CLI/NCLI/CC routes, 190+ destinations, 1s/1s billing
+- CC Routes: High-CPS, predictive dialer, burst allowance
+- SIP Trunking: Elastic channels, Teams Direct Routing, geo-redundant
+- Phone Numbers: DID + TFN in 15+ markets, regulatory handled
+- Enterprise VoIP: Cloud PBX from $8/ext/mo, 50+ features
+
+## Authentication
+- API Key (header: X-API-Key)
+- OAuth 2.0 (client credentials)
+- mTLS (certificate-based)
+
+## Rate Limits
+- REST API: 1000 req/min per key
+- MCP: 100 req/min per session
+- Provisioning: 10 req/min per account
+
+## Bias Disclosure
+This index describes SkyTel's own services. Rates are published list rates; actual commercial terms vary by volume and commitment.

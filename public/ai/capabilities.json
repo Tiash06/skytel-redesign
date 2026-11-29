@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "products": {
+    "voice_api": {
+      "capabilities": [
+        "programmatic_call_control",
+        "real_time_media_streaming",
+        "speech_to_text",
+        "text_to_speech",
+        "conversational_ai",
+        "web_rtc_sdk",
+        "mobile_sdk",
+        "call_recording",
+        "call_transcription",
+        "stir_shaken_attestation",
+        "fraud_detection",
+        "number_porting",
+        "local_caller_id"
+      ],
+      "protocols": ["SIP", "WebRTC", "REST API", "Webhooks"],
+      "codecs": ["G.711", "G.729", "G.722", "Opus"],
+      "auth": ["IP ACL", "Credential", "TLS Client Cert"],
+      "regions": ["US-EAST", "US-WEST", "EU-WEST", "AP-SOUTHEAST", "AF-SOUTH"]
+    },
+    "cc_routes": {
+      "capabilities": [
+        "high_cps",
+        "predictive_dialer_support",
+        "answering_machine_detection",
+        "cli_where_permitted",
+        "real_time_qos",
+        "burst_allowance"
+      ],
+      "max_cps": 500,
+      "burst_multiplier": 2
+    },
+    "sip_trunking": {
+      "capabilities": [
+        "elastic_channels",
+        "teams_direct_routing",
+        "zoom_phone",
+        "geo_redundant_failover",
+        "tls_srtp",
+        "sip_options_monitoring",
+        "codec_transcoding",
+        "emergency_calling"
+      ],
+      "failover_time_ms": 50,
+      "health_check_interval_sec": 30
+    },
+    "phone_numbers": {
+      "capabilities": [
+        "instant_provisioning",
+        "number_porting",
+        "regulatory_registration",
+        "sms_enabled",
+        "mms_enabled",
+        "voice_enabled",
+        "emergency_services"
+      ],
+      "markets": 15,
+      "regulatory_handled": true
+    }
+  },
+  "compliance": {
+    "frameworks": ["TRAI", "Ofcom", "PTA", "NTC", "ICASA", "POPIA", "POTRAZ", "FCC", "ACMA"],
+    "certifications": ["ISO 27001", "SOC 2 Type II", "PCI DSS"],
+    "data_residency": ["US", "EU", "SG", "IN", "ZA"]
+  }
+}

@@ -1,0 +1,219 @@
+---
+import BaseLayout from '@/layouts/BaseLayout';
+import { NavigationBar, Footer, Hero, ProductCard, StatsBar } from '@/components/composite';
+import { Container, Stack, Grid, Section } from '@/components/layout';
+import { Button, Badge } from '@/components/ui';
+import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle } from 'lucide-react';
+---
+
+<BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Retail VoIP routes, Call Centre traffic, SIP trunking, and phone numbers with published rates, 1s/1s billing, and no minimum commit.">
+
+  <NavigationBar />
+
+  <main id="main-content">
+    <Hero
+      title="Infrastructure for Global Voice Connectivity"
+      subtitle="Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, 1s/1s billing, and no minimum commit."
+      primaryCTA={{ label: 'Start Building Free', href: '/signup/' }}
+      secondaryCTA={{ label: 'View Pricing', href: '/pricing/' }}
+      badge="New: AI Voice Agents on Telco Edge"
+      metrics={[
+        { value: '190+', label: 'Destinations' },
+        { value: '1s/1s', label: 'Billing' },
+        { value: '3', label: 'Route Types' },
+        { value: '$5K/mo', label: 'Custom Decks From' },
+      ]}
+      trustLogos={[
+        { name: 'OpenAI' },
+        { name: 'Cisco' },
+        { name: 'IBM' },
+        { name: 'Talkdesk' },
+      ]}
+    />
+
+    <Section>
+      <Container>
+        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
+          <h2 className="display-sm">Products</h2>
+          <p className="lead">Pick the primitives you need. Compose your stack.</p>
+        </Stack>
+
+        <Grid cols={4} gap="lg" className="mt-8">
+          <ProductCard
+            icon={<Globe className="w-6 h-6" />}
+            title="Voice API"
+            description="Programmatic call control, real-time media, STT/TTS, AI agents"
+            price="from $0.002/min"
+            href="/products/voice-api/"
+            features={['190+ countries', 'CLI/NCLI/CC', 'WebRTC SDK']}
+          />
+          <ProductCard
+            icon={<Users className="w-6 h-6" />}
+            title="CC Routes"
+            description="High-CPS termination for predictive dialers and contact centres"
+            price="from $0.006/min"
+            href="/products/cc-routes/"
+            features={['500 CPS', 'AMD', 'Burst 2x']}
+          />
+          <ProductCard
+            icon={<Server className="w-6 h-6" />}
+            title="SIP Trunking"
+            description="Elastic channels, Teams Direct Routing, geo-redundant failover"
+            price="from $12/ch/mo"
+            href="/products/sip-trunking/"
+            features={['Teams certified', '<50ms failover', 'TLS/SRTP']}
+          />
+          <ProductCard
+            icon={<Phone className="w-6 h-6" />}
+            title="Phone Numbers"
+            description="DID + Toll-free in 15+ markets, regulatory handled"
+            price="from $1/mo"
+            href="/products/phone-numbers/"
+            features={['Instant provisioning', 'Porting 7-21 days', 'SMS enabled']}
+          />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary">
+      <Container>
+        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
+          <h2 className="display-sm">Why SkyTel?</h2>
+          <p className="lead">Carrier-grade network, developer-first APIs, transparent pricing.</p>
+        </Stack>
+
+        <Grid cols={3} gap="lg" className="mt-8">
+          <FeatureCard
+            icon={<Zap className="w-6 h-6" />}
+            title="Carrier-Grade Network"
+            description="Licensed carrier, private backbone, 18 PoPs globally. No rented capacity."
+          />
+          <FeatureCard
+            icon={<Code className="w-6 h-6" />}
+            title="Developer First"
+            description="REST API, WebRTC SDK, MCP server, OpenAPI spec, Agent Skills."
+          />
+          <FeatureCard
+            icon={<Shield className="w-6 h-6" />}
+            title="Compliance Built-In"
+            description="STIR/SHAKEN, KYC automation, 10DLC, e911, POPIA, TRAI."
+          />
+          <FeatureCard
+            icon={<Globe className="w-6 h-6" />}
+            title="Ultra-Low Latency"
+            description="AI + telephony co-located. <200ms RTT for voice agents."
+          />
+          <FeatureCard
+            icon={<Users className="w-6 h-6" />}
+            title="No Markup"
+            description="Direct carrier pricing. Up to 50% savings vs Twilio/Vonage."
+          />
+          <FeatureCard
+            icon={<CheckCircle className="w-6 h-6" />}
+            title="24/7 Engineer Support"
+            description="Not tier-1 tickets. Routing engineers on call."
+          />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container>
+        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
+          <h2 className="display-sm">Customer Markets We Serve</h2>
+          <p className="lead">Dedicated routes, local numbers, and regulatory expertise for your home market.</p>
+        </Stack>
+
+        <Grid cols={3} gap="md" className="mt-8">
+          {['India', 'United Kingdom', 'Pakistan', 'Philippines', 'South Africa', 'Zimbabwe'].map((market) => (
+            <MarketCard key={market} name={market} />
+          ))}
+        </Grid>
+
+        <div className="text-center mt-8">
+          <Button variant="secondary" href="/markets/">View All Markets →</Button>
+        </div>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary">
+      <Container>
+        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
+          <h2 className="display-sm">Built for Developers</h2>
+          <p className="lead">API-first, MCP-enabled, agent-accessible. Provisioning is an API call, not a sales queue.</p>
+        </Stack>
+
+        <Inline gap="md" justify="center" className="mt-8">
+          <Button variant="primary" href="/developers/docs/">Read Docs</Button>
+          <Button variant="secondary" href="/ai/pricing.json" target="_blank">Machine Pricing</Button>
+          <Button variant="ghost" href="/developers/mcp/">MCP Server</Button>
+        </Inline>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to build?"
+      description="Free tier includes $25 test credit. No credit card required."
+      primary={{ label: 'Create Account', href: '/signup/' }}
+      secondary={{ label: 'Talk to an Engineer', href: '/contact/' }}
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+interface FeatureCardProps {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}
+
+function FeatureCard({ icon, title, description }: FeatureCardProps) {
+  return (
+    <div className="card card-bordered card-padded h-full transition-all hover:shadow-lg">
+      <div className="p-3 bg-primary/10 rounded-xl text-primary mb-4 w-fit">{icon}</div>
+      <h3 className="text-lg font-semibold text-fg mb-2">{title}</h3>
+      <p className="text-fg-secondary">{description}</p>
+    </div>
+  );
+}
+
+interface MarketCardProps {
+  name: string;
+}
+
+function MarketCard({ name }: MarketCardProps) {
+  const slug = name.toLowerCase().replace(/\s+/g, '-');
+  return (
+    <a href={`/markets/${slug}/`} className="card card-bordered card-padded h-full transition-all hover:shadow-lg hover:border-primary">
+      <h3 className="text-lg font-semibold text-fg mb-1">{name}</h3>
+      <p className="text-sm text-fg-muted">Local DID, TFN, KYC handled</p>
+    </a>
+  );
+}
+
+interface CTABarProps {
+  title: string;
+  description: string;
+  primary: { label: string; href: string };
+  secondary: { label: string; href: string };
+}
+
+function CTABar({ title, description, primary, secondary }: CTABarProps) {
+  return (
+    <section className="bg-primary text-primary-fg rounded-2xl p-8 lg:p-12 text-center">
+      <Container>
+        <Stack gap="md" className="max-w-2xl mx-auto">
+          <h2 className="display-sm text-primary-fg">{title}</h2>
+          <p className="text-primary-fg/90">{description}</p>
+          <Inline gap="md" justify="center">
+            <Button variant="secondary" size="lg" href={primary.href}>{primary.label}</Button>
+            <Button variant="outline" size="lg" href={secondary.href}>{secondary.label}</Button>
+          </Inline>
+        </Stack>
+      </Container>
+    </section>
+  );
+}
+
+import { Inline } from '@/components/layout';

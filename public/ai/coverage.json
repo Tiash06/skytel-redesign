@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "markets": {
+    "IN": {
+      "name": "India",
+      "dial_code": "+91",
+      "did_available": true,
+      "tfn_available": true,
+      "tfn_ranges": ["1800", "1860"],
+      "regulatory": "TRAI",
+      "kyc_requirements": ["company_registration", "authorized_signatory_id", "proof_of_address", "loa"],
+      "porting_days": "7-21",
+      "priority_destinations": ["US", "GB", "AE", "SG", "AU", "CA"]
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "dial_code": "+44",
+      "did_available": true,
+      "tfn_available": true,
+      "tfn_ranges": ["0800", "0808"],
+      "regulatory": "Ofcom",
+      "kyc_requirements": ["company_registration", "authorized_signatory_id", "proof_of_address", "loa"],
+      "porting_days": "7-14",
+      "priority_destinations": ["US", "IN", "PK", "ZA", "AU", "CA"]
+    },
+    "PK": {
+      "name": "Pakistan",
+      "dial_code": "+92",
+      "did_available": true,
+      "tfn_available": true,
+      "tfn_ranges": ["0800"],
+      "regulatory": "PTA",
+      "kyc_requirements": ["company_registration", "authorized_signatory_id", "proof_of_address", "loa", "ntn_certificate"],
+      "porting_days": "14-30",
+      "priority_destinations": ["US", "GB", "AE", "SA", "CN", "MY"]
+    },
+    "PH": {
+      "name": "Philippines",
+      "dial_code": "+63",
+      "did_available": true,
+      "tfn_available": true,
+      "tfn_ranges": ["1800"],
+      "regulatory": "NTC",
+      "kyc_requirements": ["company_registration", "authorized_signatory_id", "proof_of_address", "loa", "sec_registration"],
+      "porting_days": "14-30",
+      "priority_destinations": ["US", "SG", "AE", "HK", "JP", "AU"]
+    },
+    "ZA": {
+      "name": "South Africa",
+      "dial_code": "+27",
+      "did_available": true,
+      "tfn_available": true,
+      "tfn_ranges": ["0800"],
+      "regulatory": "ICASA",
+      "kyc_requirements": ["company_registration", "authorized_signatory_id", "proof_of_address", "loa", "b_ee_certificate"],
+      "porting_days": "14-30",
+      "priority_destinations": ["US", "GB", "IN", "AE", "AU", "NG"]
+    },
+    "ZW": {
+      "name": "Zimbabwe",
+      "dial_code": "+263",
+      "did_available": true,
+      "tfn_available": true,
+      "tfn_ranges": ["0800"],
+      "regulatory": "POTRAZ",
+      "kyc_requirements": ["company_registration", "authorized_signatory_id", "proof_of_address", "loa", "tax_clearance"],
+      "porting_days": "14-30",
+      "priority_destinations": ["US", "GB", "ZA", "AE", "CN", "IN"]
+    }
+  },
+  "destinations": {
+    "US": {"name": "United States", "dial_code": "+1", "regions": ["NANP"], "cli_rate": 0.0025, "tier": "NANP"},
+    "CA": {"name": "Canada", "dial_code": "+1", "regions": ["NANP"], "cli_rate": 0.0025, "tier": "NANP"},
+    "GB": {"name": "United Kingdom", "dial_code": "+44", "regions": ["Europe"], "cli_rate": 0.0055, "tier": "Europe-Tier1"},
+    "DE": {"name": "Germany", "dial_code": "+49", "regions": ["Europe"], "cli_rate": 0.0055, "tier": "Europe-Tier1"},
+    "FR": {"name": "France", "dial_code": "+33", "regions": ["Europe"], "cli_rate": 0.0055, "tier": "Europe-Tier1"},
+    "IN": {"name": "India", "dial_code": "+91", "regions": ["Asia"], "cli_rate": 0.0103, "tier": "Asia-Tier1"},
+    "PK": {"name": "Pakistan", "dial_code": "+92", "regions": ["Asia"], "cli_rate": 0.0215, "tier": "Asia-Tier2"},
+    "PH": {"name": "Philippines", "dial_code": "+63", "regions": ["Asia"], "cli_rate": 0.0385, "tier": "Asia-Tier2"},
+    "ZA": {"name": "South Africa", "dial_code": "+27", "regions": ["Africa"], "cli_rate": 0.0125, "tier": "Africa-Tier1"},
+    "ZW": {"name": "Zimbabwe", "dial_code": "+263", "regions": ["Africa"], "cli_rate": 0.0820, "tier": "Africa-Tier2"},
+    "AE": {"name": "United Arab Emirates", "dial_code": "+971", "regions": ["Middle East"], "cli_rate": 0.0285, "tier": "ME-Tier1"},
+    "AU": {"name": "Australia", "dial_code": "+61", "regions": ["Oceania"], "cli_rate": 0.0065, "tier": "Oceania-Tier1"},
+    "SG": {"name": "Singapore", "dial_code": "+65", "regions": ["Asia"], "cli_rate": 0.0065, "tier": "Asia-Tier1"},
+    "HK": {"name": "Hong Kong", "dial_code": "+852", "regions": ["Asia"], "cli_rate": 0.0085, "tier": "Asia-Tier1"},
+    "JP": {"name": "Japan", "dial_code": "+81", "regions": ["Asia"], "cli_rate": 0.0085, "tier": "Asia-Tier1"},
+    "CN": {"name": "China", "dial_code": "+86", "regions": ["Asia"], "cli_rate": 0.0185, "tier": "Asia-Tier2"},
+    "BR": {"name": "Brazil", "dial_code": "+55", "regions": ["South America"], "cli_rate": 0.0095, "tier": "SA-Tier1"},
+    "NG": {"name": "Nigeria", "dial_code": "+234", "regions": ["Africa"], "cli_rate": 0.0225, "tier": "Africa-Tier1"}
+  }
+}
