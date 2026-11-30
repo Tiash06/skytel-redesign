@@ -47,6 +47,11 @@ jobs:
         run: |
           set -euo pipefail
           npx wrangler pages deploy dist --project-name=skytel-redesign --branch=main --commit-dirty=true 2>&1 | tee deploy.log
+          exit_code=${PIPESTATUS[0]}
+          if [ $exit_code -ne 0 ]; then
+            echo "wrangler deploy failed with exit code $exit_code"
+            exit $exit_code
+          fi
 
       - name: Verify live site
         shell: bash
