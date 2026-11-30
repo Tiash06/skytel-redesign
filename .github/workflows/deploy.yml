@@ -12,11 +12,11 @@ permissions:
   id-token: write
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,27 +41,6 @@ jobs:
         run: npm run build 2>&1 | tee build.log || (cat build.log && exit 1)
         env:
           PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-artifact
-          path: dist
-          retention-days: 7
-
-  deploy-cloudflare:
-    needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: dist-artifact
-          path: dist
 
       - name: Deploy to Cloudflare Pages
         run: |
