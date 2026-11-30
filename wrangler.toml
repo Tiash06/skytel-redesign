@@ -1,0 +1,6 @@
+name = "skytel-redesign"
+compatibility_date = "2024-11-30"
+pages_build_output_dir = "dist"
+
+[env.production]
+name = "skytel-redesign"
