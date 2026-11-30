@@ -9,9 +9,9 @@ export default defineConfig({
     plugins: [tailwind()],
     resolve: {
       alias: {
-        '@': fileURLToPath(new URL('./src', import.meta.url))
-      }
-    }
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
   },
   output: 'static',
   site: 'https://skytelservices.com',
