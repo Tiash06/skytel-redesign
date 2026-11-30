@@ -6,11 +6,6 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     plugins: [tailwind()],
-    resolve: {
-      alias: {
-        '@': process.cwd() + '/src',
-      },
-    },
   },
   output: 'static',
   site: 'https://skytelservices.com',
