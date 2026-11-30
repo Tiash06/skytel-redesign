@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '/src/lib/utils';
 
 export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'default' | 'narrow' | 'wide';

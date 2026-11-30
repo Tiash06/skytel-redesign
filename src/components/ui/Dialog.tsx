@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode, useEffect, useRef } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '/src/lib/utils';
 import { X } from 'lucide-react';
 
 export interface DialogProps {

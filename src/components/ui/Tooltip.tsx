@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode, useState, useRef, useEffect } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '/src/lib/utils';
 
 export interface TooltipProps {
   content: ReactNode;
