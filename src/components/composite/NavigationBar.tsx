@@ -1,9 +1,9 @@
 import { useState, useEffect, type ReactNode } from 'react';
-import { Container, Inline, Stack } from '/src/components/layout';
-import { Button } from '/src/components/ui';
-import { Separator } from '/src/components/ui';
+import { Container, Inline, Stack } from '@/components/layout';
+import { Button } from '@/components/ui';
+import { Separator } from '@/components/ui';
 import { Menu, X, Sun, Moon } from 'lucide-react';
-import { cn } from '/src/lib/utils';
+import { cn } from '@/lib/utils';
 
 interface NavChild {
   label: string;

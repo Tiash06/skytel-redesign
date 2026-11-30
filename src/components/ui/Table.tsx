@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { cn } from '/src/lib/utils';
+import { cn } from '@/lib/utils';
 
 export interface TableProps extends HTMLAttributes<HTMLTableElement> {
   variant?: 'default' | 'striped' | 'bordered';

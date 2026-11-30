@@ -1,5 +1,5 @@
 import { type HTMLAttributes, type ReactNode, useState, useRef } from 'react';
-import { cn } from '/src/lib/utils';
+import { cn } from '@/lib/utils';
 import { Copy, Check } from 'lucide-react';
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ref'> {

@@ -1,5 +1,5 @@
-import { Card, CardContent } from '/src/components/ui';
-import { Badge } from '/src/components/ui';
+import { Card, CardContent } from '@/components/ui';
+import { Badge } from '@/components/ui';
 import { type ReactNode } from 'react';
 
 export interface ProductCardProps {
@@ -47,4 +47,4 @@ export function ProductCard({ icon, title, description, price, href, features, b
   );
 }
 
-import { cn } from '/src/lib/utils';
+import { cn } from '@/lib/utils';
