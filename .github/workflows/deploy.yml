@@ -30,7 +30,7 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Build
-        run: npm run build
+        run: npm run build 2>&1 | tee build.log || (cat build.log && exit 1)
         env:
           # Add any build-time env vars here
           PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
