@@ -1,0 +1,25 @@
+import { forwardRef, type HTMLAttributes } from 'react';
+import { cn } from '../../lib/utils';
+
+interface MarketCardProps extends HTMLAttributes<HTMLDivElement> {
+  name: string;
+  flag?: string;
+}
+
+export const MarketCard = forwardRef<HTMLDivElement, MarketCardProps>(
+  ({ className, name, flag, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        'p-4 rounded-lg bg-white border border-border/50 text-center hover:border-brand-500/50 transition-colors',
+        className
+      )}
+      {...props}
+    >
+      {flag && <span className="text-2xl mb-2 block">{flag}</span>}
+      <span className="font-medium text-foreground">{name}</span>
+    </div>
+  )
+);
+
+MarketCard.displayName = 'MarketCard';
