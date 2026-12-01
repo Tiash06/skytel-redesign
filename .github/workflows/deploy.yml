@@ -39,8 +39,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "=== Starting Astro build ==="
           npm run build 2>&1 | tee build.log
-          echo "Build completed successfully"
+          echo "=== Build completed successfully ==="
+          echo "=== Dist folder contents ==="
           ls -la dist/
 
       - name: Deploy to Cloudflare Pages
@@ -50,29 +52,36 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "ERROR: Cloudflare secrets not configured"
+          echo "=== Checking Cloudflare secrets ==="
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "ERROR: CLOUDFLARE_API_TOKEN not set"
             exit 1
           fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ERROR: CLOUDFLARE_ACCOUNT_ID not set"
+            exit 1
+          fi
+          echo "Secrets OK, deploying..."
           npx wrangler pages deploy dist --project-name=skytel-redesign --branch=main --commit-dirty=true 2>&1 | tee deploy.log
           exit_code=${PIPESTATUS[0]}
           if [ $exit_code -ne 0 ]; then
             echo "wrangler deploy failed with exit code $exit_code"
             exit $exit_code
           fi
+          echo "=== Deploy completed successfully ==="
 
       - name: Verify live site
         shell: bash
         run: |
-          echo "Waiting for deployment propagation..."
+          echo "=== Waiting for deployment propagation ==="
           for i in $(seq 1 10); do
             code=$(curl -s -o /dev/null -w "%{http_code}" -L "https://skytel-redesign.pages.dev" || echo "000")
             echo "Attempt $i: HTTP $code"
             if [ "$code" = "200" ]; then
-              echo "Site is live at https://skytel-redesign.pages.dev"
+              echo "=== Site is live at https://skytel-redesign.pages.dev ==="
               exit 0
             fi
             sleep 10
           done
-          echo "Site did not return 200 after retries"
+          echo "=== Site did not return 200 after retries ==="
           exit 1
