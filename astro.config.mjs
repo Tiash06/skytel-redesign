@@ -1,20 +1,11 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@tailwindcss/vite';
 import react from '@astrojs/react';
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
   integrations: [react()],
   vite: {
     plugins: [tailwind()],
-    resolve: {
-      alias: {
-        '@': resolve(__dirname, 'src'),
-      },
-    },
   },
   output: 'static',
   site: 'https://skytelservices.com',

@@ -1,5 +1,5 @@
-import { Container, Stack, Inline, Grid } from '@/components/layout';
-import { Button } from '@/components/ui';
+import { Container, Stack, Inline, Grid } from '../layout';
+import { Button } from '../ui';
 import { X, Mail, MessageSquare } from 'lucide-react';
 
 const footerLinks = {

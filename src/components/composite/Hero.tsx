@@ -1,5 +1,5 @@
-import { Container, Stack, Inline } from '@/components/layout';
-import { Button, Badge } from '@/components/ui';
+import { Container, Stack, Inline } from '../layout';
+import { Button, Badge } from '../ui';
 import { type ReactNode } from 'react';
 
 export interface HeroProps {
@@ -93,4 +93,4 @@ export function StatsBar({ metrics, className }: StatsBarProps) {
   );
 }
 
-import { cn } from '@/lib/utils';
+import { cn } from '../../lib/utils';
