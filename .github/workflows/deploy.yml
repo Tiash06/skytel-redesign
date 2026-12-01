@@ -12,47 +12,29 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     permissions:
       contents: read
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+          cache: 'npm'
           registry-url: 'https://registry.npmjs.org'
 
       - name: Verify Node version
         run: node --version && npm --version
 
-      - name: Clean cache
-        run: |
-          rm -rf .astro
-          rm -rf dist
-          rm -rf node_modules/.cache
-
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Type check
         run: npx tsc --noEmit
-
-      - name: Debug - list source files
-        run: |
-          echo "=== Source structure ==="
-          find src -type f -name "*.astro" -o -name "*.tsx" -o -name "*.ts" | head -50
-          echo "=== Layouts ==="
-          ls -la src/layouts/
-          echo "=== Composite components ==="
-          ls -la src/components/composite/
-          echo "=== Layout components ==="
-          ls -la src/components/layout/
-          echo "=== UI components ==="
-          ls -la src/components/ui/
 
       - name: Build
         shell: bash
