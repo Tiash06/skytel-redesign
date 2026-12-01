@@ -1,11 +1,11 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type HTMLAttributes, type ComponentType } from 'react';
 import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../ui';
 import { Button } from '../ui';
 import { Badge } from '../ui';
 
 export interface QuickstartCardProps extends HTMLAttributes<HTMLDivElement> {
-  icon: ReactNode;
+  icon?: ComponentType<{ size?: number; className?: string }>;
   title: string;
   description: string;
   language: string;
@@ -14,11 +14,11 @@ export interface QuickstartCardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export const QuickstartCard = forwardRef<HTMLDivElement, QuickstartCardProps>(
-  ({ className, icon, title, description, language, time, href, ...props }, ref) => (
+  ({ className, icon: Icon, title, description, language, time, href, ...props }, ref) => (
     <Card variant="bordered" className={cn('h-full flex flex-col', className)} {...props}>
       <CardContent className="p-6 flex flex-col h-full">
         <div className="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
-          {icon}
+          {Icon && <Icon size={24} />}
         </div>
         <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
         <p className="text-muted-foreground text-sm mb-4 flex-1">{description}</p>
