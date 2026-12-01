@@ -1,7 +1,10 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@tailwindcss/vite';
 import react from '@astrojs/react';
-import path from 'path';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+
+const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
   integrations: [react()],
@@ -9,7 +12,7 @@ export default defineConfig({
     plugins: [tailwind()],
     resolve: {
       alias: {
-        '@': path.resolve('./src'),
+        '@': resolve(__dirname, './src'),
       },
     },
   },
