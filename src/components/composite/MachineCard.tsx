@@ -22,8 +22,8 @@ export const MachineCard = forwardRef<HTMLDivElement, MachineCardProps>(
         <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
         <p className="text-muted-foreground text-sm mb-4 flex-1">{description}</p>
         <Badge variant="outline" className="w-fit mb-4">{status}</Badge>
-        <Button variant="ghost" asChild size="sm">
-          <a href={href}>View Docs →</a>
+        <Button variant="ghost" size="sm" href={href}>
+          View Docs →
         </Button>
       </CardContent>
     </Card>

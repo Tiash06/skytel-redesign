@@ -26,8 +26,8 @@ export const QuickstartCard = forwardRef<HTMLDivElement, QuickstartCardProps>(
           <Badge variant="outline" className="text-xs">{language}</Badge>
           <Badge variant="outline" className="text-xs">{time}</Badge>
         </div>
-        <Button variant="ghost" asChild size="sm">
-          <a href={href}>View Guide →</a>
+        <Button variant="ghost" size="sm" href={href}>
+          View Guide →
         </Button>
       </CardContent>
     </Card>

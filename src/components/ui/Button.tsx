@@ -25,6 +25,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       disabled,
       href,
       children,
+      asChild = false,
       ...props
     },
     ref
@@ -36,6 +37,22 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const loadingStyles = loading ? 'btn-loading' : '';
 
     const isLink = !!href;
+
+    if (asChild) {
+      // When asChild is used, we don't render a wrapper - the child should be an <a> tag
+      // We just clone the child with our props
+      const child = React.Children.only(children);
+      return React.cloneElement(child as React.ReactElement, {
+        className: cn(baseStyles, variantStyles, sizeStyles, widthStyles, loadingStyles, className, child.props.className),
+        'aria-disabled': disabled || loading,
+        'aria-busy': loading,
+        ...(disabled || loading ? { tabIndex: -1 } : {}),
+        onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+          if (disabled || loading) e.preventDefault();
+          child.props.onClick?.(e);
+        },
+      });
+    }
 
     if (isLink) {
       const anchorProps = props as AnchorHTMLAttributes<HTMLAnchorElement>;
