@@ -7,76 +7,72 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
 ---
 
 <BaseLayout title="Products — SkyTel Services" description="Voice API, CC Routes, SIP Trunking, Phone Numbers, Enterprise VoIP — complete voice infrastructure stack.">
-
   <NavigationBar />
 
   <main id="main-content">
     <Hero
       title="Voice Infrastructure Products"
-      subtitle="Five products. One carrier-grade network. Direct pricing, no middleman markup."
-      primaryCTA={{ label: 'Explore Products', href: '#products' }}
-      secondaryCTA={{ label: 'Compare Pricing', href: '/pricing/' }}
-      metrics={[
-        { value: '18 PoPs', label: 'Global Presence' },
-        { value: '<200ms', label: 'Voice Agent RTT' },
-        { value: '50%+', label: 'Savings vs Big CPaaS' },
-      ]}
+      description="Pick the building blocks for your voice stack. All products share the same network, billing, and support."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
     />
 
-    <Section id="products">
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Product Portfolio</h2>
-          <p className="lead">Each product is a standalone service. Mix, match, and scale independently.</p>
-        </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Our Product Suite</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Five products, one network. Mix and match to fit your use case.</p>
+        </div>
+        <Grid cols={3} gap="lg">
           <ProductDetail
-            icon={<Globe className="w-6 h-6" />}
+            icon={<Code size={24} />}
             title="Voice API"
-            description="Programmable voice with <5ms RTT, WebRTC + SIP, real-time transcription, and agent handoff."
-            price="$0.003/min"
+            description="Programmatic call control, media forking, recording, transcription, and DTMF — all via REST and WebSocket."
+            price="Pay per minute"
             href="/products/voice-api/"
-            features={["WebRTC & SIP", "Real-time transcription", "Agent handoff", "Global PoPs"]}
+            features={["Real-time media streaming", "Call recording & transcription", "DTMF detection", "Webhook notifications"]}
           />
           <ProductDetail
-            icon={<Users className="w-6 h-6" />}
+            icon={<Phone size={24} />}
             title="CC Routes"
-            description="Tier-1 call centre termination to 190+ destinations with AMD, STIR/SHAKEN, and CLI control."
-            price="$0.0015/min"
+            description="High-CPS termination for predictive dialers. 99.99% uptime SLA, 1s/1s billing, no minimum commit."
+            price="From $0.001/min"
             href="/products/cc-routes/"
-            features={["190+ destinations", "AMD & STIR/SHAKEN", "CLI control", "Real-time CDR"]}
+            features={["10,000+ CPS capacity", "Local caller ID in 50+ countries", "Real-time CDR streaming", "Fraud protection included"]}
           />
           <ProductDetail
-            icon={<Server className="w-6 h-6" />}
+            icon={<Server size={24} />}
             title="SIP Trunking"
-            description="Elastic SIP trunks with burst capacity, disaster recovery, and number porting in 48h."
-            price="$5/trunk/mo"
+            description="Elastic SIP trunks with Teams Direct Routing, emergency services, and number porting."
+            price="From $5/channel/mo"
             href="/products/sip-trunking/"
-            features={["Elastic capacity", "Disaster recovery", "Number porting", "99.999% SLA"]}
+            features={["Unlimited concurrent calls", "Microsoft Teams certified", "E911 & emergency routing", "Instant channel scaling"]}
           />
           <ProductDetail
-            icon={<Phone className="w-6 h-6" />}
+            icon={<Globe size={24} />}
             title="Phone Numbers"
-            description="Local, national, toll-free, and mobile numbers in 60+ countries with instant provisioning."
-            price="$1/number/mo"
+            description="DID and toll-free numbers in 15+ markets. Instant provisioning, porting API, and regulatory compliance."
+            price="From $0.50/mo"
             href="/products/phone-numbers/"
-            features={["60+ countries", "Instant provisioning", "Port existing", "Emergency services"]}
+            features={["Local & toll-free numbers", "Instant API provisioning", "Porting automation", "Regulatory handling"]}
           />
           <ProductDetail
-            icon={<Code className="w-6 h-6" />}
-            title="Enterprise VoIP"
-            description="Hosted PBX with IVR, call recording, analytics, and CRM integrations. Zero hardware."
-            price="$12/seat/mo"
-            href="/products/enterprise-voip/"
-            features={["IVR & call queues", "Call recording", "Analytics dashboard", "CRM integrations"]}
+            icon={<Users size={24} />}
+            title="Enterprise Voice"
+            description="Cloud PBX with 50+ features: IVR, queues, conferencing, voicemail-to-email, and CRM integrations."
+            price="From $15/user/mo"
+            href="/products/enterprise-voice/"
+            features={["Visual IVR builder", "Call queues & routing", "CRM integrations", "Analytics dashboard"]}
           />
           <ProductDetail
-            icon={<Shield className="w-6 h-6" />}
-            title="Fraud Guard"
-            description="Real-time fraud detection with ML scoring, auto-block, and revenue assurance reporting."
-            price="Included"
-            href="/products/fraud-guard/"
-            features={["ML scoring", "Auto-block rules", "Revenue assurance", "SOC 2 compliant"]}
+            icon={<Shield size={24} />}
+            title="Fraud Protection"
+            description="Real-time fraud detection and prevention for voice traffic. ML-powered anomaly detection."
+            price="Included free"
+            href="/products/fraud-protection/"
+            features={["Real-time scoring", "Auto-block rules", "Custom risk profiles", "Compliance reporting"]}
           />
         </Grid>
       </Container>
@@ -85,8 +81,10 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
     <CTABar
       title="Ready to Build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
-      primaryCTA={{ label: 'Start Free', href: '/signup/' }}
-      secondaryCTA={{ label: 'Talk to Sales', href: '/contact/' }}
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
     />
 
   </main>

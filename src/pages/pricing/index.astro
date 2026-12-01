@@ -1,178 +1,145 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, StatsBar } from "../../components/composite";
-import { Container, Stack, Grid, Section } from "../../components/layout";
-import { Button, Badge, Card, CardContent, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "../../components/ui";
-import { Globe, Check, X, ArrowUpRight, Download } from 'lucide-react';
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
+import { Button, Badge, Card, CardContent, Table } from "../../components/ui";
+import { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, ExternalLink } from 'lucide-react';
 ---
 
-<BaseLayout title="Pricing — SkyTel Services" description="Transparent per-minute rates for retail VoIP routes, CC traffic, SIP trunking, and phone numbers. No markup, 1s/1s billing, volume discounts.">
-
+<BaseLayout title="Pricing — SkyTel Services" description="Transparent, per-second billing for Voice API, CC Routes, SIP Trunking, and Phone Numbers. No hidden fees, no minimum commit.">
   <NavigationBar />
 
   <main id="main-content">
     <Hero
-      title="Transparent Pricing. No Markup."
-      subtitle="Direct carrier rates, 1s/1s billing, volume discounts from 100k min/mo. Up to 50% savings vs Twilio/Vonage."
-      primaryCTA={{ label: 'Start Free ($25 credit)', href: '/signup/' }}
-      secondaryCTA={{ label: 'Download Rate Deck', href: '/ai/pricing.json' }}
-      badge="Live rates — updated weekly"
-      metrics={[
-        { value: '190+', label: 'Destinations' },
-        { value: '1s/1s', label: 'Billing' },
-        { value: '3', label: 'Route Types' },
-        { value: '$5K/mo', label: 'Custom Decks From' },
-      ]}
+      title="Transparent Pricing, No Surprises"
+      description="Published rates, 1s/1s billing, no minimum commit. Calculate your costs or download the full rate deck."
+      primaryCTALabel="Rate Calculator"
+      primaryCTAHref="/pricing/calculator/"
+      secondaryCTALabel="Download JSON"
+      secondaryCTAHref="/ai/pricing.json"
     />
 
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Billing Principles</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Simple, transparent, and developer-friendly.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard
+            icon={<Zap size={24} className="text-primary" />}
+            title="1s/1s Billing"
+            description="Per-second billing from the first second. No 30s or 60s rounding."
+          />
+          <FeatureCard
+            icon={<Shield size={24} className="text-primary" />}
+            title="No Minimum Commit"
+            description="No monthly minimums, no contracts. Pay only for what you use."
+          />
+          <FeatureCard
+            icon={<Globe size={24} className="text-primary" />}
+            title="Published Rates"
+            description="Every destination rate is public. No hidden fees or surprise charges."
+          />
+        </Grid>
+      </Container>
+    </Section>
+
     <Section>
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Retail VoIP Routes</h2>
-          <p className="lead">Per-minute rates to 190+ destinations. 1s/1s billing, no rounding, no minimums.</p>
-        </Stack>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Voice API Rates (Sample)</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">All rates in USD per minute. Full rate deck available via API.</p>
+        </div>
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Destination</TableHead>
-                <TableHead className="text-right">Premium</TableHead>
-                <TableHead className="text-right">Standard</TableHead>
-                <TableHead className="text-right">Economy</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell>US / Canada</TableCell>
-                <TableCell className="text-right">$0.0025</TableCell>
-                <TableCell className="text-right">$0.0018</TableCell>
-                <TableCell className="text-right">$0.0012</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>UK / Western EU</TableCell>
-                <TableCell className="text-right">$0.0035</TableCell>
-                <TableCell className="text-right">$0.0025</TableCell>
-                <TableCell className="text-right">$0.0018</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>India / South Asia</TableCell>
-                <TableCell className="text-right">$0.0085</TableCell>
-                <TableCell className="text-right">$0.0065</TableCell>
-                <TableCell className="text-right">$0.0045</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>Latin America</TableCell>
-                <TableCell className="text-right">$0.0120</TableCell>
-                <TableCell className="text-right">$0.0085</TableCell>
-                <TableCell className="text-right">$0.0055</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>Middle East / Africa</TableCell>
-                <TableCell className="text-right">$0.0150</TableCell>
-                <TableCell className="text-right">$0.0010</TableCell>
-                <TableCell className="text-right">$0.0065</TableCell>
-              </TableRow>
-            </TableBody>
+            <thead>
+              <tr>
+                <th>Destination</th>
+                <th className="text-right">Landline</th>
+                <th className="text-right">Mobile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>United States</td><td className="text-right">$0.0015</td><td className="text-right">$0.0015</td></tr>
+              <tr><td>United Kingdom</td><td className="text-right">$0.0020</td><td className="text-right">$0.0085</td></tr>
+              <tr><td>India</td><td className="text-right">$0.0018</td><td className="text-right">$0.0018</td></tr>
+              <tr><td>Germany</td><td className="text-right">$0.0025</td><td className="text-right">$0.0120</td></tr>
+              <tr><td>Brazil</td><td className="text-right">$0.0030</td><td className="text-right">$0.0150</td></tr>
+              <tr><td>Japan</td><td className="text-right">$0.0040</td><td className="text-right">$0.0180</td></tr>
+              <tr><td>Australia</td><td className="text-right">$0.0025</td><td className="text-right">$0.0120</td></tr>
+              <tr><td>Canada</td><td className="text-right">$0.0015</td><td className="text-right">$0.0015</td></tr>
+            </tbody>
           </Table>
         </div>
-        <p className="text-sm text-muted-foreground mt-4 text-center">Rates shown are per-minute (USD). Volume discounts: 10% at 100K min/mo, 20% at 500K, 30% at 1M+. <a href="/ai/pricing.json" className="text-brand-600 hover:underline">Download full rate deck (JSON)</a></p>
+        <Inline justify="center" gap="md" className="mt-8">
+          <Button variant="primary" size="lg" href="/pricing/calculator/">
+            <Calculator size={18} className="mr-2" />
+            Rate Calculator
+          </Button>
+          <Button variant="secondary" size="lg" href="/ai/pricing.json">
+            <Download size={18} className="mr-2" />
+            Download Full Rate Deck
+          </Button>
+        </Inline>
       </Container>
     </Section>
 
-    <Section>
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">SIP Trunking</h2>
-          <p className="lead">Elastic trunks with burst capacity. Pay for peak concurrent calls, not channels.</p>
-        </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
-          <Card variant="bordered">
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">SIP Trunking</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Elastic channels with no capacity planning.</p>
+        </div>
+        <Grid cols={3} gap="lg" className="max-w-4xl mx-auto">
+          <Card variant="bordered" className="h-full">
             <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-2">Starter</h3>
-              <div className="text-3xl font-bold text-brand-600 mb-2">$15<span className="text-base font-normal text-muted-foreground">/mo</span></div>
-              <ul className="space-y-2 text-sm text-muted-foreground mb-4">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Up to 10 concurrent</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> 5 DIDs included</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Failover routing</li>
-                <li className="flex items-center gap-2"><X className="w-4 h-4 text-muted-foreground/50" /> Call recording</li>
+              <h3 className="text-lg font-semibold text-fg mb-2">Pay-as-you-go</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$0.002</div>
+              <p className="text-muted-foreground text-sm">per minute (outbound)</p>
+              <ul className="space-y-2 mt-4">
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Unlimited concurrent</li>
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> No channel limits</li>
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> 1s/1s billing</li>
               </ul>
-              <Button variant="outline" className="w-full">Select Plan</Button>
             </CardContent>
           </Card>
-          <Card variant="bordered" className="relative">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-600 text-white text-xs px-2 py-0.5 rounded">Popular</div>
+          <Card variant="elevated" className="h-full border-primary">
             <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-2">Professional</h3>
-              <div className="text-3xl font-bold text-brand-600 mb-2">$75<span className="text-base font-normal text-muted-foreground">/mo</span></div>
-              <ul className="space-y-2 text-sm text-muted-foreground mb-4">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Up to 50 concurrent</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> 20 DIDs included</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Failover routing</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Call recording (30 days)</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Real-time CDR API</li>
+              <Badge variant="outline" className="mb-3">Recommended</Badge>
+              <h3 className="text-lg font-semibold text-fg mb-2">Enterprise</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$0.0015</div>
+              <p className="text-muted-foreground text-sm">per minute (volume discount)</p>
+              <ul className="space-y-2 mt-4">
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Volume discounts</li>
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Dedicated support</li>
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> SLA guarantee</li>
               </ul>
-              <Button variant="primary" className="w-full">Select Plan</Button>
             </CardContent>
           </Card>
-          <Card variant="bordered">
+          <Card variant="bordered" className="h-full">
             <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-2">Enterprise</h3>
-              <div className="text-3xl font-bold text-brand-600 mb-2">Custom</div>
-              <ul className="space-y-2 text-sm text-muted-foreground mb-4">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Unlimited concurrent</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Unlimited DIDs</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Multi-region failover</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Call recording (1 year)</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Dedicated support</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> SLA 99.999%</li>
+              <h3 className="text-lg font-semibold text-fg mb-2">Phone Numbers</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$0.50</div>
+              <p className="text-muted-foreground text-sm">per month (local DID)</p>
+              <ul className="space-y-2 mt-4">
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> 15+ countries</li>
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Instant provisioning</li>
+                <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Porting included</li>
               </ul>
-              <Button variant="outline" className="w-full">Contact Sales</Button>
             </CardContent>
           </Card>
         </Grid>
-      </Container>
-    </Section>
-
-    <Section>
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Phone Numbers</h2>
-          <p className="lead">Local, national, toll-free, and mobile numbers in 60+ countries. Instant provisioning.</p>
-        </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
-          <Card variant="bordered">
-            <CardContent className="p-6 text-center">
-              <Globe className="w-12 h-12 text-brand-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Local</h3>
-              <div className="text-3xl font-bold text-brand-600 mb-2">$1.00<span className="text-base font-normal text-muted-foreground">/mo</span></div>
-              <p className="text-sm text-muted-foreground">Geographic numbers in 60+ countries</p>
-            </CardContent>
-          </Card>
-          <Card variant="bordered">
-            <CardContent className="p-6 text-center">
-              <Phone className="w-12 h-12 text-brand-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Mobile</h3>
-              <div className="text-3xl font-bold text-brand-600 mb-2">$3.00<span className="text-base font-normal text-muted-foreground">/mo</span></div>
-              <p className="text-sm text-muted-foreground">Mobile numbers where available</p>
-            </CardContent></Card>
-          <Card variant="bordered">
-            <CardContent className="p-6 text-center">
-              <ArrowUpRight className="w-12 h-12 text-brand-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Toll-Free</h3>
-              <div className="text-3xl font-bold text-brand-600 mb-2">$5.00<span className="text-base font-normal text-muted-foreground">/mo</span></div>
-              <p className="text-sm text-muted-foreground">800/888/877/866/855/844/833</p>
-            </CardContent>
-          </Card>
-        </Grid>
-        <p className="text-sm text-muted-foreground mt-4 text-center">Porting: $10/number (one-time). Setup: 24-48h for new, 7-10 days for ports.</p>
       </Container>
     </Section>
 
     <CTABar
       title="Calculate Your Savings"
       description="Use our rate calculator or download the full JSON rate deck for your billing system."
-      primaryCTA={{ label: 'Rate Calculator', href: '/pricing/calculator/' }}
-      secondaryCTA={{ label: 'Download JSON', href: '/ai/pricing.json' }}
+      primaryCTALabel="Rate Calculator"
+      primaryCTAHref="/pricing/calculator/"
+      secondaryCTALabel="Download JSON"
+      secondaryCTAHref="/ai/pricing.json"
     />
 
   </main>

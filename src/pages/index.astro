@@ -1,116 +1,89 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, ProductCard, StatsBar } from "../components/composite";
-import { Container, Stack, Grid, Section } from "../components/layout";
-import { Button, Badge } from "../components/ui";
-import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } from 'lucide-react';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
+import { Button, Badge, Card, CardContent } from "../../components/ui";
+import { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight } from 'lucide-react';
 ---
 
 <BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Retail VoIP routes, Call Centre traffic, SIP trunking, and phone numbers with published rates, 1s/1s billing, and no minimum commit.">
-
   <NavigationBar />
 
   <main id="main-content">
     <Hero
-      title="Global Voice Infrastructure. Direct Pricing."
-      subtitle="Retail VoIP routes, Call Centre traffic, SIP trunking, and phone numbers. 18 PoPs, 190+ destinations, 1s/1s billing, no minimum commit."
-      primaryCTA={{ label: 'View Products', href: '/products/' }}
-      secondaryCTA={{ label: 'Start Free ($25 credit)', href: '/signup/' }}
-      metrics={[
-        { value: '18', label: 'Global PoPs' },
-        { value: '190+', label: 'Destinations' },
-        { value: '1s/1s', label: 'Billing' },
-        { value: '50%+', label: 'Savings vs CPaaS' },
-      ]}
-      trustLogos={[
-        { name: 'Tier-1 Carriers' },
-        { name: 'STIR/SHAKEN' },
-        { name: 'SOC 2' },
-        { name: 'GDPR' },
-      ]}
+      title="Global Voice Infrastructure, Delivered"
+      description="Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, 1s/1s billing, and no minimum commit."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Compare Pricing"
+      secondaryCTAHref="/pricing/"
     />
 
-    <Section id="products">
+    <Section className="bg-bg-secondary">
       <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Product Portfolio</h2>
-          <p className="lead">Five products. One carrier-grade network. Mix, match, and scale independently.</p>
+        <Stack gap="xl" className="py-16 lg:py-24">
+          <div className="text-center">
+            <h2 className="display-md text-fg mb-4">Why SkyTel?</h2>
+            <p className="lead text-fg-muted max-w-2xl mx-auto">Built for scale, transparency, and developer velocity.</p>
+          </div>
+          <Grid cols={3} gap="lg">
+            <FeatureCard
+              icon={<Shield size={24} className="text-primary" />}
+              title="Published Rates"
+              description="No hidden fees, no surprises. Every destination rate is public and versioned."
+            />
+            <FeatureCard
+              icon={<Zap size={24} className="text-primary" />}
+              title="1s/1s Billing"
+              description="Per-second billing from the first second. No rounding, no minimum duration."
+            />
+            <FeatureCard
+              icon={<Globe size={24} className="text-primary" />}
+              title="15+ Markets"
+              description="DID and toll-free numbers across major markets with instant provisioning."
+            />
+          </Grid>
         </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
-          <ProductCard
-            icon={<Globe className="w-6 h-6" />}
-            title="Voice API"
-            description="Programmable voice with <5ms RTT, WebRTC + SIP, real-time transcription."
-            price="$0.003/min"
-            href="/products/voice-api/"
-            features={["WebRTC & SIP", "Transcription", "Agent handoff"]}
-          />
-          <ProductCard
-            icon={<Users className="w-6 h-6" />}
-            title="CC Routes"
-            description="Tier-1 termination to 190+ destinations with AMD, STIR/SHAKEN, CLI control."
-            price="$0.0015/min"
-            href="/products/cc-routes/"
-            features={["190+ destinations", "AMD", "Real-time CDR"]}
-          />
-          <ProductCard
-            icon={<Server className="w-6 h-6" />}
-            title="SIP Trunking"
-            description="Elastic SIP trunks with burst capacity and disaster recovery."
-            price="$5/trunk/mo"
-            href="/products/sip-trunking/"
-            features={["Elastic capacity", "Failover", "Number porting"]}
-          />
-          <ProductCard
-            icon={<Phone className="w-6 h-6" />}
-            title="Phone Numbers"
-            description="Local, national, toll-free, mobile in 60+ countries. Instant provisioning."
-            price="$1/number/mo"
-            href="/products/phone-numbers/"
-            features={["60+ countries", "Instant provision", "Emergency services"]}
-          />
-          <ProductCard
-            icon={<Code className="w-6 h-6" />}
-            title="Enterprise VoIP"
-            description="Hosted PBX with IVR, recording, analytics, CRM integrations."
-            price="$12/seat/mo"
-            href="/products/enterprise-voip/"
-            features={["IVR & queues", "Recording", "CRM integrations"]}
-          />
-          <ProductCard
-            icon={<Shield className="w-6 h-6" />}
-            title="Fraud Guard"
-            description="Real-time fraud detection with ML scoring and auto-block."
-            price="Included"
-            href="/products/fraud-guard/"
-            features={["ML scoring", "Auto-block", "Revenue assurance"]}
-          />
-        </Grid>
       </Container>
     </Section>
 
     <Section>
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Why SkyTel?</h2>
-          <p className="lead">Direct carrier relationships mean no middleman markup, full control, and better quality.</p>
-        </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
-          <div className="p-6 text-center">
-            <CheckCircle className="w-12 h-12 text-brand-600 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Direct Carrier Access</h3>
-            <p className="text-muted-foreground">No reseller markup. You get wholesale rates with retail convenience.</p>
-          </div>
-          <div className="p-6 text-center">
-            <Zap className="w-12 h-12 text-brand-600 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">1s/1s Billing</h3>
-            <p className="text-muted-foreground">True per-second billing. No 6s/60s rounding. Pay for what you use.</p>
-          </div>
-          <div className="p-6 text-center">
-            <Shield className="w-12 h-12 text-brand-600 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Full Transparency</h3>
-            <p className="text-muted-foreground">Published rate decks, real-time CDR, volume discounts published online.</p>
-          </div>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Products</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Choose the voice building blocks you need.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <Card variant="bordered" className="h-full flex flex-col">
+            <CardContent className="p-6 flex flex-col h-full">
+              <div className="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <Code size={24} />
+              </div>
+              <h3 className="text-lg font-semibold text-fg mb-2">Voice API</h3>
+              <p className="text-muted-foreground text-sm mb-4 flex-1">Programmatic call control, media streaming, and real-time transcription.</p>
+              <Button variant="ghost" size="sm" href="/products/voice-api/">Learn More →</Button>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full flex flex-col">
+            <CardContent className="p-6 flex flex-col h-full">
+              <div className="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <Phone size={24} />
+              </div>
+              <h3 className="text-lg font-semibold text-fg mb-2">CC Routes</h3>
+              <p className="text-muted-foreground text-sm mb-4 flex-1">High-CPS termination for predictive dialers with 99.99% uptime SLA.</p>
+              <Button variant="ghost" size="sm" href="/products/cc-routes/">Learn More →</Button>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full flex flex-col">
+            <CardContent className="p-6 flex flex-col h-full">
+              <div className="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <Server size={24} />
+              </div>
+              <h3 className="text-lg font-semibold text-fg mb-2">SIP Trunking</h3>
+              <p className="text-muted-foreground text-sm mb-4 flex-1">Elastic channels, Teams Direct Routing, and BYOC for contact centers.</p>
+              <Button variant="ghost" size="sm" href="/products/sip-trunking/">Learn More →</Button>
+            </CardContent>
+          </Card>
         </Grid>
       </Container>
     </Section>
@@ -118,8 +91,10 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
     <CTABar
       title="Ready to Reduce Your Voice Costs?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
-      primaryCTA={{ label: 'Start Free', href: '/signup/' }}
-      secondaryCTA={{ label: 'Compare Pricing', href: '/pricing/' }}
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Compare Pricing"
+      secondaryCTAHref="/pricing/"
     />
 
   </main>

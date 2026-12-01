@@ -7,116 +7,144 @@ import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight,
 ---
 
 <BaseLayout title="Developers — SkyTel Services" description="API docs, SDKs, MCP server, quickstarts, agent skills. Build voice applications with code, not contracts.">
-
   <NavigationBar />
 
   <main id="main-content">
     <Hero
       title="Built for Developers"
-      subtitle="API-first, MCP-enabled, agent-accessible. Provisioning is an API call, not a sales queue."
-      primaryCTA={{ label: 'Read Documentation', href: '/developers/docs/' }}
-      secondaryCTA={{ label: 'Get API Key', href: '/signup/' }}
-      metrics={[
-        { value: '<5min', label: 'Time to First Call' },
-        { value: '100%', label: 'OpenAPI Coverage' },
-        { value: '99.99%', label: 'API Uptime SLA' },
-      ]}
+      description="API-first voice infrastructure. REST, WebSocket, SDKs, MCP server, and agent skills — ship voice features in minutes."
+      primaryCTALabel="Read Documentation"
+      primaryCTAHref="/developers/docs/"
+      secondaryCTALabel="View Quickstarts"
+      secondaryCTAHref="/developers/quickstarts/"
     />
 
-    <Section>
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Core Capabilities</h2>
-          <p className="lead">Three pillars for building voice applications at any scale.</p>
-        </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Developer Resources</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Everything you need to integrate voice into your application.</p>
+        </div>
+        <Grid cols={3} gap="lg">
           <DevCard
-            icon={<FileCode className="w-6 h-6" />}
-            title="API & SDKs"
-            description="REST + GraphQL APIs, TypeScript/Python/Go SDKs, OpenAPI 3.1 spec, webhook signatures."
+            icon={<FileCode size={24} />}
+            title="API Reference"
+            description="Complete REST and WebSocket API documentation with interactive examples."
             href="/developers/docs/"
-            features={["OpenAPI 3.1", "Typed SDKs", "Idempotency keys", "Webhook retry"]}
+            features={["OpenAPI 3.1 spec", "Interactive API explorer", "Webhook signatures", "Rate limits & quotas"]}
           />
           <DevCard
-            icon={<Terminal className="w-6 h-6" />}
-            title="MCP Server"
-            description="Model Context Protocol server for AI agents. Provision numbers, send calls, query CDRs via natural language."
-            href="/developers/mcp/"
-            features={["MCP 1.0", "15+ tools", "Agent skills", "Sandbox mode"]}
+            icon={<BookOpen size={24} />}
+            title="SDKs & Libraries"
+            description="Official SDKs for popular languages with type-safe APIs and retry logic."
+            href="/developers/sdks/"
+            features={["TypeScript/JavaScript", "Python", "Go", "Ruby, PHP, Java"]}
           />
           <DevCard
-            icon={<Server className="w-6 h-6" />}
-            title="Quickstarts"
-            description="Copy-paste examples for common patterns: click-to-call, IVR, voice bots, conference bridges."
-            href="/developers/quickstarts/"
-            features={["10+ examples", "TypeScript/Python", "Deploy to CF Workers", "Local dev"]}
+            icon={<Terminal size={24} />}
+            title="CLI Tools"
+            description="Command-line tools for provisioning, testing, and debugging voice applications."
+            href="/developers/cli/"
+            features={["Number provisioning", "Call testing", "Log streaming", "CI/CD integration"]}
           />
         </Grid>
       </Container>
     </Section>
 
     <Section>
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Agent Skills</h2>
-          <p className="lead">Pre-built skills for AI agents to operate your voice infrastructure autonomously.</p>
-        </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
-          <MachineCard
-            icon={<Cpu className="w-6 h-6" />}
-            title="Provisioning Skill"
-            description="Agent can provision numbers, trunks, and routes on demand."
-            status="Available"
-            href="/developers/skills/provisioning/"
-          />
-          <MachineCard
-            icon={<Code className="w-6 h-6" />}
-            title="Call Control Skill"
-            description="Agent can initiate, transfer, record, and analyze calls in real-time."
-            status="Available"
-            href="/developers/skills/call-control/"
-          />
-          <MachineCard
-            icon={<Shield className="w-6 h-6" />}
-            title="Fraud Detection Skill"
-            description="Agent monitors traffic patterns and auto-blocks suspicious activity."
-            status="Beta"
-            href="/developers/skills/fraud-detection/"
-          />
-        </Grid>
-      </Container>
-    </Section>
-
-    <Section>
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Quickstarts</h2>
-          <p className="lead">From zero to running voice app in under 5 minutes.</p>
-        </Stack>
-        <Grid cols={3} gap="lg" className="mt-8">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Quickstarts</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Copy-paste examples to get running in minutes.</p>
+        </div>
+        <Grid cols={3} gap="lg">
           <QuickstartCard
-            icon={<Phone className="w-6 h-6" />}
+            icon={<Code size={24} />}
             title="Click-to-Call"
             description="Add click-to-call to any web app with WebRTC."
             language="TypeScript"
-            time="3 min"
+            time="5 min"
             href="/developers/quickstarts/click-to-call/"
           />
           <QuickstartCard
-            icon={<Users className="w-6 h-6" />}
-            title="IVR Builder"
-            description="Build dynamic IVR menus with TypeScript DSL."
-            language="TypeScript"
-            time="5 min"
-            href="/developers/quickstarts/ivr/"
+            icon={<Server size={24} />}
+            title="SIP Trunk Setup"
+            description="Configure a SIP trunk for FreePBX, Asterisk, or Teams."
+            language="Config"
+            time="10 min"
+            href="/developers/quickstarts/sip-trunk/"
           />
           <QuickstartCard
-            icon={<Zap className="w-6 h-6" />}
-            title="Voice Bot"
-            description="Connect LLMs to phone calls with WebSocket streaming."
+            icon={<Phone size={24} />}
+            title="Outbound Dialer"
+            description="Build a predictive dialer with CC Routes API."
             language="Python"
-            time="7 min"
-            href="/developers/quickstarts/voice-bot/"
+            time="15 min"
+            href="/developers/quickstarts/outbound-dialer/"
+          />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Agent Skills & MCP</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Give AI agents the ability to make calls, send SMS, and manage numbers.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <MachineCard
+            icon={<Cpu size={24} />}
+            title="MCP Server"
+            description="Model Context Protocol server for voice operations. Works with Claude, Cursor, and any MCP client."
+            status="Beta"
+            href="/developers/mcp/"
+          />
+          <MachineCard
+            icon={<Shield size={24} />}
+            title="Agent Skills"
+            description="Pre-built skills for outbound dialing, IVR navigation, and call analytics."
+            status="Beta"
+            href="/developers/agent-skills/"
+          />
+          <MachineCard
+            icon={<Key size={24} />}
+            title="API Key Management"
+            description="Scoped API keys with rate limits, webhooks, and usage analytics."
+            status="GA"
+            href="/developers/api-keys/"
+          />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Authentication & Security</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Enterprise-grade auth for your voice applications.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <AuthCard
+            icon={<Shield size={24} />}
+            title="OAuth 2.0 / OIDC"
+            description="Standard OAuth flows with PKCE, device code, and client credentials grant."
+            href="/developers/auth/oauth/"
+            features={["PKCE for SPAs", "Device code for CLIs", "Client credentials for services", "Token introspection"]}
+          />
+          <AuthCard
+            icon={<Key size={24} />}
+            title="API Keys"
+            description="Scoped keys with granular permissions, rate limits, and webhook notifications."
+            href="/developers/auth/api-keys/"
+            features={["Per-key rate limits", "IP allowlists", "Webhook on key events", "Rotation scheduling"]}
+          />
+          <AuthCard
+            icon={<Github size={24} />}
+            title="GitHub Integration"
+            description="Deploy voice apps directly from GitHub with preview environments."
+            href="/developers/auth/github/"
+            features={["Preview deployments", "Auto-provision numbers", "Secret management", "Branch protection"]}
           />
         </Grid>
       </Container>
@@ -125,8 +153,10 @@ import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight,
     <CTABar
       title="Start Building Now"
       description="Get your API key in seconds. Free tier includes 1,000 minutes/month."
-      primaryCTA={{ label: 'Get API Key', href: '/signup/' }}
-      secondaryCTA={{ label: 'Read Docs', href: '/developers/docs/' }}
+      primaryCTALabel="Get API Key"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Read Docs"
+      secondaryCTAHref="/developers/docs/"
     />
 
   </main>
