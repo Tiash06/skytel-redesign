@@ -3,7 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent, Table } from "../../components/ui";
-import { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, ExternalLink } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
+const { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, ExternalLink } = LucideIcons;
 ---
 
 <BaseLayout title="Pricing — SkyTel Services" description="Transparent, per-second billing for Voice API, CC Routes, SIP Trunking, and Phone Numbers. No hidden fees, no minimum commit.">
@@ -27,17 +28,17 @@ import { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, Exte
         </div>
         <Grid cols={3} gap="lg">
           <FeatureCard
-            icon={<Zap size={24} className="text-primary" />}
+            icon={Zap}
             title="1s/1s Billing"
             description="Per-second billing from the first second. No 30s or 60s rounding."
           />
           <FeatureCard
-            icon={<Shield size={24} className="text-primary" />}
+            icon={Shield}
             title="No Minimum Commit"
             description="No monthly minimums, no contracts. Pay only for what you use."
           />
           <FeatureCard
-            icon={<Globe size={24} className="text-primary" />}
+            icon={Globe}
             title="Published Rates"
             description="Every destination rate is public. No hidden fees or surprise charges."
           />

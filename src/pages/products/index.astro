@@ -3,7 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { NavigationBar, Footer, Hero, ProductDetail, FeatureCard, CTABar } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
-import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
+const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
 <BaseLayout title="Products — SkyTel Services" description="Voice API, CC Routes, SIP Trunking, Phone Numbers, Enterprise VoIP — complete voice infrastructure stack.">
@@ -27,7 +28,7 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
         </div>
         <Grid cols={3} gap="lg">
           <ProductDetail
-            icon={<Code size={24} />}
+            icon={Code}
             title="Voice API"
             description="Programmatic call control, media forking, recording, transcription, and DTMF — all via REST and WebSocket."
             price="Pay per minute"
@@ -35,7 +36,7 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
             features={["Real-time media streaming", "Call recording & transcription", "DTMF detection", "Webhook notifications"]}
           />
           <ProductDetail
-            icon={<Phone size={24} />}
+            icon={Phone}
             title="CC Routes"
             description="High-CPS termination for predictive dialers. 99.99% uptime SLA, 1s/1s billing, no minimum commit."
             price="From $0.001/min"
@@ -43,7 +44,7 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
             features={["10,000+ CPS capacity", "Local caller ID in 50+ countries", "Real-time CDR streaming", "Fraud protection included"]}
           />
           <ProductDetail
-            icon={<Server size={24} />}
+            icon={Server}
             title="SIP Trunking"
             description="Elastic SIP trunks with Teams Direct Routing, emergency services, and number porting."
             price="From $5/channel/mo"
@@ -51,7 +52,7 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
             features={["Unlimited concurrent calls", "Microsoft Teams certified", "E911 & emergency routing", "Instant channel scaling"]}
           />
           <ProductDetail
-            icon={<Globe size={24} />}
+            icon={Globe}
             title="Phone Numbers"
             description="DID and toll-free numbers in 15+ markets. Instant provisioning, porting API, and regulatory compliance."
             price="From $0.50/mo"
@@ -59,7 +60,7 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
             features={["Local & toll-free numbers", "Instant API provisioning", "Porting automation", "Regulatory handling"]}
           />
           <ProductDetail
-            icon={<Users size={24} />}
+            icon={Users}
             title="Enterprise Voice"
             description="Cloud PBX with 50+ features: IVR, queues, conferencing, voicemail-to-email, and CRM integrations."
             price="From $15/user/mo"
@@ -67,7 +68,7 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
             features={["Visual IVR builder", "Call queues & routing", "CRM integrations", "Analytics dashboard"]}
           />
           <ProductDetail
-            icon={<Shield size={24} />}
+            icon={Shield}
             title="Fraud Protection"
             description="Real-time fraud detection and prevention for voice traffic. ML-powered anomaly detection."
             price="Included free"

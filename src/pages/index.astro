@@ -3,7 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../components/layout";
 import { Button, Badge, Card, CardContent } from "../components/ui";
-import { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
+const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight } = LucideIcons;
 ---
 
 <BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Retail VoIP routes, Call Centre traffic, SIP trunking, and phone numbers with published rates, 1s/1s billing, and no minimum commit.">
@@ -28,17 +29,17 @@ import { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight
           </div>
           <Grid cols={3} gap="lg">
             <FeatureCard
-              icon={<Shield size={24} className="text-primary" />}
+              icon={Shield}
               title="Published Rates"
               description="No hidden fees, no surprises. Every destination rate is public and versioned."
             />
             <FeatureCard
-              icon={<Zap size={24} className="text-primary" />}
+              icon={Zap}
               title="1s/1s Billing"
               description="Per-second billing from the first second. No rounding, no minimum duration."
             />
             <FeatureCard
-              icon={<Globe size={24} className="text-primary" />}
+              icon={Globe}
               title="15+ Markets"
               description="DID and toll-free numbers across major markets with instant provisioning."
             />
