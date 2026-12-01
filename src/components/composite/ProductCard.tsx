@@ -1,6 +1,7 @@
 import { Card, CardContent } from '../ui';
 import { Badge } from '../ui';
 import { type ReactNode } from 'react';
+import { cn } from '../../lib/utils';
 
 export interface ProductCardProps {
   icon: ReactNode;
@@ -46,5 +47,3 @@ export function ProductCard({ icon, title, description, price, href, features, b
     </Card>
   );
 }
-
-import { cn } from '../../lib/utils';
