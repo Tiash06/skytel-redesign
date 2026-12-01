@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout";
-import { NavigationBar, Footer, Hero } from "../../components/composite";
-import { Container, Stack, Grid, Section } from "../../components/layout";
+import { NavigationBar, Footer, Hero, ProductDetail, FeatureCard, CTABar } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } from 'lucide-react';
 ---
@@ -13,104 +13,55 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
   <main id="main-content">
     <Hero
       title="Voice Infrastructure Products"
-      subtitle="Pick the primitives you need. Compose your stack. All with published rates, 1s/1s billing, no minimum commit."
-      primaryCTA={{ label: 'View Pricing', href: '/pricing/' }}
-      secondaryCTA={{ label: 'Start Building', href: '/signup/' }}
+      subtitle="Five products. One carrier-grade network. Direct pricing, no middleman markup."
+      primaryCTA={{ label: 'Explore Products', href: '#products' }}
+      secondaryCTA={{ label: 'Compare Pricing', href: '/pricing/' }}
       metrics={[
-        { value: '190+', label: 'Destinations' },
-        { value: '1s/1s', label: 'Billing' },
-        { value: '3', label: 'Route Types' },
-        { value: '$5K/mo', label: 'Custom Decks From' },
+        { value: '18 PoPs', label: 'Global Presence' },
+        { value: '<200ms', label: 'Voice Agent RTT' },
+        { value: '50%+', label: 'Savings vs Big CPaaS' },
       ]}
     />
 
-    <Section>
+    <Section id="products">
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Core Products</h2>
-          <p className="lead">Each product is a standalone primitive. Use one, or use them all.</p>
+          <h2 className="display-sm">Product Portfolio</h2>
+          <p className="lead">Each product is a standalone service. Mix, match, and scale independently.</p>
         </Stack>
 
         <Grid cols={2} gap="lg" className="mt-8">
           <ProductDetail
-            icon={Globe}
+            icon={<Server className="w-6 h-6" />}
             title="Voice API"
-            tagline="Programmatic call control & real-time media"
-            description="REST API for call control, WebRTC SDK for browser/mobile, real-time media streams, STT/TTS, conversational AI agents. Built for developers who need telephony as code."
-            price="from $0.002/min"
-            features={[
-              '190+ destinations with CLI/NCLI/CC routes',
-              'WebRTC SDK (React, React Native, vanilla JS)',
-              'Real-time media via WebSocket',
-              'Speech-to-Text & Text-to-Speech (50+ languages)',
-              'Conversational AI agents (LLM + telephony)',
-              'Call recording, transcription, analytics',
-              'STIR/SHAKEN attestation',
-              'Number porting & local caller ID',
-            ]}
-            cta={{ label: 'Explore Voice API →', href: '/products/voice-api/' }}
-            docsHref="/developers/docs/voice-api/"
+            description="REST + WebSocket API for call control, media streaming, recording, and AI agents. Build voice apps, not telecom integrations."
+            price="$0.002/min"
+            href="/products/voice-api/"
+            features={['Real-time media control', 'STT/TTS built-in', 'Agent handoff', 'WebRTC & SIP', 'MCP server']}
           />
-
           <ProductDetail
-            icon={Users}
+            icon={<Phone className="w-6 h-6" />}
             title="CC Routes"
-            tagline="High-CPS termination for dialers"
-            description="Predictive dialer ready routes with 500 CPS per trunk, answering machine detection (AMD), 2x burst allowance, and CLI where permitted. Designed for contact centres that need volume and reliability."
-            price="from $0.006/min"
-            features={[
-              '500 CPS per trunk (burst to 1000 CPS)',
-              'Answering Machine Detection (AMD)',
-              'CLI presentation where permitted',
-              'Real-time QoS monitoring',
-              'Per-second billing, no rounding',
-              'Dedicated routing engineers',
-              'Custom route decks available',
-              '24/7 NOC monitoring',
-            ]}
-            cta={{ label: 'Explore CC Routes →', href: '/products/cc-routes/' }}
-            docsHref="/developers/docs/cc-routes/"
-            badge="Best for Dialers"
+            description="High-CPS termination for predictive dialers and contact centers. 1s/1s billing, real-time CDR, fraud controls."
+            price="$0.001/min"
+            href="/products/cc-routes/"
+            features={['500+ CPS per trunk', 'STIR/SHAKEN signed', 'Real-time CDR API', 'Volume discounts']}
           />
-
           <ProductDetail
-            icon={Server}
+            icon={<Globe className="w-6 h-6" />}
             title="SIP Trunking"
-            tagline="Elastic channels, Teams Direct Routing"
-            description="Bring your own PBX or use our certified SBCs. Elastic concurrent channels, Microsoft Teams Direct Routing certified, Zoom Phone compatible, geo-redundant failover in <50ms, TLS/SRTP encryption standard."
-            price="from $12/ch/mo"
-            features={[
-              'Elastic concurrent channels (scale in seconds)',
-              'Microsoft Teams Direct Routing certified',
-              'Zoom Phone & Webex Calling compatible',
-              'Geo-redundant failover (<50ms)',
-              'TLS/SRTP encryption',
-              'SIP OPTIONS health monitoring',
-              'Codec transcoding (G.711, G.729, G.722, Opus)',
-              'Emergency calling (e911, e999)',
-            ]}
-            cta={{ label: 'Explore SIP Trunking →', href: '/products/sip-trunking/' }}
-            docsHref="/developers/docs/sip-trunking/"
+            description="Elastic SIP trunks with Teams Direct Routing, emergency services, and global DIDs. Provision in minutes via API."
+            price="$5/trunk/mo"
+            href="/products/sip-trunking/"
+            features={['Teams Direct Routing', 'E911/988', 'Number porting API', 'Failover routing']}
           />
-
           <ProductDetail
-            icon={Phone}
+            icon={<Code className="w-6 h-6" />}
             title="Phone Numbers"
-            tagline="DID + Toll-free in 15+ markets"
-            description="Local, national, mobile, and toll-free numbers in 15+ markets. Instant provisioning via API, regulatory registration handled, number porting in 7-21 days, SMS enabled on all numbers, emergency services supported."
-            price="from $1/mo"
-            features={[
-              'Instant provisioning via API',
-              'Regulatory registration handled (KYC)',
-              'Number porting (7-21 days standard)',
-              'SMS enabled on all numbers',
-              'Toll-free numbers (TFN) available',
-              'Emergency services (e911/e999)',
-              'Local presence in 15+ markets',
-              'Bulk number management',
-            ]}
-            cta={{ label: 'Explore Phone Numbers →', href: '/products/phone-numbers/' }}
-            docsHref="/developers/docs/phone-numbers/"
+            description="DID + Toll-free in 15+ markets. Instant provisioning, porting API, compliance automation."
+            price="$0.50/mo"
+            href="/products/phone-numbers/"
+            features={['Local/toll-free', 'Instant activation', 'Porting API', 'Regulatory handling']}
           />
         </Grid>
       </Container>
@@ -120,33 +71,22 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
           <h2 className="display-sm">Enterprise VoIP</h2>
-          <p className="lead">Full cloud PBX — 50+ features, white-label ready, CRM integrated.</p>
+          <p className="lead">Cloud PBX with 50+ features. For teams that need a complete phone system.</p>
         </Stack>
 
         <Card variant="bordered" className="mt-8 max-w-4xl mx-auto">
           <CardContent className="p-8">
             <Stack gap="lg">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-primary/10 rounded-xl text-primary"><Code className="w-8 h-8" /></div>
-                <div>
-                  <h3 className="text-xl font-semibold">Enterprise VoIP</h3>
-                  <p className="text-fg-secondary">Cloud PBX with 50+ features. Auto-attendant, call queues, voicemail-to-email, call recording, CRM integration (Salesforce, HubSpot, Zoho), mobile & desktop apps, analytics dashboard, white-label portal.</p>
-                </div>
-              </div>
               <Inline gap="md" justify="between">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary">$8</div>
-                  <div className="text-sm text-fg-muted">/ext/mo</div>
+                <div className="p-3 bg-primary/10 rounded-xl text-primary"><Code className="w-8 h-8" /></div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold">Enterprise Voice Platform</h3>
+                  <p className="text-muted-foreground">Full PBX: IVR, queues, recording, analytics, CRM integrations. White-label available.</p>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary">50+</div>
-                  <div className="text-sm text-fg-muted">Features</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary">99.95%</div>
-                  <div className="text-sm text-fg-muted">SLA</div>
-                </div>
+              </Inline>
+              <Inline gap="md" justify="between">
                 <Button variant="primary" href="/products/enterprise-voice/">Explore Enterprise VoIP →</Button>
+                <Button variant="ghost" href="/pricing/">View Pricing →</Button>
               </Inline>
             </Stack>
           </CardContent>
@@ -157,7 +97,8 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
     <Section>
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Why Build with SkyTel?</h2>
+          <h2 className="display-sm">Why SkyTel?</h2>
+          <p className="lead">We own the network. You get the margin.</p>
         </Stack>
 
         <Grid cols={3} gap="lg" className="mt-8">
@@ -172,10 +113,10 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight
     </Section>
 
     <CTABar
-      title="Ready to build?"
-      description="Free tier includes $25 test credit. No credit card required."
-      primary={{ label: 'Create Account', href: '/signup/' }}
-      secondary={{ label: 'Talk to an Engineer', href: '/contact/' }}
+      title="Start Building Today"
+      description="Free tier includes $25 test credit. No credit card required. Deploy your first call in minutes."
+      primary={{ label: 'Get API Key', href: '/signup/' }}
+      secondary={{ label: 'View Pricing', href: '/pricing/' }}
     />
   </main>
 
