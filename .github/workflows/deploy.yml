@@ -35,6 +35,19 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
+      - name: Debug - list source files
+        run: |
+          echo "=== Source structure ==="
+          find src -type f -name "*.astro" -o -name "*.tsx" -o -name "*.ts" | head -50
+          echo "=== Layouts ==="
+          ls -la src/layouts/
+          echo "=== Composite components ==="
+          ls -la src/components/composite/
+          echo "=== Layout components ==="
+          ls -la src/components/layout/
+          echo "=== UI components ==="
+          ls -la src/components/ui/
+
       - name: Build
         shell: bash
         run: |
@@ -54,7 +67,6 @@ jobs:
           echo "=== Checking Cloudflare secrets ==="
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "ERROR: CLOUDFLARE_API_TOKEN secret is empty or not set"
-            echo "Available secrets: $(env | grep -i cloudflare || echo 'none')"
             exit 1
           fi
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
