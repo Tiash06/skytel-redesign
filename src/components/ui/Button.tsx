@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import React, { forwardRef, type ButtonHTMLAttributes, type AnchorHTMLAttributes, type ReactNode, type ReactElement } from 'react';
 import { cn } from '../../lib/utils';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -39,10 +39,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isLink = !!href;
 
     if (asChild) {
-      // When asChild is used, we don't render a wrapper - the child should be an <a> tag
-      // We just clone the child with our props
-      const child = React.Children.only(children);
-      return React.cloneElement(child as React.ReactElement, {
+      // When asChild is used, we clone the single child element with our props
+      const child = React.Children.only(children) as ReactElement<any>;
+      return React.cloneElement(child, {
         className: cn(baseStyles, variantStyles, sizeStyles, widthStyles, loadingStyles, className, child.props.className),
         'aria-disabled': disabled || loading,
         'aria-busy': loading,
