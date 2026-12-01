@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout';
-import { NavigationBar, Footer, Hero, ProductCard, StatsBar } from '../components/composite';
-import { Container, Stack, Grid, Section } from '../components/layout';
-import { Button, Badge } from '../components/ui';
-import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle } from 'lucide-react';
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, ProductCard, StatsBar } from "@/components/composite";
+import { Container, Stack, Grid, Section } from "@/components/layout";
+import { Button, Badge } from "@/components/ui";
+import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } from 'lucide-react';
 ---
 
 <BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Retail VoIP routes, Call Centre traffic, SIP trunking, and phone numbers with published rates, 1s/1s billing, and no minimum commit.">
@@ -12,107 +12,78 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle } from 'luc
 
   <main id="main-content">
     <Hero
-      title="Infrastructure for Global Voice Connectivity"
-      subtitle="Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, 1s/1s billing, and no minimum commit."
-      primaryCTA={{ label: 'Start Building Free', href: '/signup/' }}
-      secondaryCTA={{ label: 'View Pricing', href: '/pricing/' }}
-      badge="New: AI Voice Agents on Telco Edge"
+      title="Global Voice Infrastructure. Direct Pricing."
+      subtitle="Retail VoIP routes, Call Centre traffic, SIP trunking, and phone numbers. 18 PoPs, 190+ destinations, 1s/1s billing, no minimum commit."
+      primaryCTA={{ label: 'View Products', href: '/products/' }}
+      secondaryCTA={{ label: 'Start Free ($25 credit)', href: '/signup/' }}
       metrics={[
+        { value: '18', label: 'Global PoPs' },
         { value: '190+', label: 'Destinations' },
         { value: '1s/1s', label: 'Billing' },
-        { value: '3', label: 'Route Types' },
-        { value: '$5K/mo', label: 'Custom Decks From' },
+        { value: '50%+', label: 'Savings vs CPaaS' },
       ]}
       trustLogos={[
-        { name: 'OpenAI' },
-        { name: 'Cisco' },
-        { name: 'IBM' },
-        { name: 'Talkdesk' },
-        { name: 'Twilio' },
+        { name: 'Tier-1 Carriers' },
+        { name: 'STIR/SHAKEN' },
+        { name: 'SOC 2' },
+        { name: 'GDPR' },
       ]}
     />
 
-    <Section>
+    <Section id="products">
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Products</h2>
-          <p className="lead">Pick the primitives you need. Compose your stack.</p>
+          <h2 className="display-sm">Product Portfolio</h2>
+          <p className="lead">Five products. One carrier-grade network. Mix, match, and scale independently.</p>
         </Stack>
-
-        <Grid cols={4} gap="lg" className="mt-8">
+        <Grid cols={3} gap="lg" className="mt-8">
           <ProductCard
             icon={<Globe className="w-6 h-6" />}
             title="Voice API"
-            description="Programmatic call control, real-time media, STT/TTS, AI agents"
-            price="from $0.002/min"
+            description="Programmable voice with <5ms RTT, WebRTC + SIP, real-time transcription."
+            price="$0.003/min"
             href="/products/voice-api/"
-            features={['190+ countries', 'CLI/NCLI/CC', 'WebRTC SDK']}
+            features={["WebRTC & SIP", "Transcription", "Agent handoff"]}
           />
           <ProductCard
             icon={<Users className="w-6 h-6" />}
             title="CC Routes"
-            description="High-CPS termination for predictive dialers and contact centres"
-            price="from $0.006/min"
+            description="Tier-1 termination to 190+ destinations with AMD, STIR/SHAKEN, CLI control."
+            price="$0.0015/min"
             href="/products/cc-routes/"
-            features={['500 CPS', 'AMD', 'Burst 2x']}
+            features={["190+ destinations", "AMD", "Real-time CDR"]}
           />
           <ProductCard
             icon={<Server className="w-6 h-6" />}
             title="SIP Trunking"
-            description="Elastic channels, Teams Direct Routing, geo-redundant failover"
-            price="from $12/ch/mo"
+            description="Elastic SIP trunks with burst capacity and disaster recovery."
+            price="$5/trunk/mo"
             href="/products/sip-trunking/"
-            features={['Teams certified', '<50ms failover', 'TLS/SRTP']}
+            features={["Elastic capacity", "Failover", "Number porting"]}
           />
           <ProductCard
             icon={<Phone className="w-6 h-6" />}
             title="Phone Numbers"
-            description="DID + Toll-free in 15+ markets, regulatory handled"
-            price="from $1/mo"
+            description="Local, national, toll-free, mobile in 60+ countries. Instant provisioning."
+            price="$1/number/mo"
             href="/products/phone-numbers/"
-            features={['Instant provisioning', 'Porting 7-21 days', 'SMS enabled']}
+            features={["60+ countries", "Instant provision", "Emergency services"]}
           />
-        </Grid>
-      </Container>
-    </Section>
-
-    <Section className="bg-bg-secondary">
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Why SkyTel?</h2>
-          <p className="lead">Carrier-grade network, developer-first APIs, transparent pricing.</p>
-        </Stack>
-
-        <Grid cols={3} gap="lg" className="mt-8">
-          <FeatureCard
-            icon={<Zap className="w-6 h-6" />}
-            title="Carrier-Grade Network"
-            description="Licensed carrier, private backbone, 18 PoPs globally. No rented capacity."
-          />
-          <FeatureCard
+          <ProductCard
             icon={<Code className="w-6 h-6" />}
-            title="Developer First"
-            description="REST API, WebRTC SDK, MCP server, OpenAPI spec, Agent Skills."
+            title="Enterprise VoIP"
+            description="Hosted PBX with IVR, recording, analytics, CRM integrations."
+            price="$12/seat/mo"
+            href="/products/enterprise-voip/"
+            features={["IVR & queues", "Recording", "CRM integrations"]}
           />
-          <FeatureCard
+          <ProductCard
             icon={<Shield className="w-6 h-6" />}
-            title="Compliance Built-In"
-            description="STIR/SHAKEN, KYC automation, 10DLC, e911, POPIA, TRAI."
-          />
-          <FeatureCard
-            icon={<Globe className="w-6 h-6" />}
-            title="Ultra-Low Latency"
-            description="AI + telephony co-located. <200ms RTT for voice agents."
-          />
-          <FeatureCard
-            icon={<Users className="w-6 h-6" />}
-            title="No Markup"
-            description="Direct carrier pricing. Up to 50% savings vs Twilio/Vonage."
-          />
-          <FeatureCard
-            icon={<CheckCircle className="w-6 h-6" />}
-            title="24/7 Engineer Support"
-            description="Not tier-1 tickets. Routing engineers on call."
+            title="Fraud Guard"
+            description="Real-time fraud detection with ML scoring and auto-block."
+            price="Included"
+            href="/products/fraud-guard/"
+            features={["ML scoring", "Auto-block", "Revenue assurance"]}
           />
         </Grid>
       </Container>
@@ -121,43 +92,36 @@ import { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle } from 'luc
     <Section>
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Customer Markets We Serve</h2>
-          <p className="lead">Dedicated routes, local numbers, and regulatory expertise for your home market.</p>
+          <h2 className="display-sm">Why SkyTel?</h2>
+          <p className="lead">Direct carrier relationships mean no middleman markup, full control, and better quality.</p>
         </Stack>
-
-        <Grid cols={3} gap="md" className="mt-8">
-          {['India', 'United Kingdom', 'Pakistan', 'Philippines', 'South Africa', 'Zimbabwe'].map((market) => (
-            <MarketCard key={market} name={market} />
-          ))}
+        <Grid cols={3} gap="lg" className="mt-8">
+          <div className="p-6 text-center">
+            <CheckCircle className="w-12 h-12 text-brand-600 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold mb-2">Direct Carrier Access</h3>
+            <p className="text-muted-foreground">No reseller markup. You get wholesale rates with retail convenience.</p>
+          </div>
+          <div className="p-6 text-center">
+            <Zap className="w-12 h-12 text-brand-600 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold mb-2">1s/1s Billing</h3>
+            <p className="text-muted-foreground">True per-second billing. No 6s/60s rounding. Pay for what you use.</p>
+          </div>
+          <div className="p-6 text-center">
+            <Shield className="w-12 h-12 text-brand-600 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold mb-2">Full Transparency</h3>
+            <p className="text-muted-foreground">Published rate decks, real-time CDR, volume discounts published online.</p>
+          </div>
         </Grid>
-
-        <div className="text-center mt-8">
-          <Button variant="secondary" href="/markets/">View All Markets →</Button>
-        </div>
-      </Container>
-    </Section>
-
-    <Section className="bg-bg-secondary">
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Built for Developers</h2>
-          <p className="lead">API-first, MCP-enabled, agent-accessible. Provisioning is an API call, not a sales queue.</p>
-        </Stack>
-
-        <Inline gap="md" justify="center" className="mt-8">
-          <Button variant="primary" href="/developers/docs/">Read Docs</Button>
-          <Button variant="secondary" href="/ai/pricing.json" target="_blank">Machine Pricing</Button>
-          <Button variant="ghost" href="/developers/mcp/">MCP Server</Button>
-        </Inline>
       </Container>
     </Section>
 
     <CTABar
-      title="Ready to build?"
-      description="Free tier includes $25 test credit. No credit card required."
-      primary={{ label: 'Create Account', href: '/signup/' }}
-      secondary={{ label: 'Talk to an Engineer', href: '/contact/' }}
+      title="Ready to Reduce Your Voice Costs?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTA={{ label: 'Start Free', href: '/signup/' }}
+      secondaryCTA={{ label: 'Compare Pricing', href: '/pricing/' }}
     />
+
   </main>
 
   <Footer />

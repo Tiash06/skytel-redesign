@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, StatsBar } from "../../components/composite";
-import { Container, Stack, Grid, Section } from "../../components/layout";
-import { Button, Badge, Card, CardContent, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "../../components/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, StatsBar } from "@/components/composite";
+import { Container, Stack, Grid, Section } from "@/components/layout";
+import { Button, Badge, Card, CardContent, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui";
 import { Globe, Check, X, ArrowUpRight, Download } from 'lucide-react';
 ---
 
@@ -29,98 +29,106 @@ import { Globe, Check, X, ArrowUpRight, Download } from 'lucide-react';
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
           <h2 className="display-sm">Retail VoIP Routes</h2>
-          <p className="lead">CLI, NCLI, and CC routes to 190+ destinations. Per-minute, no minimums.</p>
+          <p className="lead">Per-minute rates to 190+ destinations. 1s/1s billing, no rounding, no minimums.</p>
         </Stack>
-
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Destination</TableHead>
-                <TableHead className="text-right">CLI (Premium)</TableHead>
-                <TableHead className="text-right">NCLI (Standard)</TableHead>
-                <TableHead className="text-right">CC (Contact Centre)</TableHead>
+                <TableHead className="text-right">Premium</TableHead>
+                <TableHead className="text-right">Standard</TableHead>
+                <TableHead className="text-right">Economy</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {[
-                { code: 'US', name: 'United States (+1)', cli: 0.0025, ncli: 0.0045, cc: 0.0065 },
-                { code: 'CA', name: 'Canada (+1)', cli: 0.0025, ncli: 0.0045, cc: 0.0065 },
-                { code: 'GB', name: 'United Kingdom (+44)', cli: 0.0055, ncli: 0.0095, cc: 0.0145 },
-                { code: 'DE', name: 'Germany (+49)', cli: 0.0055, ncli: 0.0095, cc: 0.0135 },
-                { code: 'FR', name: 'France (+33)', cli: 0.0055, ncli: 0.0095, cc: 0.0135 },
-                { code: 'IN', name: 'India (+91)', cli: 0.0103, ncli: 0.0155, cc: 0.0225 },
-                { code: 'PK', name: 'Pakistan (+92)', cli: 0.0215, ncli: 0.0315, cc: 0.0445 },
-                { code: 'PH', name: 'Philippines (+63)', cli: 0.0385, ncli: 0.0555, cc: 0.0785 },
-                { code: 'ZA', name: 'South Africa (+27)', cli: 0.0125, ncli: 0.0185, cc: 0.0265 },
-                { code: 'ZW', name: 'Zimbabwe (+263)', cli: 0.0820, ncli: 0.1150, cc: 0.1580 },
-                { code: 'AE', name: 'UAE (+971)', cli: 0.0285, ncli: 0.0425, cc: 0.0595 },
-                { code: 'AU', name: 'Australia (+61)', cli: 0.0065, ncli: 0.0105, cc: 0.0155 },
-                { code: 'SG', name: 'Singapore (+65)', cli: 0.0065, ncli: 0.0105, cc: 0.0155 },
-                { code: 'HK', name: 'Hong Kong (+852)', cli: 0.0085, ncli: 0.0135, cc: 0.0195 },
-                { code: 'JP', name: 'Japan (+81)', cli: 0.0085, ncli: 0.0135, cc: 0.0195 },
-                { code: 'CN', name: 'China (+86)', cli: 0.0185, ncli: 0.0275, cc: 0.0385 },
-                { code: 'BR', name: 'Brazil (+55)', cli: 0.0095, ncli: 0.0145, cc: 0.0205 },
-                { code: 'NG', name: 'Nigeria (+234)', cli: 0.0225, ncli: 0.0335, cc: 0.0475 },
-              ].map((dest) => (
-                <TableRow key={dest.code}>
-                  <TableCell className="font-medium">{dest.name}</TableCell>
-                  <TableCell className="text-right font-mono">${dest.cli.toFixed(4)}/min</TableCell>
-                  <TableCell className="text-right font-mono">${dest.ncli.toFixed(4)}/min</TableCell>
-                  <TableCell className="text-right font-mono">${dest.cc.toFixed(4)}/min</TableCell>
-                </TableRow>
-              ))}
+              <TableRow>
+                <TableCell>US / Canada</TableCell>
+                <TableCell className="text-right">$0.0025</TableCell>
+                <TableCell className="text-right">$0.0018</TableCell>
+                <TableCell className="text-right">$0.0012</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>UK / Western EU</TableCell>
+                <TableCell className="text-right">$0.0035</TableCell>
+                <TableCell className="text-right">$0.0025</TableCell>
+                <TableCell className="text-right">$0.0018</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>India / South Asia</TableCell>
+                <TableCell className="text-right">$0.0085</TableCell>
+                <TableCell className="text-right">$0.0065</TableCell>
+                <TableCell className="text-right">$0.0045</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>Latin America</TableCell>
+                <TableCell className="text-right">$0.0120</TableCell>
+                <TableCell className="text-right">$0.0085</TableCell>
+                <TableCell className="text-right">$0.0055</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>Middle East / Africa</TableCell>
+                <TableCell className="text-right">$0.0150</TableCell>
+                <TableCell className="text-right">$0.0100</TableCell>
+                <TableCell className="text-right">$0.0065</TableCell>
+              </TableRow>
             </TableBody>
           </Table>
         </div>
-
-        <Stack gap="md" className="mt-6">
-          <Badge variant="outline">CLI = Calling Line Identification (premium quality)</Badge>
-          <Badge variant="outline">NCLI = Non-CLI (cost optimized)</Badge>
-          <Badge variant="outline">CC = Call Centre (high CPS, AMD, burst)</Badge>
-        </Stack>
-
-        <Inline gap="md" justify="center" className="mt-8">
-          <Button variant="secondary" href="/ai/pricing.json" target="_blank">
-            <Download className="w-4 h-4 mr-2" /> Download Full Rate Deck (JSON)
-          </Button>
-          <Button variant="primary" href="/pricing/calculator/">
-            <ArrowUpRight className="w-4 h-4 mr-2" /> Pricing Calculator
-          </Button>
-        </Inline>
+        <p className="text-sm text-muted-foreground mt-4 text-center">Rates shown are per-minute (USD). Volume discounts: 10% at 100K min/mo, 20% at 500K, 30% at 1M+. <a href="/ai/pricing.json" className="text-brand-600 hover:underline">Download full rate deck (JSON)</a></p>
       </Container>
     </Section>
 
-    <Section className="bg-bg-secondary">
+    <Section>
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Volume Discounts</h2>
-          <p className="lead">Automatic tiered pricing — no negotiation required.</p>
+          <h2 className="display-sm">SIP Trunking</h2>
+          <p className="lead">Elastic trunks with burst capacity. Pay for peak concurrent calls, not channels.</p>
         </Stack>
-
-        <Grid cols={4} gap="lg" className="mt-8">
-          {[
-            { name: 'Standard', threshold: '0 min/mo', discount: '0%', features: ['List rates', 'Standard support', 'Self-serve portal'] },
-            { name: 'Growth', threshold: '100k min/mo', discount: '5%', features: ['5% discount', 'Priority support', 'Dedicated Slack'] },
-            { name: 'Scale', threshold: '500k min/mo', discount: '10%', features: ['10% discount', '24/7 engineer support', 'Custom routing'] },
-            { name: 'Enterprise', threshold: '1M+ min/mo', discount: 'Custom', features: ['Custom rate deck', 'SLA 99.95%', 'Named engineer'] },
-          ].map((tier) => (
-            <Card variant="bordered" key={tier.name} className="text-center">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-semibold mb-2">{tier.name}</h3>
-                <p className="text-sm text-fg-muted mb-4">{tier.threshold}</p>
-                <div className="text-3xl font-bold text-primary mb-4">{tier.discount}</div>
-                <Stack gap="sm">
-                  {tier.features.map((f) => (
-                    <div key={f} className="flex items-center gap-2 text-sm text-fg-secondary justify-center">
-                      <Check className="w-4 h-4 text-emerald" />
-                      {f}
-                    </div>
-                  ))}
-                </Stack>
-              </CardContent>
-            </Card>
-          ))}
+        <Grid cols={3} gap="lg" className="mt-8">
+          <Card variant="bordered">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-2">Starter</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$15<span className="text-base font-normal text-muted-foreground">/mo</span></div>
+              <ul className="space-y-2 text-sm text-muted-foreground mb-4">
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Up to 10 concurrent</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> 5 DIDs included</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Failover routing</li>
+                <li className="flex items-center gap-2"><X className="w-4 h-4 text-muted-foreground/50" /> Call recording</li>
+              </ul>
+              <Button variant="outline" className="w-full">Select Plan</Button>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="relative">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-600 text-white text-xs px-2 py-0.5 rounded">Popular</div>
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-2">Professional</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$75<span className="text-base font-normal text-muted-foreground">/mo</span></div>
+              <ul className="space-y-2 text-sm text-muted-foreground mb-4">
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Up to 50 concurrent</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> 20 DIDs included</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Failover routing</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Call recording (30 days)</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Real-time CDR API</li>
+              </ul>
+              <Button variant="primary" className="w-full">Select Plan</Button>
+            </CardContent>
+          </Card>
+          <Card variant="bordered">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold mb-2">Enterprise</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">Custom</div>
+              <ul className="space-y-2 text-sm text-muted-foreground mb-4">
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Unlimited concurrent</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Unlimited DIDs</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Multi-region failover</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Call recording (1 year)</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Dedicated support</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4" /> SLA 99.999%</li>
+              </ul>
+              <Button variant="outline" className="w-full">Contact Sales</Button>
+            </CardContent>
+          </Card>
         </Grid>
       </Container>
     </Section>
@@ -128,72 +136,46 @@ import { Globe, Check, X, ArrowUpRight, Download } from 'lucide-react';
     <Section>
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Other Products</h2>
-          <p className="lead">Complete voice stack — one provider, one invoice.</p>
+          <h2 className="display-sm">Phone Numbers</h2>
+          <p className="lead">Local, national, toll-free, and mobile numbers in 60+ countries. Instant provisioning.</p>
         </Stack>
-
         <Grid cols={3} gap="lg" className="mt-8">
           <Card variant="bordered">
-            <CardContent className="p-6">
-              <div className="p-3 bg-primary/10 rounded-xl text-primary mb-4 w-fit"><Globe className="w-6 h-6" /></div>
-              <h3 className="text-xl font-semibold mb-2">SIP Trunking</h3>
-              <p className="text-fg-secondary mb-4">Elastic channels, Teams Direct Routing, geo-redundant failover.</p>
-              <div className="text-2xl font-bold text-fg mb-2">$12/ch/mo</div>
-              <p className="text-sm text-fg-muted mb-4">Concurrent channel pricing</p>
-              <Button variant="outline" href="/products/sip-trunking/" className="w-full">Learn More</Button>
+            <CardContent className="p-6 text-center">
+              <Globe className="w-12 h-12 text-brand-600 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold mb-2">Local</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$1.00<span className="text-base font-normal text-muted-foreground">/mo</span></div>
+              <p className="text-sm text-muted-foreground">Geographic numbers in 60+ countries</p>
             </CardContent>
           </Card>
-
           <Card variant="bordered">
-            <CardContent className="p-6">
-              <div className="p-3 bg-primary/10 rounded-xl text-primary mb-4 w-fit"><Globe className="w-6 h-6" /></div>
-              <h3 className="text-xl font-semibold mb-2">Phone Numbers</h3>
-              <p className="text-fg-secondary mb-4">DID + Toll-free in 15+ markets, regulatory handled.</p>
-              <div className="text-2xl font-bold text-fg mb-2">$1/mo</div>
-              <p className="text-sm text-fg-muted mb-4">Starting price for local DID</p>
-              <Button variant="outline" href="/products/phone-numbers/" className="w-full">Learn More</Button>
+            <CardContent className="p-6 text-center">
+              <Phone className="w-12 h-12 text-brand-600 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold mb-2">Mobile</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$3.00<span className="text-base font-normal text-muted-foreground">/mo</span></div>
+              <p className="text-sm text-muted-foreground">Mobile numbers where available</p>
             </CardContent>
           </Card>
-
           <Card variant="bordered">
-            <CardContent className="p-6">
-              <div className="p-3 bg-primary/10 rounded-xl text-primary mb-4 w-fit"><Globe className="w-6 h-6" /></div>
-              <h3 className="text-xl font-semibold mb-2">Enterprise VoIP</h3>
-              <p className="text-fg-secondary mb-4">Cloud PBX, 50+ features, CRM integration, white-label.</p>
-              <div className="text-2xl font-bold text-fg mb-2">$8/ext/mo</div>
-              <p className="text-sm text-fg-muted mb-4">Per extension pricing</p>
-              <Button variant="outline" href="/products/enterprise-voice/" className="w-full">Learn More</Button>
+            <CardContent className="p-6 text-center">
+              <ArrowUpRight className="w-12 h-12 text-brand-600 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold mb-2">Toll-Free</h3>
+              <div className="text-3xl font-bold text-brand-600 mb-2">$5.00<span className="text-base font-normal text-muted-foreground">/mo</span></div>
+              <p className="text-sm text-muted-foreground">800/888/877/866/855/844/833</p>
             </CardContent>
           </Card>
         </Grid>
+        <p className="text-sm text-muted-foreground mt-4 text-center">Porting: $10/number (one-time). Setup: 24-48h for new, 7-10 days for ports.</p>
       </Container>
     </Section>
 
-    <Section className="bg-bg-secondary">
-      <Container>
-        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Payment Terms</h2>
-        </Stack>
+    <CTABar
+      title="Calculate Your Savings"
+      description="Use our rate calculator or download the full JSON rate deck for your billing system."
+      primaryCTA={{ label: 'Rate Calculator', href: '/pricing/calculator/' }}
+      secondaryCTA={{ label: 'Download JSON', href: '/ai/pricing.json' }}
+    />
 
-        <Grid cols={2} gap="lg" className="mt-8">
-          <Card variant="bordered">
-            <CardContent className="p-6">
-              <h3 className="text-xl font-semibold mb-2">Prepaid</h3>
-              <p className="text-fg-secondary mb-4">Top-up before use. Minimum $25. Instant activation.</p>
-              <Button variant="primary" href="/signup/" className="w-full">Start Prepaid</Button>
-            </CardContent>
-          </Card>
-
-          <Card variant="bordered">
-            <CardContent className="p-6">
-              <h3 className="text-xl font-semibold mb-2">Postpaid</h3>
-              <p className="text-fg-secondary mb-4">Monthly invoice, net 30. Credit check required.</p>
-              <Button variant="secondary" href="/contact/" className="w-full">Apply for Postpaid</Button>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Container>
-    </Section>
   </main>
 
   <Footer />
