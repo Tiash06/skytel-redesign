@@ -2,6 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../../lib/utils';
 import { Button } from '../ui';
 import { ArrowRight } from 'lucide-react';
+import { Container, Inline } from '../layout';
 
 export interface HeroProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
