@@ -10,3 +10,4 @@ export { ProductDetail, type ProductDetailProps } from './ProductDetail';
 export { DevCard, type DevCardProps } from './DevCard';
 export { QuickstartCard, type QuickstartCardProps } from './QuickstartCard';
 export { MachineCard, type MachineCardProps } from './MachineCard';
+export { AuthCard, type AuthCardProps } from './AuthCard';

@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout";
-import { NavigationBar, Footer, Hero } from "../../components/composite";
-import { Container, Stack, Grid, Section } from "../../components/layout";
+import { NavigationBar, Footer, Hero, DevCard, QuickstartCard, MachineCard, AuthCard, CTABar } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent, CodeBlock } from "../../components/ui";
-import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight } from 'lucide-react';
+import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, Shield, Zap, Users, Globe, CheckCircle, Code, Key, Phone, Bot } from 'lucide-react';
 ---
 
 <BaseLayout title="Developers — SkyTel Services" description="API docs, SDKs, MCP server, quickstarts, agent skills. Build voice applications with code, not contracts.">
@@ -18,64 +18,39 @@ import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight 
       secondaryCTA={{ label: 'Get API Key', href: '/signup/' }}
       metrics={[
         { value: '<5min', label: 'Time to First Call' },
-        { value: '100%', label: 'API Coverage' },
-        { value: 'MCP', label: 'Agent Ready' },
-        { value: 'OpenAPI', label: '3.1 Spec' },
+        { value: '100%', label: 'OpenAPI Coverage' },
+        { value: '99.99%', label: 'API Uptime SLA' },
       ]}
     />
 
     <Section>
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">Developer Resources</h2>
-          <p className="lead">Everything you need to build, test, and deploy voice applications.</p>
+          <h2 className="display-sm">Core Capabilities</h2>
+          <p className="lead">Three pillars for building voice applications at any scale.</p>
         </Stack>
 
         <Grid cols={3} gap="lg" className="mt-8">
           <DevCard
-            icon={BookOpen}
-            title="Documentation"
-            description="Complete guides, API reference, tutorials, and best practices."
-            items={[
-              { label: 'Getting Started', href: '/developers/docs/getting-started/' },
-              { label: 'Voice API Reference', href: '/developers/api-reference/voice-api/' },
-              { label: 'CC Routes Guide', href: '/developers/docs/cc-routes/' },
-              { label: 'SIP Trunking Setup', href: '/developers/docs/sip-trunking/' },
-              { label: 'Phone Numbers API', href: '/developers/docs/phone-numbers/' },
-              { label: 'Webhooks & Events', href: '/developers/docs/webhooks/' },
-            ]}
-            cta={{ label: 'Browse Docs →', href: '/developers/docs/' }}
+            icon={<Code className="w-6 h-6" />}
+            title="Voice API"
+            description="REST + WebSocket API for call control, media streaming, recording, and AI agents."
+            href="/developers/docs/voice-api/"
+            features={['Real-time media', 'STT/TTS built-in', 'Agent handoff', 'WebRTC SDK']}
           />
-
           <DevCard
-            icon={Terminal}
-            title="SDKs & Libraries"
-            description="Official SDKs for popular languages and frameworks."
-            items={[
-              { label: 'JavaScript/TypeScript SDK', href: '/developers/sdks/javascript/' },
-              { label: 'Python SDK', href: '/developers/sdks/python/' },
-              { label: 'Go SDK', href: '/developers/sdks/go/' },
-              { label: 'WebRTC SDK (React)', href: '/developers/sdks/webrtc-react/' },
-              { label: 'WebRTC SDK (Vanilla)', href: '/developers/sdks/webrtc-vanilla/' },
-              { label: 'React Native SDK', href: '/developers/sdks/react-native/' },
-            ]}
-            cta={{ label: 'View All SDKs →', href: '/developers/sdks/' }}
+            icon={<Server className="w-6 h-6" />}
+            title="MCP Server"
+            description="Model Context Protocol server for AI assistants to provision and manage voice resources."
+            href="/developers/mcp/"
+            features={['Provision numbers', 'Manage SIP trunks', 'Query pricing', 'Agent skills']}
           />
-
           <DevCard
-            icon={Server}
-            title="MCP Server & Agent Skills"
-            description="Model Context Protocol server for AI agents to provision and manage voice resources autonomously."
-            items={[
-              { label: 'MCP Server Docs', href: '/developers/mcp/' },
-              { label: 'Agent Skills Registry', href: '/developers/agent-skills/' },
-              { label: 'Voice Agent Quickstart', href: '/developers/quickstarts/voice-agent/' },
-              { label: 'AI Pricing API', href: '/ai/pricing.json' },
-              { label: 'Capabilities API', href: '/ai/capabilities.json' },
-              { label: 'Coverage API', href: '/ai/coverage.json' },
-            ]}
-            cta={{ label: 'Explore MCP →', href: '/developers/mcp/' }}
-            badge="New"
+            icon={<Terminal className="w-6 h-6" />}
+            title="SDKs & Tools"
+            description="TypeScript, Python, Go SDKs. CLI, Terraform provider, GitHub Actions."
+            href="/developers/sdks/"
+            features={['Type-safe clients', 'Auto-retry', 'Webhook verification', 'Local mock server']}
           />
         </Grid>
       </Container>
@@ -85,81 +60,26 @@ import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight 
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
           <h2 className="display-sm">Quickstarts</h2>
-          <p className="lead">Copy-paste code to make your first call in under 5 minutes.</p>
+          <p className="lead">From zero to running call in minutes. Copy, paste, done.</p>
         </Stack>
 
         <Grid cols={2} gap="lg" className="mt-8">
-          {[
-            {
-              title: 'Make a Call (cURL)',
-              language: 'bash',
-              code: `curl -X POST https://api.skytelservices.com/v2/calls \
-  -H "Authorization: Bearer YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "to": "+15551234567",
-    "from": "+15559876543",
-    "answer_url": "https://yourapp.com/voice"
-  }'`,
-              href: '/developers/quickstarts/make-call/'
-            },
-            {
-              title: 'Receive a Call (Node.js)',
-              language: 'javascript',
-              code: `import express from 'express';
-import { VoiceResponse } from '@skytel/voice-sdk';
-
-const app = express();
-app.post('/voice', (req, res) => {
-  const response = new VoiceResponse();
-  response.say('Welcome to SkyTel!');
-  response.play('https://assets.skytel.com/welcome.mp3');
-  res.type('application/xml').send(response.toString());
-});
-
-app.listen(3000);`,
-              href: '/developers/quickstarts/receive-call/'
-            },
-            {
-              title: 'WebRTC Click-to-Call (React)',
-              language: 'jsx',
-              code: `import { useCall } from '@skytel/webrtc-sdk';
-
-function ClickToCall({ phoneNumber }) {
-  const { call, hangup, state } = useCall();
-
-  return (
-    <button 
-      onClick={() => call(phoneNumber)}
-      disabled={state === 'connecting'}
-    >
-      {state === 'active' ? 'Hang Up' : 'Call'}
-    </button>
-  );
-}`,
-              href: '/developers/quickstarts/webrtc-click-to-call/'
-            },
-            {
-              title: 'AI Voice Agent (Python)',
-              language: 'python',
-              code: `from skytel import SkyTelClient
-from skytel.agents import VoiceAgent
-
-client = SkyTelClient(api_key="sk_live_...")
-agent = VoiceAgent(
-    client=client,
-    model="gpt-4o",
-    system_prompt="You are a helpful support agent.",
-    tools=["transfer", "lookup_order", "create_ticket"]
-)
-
-call = agent.start_call(to="+15551234567")
-print(f"Agent call started: {call.sid}")`,
-              href: '/developers/quickstarts/ai-voice-agent/'
-            },
-          ].map((qs) => (
-            <QuickstartCard key={qs.title} {...qs} />
-          ))}
+          <QuickstartCard
+            title="Make Your First Call"
+            description="Place an outbound call with the Voice API in under 5 minutes."
+            icon={<Phone className="w-6 h-6" />}
+            steps={['Create API key', 'Install SDK', 'Run quickstart script', 'Receive webhook']}
+            githubUrl="https://github.com/skytel/quickstart-node"
+            docsUrl="/developers/docs/quickstart-outbound/"
+          />
+          <QuickstartCard
+            title="Build an AI Voice Agent"
+            description="Create an autonomous voice agent with STT, LLM, and TTS."
+            icon={<Bot className="w-6 h-6" />}
+            steps={['Define agent config', 'Add knowledge base', 'Deploy to edge', 'Test with sandbox']}
+            githubUrl="https://github.com/skytel/voice-agent-template"
+            docsUrl="/developers/docs/voice-agents/"
+          />
         </Grid>
       </Container>
     </Section>
@@ -168,54 +88,74 @@ print(f"Agent call started: {call.sid}")`,
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
           <h2 className="display-sm">Machine-Readable Interfaces</h2>
-          <p className="lead">APIs designed for AI agents and automated systems.</p>
+          <p className="lead">Structured data for agents, automation, and integrations.</p>
         </Stack>
 
         <Grid cols={3} gap="lg" className="mt-8">
           <MachineCard
-            icon={FileCode}
-            title="Pricing API"
-            description="Real-time rates for 190+ destinations in JSON. Updated weekly."
-            endpoint="/ai/pricing.json"
-            example={`{
-  "products": {
-    "voice_api": {
-      "destinations": {
-        "US": { "cli": 0.0025, "ncli": 0.0045, "cc": 0.0065 },
-        "GB": { "cli": 0.0055, "ncli": 0.0095, "cc": 0.0145 }
-      }
-    }
-  }
-}`}
+            title="OpenAPI Spec"
+            description="Complete API specification with examples. Compatible with all OpenAPI tools."
+            icon={<FileCode className="w-6 h-6" />}
+            endpoint="GET /openapi.json"
+            docsUrl="/developers/docs/api-reference/"
           />
           <MachineCard
-            icon={Github}
-            title="Capabilities API"
-            description="Product capabilities, protocols, codecs, auth methods, compliance frameworks."
-            endpoint="/ai/capabilities.json"
-            example={`{
-  "products": {
-    "voice_api": {
-      "capabilities": ["programmatic_call_control", "real_time_media_streaming"],
-      "protocols": ["SIP", "WebRTC", "REST API"],
-      "codecs": ["G.711", "G.729", "Opus"]
-    }
-  }
-}`}
+            title="MCP Server"
+            description="Model Context Protocol endpoint for AI assistants. Auto-discovery via /.well-known/mcp.json."
+            icon={<Terminal className="w-6 h-6" />}
+            endpoint="POST /mcp"
+            docsUrl="/developers/mcp/"
           />
           <MachineCard
-            icon={Server}
-            title="Coverage API"
-            description="Market-specific KYC requirements, porting timelines, regulatory frameworks."
-            endpoint="/ai/coverage.json"
-            example={`{
-  "markets": {
-    "IN": { "name": "India", "dial_code": "+91", "kyc_requirements": [...] },
-    "GB": { "name": "United Kingdom", "dial_code": "+44", "kyc_requirements": [...] }
-  }
-}`}
+            title="Agent Access Manifest"
+            description="Standardized agent permissions manifest. Deploy once, authorize everywhere."
+            icon={<Shield className="w-6 h-6" />}
+            endpoint="GET /.well-known/agent-access.json"
+            docsUrl="/developers/agent-access/"
           />
         </Grid>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary">
+      <Container>
+        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
+          <h2 className="display-sm">Authentication & Security</h2>
+          <p className="lead">Multiple auth methods for every use case.</p>
+        </Stack>
+
+        <Grid cols={3} gap="lg" className="mt-8">
+          <AuthCard
+            icon={<Key className="w-6 h-6" />}
+            title="API Keys"
+            description="Simple secret keys for server-to-server. Rotatable, scoped, revocable."
+            href="/developers/docs/auth/api-keys/"
+            features={['Prefix sk_live_/sk_test_', 'Per-key rate limits', 'IP allowlists', 'Audit logs']}
+          />
+          <AuthCard
+            icon={<Shield className="w-6 h-6" />}
+            title="OAuth 2.1 + OIDC"
+            description="Industry standard for user-facing apps. PKCE, refresh tokens, device flow."
+            href="/developers/docs/auth/oauth/"
+            features={['Authorization code + PKCE', 'Device authorization grant', 'Token introspection', 'JWKS endpoint']}
+          />
+          <AuthCard
+            icon={<Globe className="w-6 h-6" />}
+            title="mTLS & IP Auth"
+            description="Zero-trust for infrastructure. Mutual TLS or static IP allowlists."
+            href="/developers/docs/auth/mtls/"
+            features={['Client cert validation', 'Automatic rotation', 'Per-environment CAs', 'SPIFFE compatible']}
+          />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container>
+        <Stack gap="lg" className="max-w-3xl mx-auto text-center">
+          <h2 className="display-sm">Developer Experience</h2>
+          <p className="lead">Tools that make integration painless.</p>
+        </Stack>
 
         <Inline gap="md" justify="center" className="mt-8">
           <Button variant="secondary" href="/llms.txt" target="_blank">
@@ -224,6 +164,9 @@ print(f"Agent call started: {call.sid}")`,
           <Button variant="ghost" href="/.well-known/agent-access.json" target="_blank">
             <ExternalLink className="w-4 h-4 mr-2" /> Agent Access
           </Button>
+          <Button variant="ghost" href="/openapi.json" target="_blank">
+            <FileCode className="w-4 h-4 mr-2" /> OpenAPI Spec
+          </Button>
         </Inline>
       </Container>
     </Section>
@@ -231,41 +174,42 @@ print(f"Agent call started: {call.sid}")`,
     <Section className="bg-bg-secondary">
       <Container>
         <Stack gap="lg" className="max-w-3xl mx-auto text-center">
-          <h2 className="display-sm">API Authentication</h2>
-          <p className="lead">Multiple auth methods for different use cases.</p>
+          <h2 className="display-sm">Community & Support</h2>
+          <p className="lead">Engineers supporting engineers. No tier-1 tickets.</p>
         </Stack>
 
         <Grid cols={3} gap="lg" className="mt-8">
-          <AuthCard
-            title="API Key"
-            description="Simple header-based auth for server-to-server. Rate limited to 1000 req/min."
-            code={`Authorization: Bearer sk_live_...\nX-API-Key: sk_live_...`}
-            bestFor="Backend services, scripts, CI/CD"
-          />
-          <AuthCard
-            title="OAuth 2.0"
-            description="Client credentials flow for multi-tenant applications. Scopes for granular permissions."
-            code={`POST /oauth/token
-grant_type=client_credentials
-client_id=...
-client_secret=...
-scope=voice:read voice:write`}
-            bestFor="SaaS platforms, partner integrations"
-          />
-          <AuthCard
-            title="mTLS"
-            description="Certificate-based auth for highest security. Mutual TLS with client certificate validation."
-            code={`curl --cert client.pem --key client.key \\
-  https://api.skytelservices.com/v2/calls`}
-            bestFor="Regulated environments, financial services"
-          />
+          <Card variant="bordered" className="text-center p-6">
+            <CardContent className="p-6">
+              <div className="p-3 bg-primary/10 rounded-xl text-primary mb-4 w-fit mx-auto"><Users className="w-6 h-6" /></div>
+              <h3 className="text-lg font-semibold mb-2">Discord Community</h3>
+              <p className="text-muted-foreground mb-4">Real-time help from routing engineers and fellow developers.</p>
+              <Button variant="outline" asChild><a href="https://discord.gg/skytel">Join Discord →</a></Button>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="text-center p-6">
+            <CardContent className="p-6">
+              <div className="p-3 bg-primary/10 rounded-xl text-primary mb-4 w-fit mx-auto"><Github className="w-6 h-6" /></div>
+              <h3 className="text-lg font-semibold mb-2">GitHub Discussions</h3>
+              <p className="text-muted-foreground mb-4">Feature requests, bug reports, and architectural discussions.</p>
+              <Button variant="outline" asChild><a href="https://github.com/skytel/skytel/discussions">View Discussions →</a></Button>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="text-center p-6">
+            <CardContent className="p-6">
+              <div className="p-3 bg-primary/10 rounded-xl text-primary mb-4 w-fit mx-auto"><CheckCircle className="w-6 h-6" /></div>
+              <h3 className="text-lg font-semibold mb-2">SLA-Backed Support</h3>
+              <p className="text-muted-foreground mb-4">Enterprise plans include 24/7 engineer escalation with <15min response.</p>
+              <Button variant="primary" asChild><a href="/contact/">Get Enterprise Support →</a></Button>
+            </CardContent>
+          </Card>
         </Grid>
       </Container>
     </Section>
 
     <CTABar
-      title="Start building in minutes"
-      description="Free tier includes $25 test credit. No credit card required."
+      title="Start Building Today"
+      description="Free tier includes $25 test credit. No credit card required. Deploy your first call in minutes."
       primary={{ label: 'Get API Key', href: '/signup/' }}
       secondary={{ label: 'Read Docs', href: '/developers/docs/' }}
     />
