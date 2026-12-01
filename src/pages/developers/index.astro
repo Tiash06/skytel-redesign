@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout";
 import { NavigationBar, Footer, Hero, DevCard, QuickstartCard, MachineCard, AuthCard, CTABar } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent, CodeBlock } from "../../components/ui";
-import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, Shield, Zap, Users, Globe, CheckCircle, Code, Key, Phone, Bot } from 'lucide-react';
+import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, Shield, Zap, Users, Globe, CheckCircle, Code, Key, Phone, Cpu } from 'lucide-react';
 ---
 
 <BaseLayout title="Developers — SkyTel Services" description="API docs, SDKs, MCP server, quickstarts, agent skills. Build voice applications with code, not contracts.">
@@ -75,7 +75,7 @@ import { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight,
           <QuickstartCard
             title="Build an AI Voice Agent"
             description="Create an autonomous voice agent with STT, LLM, and TTS."
-            icon={<Bot className="w-6 h-6" />}
+            icon={<Cpu className="w-6 h-6" />}
             steps={['Define agent config', 'Add knowledge base', 'Deploy to edge', 'Test with sandbox']}
             githubUrl="https://github.com/skytel/voice-agent-template"
             docsUrl="/developers/docs/voice-agents/"
