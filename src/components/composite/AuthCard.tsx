@@ -28,8 +28,8 @@ export const AuthCard = forwardRef<HTMLDivElement, AuthCardProps>(
             </li>
           ))}
         </ul>
-        <Button variant="outline" asChild className="w-full">
-          <a href={href}>Learn More →</a>
+        <Button variant="outline" href={href} className="w-full">
+          Learn More →
         </Button>
       </CardContent>
     </Card>
