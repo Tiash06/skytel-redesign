@@ -314,13 +314,13 @@
   .display-md { font-size: var(--text-5xl); line-height: var(--leading-tight); font-weight: var(--font-bold); }
   .display-lg { font-size: var(--text-6xl); line-height: var(--leading-tight); font-weight: var(--font-bold); }
 
-  /* Heading defaults */
-  h1 { @apply display-md font-display; }
-  h2 { @apply display-sm font-display; }
-  h3 { @apply text-2xl font-display font-semibold; }
-  h4 { @apply text-xl font-display font-semibold; }
-  h5 { @apply text-lg font-display font-medium; }
-  h6 { @apply text-base font-display font-medium; }
+  /* Heading defaults - use actual CSS properties instead of @apply for custom utilities */
+  h1 { font-size: var(--text-5xl); line-height: var(--leading-tight); font-weight: var(--font-bold); font-family: var(--font-display); }
+  h2 { font-size: var(--text-4xl); line-height: var(--leading-tight); font-weight: var(--font-bold); font-family: var(--font-display); }
+  h3 { font-size: var(--text-2xl); line-height: var(--leading-tight); font-weight: var(--font-semibold); font-family: var(--font-display); }
+  h4 { font-size: var(--text-xl); line-height: var(--leading-tight); font-weight: var(--font-semibold); font-family: var(--font-display); }
+  h5 { font-size: var(--text-lg); line-height: var(--leading-tight); font-weight: var(--font-medium); font-family: var(--font-display); }
+  h6 { font-size: var(--text-base); line-height: var(--leading-tight); font-weight: var(--font-medium); font-family: var(--font-display); }
 
   /* Lead paragraph */
   .lead {
