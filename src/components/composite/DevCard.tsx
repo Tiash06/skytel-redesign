@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../ui';
 
-interface DevCardProps extends HTMLAttributes<HTMLDivElement> {
+export interface DevCardProps extends HTMLAttributes<HTMLDivElement> {
   icon: ReactNode;
   title: string;
   description: string;

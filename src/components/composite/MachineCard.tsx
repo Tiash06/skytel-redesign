@@ -3,7 +3,7 @@ import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../ui';
 import { Button } from '../ui';
 
-interface MachineCardProps extends HTMLAttributes<HTMLDivElement> {
+export interface MachineCardProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
   description: string;
   icon: ReactNode;

@@ -3,7 +3,7 @@ import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../ui';
 import { Button } from '../ui';
 
-interface QuickstartCardProps extends HTMLAttributes<HTMLDivElement> {
+export interface QuickstartCardProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
   description: string;
   icon: ReactNode;

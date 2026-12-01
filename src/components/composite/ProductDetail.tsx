@@ -3,7 +3,7 @@ import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../ui';
 import { Button } from '../ui';
 
-interface ProductDetailProps extends HTMLAttributes<HTMLDivElement> {
+export interface ProductDetailProps extends HTMLAttributes<HTMLDivElement> {
   icon: ReactNode;
   title: string;
   description: string;

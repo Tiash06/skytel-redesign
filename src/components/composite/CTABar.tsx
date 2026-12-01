@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { Button } from '../ui';
 import { cn } from '../../lib/utils';
 
-interface CTABarProps extends HTMLAttributes<HTMLDivElement> {
+export interface CTABarProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
   description: string;
   primary: { label: string; href: string };
