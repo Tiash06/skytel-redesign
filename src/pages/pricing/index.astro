@@ -9,7 +9,6 @@ const { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, Exter
 
 <BaseLayout title="Pricing — SkyTel Services" description="Transparent, per-second billing for Voice API, CC Routes, SIP Trunking, and Phone Numbers. No hidden fees, no minimum commit.">
   <NavigationBar client:load />
-
   <main id="main-content">
     <Hero
       title="Transparent Pricing, No Surprises"
@@ -21,7 +20,7 @@ const { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, Exter
     />
 
     <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
+      <Container className="py-16 lg:py-24 stagger-children">
         <div className="text-center mb-12">
           <h2 className="display-md text-fg mb-4">Billing Principles</h2>
           <p className="lead text-fg-muted max-w-2xl mx-auto">Simple, transparent, and developer-friendly.</p>
@@ -47,12 +46,12 @@ const { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, Exter
     </Section>
 
     <Section>
-      <Container className="py-16 lg:py-24">
+      <Container className="py-16 lg:py-24 stagger-children">
         <div className="text-center mb-12">
           <h2 className="display-md text-fg mb-4">Voice API Rates (Sample)</h2>
           <p className="lead text-fg-muted max-w-2xl mx-auto">All rates in USD per minute. Full rate deck available via API.</p>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto animate-fade-up delay-100">
           <Table>
             <thead>
               <tr>
@@ -62,7 +61,7 @@ const { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, Exter
               </tr>
             </thead>
             <tbody>
-              <tr><td>United States</td><td className="text-right">$0.0015</td><td className="text-right">$0.0015</td></tr>
+              <tr class="bg-bg"><td className="p-3 border border-border">United States</td><td className="p-3 border border-border text-right">$0.0015</td><td className="p-3 border border-border text-right">$0.0015</td></tr>
               <tr><td>United Kingdom</td><td className="text-right">$0.0020</td><td className="text-right">$0.0085</td></tr>
               <tr><td>India</td><td className="text-right">$0.0018</td><td className="text-right">$0.0018</td></tr>
               <tr><td>Germany</td><td className="text-right">$0.0025</td><td className="text-right">$0.0120</td></tr>
@@ -75,55 +74,127 @@ const { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, Exter
         </div>
         <Inline justify="center" gap="md" className="mt-8">
           <Button variant="primary" size="lg" href="/pricing/calculator/">
-            <Calculator size={18} className="mr-2" />
-            Rate Calculator
+            <Calculator size={18} className="mr-2" /> Rate Calculator
           </Button>
           <Button variant="secondary" size="lg" href="/ai/pricing.json">
-            <Download size={18} className="mr-2" />
-            Download Full Rate Deck
+            <Download size={18} className="mr-2" /> Download Full Rate Deck
           </Button>
         </Inline>
       </Container>
     </Section>
 
-    <Section className="bg-bg-secondary">
+    <Section className="bg-bg-secondary stagger-children">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Calculate Your Savings</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Use our rate calculator or download the full JSON rate deck for your billing system.</p>
+        </div>
+        <Card variant="bordered" className="max-w-2xl mx-auto p-8 animate-fade-up delay-200">
+          <form
+            id="rate-form"
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-up delay-300"
+            onsubmit="(e) => { e.preventDefault(); calculateRate(); }"
+          >
+            <div className="flex flex-col gap-2">
+              <label className="text-sm text-fg-muted">Destination</label>
+              <select
+                id="destination"
+                className="border rounded-md p-2 w-full animate-fade-up delay-400"
+              >
+                <option value="us">United States ($0.0015/min)</option>
+                <option value="uk">United Kingdom ($0.0020 landline / $0.0085 mobile)</option>
+                <option value="in">India ($0.0018/min)</option>
+                <option value="de">Germany ($0.0025 landline / $0.0120 mobile)</option>
+                <option value="br">Brazil ($0.0030 landline / $0.0150 mobile)</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-2 animate-fade-up delay-500">
+              <label className="text-sm text-fg-muted">Monthly Landline Minutes</label>
+              <input
+                type="number"
+                id="landline-minutes"
+                value="600"
+                min="0"
+                step="1"
+                className="border rounded-md p-2 w-full animate-fade-up delay-600"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2 animate-fade-up delay-700">
+              <label className="text-sm text-fg-muted">Monthly Mobile Minutes</label>
+              <input
+                type="number"
+                id="mobile-minutes"
+                value="300"
+                min="0"
+                step="1"
+                className="border rounded-md p-2 w-full animate-fade-up delay-800"
+              />
+            </div>
+
+            <div className="md:col-span-2 animate-fade-up delay-900">
+              <Button variant="primary" type="submit" id="calc-btn" className="w-full animate-fade-up delay-1000">
+                Calculate Cost
+              </Button>
+            </div>
+          </form>
+
+          <div
+            id="calc-result"
+            className="mt-8 p-6 rounded-lg bg-brand-50 border border-brand-200 hidden animate-fade-up delay-1100"
+          >
+            <h3 className="text-lg font-semibold text-fg mb-2">Estimated Monthly Cost</h3>
+            <div className="text-3xl font-bold text-brand-600 animate-fade-up delay-1200">
+              $<span id="calc-total">0.00</span>
+            </div>
+            <p className="mt-2 text-sm text-fg-muted animate-fade-up delay-1300">Rates are per minute. Billed per-second (1s/1s) with no rounding.</p>
+            <Inline justify="end" className="mt-6 animate-fade-up delay-1400">
+              <Badge variant="outline" className="flex items-center gap-1">💡</Badge>
+            </Inline>
+          </div>
+        </Card>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary stagger-children">
       <Container className="py-16 lg:py-24">
         <div className="text-center mb-12">
           <h2 className="display-md text-fg mb-4">SIP Trunking</h2>
           <p className="lead text-fg-muted max-w-2xl mx-auto">Elastic channels with no capacity planning.</p>
         </div>
-        <Grid cols={3} gap="lg" className="max-w-4xl mx-auto">
-          <Card variant="bordered" className="h-full">
+        <Grid cols={3} gap="lg" className="max-w-4xl mx-auto animate-fade-up delay-1500">
+          <Card variant="bordered" className="h-full animate-fade-up delay-1600">
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold text-fg mb-2">Pay-as-you-go</h3>
               <div className="text-3xl font-bold text-brand-600 mb-2">$0.002</div>
               <p className="text-muted-foreground text-sm">per minute (outbound)</p>
-              <ul className="space-y-2 mt-4">
+              <ul className="space-y-2 mt-4 animate-fade-up delay-1700">
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Unlimited concurrent</li>
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> No channel limits</li>
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> 1s/1s billing</li>
               </ul>
             </CardContent>
           </Card>
-          <Card variant="elevated" className="h-full border-primary">
+          <Card variant="elevated" className="h-full border-primary animate-fade-up delay-1800">
             <CardContent className="p-6">
               <Badge variant="outline" className="mb-3">Recommended</Badge>
               <h3 className="text-lg font-semibold text-fg mb-2">Enterprise</h3>
               <div className="text-3xl font-bold text-brand-600 mb-2">$0.0015</div>
               <p className="text-muted-foreground text-sm">per minute (volume discount)</p>
-              <ul className="space-y-2 mt-4">
+              <ul className="space-y-2 mt-4 animate-fade-up delay-1900">
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Volume discounts</li>
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Dedicated support</li>
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> SLA guarantee</li>
               </ul>
             </CardContent>
           </Card>
-          <Card variant="bordered" className="h-full">
+          <Card variant="bordered" className="h-full animate-fade-up delay-2000">
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold text-fg mb-2">Phone Numbers</h3>
               <div className="text-3xl font-bold text-brand-600 mb-2">$0.50</div>
               <p className="text-muted-foreground text-sm">per month (local DID)</p>
-              <ul className="space-y-2 mt-4">
+              <ul className="space-y-2 mt-4 animate-fade-up delay-2100">
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> 15+ countries</li>
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Instant provisioning</li>
                 <li className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle size={16} className="text-brand-500" /> Porting included</li>
@@ -135,15 +206,44 @@ const { Calculator, Download, Globe, Shield, Zap, CheckCircle, ArrowRight, Exter
     </Section>
 
     <CTABar
-      title="Calculate Your Savings"
-      description="Use our rate calculator or download the full JSON rate deck for your billing system."
-      primaryCTALabel="Rate Calculator"
-      primaryCTAHref="/pricing/calculator/"
-      secondaryCTALabel="Download JSON"
-      secondaryCTAHref="/ai/pricing.json"
+      title="Ready to Launch?"
+      description="Sign up and get $25 in free credit to test our global voice network."
+      primaryCTALabel="Get Started Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Contact Sales"
+      secondaryCTAHref="/contact/"
     />
 
   </main>
 
   <Footer />
+
+  <script>
+    function calculateRate() {
+      const dest = document.getElementById("destination").value;
+      const landlineMins = parseFloat(document.getElementById("landline-minutes").value) || 0;
+      const mobileMins = parseFloat(document.getElementById("mobile-minutes").value) || 0;
+      const rates = {
+        us: { landline: 0.0015, mobile: 0.0015 },
+        uk: { landline: 0.0020, mobile: 0.0085 },
+        in: { landline: 0.0018, mobile: 0.0018 },
+        de: { landline: 0.0025, mobile: 0.0120 },
+        br: { landline: 0.0030, mobile: 0.0150 },
+      };
+      const rate = rates[dest];
+      if (!rate) return;
+
+      const landlineCost = rate.landline * landlineMins;
+      const mobileCost = rate.mobile * mobileMins;
+      const total = landlineCost + mobileCost;
+
+      document.getElementById("calc-total").textContent = total.toFixed(2);
+      document.getElementById("calc-breakdown").textContent =
+        `${landlineMins.toLocaleString()} landline min @ $${rate.landline.toFixed(4)} = $${landlineCost.toFixed(2)} + `
+        `${mobileMins.toLocaleString()} mobile min @ $${rate.mobile.toFixed(4)} = $${mobileCost.toFixed(2)}`;
+
+      const result = document.getElementById("calc-result");
+      result.classList.remove("hidden");
+    }
+  </script>
 </BaseLayout>

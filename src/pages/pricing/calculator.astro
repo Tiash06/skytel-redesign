@@ -1,0 +1,210 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar } from "../../components/composite";
+import { Container, Stack, Section, Inline } from "../../components/layout";
+import { Button, Badge, Card, Table } from "../../components/ui";
+
+const rates: Record<string, { landline: number; mobile: number }> = {
+  us: { landline: 0.0015, mobile: 0.0015 },
+  uk: { landline: 0.0020, mobile: 0.0085 },
+  in: { landline: 0.0018, mobile: 0.0018 },
+  de: { landline: 0.0025, mobile: 0.0120 },
+  br: { landline: 0.0030, mobile: 0.0150 },
+};
+---
+
+<BaseLayout title="Rate Calculator — SkyTel Services" description="Estimate your monthly voice costs across all destinations with SkyTel's transparent per-minute rates.">
+  <NavigationBar client:load />
+
+  <main id="main-content">
+    <Hero
+      title="Rate Calculator"
+      description="Enter your monthly minutes per destination to estimate your voice API bill. Rates are in USD per minute, billed per-second (1s/1s)."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Download JSON"
+      secondaryCTAHref="/ai/pricing.json"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Monthly Cost Estimator</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">
+            Simple, transparent pricing. No minimum commit, no hidden fees.
+          </p>
+        </div>
+
+        <Card variant="bordered" className="max-w-2xl mx-auto p-8">
+          <form
+            id="rate-form"
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            onsubmit="(e) => { e.preventDefault(); calculateRate(); }"
+          >
+            <div className="flex flex-col gap-2">
+              <label className="text-sm text-fg-muted">
+                Destination
+              </label>
+              <select
+                id="destination"
+                className="border rounded-md p-2 w-full"
+              >
+                <option value="us">United States ($0.0015/min)</option>
+                <option value="uk">United Kingdom ($0.0020 landline / $0.0085 mobile)</option>
+                <option value="in">India ($0.0018/min)</option>
+                <option value="de">Germany ($0.0025 landline / $0.0120 mobile)</option>
+                <option value="br">Brazil ($0.0030 landline / $0.0150 mobile)</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-sm text-fg-muted">
+                Monthly Landline Minutes
+              </label>
+              <input
+                type="number"
+                id="landline-minutes"
+                value="600"
+                min="0"
+                step="1"
+                className="border rounded-md p-2 w-full"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-sm text-fg-muted">
+                Monthly Mobile Minutes
+              </label>
+              <input
+                type="number"
+                id="mobile-minutes"
+                value="300"
+                min="0"
+                step="1"
+                className="border rounded-md p-2 w-full"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <Button variant="primary" type="submit" id="calc-btn" className="w-full">
+                Calculate Cost
+              </Button>
+            </div>
+          </form>
+
+          <div
+            id="calc-result"
+            className="mt-8 p-6 rounded-lg bg-brand-50 border border-brand-200 hidden"
+          >
+            <h3 className="text-lg font-semibold text-fg mb-2">Estimated Monthly Cost</h3>
+            <div className="text-3xl font-bold text-brand-600">
+              $<span id="calc-total">0.00</span>
+            </div>
+            <p className="mt-2 text-sm text-fg-muted" id="calc-breakdown"></p>
+            <Inline justify="end" className="mt-6">
+              <Badge variant="outline" className="flex items-center gap-1">💡</Badge>
+              <span className="text-sm text-fg-muted">
+                Rates are per minute. Billed per-second (1s/1s) with no rounding.
+              </span>
+            </Inline>
+          </div>
+        </Card>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24 animate-fade-up delay-100">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">All Published Rates</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">
+            Full rate deck available via API at /ai/pricing.json
+          </p>
+        </div>
+        <Table>
+          <thead>
+            <tr>
+              <th>Destination</th>
+              <th className="text-right">Landline</th>
+              <th className="text-right">Mobile</th>
+              <th className="text-right">SMS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="bg-bg">
+              <td className="p-3 border border-border">United States</td>
+              <td className="p-3 border border-border text-right">$0.0015</td>
+              <td className="p-3 border border-border text-right">$0.0015</td>
+              <td className="p-3 border border-border text-right">$0.0075</td>
+            </tr>
+            <tr>
+              <td>United Kingdom</td>
+              <td className="text-right">$0.0020</td>
+              <td className="text-right">$0.0085</td>
+              <td className="text-right">$0.0075</td>
+            </tr>
+            <tr>
+              <td>India</td>
+              <td className="text-right">$0.0018</td>
+              <td className="text-right">$0.0018</td>
+              <td className="text-right">$0.0050</td>
+            </tr>
+            <tr>
+              <td>Germany</td>
+              <td className="text-right">$0.0025</td>
+              <td className="text-right">$0.0120</td>
+              <td className="text-right">$0.0075</td>
+            </tr>
+            <tr>
+              <td>Brazil</td>
+              <td className="text-right">$0.0030</td>
+              <td className="text-right">$0.0150</td>
+              <td className="text-right">$0.0100</td>
+            </tr>
+          </tbody>
+        </Table>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Launch?"
+      description="Sign up and get $25 in free credit to test our global voice network."
+      primaryCTALabel="Get Started Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Contact Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+
+  <Footer />
+
+  <script>
+    function calculateRate() {
+      const dest = document.getElementById("destination").value;
+      const landlineMins = parseFloat(document.getElementById("landline-minutes").value) || 0;
+      const mobileMins = parseFloat(document.getElementById("mobile-minutes").value) || 0;
+      const rate = rates[dest];
+      if (!rate) return;
+
+      const landlineCost = rate.landline * landlineMins;
+      const mobileCost = rate.mobile * mobileMins;
+      const total = landlineCost + mobileCost;
+
+      document.getElementById("calc-total").textContent = total.toFixed(2);
+      document.getElementById("calc-breakdown").textContent =
+        `${landlineMins.toLocaleString()} landline min @ $${rate.landline.toFixed(4)} = $${landlineCost.toFixed(2)} + ` +
+        `${mobileMins.toLocaleString()} mobile min @ $${rate.mobile.toFixed(4)} = $${mobileCost.toFixed(2)}`;
+
+      const result = document.getElementById("calc-result");
+      result.classList.remove("hidden");
+    }
+  </script>
+</BaseLayout>

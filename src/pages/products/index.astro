@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, ProductDetail, FeatureCard, CTABar } from "../../components/composite";
+import { NavigationBar, Footer, Hero, ProductDetail, FeatureCard, CTABar, MarketCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -75,6 +75,23 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
             href="/products/fraud-protection/"
             features={["Real-time scoring", "Auto-block rules", "Custom risk profiles", "Compliance reporting"]}
           />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section className="bg-market-deep">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Market Deep Dives</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Specs for Voice API, CC Routes, SIP Trunking, and Global DIDs across key markets.</p>
+        </div>
+        <Grid cols={6} gap="lg">
+          <MarketCard name="India" flag="TRAI" />
+          <MarketCard name="United Kingdom" />
+          <MarketCard name="Pakistan" />
+          <MarketCard name="Philippines" />
+          <MarketCard name="South Africa" />
+          <MarketCard name="Zimbabwe" />
         </Grid>
       </Container>
     </Section>

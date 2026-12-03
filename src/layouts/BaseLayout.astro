@@ -19,8 +19,41 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://skytelservices.com';
-const canonicalUrl = canonical ? `${siteUrl}${canonical}` : Astro.url;
+const canonicalUrl = canonical ? `${siteUrl}${canonical}` : Astro.url.pathname;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+
+// Base structured data applied to every page: Organization + WebSite
+const baseJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'SkyTel Services',
+      url: siteUrl,
+      logo: { '@type': 'ImageObject', url: ogImageUrl },
+      description,
+      address: { '@type': 'PostalAddress', addressCountry: 'US' },
+      sameAs: [
+        'https://github.com/skytel',
+        'https://twitter.com/skytel',
+        'https://linkedin.com/company/skytel',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'SkyTel Services',
+      url: siteUrl,
+      publisher: { '@id': `${siteUrl}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${siteUrl}/search?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -53,25 +86,14 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'SkyTel Services',
-      url: siteUrl,
-      description,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: `${siteUrl}/search?q={search_term_string}`,
-        'query-input': 'required name=search_term_string',
-      },
-    }, null, 2)} />
+    <!-- JSON-LD Structured Data: Organization + WebSite -->
+    <script type="application/ld+json" set:html={JSON.stringify(baseJsonLd)} />
 
-    <!-- Fonts: IBM Plex Sans & Mono via Google Fonts -->
+    <!-- Fonts: Montserrat (headings), Lato (body), Fira Code (code) via Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
 

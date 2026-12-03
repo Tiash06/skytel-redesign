@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
+import { Button, Badge, Card, CardContent } from "../../components/ui";
+import * as LucideIcons from 'lucide-react';
+const { Globe, Phone, Server, Shield, Users, CheckCircle, ArrowRight } = LucideIcons;
+---
+
+<BaseLayout
+  title="Wholesale VoIP — Wholesale VoIP Provider for Telecom"
+  description="SkyTel wholesale VoIP services for telecom operators. Wholesale VoIP termination, CC traffic, and DID numbers with published rates."
+>
+  <NavigationBar client:load />
+  <main id="main-content">
+    <Hero
+      title="Wholesale VoIP Services for Telecom Operators"
+      description="Wholesale VoIP termination, CC traffic routes, and wholesale DIDs for carriers and VoIP providers worldwide."
+      primaryCTALabel="Get Wholesale Rates"
+      primaryCTAHref="/pricing/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Wholesale VoIP Solutions</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Carrier-grade voice infrastructure with transparent wholesale pricing.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Server} title="Wholesale Termination" description="High-CPS wholesale voice termination for global carriers." />
+          <FeatureCard icon={Globe} title="Wholesale CC Traffic" description="CC traffic routes for predictive dialers with burst allowance." />
+          <FeatureCard icon={Phone} title="Wholesale DIDs" description="Bulk DID provisioning across 15+ markets with number porting." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Wholesale Features</h2>
+        </div>
+        <Grid cols={3} gap="lg">
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">99.99% Uptime SLA</h3>
+              <p className="text-muted-foreground text-sm">Guaranteed uptime for wholesale VoIP customers.</p>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">No Minimum Commit</h3>
+              <p className="text-muted-foreground text-sm">Start with no volume commitments. Scale as you grow.</p>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">Published Rates</h3>
+              <p className="text-muted-foreground text-sm">All wholesale rates are public and versioned.</p>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Start Wholesale VoIP Partnership"
+      description="Partner with SkyTel for wholesale voice services. Get published rates and API access."
+      primaryCTALabel="Get Wholesale Quote"
+      primaryCTAHref="/pricing/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

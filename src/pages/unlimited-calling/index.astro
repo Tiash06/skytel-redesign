@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
+import { Button, Badge, Card, CardContent } from "../../components/ui";
+import * as LucideIcons from 'lucide-react';
+const { Phone, Globe, Infinity, CheckCircle, ArrowRight } = LucideIcons;
+---
+
+<BaseLayout
+  title="Unlimited Calling — Unlimited VoIP Calling Plans"
+  description="SkyTel unlimited calling plans for business. Unlimited VoIP calling to 190+ destinations with 1s/1s billing and no hidden fees."
+>
+  <NavigationBar client:load />
+  <main id="main-content">
+    <Hero
+      title="Unlimited Calling Plans"
+      description="Unlimited VoIP calling for business. Transparent per-second billing, no hidden fees, 190+ destinations covered."
+      primaryCTALabel="Get Unlimited Plan"
+      primaryCTAHref="/pricing/"
+      secondaryCTALabel="View Pricing"
+      secondaryCTAHref="/pricing/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Unlimited Calling Features</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Simple unlimited calling with per-second transparency.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Infinity} title="Unlimited Minutes" description="Unlimited calling to 190+ destinations worldwide." />
+          <FeatureCard icon={Globe} title="1s/1s Billing" description="Per-second billing from the first second. No rounding." />
+          <FeatureCard icon={Phone} title="No Hidden Fees" description="Published rates. No connection fees. No surprises." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Unlimited Plans</h2>
+        </div>
+        <Grid cols={3} gap="lg">
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">USA Unlimited</h3>
+              <ul className="space-y-2 text-sm text-fg-muted">
+                <li>Unlimited USA calling</li>
+                <li>1s/1s billing</li>
+                <li>Includes local DID</li>
+              </ul>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">UK Unlimited</h3>
+              <ul className="space-y-2 text-sm text-fg-muted">
+                <li>Unlimited UK calling</li>
+                <li>Per-second billing</li>
+                <li>Local UK DID</li>
+              </ul>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">Global Unlimited</h3>
+              <ul className="space-y-2 text-sm text-fg-muted">
+                <li>190+ destinations</li>
+                <li>1s/1s billing worldwide</li>
+                <li>Multiple DIDs included</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Get Unlimited Calling"
+      description="Unlimited VoIP calling plans. $25 free credit. No contract. Cancel anytime."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
