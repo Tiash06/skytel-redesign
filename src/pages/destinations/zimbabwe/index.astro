@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard, QuickstartCard } from "../../../components/composite";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from 'lucide-react';
+const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
+---
+
+<BaseLayout
+  title="Zimbabwe Retail VoIP & CC Routes"
+  description="SkyTel Zimbabwe voice connectivity for Harare/Bulawayo numbers with retail VoIP, CC traffic, SIP trunking, and DIDs. Published rates, 1s/1s billing, POTRAZ compliant.">
+  <NavigationBar client:load />
+  <main id="main-content">
+    <Hero
+      title="Zimbabwe Retail VoIP & CC Routes"
+      description="SkyTel Zimbabwe voice connectivity for Harare/Bulawayo numbers with retail VoIP, CC traffic, SIP trunking, and DIDs. Published rates, 1s/1s billing, POTRAZ compliant."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Zimbabwe Retail VoIP & CC Routes</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">SkyTel Zimbabwe voice connectivity for Harare/Bulawayo numbers with retail VoIP, CC traffic, SIP trunking, and DIDs. Published rates, 1s/1s billing, POTRAZ compliant.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={MapPin} title="Local DIDs" description="Instant provisioning of local numbers." />
+          <FeatureCard icon={Globe} title="CC Traffic" description="High-CPS termination for predictive dialers. 99.99% uptime SLA, 1s/1s billing." />
+          <FeatureCard icon={ArrowRight} title="SIP Trunking" description="Elastic SIP trunks with Teams Direct Routing, emergency services." />
+          <FeatureCard icon={CheckCircle} title="Phone Numbers" description="DID and toll-free numbers in 15+ markets." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Wholesale VoIP Termination</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Terminate wholesale voice calls at scale with SkyTel's high-volume routing.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <QuickstartCard icon={MapPin} title="Click-to-Call" language="TypeScript" time="5 min" href="/developers/quickstarts/click-to-call/" />
+          <QuickstartCard icon={Globe} title="SIP Trunk Setup" language="Config" time="10 min" href="/developers/quickstarts/sip-trunk/" />
+          <QuickstartCard icon={CheckCircle} title="Outbound Dialer" language="Python" time="15 min" href="/developers/quickstarts/outbound-dialer/" />
+        </Grid>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Get Started"
+      description="Get local DID numbers and virtual phone numbers with instant provisioning."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+
+  </main>
+  <Footer />
+</BaseLayout>
