@@ -84,10 +84,10 @@
      TYPOGRAPHY
      ----------------------------------------------------------------- */
 
-  /* Font stacks — IBM Plex for developer-friendly feel */
-  --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Monaco, Consolas, monospace;
-  --font-display: "IBM Plex Sans", "Inter", system-ui, sans-serif;
+  /* Font stacks — Strategy: Montserrat (headings), Lato (body), Fira Code (mono) */
+  --font-sans: "Lato", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Fira Code", "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --font-display: "Montserrat", system-ui, sans-serif;
 
   /* Type scale */
   --text-xs: 0.75rem;    /* 12px */
@@ -181,6 +181,30 @@
   --z-popover: 600;
   --z-tooltip: 700;
   --z-toast: 800;
+}
+
+@layer components {
+  .dark {
+    --color-bg: #0A0F1A;
+    --color-bg-surface: #121826;
+    --color-fg: #E0E0E0;
+    --color-fg-inverse: #000000;
+    --color-border: #333333;
+    --color-primary: #0066CC;
+    --color-primary-200: #66A3FF;
+    --color-primary-800: #004999;
+    --color-info: #00C8FF;
+    --color-info-fg: #000000;
+    --color-warning: #FFC107;
+    --color-warning-fg: #000000;
+    --color-danger: #FF5252;
+    --color-danger-fg: #000000;
+    --color-success: #4CAF50;
+    --color-success-fg: #000000;
+    --color-primary-900: #003366;
+    --color-info-900: #003366;
+    --color-fg-inverse-900: #FFFFFF;
+  }
 }
 
 /* ============================================================
@@ -1430,7 +1454,45 @@
     100% { transform: translateX(300%); }
   }
 
-  /* -----------------------------------------------------------------
+  /* ============================================================
+     VISUAL ENHANCEMENTS — Decorative Animations
+     ============================================================ */
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatGlow {
+    0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 transparent); }
+    50% { transform: translateY(-8px); filter: drop-shadow(0 12px 24px var(--color-focus-ring)); }
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .animate-fade-up { animation: fadeUp 0.6s ease-out both; }
+  .animate-float-glow { animation: floatGlow 4s ease-in-out infinite; }
+  .animate-pulse-soft { animation: pulseSoft 3s ease-in-out infinite; }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  /* Staggered entrance for grids */
+  .stagger-children > * { opacity: 0; }
+  .stagger-children > *:nth-child(1) { animation: fadeUp 0.5s ease-out 0ms forwards; }
+  .stagger-children > *:nth-child(2) { animation: fadeUp 0.5s ease-out 100ms forwards; }
+  .stagger-children > *:nth-child(3) { animation: fadeUp 0.5s ease-out 200ms forwards; }
+  .stagger-children > *:nth-child(4) { animation: fadeUp 0.5s ease-out 300ms forwards; }
+  .stagger-children > *:nth-child(5) { animation: fadeUp 0.5s ease-out 400ms forwards; }
+  .stagger-children > *:nth-child(6) { animation: fadeUp 0.5s ease-out 500ms forwards; }
+
+  /* ============================================================
      AVATAR
      ----------------------------------------------------------------- */
   .avatar {

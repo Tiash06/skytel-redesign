@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
+import { Button, Badge, Card, CardContent } from "../../components/ui";
+import * as LucideIcons from 'lucide-react';
+const { Phone, MapPin, Shield, Globe, CheckCircle, ArrowRight } = LucideIcons;
+---
+
+<BaseLayout
+  title="DID Numbers — Buy DID Numbers for Business"
+  description="Buy DID numbers from SkyTel. Virtual phone numbers in 15+ markets. Instant DID provisioning with regulatory compliance."
+>
+  <NavigationBar client:load />
+  <main id="main-content">
+    <Hero
+      title="DID Numbers for Business"
+      description="Buy local DID numbers and virtual phone numbers. Instant provisioning in 15+ countries with regulatory compliance."
+      primaryCTALabel="Buy DID Numbers"
+      primaryCTAHref="/products/"
+      secondaryCTALabel="Pricing"
+      secondaryCTAHref="/pricing/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">DID Number Coverage</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Local DIDs and virtual numbers across major markets worldwide.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={MapPin} title="Local DIDs" description="Geographic DID numbers in UK, USA, Canada, India, Australia and more." />
+          <FeatureCard icon={Globe} title="Instant Provisioning" description="DID numbers activated within minutes via API." />
+          <FeatureCard icon={Shield} title="Regulatory Compliant" description="Full regulatory compliance for each market." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">DID Number Features</h2>
+        </div>
+        <Grid cols={3} gap="lg">
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">15+ Markets</h3>
+              <ul className="space-y-2 text-sm text-fg-muted">
+                <li>UK, USA, Canada</li>
+                <li>India, Australia</li>
+                <li>Germany, France, Spain</li>
+              </ul>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">Porting Included</h3>
+              <p className="text-muted-foreground text-sm">Number porting automation with zero downtime.</p>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">Virtual Numbers</h3>
+              <p className="text-muted-foreground text-sm">Cloud-based virtual numbers with call forwarding and routing.</p>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Buy DID Numbers Today"
+      description="Get local DID numbers and virtual phone numbers with instant provisioning."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

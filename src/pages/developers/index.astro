@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, DevCard, QuickstartCard, MachineCard, AuthCard, CTABar } from "../../components/composite";
+import { NavigationBar, Footer, Hero, DevCard, QuickstartCard, MachineCard, AuthCard, CTABar, CodeTabs } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent, CodeBlock } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -21,7 +21,7 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
     />
 
     <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
+      <Container className="py-16 lg:py-24 stagger-children">
         <div className="text-center mb-12">
           <h2 className="display-md text-fg mb-4">Developer Resources</h2>
           <p className="lead text-fg-muted max-w-2xl mx-auto">Everything you need to integrate voice into your application.</p>
@@ -32,28 +32,28 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
             title="API Reference"
             description="Complete REST and WebSocket API documentation with interactive examples."
             href="/developers/docs/"
-            features={["OpenAPI 3.1 spec", "Interactive API explorer", "Webhook signatures", "Rate limits & quotas"]}
+            features={[ "OpenAPI 3.1 spec", "Interactive API explorer", "Webhook signatures", "Rate limits & quotas" ]}
           />
           <DevCard
             icon={BookOpen}
             title="SDKs & Libraries"
             description="Official SDKs for popular languages with type-safe APIs and retry logic."
             href="/developers/sdks/"
-            features={["TypeScript/JavaScript", "Python", "Go", "Ruby, PHP, Java"]}
+            features={[ "TypeScript/JavaScript", "Python", "Go", "Ruby, PHP, Java" ]}
           />
           <DevCard
             icon={Terminal}
             title="CLI Tools"
             description="Command-line tools for provisioning, testing, and debugging voice applications."
             href="/developers/cli/"
-            features={["Number provisioning", "Call testing", "Log streaming", "CI/CD integration"]}
+            features={[ "Number provisioning", "Call testing", "Log streaming", "CI/CD integration" ]}
           />
         </Grid>
       </Container>
     </Section>
 
     <Section>
-      <Container className="py-16 lg:py-24">
+      <Container className="py-16 lg:py-24 stagger-children">
         <div className="text-center mb-12">
           <h2 className="display-md text-fg mb-4">Quickstarts</h2>
           <p className="lead text-fg-muted max-w-2xl mx-auto">Copy-paste examples to get running in minutes.</p>
@@ -120,34 +120,92 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
     </Section>
 
     <Section>
-      <Container className="py-16 lg:py-24">
+      <Container className="py-16 lg:py-24 stagger-children">
         <div className="text-center mb-12">
           <h2 className="display-md text-fg mb-4">Authentication & Security</h2>
           <p className="lead text-fg-muted max-w-2xl mx-auto">Enterprise-grade auth for your voice applications.</p>
         </div>
         <Grid cols={3} gap="lg">
-                  <AuthCard
-                    icon={Shield}
-                    title="OAuth 2.0 / OIDC"
-                    description="Standard OAuth flows with PKCE, device code, and client credentials grant."
-                    href="/developers/auth/oauth/"
-                    features={["PKCE for SPAs", "Device code for CLIs", "Client credentials for services", "Token introspection"]}
-                  />
-                  <AuthCard
-                    icon={Key}
-                    title="API Keys"
-                    description="Scoped keys with granular permissions, rate limits, and webhook notifications."
-                    href="/developers/auth/api-keys/"
-                    features={["Per-key rate limits", "IP allowlists", "Webhook on key events", "Rotation scheduling"]}
-                  />
-                  <AuthCard
-                    icon={Github}
-                    title="GitHub Integration"
-                    description="Deploy voice apps directly from GitHub with preview environments."
-                    href="/developers/auth/github/"
-                    features={["Preview deployments", "Auto-provision numbers", "Secret management", "Branch protection"]}
-                  />
-                </Grid>
+          <AuthCard
+            icon={Shield}
+            title="OAuth 2.0 / OIDC"
+            description="Standard OAuth flows with PKCE, device code, and client credentials grant."
+            href="/developers/auth/oauth/"
+            features={[ "PKCE for SPAs", "Device code for CLIs", "Client credentials for services", "Token introspection" ]}
+          />
+          <AuthCard
+            icon={Key}
+            title="API Keys"
+            description="Scoped keys with granular permissions, rate limits, and webhook notifications."
+            href="/developers/auth/api-keys/"
+            features={[ "Per-key rate limits", "IP allowlists", "Webhook on key events", "Rotation scheduling" ]}
+            badges={[ "TRAI", "POPIA" ]}
+          />
+          <AuthCard
+            icon={Github}
+            title="GitHub Integration"
+            description="Deploy voice apps directly from GitHub with preview environments."
+            href="/developers/auth/github/"
+            features={[ "Preview deployments", "Auto-provision numbers", "Secret management", "Branch protection" ]}
+          />
+        </Grid>
+        <div className="mt-12 animate-fade-up delay-100">
+          <h3 className="text-xl font-semibold text-fg mb-6">SIP & API Examples</h3>
+          <CodeTabs
+            defaultTab="curl"
+            tabs={[
+              {
+                id: "curl",
+                label: "cURL",
+                language: "bash",
+                code: `curl -X POST "https://api.skytelservices.com/v1/calls"   -H "Authorization: Bearer $SKYTEL_API_KEY"   -H "Content-Type: application/json"   -d '{"from":"+123****7890","to":"+919****3210","answer_url":"https://example.com/answer"}'`
+              },
+              {
+                id: "node",
+                label: "Node.js",
+                language: "javascript",
+                code: `const fetch = require('node-fetch');
+
+const res = await fetch(
+  'https://api.skytelservices.com/v1/calls',
+  {
+    method: 'POST',
+    headers: {
+      'Authorization': \`Bearer \${process.env.SKYTEL_API_KEY}\`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: '+123****7890',
+      to: '+919****3210',
+      answer_url: 'https://example.com/answer',
+    }),
+  }
+);
+
+const call = await res.json;`
+              },
+              {
+                id: "python",
+                label: "Python",
+                language: "python",
+                code: `import requests
+
+url = "https://api.skytelservices.com/v1/calls"
+headers = {
+    "Authorization": f"Bearer SKYTEL_API_KEY",
+    "Content-Type": "application/json",
+}
+payload = {
+    "from": "+123****7890",
+    "to": "+919****3210",
+    "answer_url": "https://example.com/answer",
+}
+res = requests.post(url, headers=headers, json=payload)
+call = res.json()`
+              }
+            ]}
+          />
+        </div>
       </Container>
     </Section>
 
@@ -159,7 +217,6 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
       secondaryCTALabel="Read Docs"
       secondaryCTAHref="/developers/docs/"
     />
-
   </main>
 
   <Footer />

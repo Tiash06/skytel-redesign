@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
+import { Button, Badge, Card, CardContent } from "../../components/ui";
+import * as LucideIcons from 'lucide-react';
+const { Phone, Globe, Cloud, Users, CheckCircle, ArrowRight } = LucideIcons;
+---
+
+<BaseLayout
+  title="Virtual Numbers — Cloud Virtual Phone Numbers"
+  description="SkyTel virtual phone numbers for business. Virtual numbers in 15+ markets with call forwarding, voicemail, and CRM integration."
+>
+  <NavigationBar client:load />
+  <main id="main-content">
+    <Hero
+      title="Virtual Phone Numbers"
+      description="Buy virtual numbers for business communication. Cloud-based virtual phone numbers with advanced call routing."
+      primaryCTALabel="Get Virtual Number"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Pricing"
+      secondaryCTAHref="/pricing/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Virtual Number Solutions</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Cloud virtual numbers for remote teams and global businesses.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Cloud} title="Cloud-Based" description="No hardware needed. Virtual numbers hosted in the cloud." />
+          <FeatureCard icon={Phone} title="Call Forwarding" description="Forward calls to any device or number worldwide." />
+          <FeatureCard icon={Users} title="Team Collaboration" description="Share virtual numbers across your team." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Virtual Number Benefits</h2>
+        </div>
+        <Grid cols={3} gap="lg">
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">15+ Countries</h3>
+              <ul className="space-y-2 text-sm text-fg-muted">
+                <li>UK, USA, Canada</li>
+                <li>India, Australia</li>
+                <li>Germany, France</li>
+              </ul>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">Instant Activation</h3>
+              <p className="text-muted-foreground text-sm">Virtual numbers activated in minutes, not days.</p>
+            </CardContent>
+          </Card>
+          <Card variant="bordered" className="h-full">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-fg mb-2">API Ready</h3>
+              <p className="text-muted-foreground text-sm">Provision virtual numbers via REST API.</p>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Get Your Virtual Number"
+      description="Cloud virtual phone numbers for business. Instant activation in 15+ countries."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

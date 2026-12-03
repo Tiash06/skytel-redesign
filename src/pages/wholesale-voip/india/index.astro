@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../../components/composite";
+import { Container, Stack, Grid, Section, Inline } from "../../../components/layout";
+import { Button, Badge, Card, CardContent } from "../../../components/ui";
+import * as LucideIcons from 'lucide-react';
+const { Phone, India, Globe, CheckCircle, ArrowRight } = LucideIcons;
+---
+
+<BaseLayout
+  title="India Calling — VoIP Services for Indian Businesses"
+  description="SkyTel India retail VoIP, CC traffic, SIP trunking, and DID across all major markets. Transparent published rates, no minimum commit."
+>
+  <NavigationBar client:load />
+  <main id="main-content">
+    <Hero
+      title="India VoIP & Calling Solutions"
+      description="Pan-India retail VoIP, CC traffic, SIP trunking, and DID numbers. Instant provisioning, POTRAZ compliant, 1s/1s billing."
+      primaryCTALabel="Get India Rates"
+      primaryCTAHref="/pricing/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+
+    <div className="mt-16 animate-fade-up" aria-hidden="true">
+      <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto animate-float-glow text-accent-500">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M25 50 L75 50 M50 25 L50 75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">India VoIP Coverage</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Pan-India coverage with retail VoIP, CC traffic, SIP trunking, and DIDs across all major markets.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Phone} title="Delhi & Mumbai" description="+91 22/011/022 area codes with instant provisioning." />
+          <FeatureCard icon={Phone} title="Bengaluru & Chennai" description="+91 80/044 area codes with retail VoIP." />
+          <FeatureCard icon={Globe} title="POTRAZ Compliant" description="Number Porting Supported. POTRAZ-compliant voice services." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">India Pricing</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Transparent, published rates — no hidden fees, no minimum commit.</p>
+        </div>
+        <div className="overflow-x-auto animate-fade-up delay-100">
+          <table className="w-full text-left border-collapse border border-border">
+            <thead>
+              <tr><th className="p-3 border border-border text-fg-muted text-sm">Destination</th><th className="p-3 border border-border text-fg-muted text-right">Rate (USD/min)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td className="p-3 border border-border">India Mobile (Jio)</td><td className="p-3 border border-border text-right">$0.0015</td></tr>
+              <tr><td className="p-3 border border-border">India Mobile (Airtel)</td><td className="p-3 border border-border text-right">$0.0018</td></tr>
+              <tr><td className="p-3 border border-border">India Landline</td><td className="p-3 border border-border text-right">$0.0020</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <Inline justify="center" className="mt-8">
+          <Button variant="primary" size="lg" href="/pricing/">View Full Rate Deck</Button>
+        </Inline>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Compliance</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">POTRAZ-compliant voice services for India operators.</p>
+        </div>
+        <Inline justify="center" gap="md">
+          <Badge variant="outline" className="animate-pulse-soft">POTRAZ Compliant</Badge>
+          <Badge variant="outline">Number Porting Supported</Badge>
+        </Inline>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Launch India Voice"
+      description="Pan-India retail VoIP, CC traffic, and SIP trunking with published rates."
+      primaryCTALabel="Get India Rates"
+      primaryCTAHref="/pricing/"
+      secondaryCTALabel="Compare Pricing"
+      secondaryCTAHref="/pricing/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>
