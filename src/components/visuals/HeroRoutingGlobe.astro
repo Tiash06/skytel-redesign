@@ -1,102 +1,202 @@
 ---
-const GLOBE_NODES = [
-  { id: 'north', label: 'North' },
-  { id: 'east', label: 'East' },
-  { id: 'south', label: 'South' },
-  { id: 'west', label: 'West' },
-  { id: 'central', label: 'Central' },
-  { id: 'northeast', label: 'NE' },
-  { id: 'southeast', label: 'SE' },
-];
+// #3 Hero Route Map ("the call path")
+// Inline SVG: nodes at SA/India/Pakistan/Zimbabwe + markets from site-facts
+// Arcs drawn in with stroke-dashoffset pulses
+// Reduced motion: static final state
+import { siteFacts } from '../../data/site-facts';
 ---
 
-<canvas id="hero-globe" class="w-full h-full" aria-label="Global voice network map" />
+<div class="hero-route-map relative" aria-roledescription="route map"
+     aria-label="Call path connecting SkyTel markets"
+     role="img"
+     data-reduced-motion>
+  <svg viewBox="0 0 800 450" class="w-full h-auto" aria-label="Call path: SkyTel global network"
+       aria-labelledby="route-title route-desc">
+    <title id="route-title">Call path: SkyTel global network</title>
+    <desc id="route-desc">
+      Lines connect South Africa, India, Pakistan, Zimbabwe and other markets
+      in SkyTel's global voice network. Arcs pulse along routes; reduced motion
+      shows only the drawn arcs with no pulses.
+    </desc>
 
-<script is:inline>
-  (function () {
-    const canvas = document.getElementById('hero-globe');
-    if (!canvas) return;
+    {/* Reduced motion media query: disable animations, show static final state */}
+    <style>
+      .rm-root { /* base state: all arcs drawn, no pulses */ }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse { animation: none !important; stroke-dashoffset: 0 !important; }
+        .node path { stroke-dashoffset: 0 !important; }
+      }
+      .pulse {
+        animation: pulse 3s linear infinite;
+      }
+      @keyframes pulse {
+        0% { stroke-opacity: 0.4; }
+        50% { stroke-opacity: 1; }
+        100% { stroke-opacity: 0.4; }
+      }
+      .node { cursor: help; }
+      .node:hover path { stroke-width: 3; }
+    </style>
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    <g class="rm-root" stroke="currentColor" stroke-width="2" fill="none">
+      {/* Arcs - staggered stroke-dashoffset draw-in */}
+      {/* SA (za) -> India (in) */}
+      <path
+        class="arc pulse"
+        d="M200,200 C300,100 400,100 500,200"
+        stroke-dasharray="157 157"
+        stroke-dashoffset="157"
+        style="transition: stroke-dashoffset 650ms ease forwards 100ms;" />
+      {/* India (in) -> Pakistan (pk) */}
+      <path
+        class="arc pulse"
+        d="M500,200 C600,150 700,150 800,200"
+        stroke-dasharray="188 188"
+        stroke-dashoffset="188"
+        style="transition: stroke-dashoffset 750ms ease forwards 200ms;" />
+      {/* Pakistan (pk) -> Zimbabwe (zw) */}
+      <path
+        class="arc pulse"
+        d="M800,200 C700,250 600,250 500,300"
+        stroke-dasharray="157 157"
+        stroke-dashoffset="157"
+        style="transition: stroke-dashoffset 600ms ease forwards 300ms;" />
+      {/* Zimbabwe (zw) -> South Africa (za) - close loop */}
+      <path
+        class="arc pulse"
+        d="M500,300 C400,250 300,250 200,200"
+        stroke-dasharray="157 157"
+        stroke-dashoffset="157"
+        style="transition: stroke-dashoffset 650ms ease forwards 400ms;" />
 
-    // 7 global nodes forming a ring around center
-    const nodes = GLOBE_NODES.map((node, i) => {
-      const angle = (i / GLOBE_NODES.length) * Math.PI * 2;
-      return {
-        cx: 0.5, // normalized center
-        cy: 0.5,
-        radius: 0.3, // ring radius (normalized)
-        angle,
-        phase: i * 0.8,
-        label: node.label,
-      };
-    });
+      {/* Nodes at market locations */}
+      {/* South Africa */}
+      <g class="node" data-market="za" data-name="South Africa"
+         data-count="2"
+         onmouseover="showNodeInfo(this)"
+         onfocus="showNodeInfo(this)">
+        <circle cx="200" cy="200" r="12" class="fill-brand-100 stroke-border" />
+        <title>South Africa</title>
+      </g>
 
-    function resize() {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = canvas.clientWidth * dpr;
-      canvas.height = canvas.clientHeight * dpr;
-      ctx.scale(dpr, dpr);
-    }
-    resize();
-    window.addEventListener('resize', resize);
+      {/* India */}
+      <g class="node" data-market="in" data-name="India"
+         data-count="3"
+         onmouseover="showNodeInfo(this)"
+         onfocus="showNodeInfo(this)">
+        <circle cx="500" cy="200" r="12" class="fill-brand-100 stroke-border" />
+        <title>India</title>
+      </g>
 
-    function draw(t) {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
+      {/* Pakistan */}
+      <g class="node" data-market="pk" data-name="Pakistan"
+         data-count="2"
+         onmouseover="showNodeInfo(this)"
+         onfocus="showNodeInfo(this)">
+        <circle cx="800" cy="200" r="12" class="fill-brand-100 stroke-border" />
+        <title>Pakistan</title>
+      </g>
 
-      // Draw ring path (static background)
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.35, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(59, 130, 246, 0.15)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      {/* Zimbabwe */}
+      <g class="node" data-market="zw" data-name="Zimbabwe"
+         data-count="1"
+         onmouseover="showNodeInfo(this)"
+         onfocus="showNodeInfo(this)">
+        <circle cx="500" cy="300" r="12" class="fill-brand-100 stroke-border" />
+        <title>Zimbabwe</title>
+      </g>
 
-      // Draw nodes and animated pulses
-      nodes.forEach((n) => {
-        const angle = n.angle + t * 0.0001;
-        const x = w / 2 + Math.cos(angle) * Math.min(w, h) * n.radius;
-        const y = h / 2 + Math.sin(angle) * Math.min(w, h) * n.radius;
+      {/* Additional markets from site-facts */}
+      {${siteFacts.countryCount > 4 && `
+        ${Array.from({length: siteFacts.countryCount - 4}, (_, i) => `
+          <g class="node" data-market="${String.fromCharCode(97 + i)}" data-name="Market ${String.fromCharCode(97 + i)}"
+             data-count="1"
+             onmouseover="showNodeInfo(this)"
+             onfocus="showNodeInfo(this)">
+            <circle cx="${300 + i * 25}" cy="${100 + i * 15}" r="8"
+                    class="fill-brand-200 stroke-border" />
+            <title>Market ${String.fromCharCode(97 + i)}</title>
+          </g>
+        `).join('')}
+      ` || ''}}
+      }
+    </g>
 
-        // Pulse circle
-        const pulseSize = 8 + Math.sin(t * 0.002 + n.phase) * 4;
-        ctx.beginPath();
-        ctx.arc(x, y, pulseSize, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${0.2 + 0.3 * (Math.sin(t * 0.002 + n.phase) + 1) / 2})`;
-        ctx.fill();
+    {/* Tooltip / node info on hover */}
+    <g class="node-tooltip">
+      <rect x="0" y="0" rx="4" ry="4" fill="ink-950" opacity="0.9"
+            className="absolute top-6 left-1/2 -translate-x-1/2 text-xs text-fg py-1 px-2 rounded opacity-0 transition-opacity duration-200"
+            style="pointer-events:none;">
+        <span></span>
+      </rect>
+    </g>
 
-        // Node dot
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#3b82f6';
-        ctx.fill();
+    <script is:inline>
+      (function () {
+        // Reduced motion check
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Label
-        ctx.font = '10px system-ui';
-        ctx.fillStyle = 'rgba(255,255,255,0.6)';
-        ctx.textAlign = 'center';
-        ctx.fillText(n.label, x, y + 18);
-      });
+        // Set pulse animation: disabled in reduced motion, set static state
+        const arcs = document.querySelectorAll('.arc');
+        const nodes = document.querySelectorAll('.node');
 
-      // Center node
-      const centerPulse = 10 + Math.sin(t * 0.0015) * 5;
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, centerPulse, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(34, 211, 166, ${0.15 + 0.15 * (Math.sin(t * 0.0015) + 1) / 2})`;
-      ctx.fill();
+        function setReducedMotion(state) {
+          if (state) {
+            // Static final state: all arcs fully drawn (offset 0), no pulses
+            arcs.forEach((arc) => {
+              arc.style.strokeDasharray = arc.getAttribute('stroke-dasharray');
+              arc.style.strokeDashoffset = '0';
+            });
+            nodes.forEach((node) => {
+              const circle = node.querySelector('circle');
+              if (circle) circle.setAttribute('r', '10');
+            });
+          } else {
+            // Animation state: restore staggered draw-in
+            arcs.forEach((arc, idx) => {
+              const dashArray = arc.getAttribute('stroke-dasharray');
+              const dashArrayNum = parseInt(dashArray);
+              arc.style.strokeDasharray = dashArray;
+              arc.style.strokeDashoffset = dashArrayNum.toString();
+              arc.style.transition = `stroke-dashoffset ${600 + idx * 100}ms ease forwards`;
+            });
+          }
+        }
 
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, 6, 0, Math.PI * 2);
-      ctx.fillStyle = '#22d3a6';
-      ctx.fill();
-    }
+        // Initialize
+        setReducedMotion(prefersReducedMotion);
+        prefersReducedMotion.addEventListener('change', (e) => setReducedMotion(e.matches));
 
-    function loop(ts) {
-      draw(ts);
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-  })();
-</script>
+        // Node hover/focus info tooltip
+        function showNodeInfo(element) {
+          const name = element.dataset.name;
+          const count = element.dataset.count;
+          const tooltip = document.querySelector('.node-tooltip');
+          if (!tooltip) return;
+          const span = tooltip.querySelector('span');
+          if (span) span.textContent = `${name}: ${count || ''} routes`;
+          tooltip.style.opacity = '1';
+        }
+
+        // Hide tooltip on mouse leave / blur
+        nodes.forEach((node) => {
+          node.addEventListener('mouseleave', () => {
+            document.querySelector('.node-tooltip')?.style.opacity = '0';
+          });
+          node.addEventListener('blur', () => {
+            document.querySelector('.node-tooltip')?.style.opacity = '0';
+          });
+        });
+
+        // Click handler for nodes (optional: navigate to market page)
+        nodes.forEach((node) => {
+          node.addEventListener('click', () => {
+            const market = node.dataset.market;
+            // Could navigate to /products/phone-numbers/ or similar
+            console.log('Market selected:', market);
+          });
+        });
+      })();
+    </script>
+  </svg>
+</div>

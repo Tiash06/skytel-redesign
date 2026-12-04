@@ -16,7 +16,7 @@ export const MarketCard = forwardRef<HTMLDivElement, MarketCardProps>(
       )}
       {...props}
     >
-      {flag && <span className="text-2xl mb-2 block">{flag}</span>}
+      {flag && <span className="mb-2 block"><Flag code={flag} /></span>}
       <span className="font-medium text-foreground">{name}</span>
     </div>
   )

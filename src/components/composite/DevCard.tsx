@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { forwardRef, type HTMLAttributes, type ComponentType } from 'react';
 import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../ui';
@@ -22,7 +23,7 @@ export const DevCard = forwardRef<HTMLDivElement, DevCardProps>(
         <ul className="space-y-2 mb-6 flex-1">
           {features.map((feature, i) => (
             <li key={i} className="text-sm text-muted-foreground flex items-center gap-2">
-              <span className="w-4 h-4 text-brand-500">✓</span>
+              <Check size={16} />
               {feature}
             </li>
           ))}
