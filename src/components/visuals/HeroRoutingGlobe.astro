@@ -6,7 +6,7 @@
 ---
 
 <div class="hero-route-map relative" role="img" aria-label="Call path connecting SkyTel markets">
-  <svg viewBox="0 0 800 450" class="w-full h-auto" aria-labelledby="route-title route-desc">
+  <svg viewBox="0 0 800 450" width="800" height="400" class="w-full max-w-3xl" aria-labelledby="route-title route-desc">
     <title id="route-title">Call path: SkyTel global network</title>
     <desc id="route-desc">
       Lines connect South Africa, India, Pakistan, Zimbabwe in SkyTel's global
@@ -36,7 +36,7 @@
         .arc { stroke-dashoffset: 0 !important; transition: none !important; }
         .node circle { r: 10; }
       }
-      .node circle { fill: #f1f5f9; stroke: #cbd5e1; }
+      .node circle { fill: var(--color-bg-surface, #ffffff); stroke: var(--color-border, #cbd5e1); }
     </style>
   </svg>
 </div>

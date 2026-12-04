@@ -66,7 +66,7 @@
   /* Text */
   --color-fg: #0f172a;           /* Slate 900 */
   --color-fg-secondary: #475569; /* Slate 600 */
-  --color-fg-muted: #94a3b8;     /* Slate 400 */
+  --color-fg-muted: #475569;     /* Slate 600 — min 4.5:1 on all surfaces */
   --color-fg-inverse: #ffffff;
 
   /* Focus */
