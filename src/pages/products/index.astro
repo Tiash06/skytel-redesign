@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, ProductDetail, FeatureCard, CTABar, MarketCard } from "../../components/composite";
+import { NavMenu, Footer, Hero, ProductDetail, FeatureCard, CTABar, MarketCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -8,7 +8,7 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
 ---
 
 <BaseLayout title="Products — SkyTel Services" description="Voice API, CC Routes, SIP Trunking, Phone Numbers, Enterprise VoIP — complete voice infrastructure stack.">
-  <NavigationBar client:load />
+  <NavMenu />
 
   <main id="main-content">
     <Hero

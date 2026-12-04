@@ -1643,3 +1643,118 @@
     padding: 0;
   }
 }
+
+/* ============================================================
+   PHASE 2: DESIGN TOKENS & MOTION EXTENSIONS
+   ============================================================ */
+
+/* Additional ink colors for dark hero backgrounds */
+@theme {
+  --color-ink-950: #060b18;
+  --color-ink-900: #0b1224;
+  --color-signal: #22d3a6;
+}
+
+/* Glassmorphism surfaces */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-xl);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Hero glow */
+  .hero-glow {
+    position: relative;
+  }
+  .hero-glow::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Grid background pattern */
+  .grid_bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Tabular numerals for stats */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+
+  /* 3-tier card hierarchy */
+  .card-tier-1 {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+  .card-tier-2 {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-md);
+  }
+  .card-tier-3 {
+    background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 100%);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Sticky header hairline */
+  .header-hairline {
+    box-shadow: 0 1px 0 0 var(--color-border);
+  }
+}
+
+/* Reveal component styles */
+@layer utilities {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  [data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [data-reveal].revealed.delay-100 { transition-delay: 100ms; }
+  [data-reveal].revealed.delay-200 { transition-delay: 200ms; }
+  [data-reveal].revealed.delay-300 { transition-delay: 300ms; }
+  [data-reveal].revealed.delay-400 { transition-delay: 400ms; }
+  [data-reveal].revealed.delay-500 { transition-delay: 500ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* View Transitions: re-initialize reveal on swap */
+@layer utilities {
+  @keyframes reveal-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  html:not(:defined) [data-reveal] {
+    animation: reveal-in 0.6s ease-out forwards;
+  }
+}

@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import DidProvisionFlip from "../../../components/visuals/DidProvisionFlip.astro";
+import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from 'lucide-react';
+const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
+---
+
+<BaseLayout title="Phone Numbers — SkyTel Services" description="DID + Toll-free in 15+ markets with instant provisioning and porting API">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="Phone Numbers"
+      description="DID and toll-free numbers in 15+ markets. Instant provisioning, porting API, and regulatory compliance."
+      primaryCTALabel="Search Numbers"
+      primaryCTAHref="/destinations/india/"
+      secondaryCTALabel="View Rates"
+      secondaryCTAHref="/pricing/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Featured Numbers</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Popular destinations with instant availability.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={MapPin} title="Local Numbers" description="Select area codes across 15+ markets" />
+          <FeatureCard icon={Globe} title="Toll-Free Numbers" description="800, 888, 877 prefixes available" />
+          <FeatureCard icon={CheckCircle} title="Porting API" description="Port existing numbers to SkyTel" />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Coverage</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">15+ markets including US, Canada, UK, India, Pakistan, South Africa, Zimbabwe.</p>
+        </div>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

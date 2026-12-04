@@ -1,15 +1,17 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard, QuickstartCard } from "../../../components/composite";
-import { Container, Grid, Section } from "../../../components/layout";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard, QuickstartCard } from "../../../components/composite";
+import { Badge } from "../../../components/ui";
+import { Container, Grid, Section, Inline } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
+import MarketCard from "../../../components/visuals/DestinationCard.astro";
 const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
 <BaseLayout
   title="India VoIP Services"
   description="SkyTel India retail VoIP, CC traffic, SIP trunking, and DID across major markets. Transparent published rates, no minimum commit.">
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="India VoIP Services"
@@ -19,6 +21,8 @@ const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
       secondaryCTALabel="Talk to Sales"
       secondaryCTAHref="/contact/"
     />
+
+  <MarketCard code="in" />
 
     <Section className="bg-bg-secondary">
       <Container className="py-16 lg:py-24 stagger-children">
@@ -42,10 +46,23 @@ const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
           <p className="lead text-fg-muted max-w-2xl mx-auto">Terminate wholesale voice calls at scale with SkyTel's high-volume routing.</p>
         </div>
         <Grid cols={3} gap="lg">
-          <QuickstartCard icon={MapPin} title="Click-to-Call" language="TypeScript" time="5 min" href="/developers/quickstarts/click-to-call/" />
-          <QuickstartCard icon={Globe} title="SIP Trunk Setup" language="Config" time="10 min" href="/developers/quickstarts/sip-trunk/" />
-          <QuickstartCard icon={CheckCircle} title="Outbound Dialer" language="Python" time="15 min" href="/developers/quickstarts/outbound-dialer/" />
+          <QuickstartCard icon={MapPin} title="Click-to-Call" language="TypeScript" time="5 min" href="/developers/quickstarts/" />
+          <QuickstartCard icon={Globe} title="SIP Trunk Setup" language="Config" time="10 min" href="/developers/quickstarts/" />
+          <QuickstartCard icon={CheckCircle} title="Outbound Dialer" language="Python" time="15 min" href="/developers/quickstarts/" />
         </Grid>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Compliance</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">TRAI-compliant voice services for Indian operators.</p>
+        </div>
+        <Inline justify="center" gap="md">
+          <Badge variant="outline" className="animate-pulse-soft">TRAI Compliant</Badge>
+          <Badge variant="outline">Number Porting Supported</Badge>
+        </Inline>
       </Container>
     </Section>
 

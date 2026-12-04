@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from 'lucide-react';
+import SipCallFlow from "../components/visuals/SipCallFlow.astro";
+const { Wifi, Server, Signal, Link2, Globe, CheckCircle, Users, Phone } = LucideIcons;
+---
+
+<BaseLayout title="SIP Trunking — SkyTel Services" description="Elastic SIP trunks with Teams Direct Routing, emergency services">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="SIP Trunking"
+      description="Elastic SIP trunks with Teams Direct Routing, emergency services, and number porting."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Pricing"
+      secondaryCTAHref="/pricing/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Features</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Enterprise-grade SIP trunking for any PBX.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Wifi} title="Elastic Channels" description="Scale channels up or down on demand" />
+          <FeatureCard icon={Server} title="Teams Direct Routing" description="Certified Microsoft Teams integration" />
+          <FeatureCard icon={Globe} title="Emergency Services" description="E911 compliant across all DIDs" />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Configuration</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">FreePBX, Asterisk, 3CX, and Grandstream configurations available.</p>
+        </div>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

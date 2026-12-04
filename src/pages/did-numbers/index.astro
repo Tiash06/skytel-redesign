@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -11,7 +11,7 @@ const { Phone, MapPin, Shield, Globe, CheckCircle, ArrowRight } = LucideIcons;
   title="DID Numbers — Buy DID Numbers for Business"
   description="Buy DID numbers from SkyTel. Virtual phone numbers in 15+ markets. Instant DID provisioning with regulatory compliance."
 >
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="DID Numbers for Business"

@@ -1,0 +1,64 @@
+---
+// #3 Animated SIP Call-Flow Ladder SVG — INVITE → 100 → 180 → 200 → ACK → RTP
+---
+
+<div class="sip-callflow glass rounded-xl p-6 w-full max-w-xl mx-auto" data-sip-flow>
+  <div class="mb-4 text-sm font-semibold text-fg">SIP Call Flow</div>
+  <svg viewBox="0 0 1000 400" class="w-full h-56 max-h-56" data-sip-svg>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-brand-500)" />
+      </marker>
+    </defs>
+
+    <!-- Lifelines -->
+    <line x1="250" y1="40" x2="250" y2="300" stroke="var(--color-border)" stroke-width="1" />
+    <line x1="750" y1="40" x2="750" y2="300" stroke="var(--color-border)" stroke-width="1" />
+
+    <!-- Actors -->
+    <text x="250" y="320" font-size="12" fill="var(--color-fg-muted)" text-anchor="middle">Caller</text>
+    <text x="750" y="320" font-size="12" fill="var(--color-fg-muted)" text-anchor="middle">Callee</text>
+
+    <!-- Message 1: INVITE -->
+    <line x1="250" y1="60" x2="750" y2="60" stroke="var(--color-brand-500)" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="500" y="52" font-size="11" fill="var(--color-brand-500)" text-anchor="middle" font-weight="bold">INVITE</text>
+
+    <!-- Message 2: 100 Trying -->
+    <line x1="750" y1="110" x2="250" y2="110" stroke="var(--color-signal)" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="500" y="102" font-size="11" fill="var(--color-signal)" text-anchor="middle" font-weight="bold">100 Trying</text>
+
+    <!-- Message 3: 180 Ringing -->
+    <line x1="750" y1="160" x2="250" y2="160" stroke="var(--color-signal)" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="500" y="152" font-size="11" fill="var(--color-signal)" text-anchor="middle" font-weight="bold">180 Ringing</text>
+
+    <!-- Message 4: 200 OK -->
+    <line x1="750" y1="210" x2="250" y2="210" stroke="var(--color-signal)" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="500" y="202" font-size="11" fill="var(--color-signal)" text-anchor="middle" font-weight="bold">200 OK</text>
+
+    <!-- Message 5: ACK -->
+    <line x1="250" y1="260" x2="750" y2="260" stroke="var(--color-brand-500)" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="500" y="252" font-size="11" fill="var(--color-brand-500)" text-anchor="middle" font-weight="bold">ACK</text>
+
+    <!-- RTP stream (dashed double arrow) -->
+    <line x1="250" y1="290" x2="750" y2="290" stroke="var(--color-fg-muted)" stroke-width="2" stroke-dasharray="6,4" opacity="0.6" />
+    <text x="500" y="282" font-size="10" fill="var(--color-fg-muted)" text-anchor="middle">RTP (media)</text>
+  </svg>
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const svg = document.querySelector('[data-sip-svg]');
+    if (!svg) return;
+    const paths = svg.querySelectorAll('line');
+    paths.forEach((p, i) => {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      p.animate(
+        { strokeDashoffset: [len, 0] },
+        { duration: 600, delay: i * 400, fill: 'forwards', easing: 'ease-out' }
+      );
+    });
+  })();
+</script>

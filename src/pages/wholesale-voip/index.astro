@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
+import CarrierRouting from "../components/visuals/CarrierRouting.astro";
 const { Globe, Phone, Server, Shield, Users, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -11,7 +12,7 @@ const { Globe, Phone, Server, Shield, Users, CheckCircle, ArrowRight } = LucideI
   title="Wholesale VoIP — Wholesale VoIP Provider for Telecom"
   description="SkyTel wholesale VoIP services for telecom operators. Wholesale VoIP termination, CC traffic, and DID numbers with published rates."
 >
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="Wholesale VoIP Services for Telecom Operators"

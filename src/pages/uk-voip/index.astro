@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -11,7 +11,7 @@ const { Phone, Globe, Shield, Users, Zap, CheckCircle, ArrowRight } = LucideIcon
   title="UK VoIP — Best UK VoIP Provider for UK Businesses"
   description="SkyTel is the leading UK VoIP provider offering business VoIP services in the UK. Transparent pricing, 1s/1s billing, unlimited calling. Get a UK VoIP number in minutes."
 >
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="UK VoIP Solutions Built for British Business"

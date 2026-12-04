@@ -11,43 +11,13 @@ const footerLinks = {
     { label: 'Enterprise Voice', href: '/products/enterprise-voice/' },
   ],
   pricing: [
-    { label: 'Voice API Rates', href: '/pricing/voice-api/' },
-    { label: 'CC Routes Rates', href: '/pricing/cc-routes/' },
-    { label: 'SIP Trunking', href: '/pricing/sip-trunking/' },
-    { label: 'Phone Numbers', href: '/pricing/phone-numbers/' },
-    { label: 'Calculator', href: '/pricing/calculator/' },
-  ],
-  markets: [
-    { label: 'India', href: '/markets/in/' },
-    { label: 'United Kingdom', href: '/markets/gb/' },
-    { label: 'Pakistan', href: '/markets/pk/' },
-    { label: 'Philippines', href: '/markets/ph/' },
-    { label: 'South Africa', href: '/markets/za/' },
-    { label: 'Zimbabwe', href: '/markets/zw/' },
+    { label: 'Calculator', href: '/pricing/' },
   ],
   developers: [
     { label: 'Documentation', href: '/developers/docs/' },
-    { label: 'API Reference', href: '/developers/api-reference/' },
-    { label: 'SDKs', href: '/developers/sdks/' },
     { label: 'Quickstarts', href: '/developers/quickstarts/' },
     { label: 'MCP Server', href: '/developers/mcp/' },
     { label: 'Agent Skills', href: '/developers/agent-skills/' },
-    { label: 'Changelog', href: '/developers/changelog/' },
-    { label: 'Status', href: '/developers/status/' },
-  ],
-  resources: [
-    { label: 'Blog', href: '/resources/blog/' },
-    { label: 'Case Studies', href: '/resources/case-studies/' },
-    { label: 'Benchmarks', href: '/resources/benchmarks/' },
-    { label: 'Webinars', href: '/resources/webinars/' },
-  ],
-  company: [
-    { label: 'About', href: '/company/about/' },
-    { label: 'Careers', href: '/company/careers/' },
-    { label: 'Security', href: '/company/security/' },
-    { label: 'Legal', href: '/company/legal/' },
-    { label: 'Privacy', href: '/company/legal/privacy/' },
-    { label: 'Terms', href: '/company/legal/terms/' },
   ],
 };
 
@@ -127,46 +97,11 @@ export function Footer() {
               ))}
             </Stack>
           </div>
-        </Grid>
 
-        <Grid cols={4} gap="lg" className="mb-12 lg:mb-16">
           <div>
             <h3 className="font-semibold text-fg mb-4">Pricing</h3>
             <Stack gap="sm">
               {footerLinks.pricing.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Markets</h3>
-            <Stack gap="sm">
-              {footerLinks.markets.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Resources</h3>
-            <Stack gap="sm">
-              {footerLinks.resources.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Company</h3>
-            <Stack gap="sm">
-              {footerLinks.company.map((link) => (
                 <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
                   {link.label}
                 </a>
@@ -181,10 +116,8 @@ export function Footer() {
               © {new Date().getFullYear()} SkyTel Services. All rights reserved.
             </p>
             <Inline gap="lg">
-              <a href="/company/legal/privacy/" className="text-sm text-fg-muted hover:text-fg transition-colors">Privacy Policy</a>
-              <a href="/company/legal/terms/" className="text-sm text-fg-muted hover:text-fg transition-colors">Terms of Service</a>
-              <a href="/company/legal/cookies/" className="text-sm text-fg-muted hover:text-fg transition-colors">Cookie Policy</a>
-              <a href="/company/legal/acceptable-use/" className="text-sm text-fg-muted hover:text-fg transition-colors">Acceptable Use</a>
+              <a href="/signup/" className="text-sm text-fg-muted hover:text-fg transition-colors">Get Started</a>
+              <a href="/contact/" className="text-sm text-fg-muted hover:text-fg transition-colors">Contact</a>
             </Inline>
           </Inline>
         </div>

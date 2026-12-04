@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero, QuickstartCard, CTABar } from "../../../components/composite";
+import { Container, Section, Grid } from "../../../components/layout";
+import { Code, Server } from "lucide-react";
+
+const quickstarts = [
+  {
+    title: "Click-to-Call",
+    description: "Add click-to-call to any web app with WebRTC.",
+    language: "TypeScript",
+    time: "5 min",
+    href: "/developers/quickstarts/",
+    code: "const call = await skytel.calls.create({\n  from: \"+123****7890\",\n  to: \"+0987654321\",\n  answer_url: \"https://example.com/answer\"\n});",
+  },
+  {
+    title: "SIP Trunk Setup",
+    description: "Configure a SIP trunk for FreePBX, Asterisk, or Teams.",
+    language: "Config",
+    time: "10 min",
+    href: "/developers/quickstarts/",
+    code: "[general]\ncontext=from-external\ntype=peer\nhost=sip.skytelservices.com",
+  },
+  {
+    title: "Outbound Dialer",
+    description: "Build a predictive dialer with CC Routes API.",
+    language: "Python",
+    time: "15 min",
+    href: "/developers/quickstarts/",
+    code: "import skytel\nclient = skytel.Client(\"API_KEY\")\nclient.calls.create(from=\"+123****7890\", to=\"+0987654321\")",
+  },
+];
+---
+
+<BaseLayout title="Developer Quickstarts" description="Copy-paste examples to get running in minutes.">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="Quickstarts"
+      description="Copy-paste examples to get running in minutes."
+      primaryCTALabel="Read Documentation"
+      primaryCTAHref="/developers/docs/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24 stagger-children">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Quickstarts</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Copy-paste examples to get running in minutes.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          {quickstarts.map((qs, i) => (
+            <QuickstartCard
+              key={i}
+              icon={i === 0 ? Code : i === 1 ? Server : Server}
+              title={qs.title}
+              description={qs.description}
+              language={qs.language}
+              time={qs.time}
+              href={qs.href}
+            />
+          ))}
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Code Examples</h2>
+        </div>
+        {quickstarts.map((qs, i) => (
+          <Section key={i} className="mb-12">
+            <h3 className="text-lg font-semibold text-fg mb-2">{qs.title}</h3>
+            <p className="text-sm text-fg-muted mb-3">{qs.description}</p>
+            <div className="bg-muted rounded-lg p-4 text-sm font-mono overflow-x-auto">{qs.code}</div>
+          </Section>
+        ))}
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Start Building Now"
+      description="Get your API key in seconds. Free tier includes 1,000 minutes/month."
+    />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import FraudShield from "../../../components/visuals/FraudShield.astro";
+import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Zap, Shield, AlertCircle, Clock, Users, Settings } = LucideIcons;
+---
+
+<BaseLayout title="Fraud Protection — SkyTel Services" description="Real-time fraud detection and prevention for voice traffic">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="Fraud Protection"
+      description="Real-time fraud detection and prevention for voice traffic with AI-powered analytics."
+      primaryCTALabel="Get Protected"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Features"
+      secondaryCTAHref="/products/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Threat Detection</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">AI-powered fraud prevention for inbound and outbound voice traffic.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Zap} title="Real-Time Detection" description="AI identifies fraud patterns as they happen" />
+          <FeatureCard icon={Shield} title="Prevention" description="Automatically block suspicious traffic" />
+          <FeatureCard icon={Clock} title="Forensic Analytics" description="Detailed logs and after-action reports" />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Features</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Blacklist management, rate limiting, geographic restrictions, and alert notifications.</p>
+        </div>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

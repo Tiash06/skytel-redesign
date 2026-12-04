@@ -1,0 +1,40 @@
+---
+interface Props {
+  delay?: 0 | 100 | 200 | 300 | 400 | 500;
+  once?: boolean;
+  class?: string;
+}
+const { delay = 0, once = true, class: className = '' } = Astro.props;
+const id = `reveal-${Math.random().toString(36).slice(2)}`;
+---
+<div
+  id={id}
+  data-reveal
+  data-once={once}
+  class={`reveal-wrapper ${className}`}
+  data-delay={delay}
+>
+  <slot />
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const el = document.getElementById('${id}');
+      if (el) el.classList.add('revealed');
+      return;
+    }
+    const el = document.getElementById('${id}');
+    if (!el) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -50px 0px' });
+    el.style.transitionDelay = '${delay}ms';
+    observer.observe(el);
+  })();
+</script>

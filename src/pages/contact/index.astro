@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero, CTABar } from "../../components/composite";
+---
+
+<BaseLayout title="Contact Us — SkyTel Services" description="Reach out to our sales team for voice integration quotes and pricing.">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="Get in Touch"
+      description="Contact Sales for a free quote on your voice application."
+      primaryCTALabel="Contact Sales"
+      primaryCTAHref="/contact/"
+      secondaryCTALabel="Read Docs"
+      secondaryCTAHref="/developers/docs/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

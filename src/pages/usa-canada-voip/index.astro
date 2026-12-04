@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -11,7 +11,7 @@ const { Globe, Phone, Shield, Users, CheckCircle, ArrowRight, MapPin } = LucideI
   title="USA Canada VoIP — VoIP Provider for North America"
   description="SkyTel USA Canada VoIP services for businesses. Buy USA VoIP or Canada VoIP numbers. Transparent pricing, 1s/1s billing, unlimited calling."
 >
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="USA Canada VoIP Services"

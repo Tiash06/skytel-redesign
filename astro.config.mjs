@@ -12,6 +12,7 @@ export default defineConfig({
   site: 'https://skytelservices.com',
   prefetch: true,
   compressHTML: true,
+  transitions: true,
   build: {
     inlineStylesheets: 'auto',
     assets: 'assets',

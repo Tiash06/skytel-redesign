@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Rocket, Globe, Server, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = LucideIcons;
+---
+
+<BaseLayout title="Voice API — SkyTel Services" description="Programmatic call control &amp; media with REST and WebSocket endpoints">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="Voice API"
+      description="Programmatic call control, media forking, recording, transcription, and DTMF — all via REST and WebSocket."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Pricing"
+      secondaryCTAHref="/pricing/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Features</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Full-spectrum voice API capabilities for enterprises and developers.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Rocket} title="Call Control" description="Make and receive calls via REST and WebSocket endpoints" />
+          <FeatureCard icon={Globe} title="Media Forking" description="Distribute calls across multiple endpoints simultaneously" />
+          <FeatureCard icon={Server} title="Recording" description="Compliant call recording with secure storage" />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Get Started</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Build voice features in minutes with our REST API.</p>
+        </div>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>
