@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -11,11 +11,11 @@ const { Phone, India, Globe, CheckCircle, ArrowRight } = LucideIcons;
   title="India Calling — VoIP Services for Indian Businesses"
   description="SkyTel India retail VoIP, CC traffic, SIP trunking, and DID across all major markets. Transparent published rates, no minimum commit."
 >
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="India VoIP & Calling Solutions"
-      description="Pan-India retail VoIP, CC traffic, SIP trunking, and DID numbers. Instant provisioning, POTRAZ compliant, 1s/1s billing."
+      description="Pan-India retail VoIP, CC traffic, SIP trunking, and DID numbers. Instant provisioning, TRAI compliant, 1s/1s billing."
       primaryCTALabel="Get India Rates"
       primaryCTAHref="/pricing/"
       secondaryCTALabel="Talk to Sales"
@@ -40,7 +40,7 @@ const { Phone, India, Globe, CheckCircle, ArrowRight } = LucideIcons;
         <Grid cols={3} gap="lg">
           <FeatureCard icon={Phone} title="Delhi & Mumbai" description="+91 22/011/022 area codes with instant provisioning." />
           <FeatureCard icon={Phone} title="Bengaluru & Chennai" description="+91 80/044 area codes with retail VoIP." />
-          <FeatureCard icon={Globe} title="POTRAZ Compliant" description="Number Porting Supported. POTRAZ-compliant voice services." />
+          <FeatureCard icon={Globe} title="TRAI Compliant" description="Number Porting Supported. TRAI-compliant voice services." />
         </Grid>
       </Container>
     </Section>
@@ -73,10 +73,10 @@ const { Phone, India, Globe, CheckCircle, ArrowRight } = LucideIcons;
       <Container className="py-16 lg:py-24">
         <div className="text-center mb-12">
           <h2 className="display-md text-fg mb-4">Compliance</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">POTRAZ-compliant voice services for India operators.</p>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">TRAI-compliant voice services for India operators.</p>
         </div>
         <Inline justify="center" gap="md">
-          <Badge variant="outline" className="animate-pulse-soft">POTRAZ Compliant</Badge>
+          <Badge variant="outline" className="animate-pulse-soft">TRAI Compliant</Badge>
           <Badge variant="outline">Number Porting Supported</Badge>
         </Inline>
       </Container>

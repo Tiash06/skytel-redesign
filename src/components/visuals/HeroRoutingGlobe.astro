@@ -1,0 +1,102 @@
+---
+const GLOBE_NODES = [
+  { id: 'north', label: 'North' },
+  { id: 'east', label: 'East' },
+  { id: 'south', label: 'South' },
+  { id: 'west', label: 'West' },
+  { id: 'central', label: 'Central' },
+  { id: 'northeast', label: 'NE' },
+  { id: 'southeast', label: 'SE' },
+];
+---
+
+<canvas id="hero-globe" class="w-full h-full" aria-label="Global voice network map" />
+
+<script is:inline>
+  (function () {
+    const canvas = document.getElementById('hero-globe');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // 7 global nodes forming a ring around center
+    const nodes = GLOBE_NODES.map((node, i) => {
+      const angle = (i / GLOBE_NODES.length) * Math.PI * 2;
+      return {
+        cx: 0.5, // normalized center
+        cy: 0.5,
+        radius: 0.3, // ring radius (normalized)
+        angle,
+        phase: i * 0.8,
+        label: node.label,
+      };
+    });
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function draw(t) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw ring path (static background)
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.35, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.15)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Draw nodes and animated pulses
+      nodes.forEach((n) => {
+        const angle = n.angle + t * 0.0001;
+        const x = w / 2 + Math.cos(angle) * Math.min(w, h) * n.radius;
+        const y = h / 2 + Math.sin(angle) * Math.min(w, h) * n.radius;
+
+        // Pulse circle
+        const pulseSize = 8 + Math.sin(t * 0.002 + n.phase) * 4;
+        ctx.beginPath();
+        ctx.arc(x, y, pulseSize, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(59, 130, 246, ${0.2 + 0.3 * (Math.sin(t * 0.002 + n.phase) + 1) / 2})`;
+        ctx.fill();
+
+        // Node dot
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#3b82f6';
+        ctx.fill();
+
+        // Label
+        ctx.font = '10px system-ui';
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.label, x, y + 18);
+      });
+
+      // Center node
+      const centerPulse = 10 + Math.sin(t * 0.0015) * 5;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, centerPulse, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(34, 211, 166, ${0.15 + 0.15 * (Math.sin(t * 0.0015) + 1) / 2})`;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#22d3a6';
+      ctx.fill();
+    }
+
+    function loop(ts) {
+      draw(ts);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+</script>

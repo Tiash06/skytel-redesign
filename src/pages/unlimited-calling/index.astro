@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -11,7 +11,7 @@ const { Phone, Globe, Infinity, CheckCircle, ArrowRight } = LucideIcons;
   title="Unlimited Calling — Unlimited VoIP Calling Plans"
   description="SkyTel unlimited calling plans for business. Unlimited VoIP calling to 190+ destinations with 1s/1s billing and no hidden fees."
 >
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="Unlimited Calling Plans"

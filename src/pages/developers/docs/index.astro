@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero } from "../../../components/composite";
+import SipCallFlow from "../../../components/visuals/SipCallFlow.astro";
+import TabbedCodePanel from "../../../components/visuals/TabbedCodePanel.astro";
+---
+
+<BaseLayout title="API Documentation" description="Complete REST and WebSocket API documentation with interactive examples.">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="API Documentation"
+      description="Complete REST and WebSocket API documentation with interactive examples."
+      primaryCTALabel="Read Documentation"
+      primaryCTAHref="/developers/docs/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

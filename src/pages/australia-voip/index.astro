@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -11,7 +11,7 @@ const { Globe, Phone, MapPin, Shield, ArrowRight } = LucideIcons;
   title="Australia VoIP — Voice Connectivity for Australian Businesses"
   description="SkyTel Australia VoIP services. Buy Australian VoIP numbers with published rates and instant provisioning."
 >
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="Australia VoIP Services"

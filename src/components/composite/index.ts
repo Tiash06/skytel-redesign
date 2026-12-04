@@ -1,5 +1,5 @@
 // Composite Components
-export { NavigationBar } from './NavigationBar';
+export { default as NavMenu } from '../NavMenu.astro';
 export { Footer } from './Footer';
 export { Hero, type HeroProps } from './Hero';
 export { ProductCard, type ProductCardProps } from './ProductCard';

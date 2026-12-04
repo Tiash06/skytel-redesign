@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Shield, Users, Building, Zap, FileText, Lock, Cpu } = LucideIcons;
+---
+
+<BaseLayout title="Enterprise Voice — SkyTel Services" description="Cloud PBX, 50+ features, comprehensive unified communications platform">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="Enterprise Voice"
+      description="Cloud PBX, 50+ features, comprehensive unified communications platform for enterprises."
+      primaryCTALabel="Talk to Sales"
+      primaryCTAHref="/contact/"
+      secondaryCTALabel="View Demo"
+      secondaryCTAHref="/developers/demo/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Features</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Full unified communications for modern enterprises.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Shield} title="Security" description="End-to-end encryption, compliance certifications" />
+          <FeatureCard icon={Users} title="Team Collaboration" description="Video, voice, chat, and screen sharing" />
+          <FeatureCard icon={Building} title="Integrations" description="CRM, Helpdesk, and ERP integrations" />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Integrations</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Salesforce, Zendesk, HubSpot, and custom ERP integrations.</p>
+        </div>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

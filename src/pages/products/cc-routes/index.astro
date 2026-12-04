@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = LucideIcons;
+---
+
+<BaseLayout title="CC Routes — SkyTel Services" description="High-CPS termination for predictive dialers and high-volume routing">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="CC Routes"
+      description="High-CPS termination for dialers. 99.99% uptime SLA, 1s/1s billing, no minimum commit."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Pricing"
+      secondaryCTAHref="/pricing/"
+    />
+
+    <Section className="bg-bg-secondary">
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">Features</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">Carrier-grade call termination built for scale.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Cpu} title="High-CPS Termination" description="Handle thousands of concurrent calls" />
+          <FeatureCard icon={Users} title="Predictive Dialing" description="Integrate with your dialer for max connect rates" />
+          <FeatureCard icon={Shield} title="Compliance" description="POPIA, TRAI, PTA compliant routes" />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container className="py-16 lg:py-24">
+        <div className="text-center mb-12">
+          <h2 className="display-md text-fg mb-4">SLA &amp; Compliance</h2>
+          <p className="lead text-fg-muted max-w-2xl mx-auto">99.99% uptime, 1s/1s billing, enterprise-grade routing.</p>
+        </div>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTALabel="Start Free"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Talk to Sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

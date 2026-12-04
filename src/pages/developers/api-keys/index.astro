@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero } from "../../../components/composite";
+---
+
+<BaseLayout title="API Keys" description="Scoped keys with rate limits, webhooks, and usage analytics.">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="API Keys"
+      description="Scoped keys with rate limits, webhooks, and usage analytics."
+      primaryCTALabel="Get Keys"
+      primaryCTAHref="/signup/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

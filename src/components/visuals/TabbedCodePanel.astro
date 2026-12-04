@@ -1,0 +1,105 @@
+---
+// #8 Tabbed Code Panel — cURL / Node.js / Python with typing effect + one-click copy
+---
+
+<div class="code-panel glass rounded-xl overflow-hidden w-full max-w-xl mx-auto" data-code-panel>
+  <div class="flex border-b border-border">
+    <button class="code-tab px-4 py-2 text-sm font-medium text-fg-muted hover:text-fg transition-colors" data-tab="curl" data-active="true">cURL</button>
+    <button class="code-tab px-4 py-2 text-sm font-medium text-fg-muted hover:text-fg transition-colors" data-tab="node">Node.js</button>
+    <button class="code-tab px-4 py-2 text-sm font-medium text-fg-muted hover:text-fg transition-colors" data-tab="python">Python</button>
+    <button class="code-copy ml-auto px-4 py-2 text-sm text-fg-muted hover:text-fg transition-colors" data-copy aria-label="Copy code">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <div class="code-body p-4 bg-ink-950/80">
+    <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content></code></pre>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const snippets = {
+      curl: `curl -X POST https://api.skytelservices.com/v1/calls \\
+  -H "Authorization: Bearer $SKYTEL_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "from": "+15551234567",
+    "to": "+442071234567",
+    "route": "premium"
+  }'`,
+      node: `import SkyTel from '@skytel/sdk';
+
+const client = new SkyTel({ apiKey: process.env.SKYTEL_API_KEY });
+
+const call = await client.calls.create({
+  from: '+15551234567',
+  to: '+442071234567',
+  route: 'premium',
+});
+
+console.log(call.id);`,
+      python: `from skytel import SkyTel
+
+client = SkyTel(api_key=os.environ["SKYTEL_API_KEY"])
+
+call = client.calls.create(
+    from_="+15551234567",
+    to="+442071234567",
+    route="premium",
+)
+
+print(call.id)`,
+    };
+
+    function init() {
+      const root = document.querySelector('[data-code-panel]');
+      if (!root || root.dataset.init) return;
+      root.dataset.init = '1';
+
+      const tabs = root.querySelectorAll('[data-tab]');
+      const content = root.querySelector('[data-code-content]');
+      const copyBtn = root.querySelector('[data-copy]');
+      let current = 'curl';
+      let typing = null;
+
+      function type(text) {
+        if (typing) clearInterval(typing);
+        content.textContent = '';
+        let i = 0;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) { content.textContent = text; return; }
+        typing = setInterval(() => {
+          content.textContent = text.slice(0, ++i);
+          if (i >= text.length) clearInterval(typing);
+        }, 12);
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => { t.dataset.active = 'false'; t.classList.remove('text-fg'); t.classList.add('text-fg-muted'); });
+          tab.dataset.active = 'true';
+          tab.classList.add('text-fg');
+          tab.classList.remove('text-fg-muted');
+          current = tab.dataset.tab;
+          type(snippets[current]);
+        });
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(snippets[current]);
+          copyBtn.innerHTML = '<span class="text-signal text-xs">Copied!</span>';
+          setTimeout(() => {
+            copyBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+          }, 1500);
+        } catch {}
+      });
+
+      type(snippets[current]);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+    document.addEventListener('astro:page-load', init);
+  })();
+</script>

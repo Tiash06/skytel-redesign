@@ -1,0 +1,70 @@
+---
+// #4 Interactive Tiered Carrier Routing & Failover SVG
+---
+
+<div class="carrier-routing glass rounded-xl p-6 w-full max-w-2xl mx-auto" data-carrier-routing>
+  <div class="mb-4 text-sm font-semibold text-fg">Tiered Carrier Routing & Failover</div>
+  <svg viewBox="0 0 900 420" class="w-full h-auto" data-carrier-svg>
+    <defs>
+      <marker id="arrow2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-signal)" />
+      </marker>
+      <marker id="arrowFail" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-destructive)" />
+      </marker>
+    </defs>
+
+    <!-- Top row: Sources -->
+    <g class="node-tier" data-node="source">
+      <circle cx="120" cy="60" r="24" fill="var(--color-bg)" stroke="var(--color-brand-500)" stroke-width="2" />
+      <text x="120" y="66" font-size="10" fill="var(--color-fg)" text-anchor="middle">src</text>
+      <text x="120" y="84" font-size="9" fill="var(--color-fg-muted)" text-anchor="middle">Primary</text>
+    </g>
+    <g class="node-tier" data-node="source2">
+      <circle cx="320" cy="60" r="24" fill="var(--color-bg)" stroke="var(--color-brand-500)" stroke-width="2" />
+      <text x="320" y="66" font-size="10" fill="var(--color-fg)" text-anchor="middle">src</text>
+      <text x="320" y="84" font-size="9" fill="var(--color-fg-muted)" text-anchor="middle">Secondary</text>
+    </g>
+
+    <!-- Middle row: Destinations -->
+    <g class="node-tier" data-node="dest">
+      <rect x="140" y="140" width="80" height="48" rx="8" fill="var(--color-bg)" stroke="var(--color-signal)" stroke-width="2" />
+      <text x="180" y="160" font-size="10" fill="var(--color-fg)" text-anchor="middle">Destination</text>
+      <text x="180" y="176" font-size="9" fill="var(--color-fg-muted)" text-anchor="middle">primary route</text>
+    </g>
+    <g class="node-tier" data-node="dest2">
+      <rect x="340" y="140" width="80" height="48" rx="8" fill="var(--color-bg)" stroke="var(--color-signal)" stroke-width="2" />
+      <text x="380" y="160" font-size="10" fill="var(--color-fg)" text-anchor="middle">Destination</text>
+      <text x="380" y="176" font-size="9" fill="var(--color-fg-muted)" text-anchor="middle">secondary route</text>
+    </g>
+
+    <!-- Bottom row: Failover nodes -->
+    <g class="node-tier" data-node="failover">
+      <circle cx="240" cy="280" r="24" fill="var(--color-bg)" stroke="var(--color-destructive)" stroke-width="2" />
+      <text x="240" y="286" font-size="10" fill="var(--color-fg)" text-anchor="middle">switch</text>
+      <text x="240" y="304" font-size="9" fill="var(--color-fg-muted)" text-anchor="middle">active</text>
+    </g>
+    <g class="node-tier" data-node="failover2">
+      <circle cx="640" cy="280" r="24" fill="var(--color-bg)" stroke="var(--color-destructive)" stroke-width="2" />
+      <text x="640" y="286" font-size="10" fill="var(--color-fg)" text-anchor="middle">switch</text>
+      <text x="640" y="304" font-size="9" fill="var(--color-fg-muted)" text-anchor="middle">standby</text>
+    </g>
+
+    <!-- Routing arrows (default) -->
+    <line x1="120" y1="80" x2="140" y2="140" stroke="var(--color-signal)" stroke-width="2" marker-end="url(#arrow2)" class="flow-line" />
+    <line x1="320" y1="80" x2="340" y2="140" stroke="var(--color-signal)" stroke-width="2" marker-end="url(#arrow2)" class="flow-line" />
+    <line x1="180" y1="164" x2="240" y2="280" stroke="var(--color-signal)" stroke-width="2" marker-end="url(#arrow2)" class="flow-line" />
+    <line x1="380" y1="164" x2="640" y2="280" stroke="var(--color-signal)" stroke-width="2" marker-end="url(#arrow2)" class="flow-line" />
+
+    <!-- Failover dashed -->
+    <line x1="240" y1="304" x2="640" y2="304" stroke="var(--color-destructive)" stroke-width="2" stroke-dasharray="4,4" class="flow-line" />
+  </svg>
+</div>
+
+<style>
+  [data-carrier-routing] [data-node] { transition: fill 0.2s, stroke 0.2s; cursor: pointer; }
+  [data-carrier-routing] [data-node]:hover,
+  [data-carrier-routing] .node-tier:hover [data-node] { fill: var(--color-bg-secondary); }
+  [data-carrier-routing] .flow-line { transition: opacity 0.2s; }
+  [data-carrier-routing] .node-tier:hover .flow-line { opacity: 0.3; }
+</style>

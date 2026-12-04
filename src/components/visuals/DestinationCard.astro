@@ -1,0 +1,80 @@
+---
+// #5 Per-Destination Silhouette SVG & Rate Sparkline Cards
+interface Props {
+  code: string;
+}
+const { code } = Astro.props;
+
+import { destinations, getDestination } from '../../data/destinations';
+const market = getDestination(code);
+if (!market) throw new Error(`Unknown destination: ${code}`);
+const { name, flag, rates, silhouette } = market;
+const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
+---
+
+<div class="dest-card glass rounded-xl p-6" data-dest-card>
+  <div class="flex items-center gap-4 mb-6">
+    <div class="w-16 h-16 rounded-xl bg-brand-100/30 flex items-center justify-center overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 48 48" class="w-full h-full" fill="currentColor" style="color: var(--color-brand-500);">
+        <path d={silhouette} />
+      </svg>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-fg flex items-center gap-2">{flag} {name}</h3>
+      <span class="text-xs text-fg-muted font-mono tabular-nums">CLI • NCLI • CC routes</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-4">
+    <div class="p-4 rounded-lg bg-brand-50 border border-brand-200/50">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs text-fg-muted">Landline</span>
+        <span class="text-sm font-mono tabular-nums text-brand-600">${rates.landline.toFixed(4)}</span>
+      </div>
+      <svg viewBox="0 0 100 28" class="w-full h-7" aria-hidden="true">
+        <polyline fill="none" stroke="var(--color-brand-500)" stroke-width="2" points={`
+          0,${28 - (rates.landline / maxRate) * 24}
+          50,${28 - (rates.landline / maxRate * 0.8) * 24}
+          100,${28 - (rates.landline / maxRate) * 24}
+        `} />
+      </svg>
+    </div>
+
+    <div class="p-4 rounded-lg bg-signal-50 border border-signal-200/50">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs text-fg-muted">Mobile</span>
+        <span class="text-sm font-mono tabular-nums text-signal">${rates.mobile.toFixed(4)}</span>
+      </div>
+      <svg viewBox="0 0 100 28" class="w-full h-7" aria-hidden="true">
+        <polyline fill="none" stroke="var(--color-signal)" stroke-width="2" points={`
+          0,${28 - (rates.mobile / maxRate) * 24}
+          50,${28 - (rates.mobile / maxRate * 0.9) * 24}
+          100,${28 - (rates.mobile / maxRate) * 24}
+        `} />
+      </svg>
+    </div>
+
+    <div class="p-4 rounded-lg bg-accent-50 border border-accent-200/50">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs text-fg-muted">SMS</span>
+        <span class="text-sm font-mono tabular-nums text-accent">${rates.sms.toFixed(4)}</span>
+      </div>
+      <svg viewBox="0 0 100 28" class="w-full h-7" aria-hidden="true">
+        <polyline fill="none" stroke="var(--color-accent)" stroke-width="2" points={`
+          0,${28 - (rates.sms / maxRate) * 24}
+          50,${28 - (rates.sms / maxRate * 0.7) * 24}
+          100,${28 - (rates.sms / maxRate) * 24}
+        `} />
+      </svg>
+    </div>
+  </div>
+
+  <a href={`/destinations/${code}/`} class="btn btn-ghost btn-sm w-full mt-4" data-active="false" aria-busy="false">
+    View full details →
+  </a>
+</div>
+
+<style>
+  .dest-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .dest-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+</style>

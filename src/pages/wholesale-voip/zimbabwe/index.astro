@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, CTABar, FeatureCard } from "../../../components/composite";
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../../components/layout";
 import { Button, Badge } from "../../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -8,7 +8,7 @@ const { Phone, Globe, Shield, Users } = LucideIcons;
 ---
 
 <BaseLayout title="SkyTel Zimbabwe — Retail VoIP & CC Routes" description="SkyTel voice connectivity for Zimbabwe — Harare, Bulawayo, Mutare with retail VoIP, CC traffic, SIP trunking, and DIDs. Published rates, 1s/1s billing, POTRAZ compliant.">
-  <NavigationBar client:load />
+  <NavMenu />
   <main id="main-content">
     <Hero
       title="Voice Infrastructure for Zimbabwe"

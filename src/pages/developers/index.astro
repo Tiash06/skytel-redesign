@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavigationBar, Footer, Hero, DevCard, QuickstartCard, MachineCard, AuthCard, CTABar, CodeTabs } from "../../components/composite";
+import { NavMenu, Footer, Hero, DevCard, QuickstartCard, MachineCard, AuthCard, CTABar, CodeTabs } from "../../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent, CodeBlock } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
@@ -8,7 +8,7 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
 ---
 
 <BaseLayout title="Developers — SkyTel Services" description="API docs, SDKs, MCP server, quickstarts, agent skills. Build voice applications with code, not contracts.">
-  <NavigationBar client:load />
+  <NavMenu />
 
   <main id="main-content">
     <Hero
@@ -38,7 +38,7 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
             icon={BookOpen}
             title="SDKs & Libraries"
             description="Official SDKs for popular languages with type-safe APIs and retry logic."
-            href="/developers/sdks/"
+            href="/developers/docs/"
             features={[ "TypeScript/JavaScript", "Python", "Go", "Ruby, PHP, Java" ]}
           />
           <DevCard
@@ -65,7 +65,7 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
             description="Add click-to-call to any web app with WebRTC."
             language="TypeScript"
             time="5 min"
-            href="/developers/quickstarts/click-to-call/"
+            href="/developers/quickstarts/"
           />
           <QuickstartCard
             icon={Server}
@@ -73,7 +73,7 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
             description="Configure a SIP trunk for FreePBX, Asterisk, or Teams."
             language="Config"
             time="10 min"
-            href="/developers/quickstarts/sip-trunk/"
+            href="/developers/quickstarts/"
           />
           <QuickstartCard
             icon={Phone}
@@ -81,7 +81,7 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
             description="Build a predictive dialer with CC Routes API."
             language="Python"
             time="15 min"
-            href="/developers/quickstarts/outbound-dialer/"
+            href="/developers/quickstarts/"
           />
         </Grid>
       </Container>
@@ -137,7 +137,7 @@ const { FileCode, Terminal, Server, BookOpen, ExternalLink, Github, ArrowRight, 
             icon={Key}
             title="API Keys"
             description="Scoped keys with granular permissions, rate limits, and webhook notifications."
-            href="/developers/auth/api-keys/"
+            href="/developers/api-keys/"
             features={[ "Per-key rate limits", "IP allowlists", "Webhook on key events", "Rotation scheduling" ]}
             badges={[ "TRAI", "POPIA" ]}
           />

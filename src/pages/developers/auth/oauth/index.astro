@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { NavMenu, Footer, Hero } from "../../../../components/composite";
+---
+
+<BaseLayout title="OAuth Authentication" description="Standard OAuth flows with PKCE, device code, and client credentials grant.">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="OAuth Authentication"
+      description="Standard OAuth flows with PKCE, device code, and client credentials grant."
+      primaryCTALabel="Read Docs"
+      primaryCTAHref="/developers/auth/oauth/"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

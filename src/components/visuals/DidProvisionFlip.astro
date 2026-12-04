@@ -1,0 +1,80 @@
+---
+// #6 CSS 3D DID Number Provisioning Flip Animation
+---
+
+<div class="did-flip glass rounded-xl overflow-hidden max-w-md mx-auto" data-did-flip>
+  <div class="flip-inner">
+    <!-- Front: Search DID -->
+    <div class="flip-face flip-front flex flex-col items-center p-8">
+      <div class="w-16 h-16 rounded-xl bg-brand-100 flex items-center justify-center mb-6" aria-hidden="true">
+        <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+      </div>
+      <h3 class="text-lg font-semibold text-fg mb-2">Provision a DID</h3>
+      <p class="text-sm text-fg-muted text-center mb-6">Search available numbers in 15+ markets</p>
+      <form class="w-full space-y-3">
+        <select class="input" aria-label="Market">
+          <option value="">Select market</option>
+          <option value="us">United States</option>
+          <option value="gb">United Kingdom</option>
+          <option value="in">India</option>
+          <option value="za">South Africa</option>
+        </select>
+        <select class="input" aria-label="Type">
+          <option value="local">Local Number</option>
+          <option value="tollfree">Toll-Free (800/888)</option>
+        </select>
+        <button class="btn btn-primary btn-full" type="submit" aria-busy="false">Search Numbers</button>
+      </form>
+    </div>
+
+    <!-- Back: Provisioned -->
+    <div class="flip-face flip-back flex flex-col items-center p-8">
+      <div class="w-16 h-16 rounded-xl bg-signal-100 flex items-center justify-center mb-6" aria-hidden="true">
+        <svg class="w-8 h-8 text-signal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+      </div>
+      <h3 class="text-lg font-semibold text-fg mb-2">Number Provisioned!</h3>
+      <p class="text-sm text-fg-muted text-center mb-2">+1 (415) 555-0123</p>
+      <p class="text-xs text-fg-muted mb-6">SMS & Voice ready · API configurable</p>
+      <div class="flex gap-3 w-full">
+        <button class="btn btn-ghost btn-sm flex-1" aria-disabled="false">Configure</button>
+        <button class="btn btn-primary btn-sm flex-1" aria-busy="false">Port Existing</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .did-flip {
+    perspective: 1000px;
+    height: 400px;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .flip-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+  .did-flip:hover .flip-inner,
+  .did-flip:focus-within .flip-inner {
+    transform: rotateY(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner { transition: none; }
+    .did-flip:hover .flip-inner,
+    .did-flip:focus-within .flip-inner { transform: none; }
+  }
+</style>
