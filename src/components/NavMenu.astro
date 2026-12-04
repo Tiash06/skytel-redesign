@@ -63,14 +63,14 @@ import { navigation } from '../data/nav';
       </div>
 
       <div class="hidden lg:flex items-center gap-4">
-        <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle">
+      <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle" aria-pressed={theme} onclick={toggleTheme}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5" />
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
           </svg>
         </button>
-        <button class="px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg transition-colors rounded-lg bg-transparent border-transparent">Contact Sales</button>
-        <button class="px-4 py-2 text-sm font-medium bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors">Get Started</button>
+        <a href="/contact/" class="px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg transition-colors rounded-lg">Contact sales</a>
+        <a href="/signup/" class="px-4 py-2 text-sm font-medium bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors">Start free, $25 credit</a>
       </div>
 
       <button id="mobile-menu-button" class="lg:hidden p-2 rounded-lg hover:bg-muted transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -185,6 +185,24 @@ import { navigation } from '../data/nav';
       const open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
       menu.classList.toggle('hidden', !open);
+    });
+  }
+
+  // Theme toggle
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+  if (themeBtn) {
+    const html = document.documentElement;
+    const apply = (dark) => {
+      if (dark) html.classList.add('dark'); else html.classList.remove('dark');
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    };
+    const saved = localStorage.getItem('skytel-theme');
+    const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    apply(dark);
+    themeBtn.addEventListener('click', () => {
+      const newDark = !html.classList.contains('dark');
+      apply(newDark);
+      localStorage.setItem('skytel-theme', newDark ? 'dark' : 'light');
     });
   }
 </script>

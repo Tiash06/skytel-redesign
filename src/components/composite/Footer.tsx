@@ -58,7 +58,7 @@ export function Footer() {
               <span className="font-display font-bold text-xl text-fg">SkyTel</span>
             </a>
             <p className="text-fg-secondary max-w-xs mb-6">
-              Infrastructure for global voice connectivity. Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, 1s/1s billing, and no minimum commit.
+              Infrastructure for global voice connectivity. Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, per-second billing, and no minimum commit.
             </p>
             <Inline gap="md">
               {socialLinks.map((social) => (
@@ -116,7 +116,7 @@ export function Footer() {
               © {new Date().getFullYear()} SkyTel Services. All rights reserved.
             </p>
             <Inline gap="lg">
-              <a href="/signup/" className="text-sm text-fg-muted hover:text-fg transition-colors">Get Started</a>
+              <a href="/signup/" className="text-sm text-fg-muted hover:text-fg transition-colors">Start free, $25 credit</a>
               <a href="/contact/" className="text-sm text-fg-muted hover:text-fg transition-colors">Contact</a>
             </Inline>
           </Inline>
