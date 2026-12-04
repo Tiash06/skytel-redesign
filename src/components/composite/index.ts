@@ -1,5 +1,6 @@
 // Composite Components
-export { default as NavMenu } from '../NavMenu.astro';
+// Note: Astro .astro components are imported directly in .astro pages, not via this barrel file.
+// This barrel exports JS/TS components only.
 export { Footer } from './Footer';
 export { Hero, type HeroProps } from './Hero';
 export { ProductCard, type ProductCardProps } from './ProductCard';
