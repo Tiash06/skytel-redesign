@@ -1,6 +1,3 @@
-// Composite Components
-// Note: Astro .astro components are imported directly in .astro pages, not via this barrel file.
-// This barrel exports JS/TS components only.
 export { Footer } from './Footer';
 export { Hero, type HeroProps } from './Hero';
 export { ProductCard, type ProductCardProps } from './ProductCard';
@@ -13,3 +10,5 @@ export { QuickstartCard, type QuickstartCardProps } from './QuickstartCard';
 export { MachineCard, type MachineCardProps } from './MachineCard';
 export { AuthCard, type AuthCardProps } from './AuthCard';
 export { CodeTabs } from '../ui/CodeBlock';
+// @ts-ignore -- astro import from ts; Astro resolves .astro files at build time
+export { default as NavMenu } from '../NavMenu.astro';

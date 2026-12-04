@@ -1,0 +1,70 @@
+---
+import { NavMenu } from "../../components/composite";
+import { siteFacts, getVerifiedCompliance } from "../../data/site-facts";
+const verified = getVerifiedCompliance();
+---
+
+<NavMenu />
+
+<div class="container mx-auto px-6 py-8">
+  <h1 class="text-3xl font-bold mb-6">Compliance & Trust</h1>
+
+  <p class="text-fg-muted mb-8">Verified compliance items only. Unverified claims are shown as TODO.</p>
+
+  <h2 class="text-lg font-semibold mb-3">Certifications</h2>
+  {verified.includes('iso27001') && (
+    <div id="iso27001" class="p-4 mb-2 bg-brand-50 rounded-lg border border-border">
+      <p class="font-semibold text-fg">ISO 27001 Information Security Management</p>
+      <p class="text-sm text-fg-muted">Evidence: {siteFacts.trustEvidenceUrls.iso27001}</p>
+    </div>
+  )}
+  {verified.includes('pciDss') && (
+    <div id="pci-dss" class="p-4 mb-2 bg-brand-50 rounded-lg border border-border">
+      <p class="font-semibold text-fg">PCI DSS Payment Card Industry Data Security Standard</p>
+      <p class="text-sm text-fg-muted">Evidence: {siteFacts.trustEvidenceUrls.pciDss}</p>
+    </div>
+  )}
+  {verified.includes('gdprCcpa') && (
+    <div id="gdpr-ccpa" class="p-4 mb-2 bg-brand-50 rounded-lg border border-border">
+      <p class="font-semibold text-fg">GDPR / CCPA Privacy</p>
+      <p class="text-sm text-fg-muted">Evidence: {siteFacts.trustEvidenceUrls.gdprCcpa}</p>
+    </div>
+  )}
+
+  <h2 class="text-lg font-semibold mb-3 mt-8">Licenses</h2>
+  {verified.includes('popia') && (
+    <div id="popia" class="p-4 mb-2 bg-brand-50 rounded-lg border border-border">
+      <p class="font-semibold text-fg">Licensed in South Africa (Information Regulator, POPIA)</p>
+      <p class="text-sm text-fg-muted">Evidence: {siteFacts.trustEvidenceUrls.popia}</p>
+    </div>
+  )}
+  {verified.includes('trai') && (
+    <div id="trai" class="p-4 mb-2 bg-brand-50 rounded-lg border border-border">
+      <p class="font-semibold text-fg">Licensed in India (TRAI)</p>
+      <p class="text-sm text-fg-muted">Evidence: {siteFacts.trustEvidenceUrls.trai}</p>
+    </div>
+  )}
+  {verified.includes('pta') && (
+    <div id="pta" class="p-4 mb-2 bg-brand-50 rounded-lg border border-border">
+      <p class="font-semibold text-fg">Licensed in Pakistan (PTA)</p>
+      <p class="text-sm text-fg-muted">Evidence: {siteFacts.trustEvidenceUrls.pta}</p>
+    </div>
+  )}
+  {verified.includes('potraz') && (
+    <div id="potraz" class="p-4 bg-brand-50 rounded-lg border border-border">
+      <p class="font-semibold text-fg">Licensed in Zimbabwe (POTRAZ)</p>
+      <p class="text-sm text-fg-muted">Evidence: {siteFacts.trustEvidenceUrls.potraz}</p>
+    </div>
+  )}
+
+  <h2 class="text-lg font-semibold mt-8 mb-3">TODO — Unverified</h2>
+  <ul class="text-sm text-fg-muted">
+    {!siteFacts.compliance.iso27001 && <li>ISO 27001</li>}
+    {!siteFacts.compliance.pciDss && <li>PCI DSS</li>}
+    {!siteFacts.compliance.gdprCcpa && <li>GDPR/CCPA</li>}
+    {!siteFacts.compliance.popia && <li>POPIA (South Africa)</li>}
+    {!siteFacts.compliance.trai && <li>TRAI (India)</li>}
+    {!siteFacts.compliance.pta && <li>PTA (Pakistan)</li>}
+    {!siteFacts.compliance.potraz && <li>POTRAZ (Zimbabwe)</li>}
+  </ul>
+</div>

@@ -96,14 +96,6 @@ textarea:active {
 }
 
 /* Section reveal on scroll: 400–500ms opacity + 12–16px translate, once only, 60ms stagger via CSS + IntersectionObserver */
-[data-reveal]:not([once]) {
-  animation: section-reveal 0.5s ease-out forwards;
-}
-
-[data-reveal[once]] {
-  animation: none !important;
-}
-
 @keyframes section-reveal {
   from {
     opacity: 0;

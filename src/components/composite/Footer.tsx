@@ -10,16 +10,23 @@ const footerLinks = {
     { label: 'Phone Numbers', href: '/products/phone-numbers/' },
     { label: 'Enterprise Voice', href: '/products/enterprise-voice/' },
   ],
-  pricing: [
-    { label: 'Calculator', href: '/pricing/' },
-  ],
   developers: [
     { label: 'Documentation', href: '/developers/docs/' },
     { label: 'Quickstarts', href: '/developers/quickstarts/' },
     { label: 'MCP Server', href: '/developers/mcp/' },
     { label: 'Agent Skills', href: '/developers/agent-skills/' },
   ],
+  pricing: [
+    { label: 'Calculator', href: '/pricing/' },
+  ],
 };
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '/privacy/', isDraft: true },
+  { label: 'Terms of Service', href: '/terms/', isDraft: true },
+  { label: 'Acceptable Use Policy', href: '/acceptable-use/', isDraft: true },
+  { label: 'SLA', href: '/sla/', isDraft: true },
+];
 
 const GithubIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -107,6 +114,33 @@ export function Footer() {
                 </a>
               ))}
             </Stack>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-fg mb-4">Company</h3>
+            <Stack gap="sm">
+              <a href="/about/" className="text-sm text-fg-secondary hover:text-fg transition-colors">About</a>
+              <a href="/careers/" className="text-sm text-fg-secondary hover:text-fg transition-colors">Careers</a>
+            </Stack>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-fg mb-4">Legal</h3>
+            <Stack gap="sm">
+              {legalLinks.map((link) => (
+                <a key={link.label} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
+                  {link.label}
+                </a>
+              ))}
+              {legalLinks.filter(l => l.isDraft).map((link) => (
+                <span key={`draft-${link.label}`} className="text-xs text-fg-muted ml-2">(draft)</span>
+              ))}
+            </Stack>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-fg mb-4">Status</h3>
+            <a href="/status/" className="text-sm text-fg-secondary hover:text-fg transition-colors">System Status</a>
           </div>
         </Grid>
 
