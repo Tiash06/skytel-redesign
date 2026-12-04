@@ -8,10 +8,10 @@ import { siteFacts } from '../../data/site-facts';
     <button role="tab" aria-selected="true" aria-controls="panel-curl" id="tab-curl" class="code-tab px-4 py-2 text-sm font-medium text-fg" data-tab="curl">cURL</button>
     <button role="tab" aria-selected="false" aria-controls="panel-node" id="tab-node" class="code-tab px-4 py-2 text-sm font-medium text-fg-muted" data-tab="node">Node.js</button>
     <button role="tab" aria-selected="false" aria-controls="panel-python" id="tab-python" class="code-tab px-4 py-2 text-sm font-medium text-fg-muted" data-tab="python">Python</button>
-    <button role="button" class="code-copy ml-auto px-4 py-2 text-sm text-fg-muted hover:text-fg transition-colors" data-copy aria-label="Copy code to clipboard">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-    </button>
   </div>
+  <button role="button" class="code-copy ml-auto px-4 py-2 text-sm text-fg-muted hover:text-fg transition-colors" data-copy aria-label="Copy code to clipboard">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+  </button>
   <div class="code-body p-4 bg-ink-950/80 min-h-[180px] relative" style="--transition-duration: 200ms;">
     <div role="tabpanel" id="panel-curl" aria-labelledby="tab-curl" class="code-panel-content" data-panel="curl" style="position: absolute; inset: 0; opacity: 1; transition: opacity var(--transition-duration) ease;">
       <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content></code></pre>

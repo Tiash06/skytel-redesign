@@ -189,6 +189,7 @@
     --color-bg: #0A0F1A;
     --color-bg-surface: #121826;
     --color-fg: #E0E0E0;
+    --color-fg-muted: #94a3b8; /* Slate 400 — 6.92:1 vs dark surface, 7.47:1 vs bg */
     --color-fg-inverse: #000000;
     --color-border: #333333;
     --color-primary: #0066CC;
@@ -353,6 +354,9 @@
     line-height: var(--leading-relaxed);
     color: var(--color-fg-secondary);
   }
+
+  .text-brand-200 { color: var(--color-brand-200); }
+  .lead-text-brand-200 { color: var(--color-brand-200); }
 
   .caption {
     font-size: var(--text-sm);

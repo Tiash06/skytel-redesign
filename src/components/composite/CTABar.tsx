@@ -17,20 +17,17 @@ export const CTABar = forwardRef<HTMLDivElement, CTABarProps>(
       ref={ref}
       className={cn(
         'rounded-2xl bg-brand-900 p-8 md:p-12 text-center',
-        className
+        className,
+        'text-brand-200'
       )}
       {...props}
     >
       <h2 className={cn('display-sm text-white mb-3')}>{title}</h2>
-      <p className={cn('lead text-brand-200 mb-8 max-w-2xl mx-auto')}>{description}</p>
+      <p className={cn('lead lead-text-brand-200 mb-8 max-w-2xl mx-auto')}>{description}</p>
       <div className={cn('flex flex-col sm:flex-row gap-4 justify-center')}>
-        <Button size="lg" href={primaryCTAHref}>
-          {primaryCTALabel}
-        </Button>
+        <Button size="lg" href={primaryCTAHref}>{primaryCTALabel}</Button>
         {secondaryCTALabel && secondaryCTAHref && (
-          <Button size="lg" variant="outline" href={secondaryCTAHref}>
-            {secondaryCTALabel}
-          </Button>
+          <Button size="lg" variant="secondary" href={secondaryCTAHref}>{secondaryCTALabel}</Button>
         )}
       </div>
     </div>
