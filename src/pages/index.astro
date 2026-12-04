@@ -7,26 +7,24 @@ import HeroRoutingGlobe from "../components/visuals/HeroRoutingGlobe.astro";
 import Reveal from "../components/Reveal.astro";
 import * as LucideIcons from 'lucide-react';
 import TabbedCodePanel from "../components/visuals/TabbedCodePanel.astro";
-import LiveDashboard from "../components/visuals/LiveDashboard.astro";
+import { siteFacts } from "../data/site-facts";
 const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight, Clock, Timer } = LucideIcons;
 ---
 
-<BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Retail VoIP routes, Call Centre traffic, SIP trunking, and phone numbers with published rates, 1s/1s billing, and no minimum commit.">
+<BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Retail VoIP routes, CC traffic, SIP trunking, and phone numbers with published rates and no minimum commitment.">
   <NavMenu />
 
   <main id="main-content">
-    <LiveDashboard />
-
-    <section class="section-xl hero-glow grid_bg">
+      <section class="section-xl hero-glow grid_bg">
       <Container className="text-center">
-        <h1 class="display-lg text-fg mb-6">Global Voice Infrastructure, Delivered</h1>
-        <p class="lead text-fg-muted mb-10 max-w-3xl mx-auto">Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, 1s/1s billing, and no minimum commit.</p>
+        <h1 class="display-lg text-fg mb-6">Voice termination with public rates and no minimums.</h1>
+        <p class="lead text-fg-muted mb-10 max-w-3xl mx-auto">Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, no minimum commitment.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-          <Button size="lg" variant="primary" href="/signup/">
-            Start Free <ArrowRight size={18} class="ml-2" />
+          <Button size="lg" variant="primary" href="/signup/" class="text-sm text-fg">
+            Start free, $25 credit
           </Button>
-          <Button size="lg" variant="outline" href="/pricing/">
-            Compare Pricing
+          <Button size="lg" variant="outline" href="/contact/" class="text-sm text-fg">
+            Contact sales
           </Button>
         </div>
         <Reveal class="animate-fade-up">
@@ -41,7 +39,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
                 <Shield class="w-4 h-4 text-brand-600" />
               </div>
               <h4 class="font-semibold text-fg mb-2">99.99% SLA</h4>
-              <p class="text-sm text-fg-muted">Nationwide network reliability</p>
+              <p class="text-sm text-fg-muted">Global network reliability</p>
             </div>
             <div>
               <div class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center mb-3">
@@ -54,21 +52,36 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
               <div class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center mb-3">
                 <Globe class="w-4 h-4 text-brand-600" />
               </div>
-              <h4 class="font-semibold text-fg mb-2">15+ Markets</h4>
+              <h4 class="font-semibold text-fg mb-2">6 Markets</h4>
               <p class="text-sm text-fg-muted">Global coverage</p>
-            </div>
-            <div>
-              <div class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center mb-3">
-                <Timer class="w-4 h-4 text-brand-600" />
-              </div>
-              <h4 class="font-semibold text-fg mb-2">1s Connect</h4>
-              <p class="text-sm text-fg-muted">Instant connectivity</p>
             </div>
           </div>
         </div>
       </Container>
     </section>
 
+
+    <section className="py-16 lg:py-24" aria-label="Audience routing">
+      <Container className="text-center">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto stagger-children">
+          <div className="card-card text-center">
+            <h3 className="display-sm text-fg mb-3">Developers</h3>
+            <p className="text-fg-muted mb-4">Programmable voice API for building telecom applications</p>
+            <Button variant="outline" size="sm" href="/developers/docs/">Learn More →</Button>
+          </div>
+          <div className="card-card text-center">
+            <h3 className="display-sm text-fg mb-3">Contact centres</h3>
+            <p className="text-fg-muted mb-4">CC routes and trunking solutions for high-volume calling</p>
+            <Button variant="outline" size="sm" href="/products/cc-routes/">Learn More →</Button>
+          </div>
+          <div className="card-card text-center">
+            <h3 className="display-sm text-fg mb-3">Numbers & SIP</h3>
+            <p className="text-fg-muted mb-4">Buy phone numbers and SIP trunking configurations</p>
+            <Button variant="outline" size="sm" href="/products/phone-numbers/">Learn More →</Button>
+          </div>
+        </div>
+      </Container>
+    </section>
     <Section className="bg-bg-secondary">
       <Container>
         <Stack gap="xl" className="py-16 lg:py-24 stagger-children">
@@ -94,12 +107,12 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
             />
           </Grid>
           <Inline justify="center" gap="md" className="mt-8">
-            <Badge variant="outline" className="flex items-center gap-1">🇿🇦 POPIA (SA)</Badge>
-            <Badge variant="outline" className="flex items-center gap-1">🇮🇳 TRAI (IN)</Badge>
-            <Badge variant="outline" className="flex items-center gap-1">🇵🇰 PTA (PK)</Badge>
-            <Badge variant="outline" className="flex items-center gap-1">🇿🇼 POTRAZ (ZW)</Badge>
-            <Badge variant="outline" className="flex items-center gap-1">💳 PCI DSS</Badge>
-            <Badge variant="outline" className="flex items-center gap-1">🏅 ISO 27001</Badge>
+            <Badge variant="outline" className="flex items-center gap-1">POPIA (South Africa)</Badge>
+            <Badge variant="outline" className="flex items-center gap-1">TRAI (India)</Badge>
+            <Badge variant="outline" className="flex items-center gap-1">PTA (Pakistan)</Badge>
+            <Badge variant="outline" className="flex items-center gap-1">POTRAZ (Zimbabwe)</Badge>
+            <Badge variant="outline" className="flex items-center gap-1">PCI DSS</Badge>
+            <Badge variant="outline" className="flex items-center gap-1">ISO 27001</Badge>
           </Inline>
         </Stack>
       </Container>
@@ -152,37 +165,52 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
               <Button variant="ghost" size="sm" href="/products/phone-numbers/">Learn More →</Button>
             </div>
           </div>
+          <div class="card-card" variant="bordered" className="h-full flex flex-col animate-fade-up delay-500">
+            <div class="card-content" className="p-6 flex flex-col h-full">
+              <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                <Users size={24} />
+              </div>
+              <h3 className="text-lg font-semibold text-fg mb-2">Enterprise Voice</h3>
+              <p className="text-muted-foreground text-sm mb-4 flex-1">Dedicated infrastructure, custom SLA, and managed migration for large-scale deployments.</p>
+              <Button variant="ghost" size="sm" href="/products/enterprise-voice/">Learn More →</Button>
+            </div>
+          </div>
         </Grid>
       </Container>
     </Section>
 
+
     <Section className="bg-bg-secondary">
       <Container className="py-16 lg:py-24">
         <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Enterprise Trust & Compliance</h2>
+          <h2 className="display-md text-fg mb-4">Compliance & Trust</h2>
           <p className="lead text-fg-muted max-w-2xl mx-auto">Trusted by enterprises and carriers worldwide with full compliance certifications.</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <!-- Certifications row -->
           <div className="bg-brand-50 rounded-lg p-6 border border-brand-200">
             <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-3">
               <Shield class="w-4 h-4 text-brand-600" />
             </div>
-            <h4 className="font-semibold text-fg mb-2">PCI DSS Compliant</h4>
-            <p className="text-sm text-fg-muted">Full payment card industry compliance</p>
+            <h4 className="font-semibold text-fg mb-2">Certifications</h4>
+            <ul style={{listStyle: 'none'}}>
+              <li><span className="badge bg-brand-100 text-brand-600">ISO 27001</span></li>
+              <li><span className="badge bg-brand-100 text-brand-600">PCI DSS</span></li>
+            </ul>
+            <p className="mt-4 text-xs text-fg-muted">Links verified via /trust/:iso27001, /trust/:pciDss</p>
           </div>
           <div className="bg-brand-50 rounded-lg p-6 border border-brand-200">
             <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-3">
               <Shield class="w-4 h-4 text-brand-600" />
             </div>
-            <h4 className="font-semibold text-fg mb-2">GDPR & CCPA Ready</h4>
-            <p className="text-sm text-fg-muted">Privacy-first architecture</p>
-          </div>
-          <div className="bg-brand-50 rounded-lg p-6 border border-brand-200">
-            <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-3">
-              <Shield class="w-4 h-4 text-brand-600" />
-            </div>
-            <h4 className="font-semibold text-fg mb-2">ISO 27001 Certified</h4>
-            <p className="text-sm text-fg-muted">Industry-standard security framework</p>
+            <h4 className="font-semibold text-fg mb-2">Licensed in</h4>
+            <ul style={{listStyle: 'none'}}>
+              <li><span className="badge bg-brand-100 text-brand-600">South Africa (POPIA)</span></li>
+              <li><span className="badge bg-brand-100 text-brand-600">India (TRAI)</span></li>
+              <li><span className="badge bg-brand-100 text-brand-600">Pakistan (PTA)</span></li>
+              <li><span className="badge bg-brand-100 text-brand-600">Zimbabwe (POTRAZ)</span></li>
+            </ul>
+            <p className="mt-4 text-xs text-fg-muted">Regulators listed below; verify when available</p>
           </div>
         </div>
       </Container>
@@ -196,7 +224,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
             <p class="lead text-fg-muted">Start your free $25 credit trial today — no commitment, no risk.</p>
             <div class="mt-4">
               <Button size="lg" variant="primary" href="/signup/">
-                Start Free Trial
+                Start free, $25 credit
               </Button>
             </div>
           </div>
