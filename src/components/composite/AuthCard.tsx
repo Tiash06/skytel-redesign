@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { forwardRef, type HTMLAttributes, type ComponentType } from 'react';
 import { cn } from '../../lib/utils';
 import { Card, CardContent } from '../ui';

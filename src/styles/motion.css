@@ -1,0 +1,204 @@
+/* ============================================================
+   SKYTEL MOTION TOKENS — CSS custom properties
+   Durations: 120ms, 180ms, 240ms, 450ms
+   Easing: ease-out / ease-in-out (no bouncy easing)
+   ============================================================ */
+
+:root {
+  /* Motion durations */
+  --motion-duration-120: 120ms;
+  --motion-duration-180: 180ms;
+  --motion-duration-240: 240ms;
+  --motion-duration-450: 450ms;
+
+  /* Easing functions (ease-out / ease-in-out) */
+  --motion-ease-out: cubic-bezier(0.2, 0, 0.8, 1);
+  --motion-ease-in-out: cubic-bezier(0.2, 0, 0.8, 1);
+
+  /* Hover/focus lift & transition */
+  --motion-hover-lift: 2px;
+  --motion-focus-lift: 2px;
+
+  /* Button press scale */
+  --motion-button-scale: 0.98;
+
+  /* Nav dropdown opacity + translate */
+  --motion-nav-translate: 4px 8px;
+
+  /* Section reveal on scroll */
+  --motion-section-reveal-delay: 400ms;
+  --motion-section-reveal-opacity: 1;
+  --motion-section-reveal-translate-x: 12px;
+  --motion-section-reveal-translate-y: 16px;
+  --motion-section-reveal-stagger: 60ms;
+
+  /* Theme toggle color transition only */
+  --motion-theme-color-delta: 200ms;
+}
+
+/* ============================================================
+   GLOBAL TRANSITIONS (all components inherit from these tokens)
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Hover / focus: 120–160ms ease-out, color/border + 2–4px lift */
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 0.15s ease-out;
+}
+
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-brand-600);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Button press: 80–100ms scale 0.98 */
+button:active,
+a:active,
+input:active,
+select:active,
+textarea:active {
+  transform: scale(0.98);
+}
+
+/* Nav dropdown: 160–200ms opacity + 4–8px translate */
+.nav-dropdown {
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+/* Section reveal on scroll: 400–500ms opacity + 12–16px translate, once only, 60ms stagger via CSS + IntersectionObserver */
+[data-reveal]:not([once]) {
+  animation: section-reveal 0.5s ease-out forwards;
+}
+
+[data-reveal[once]] {
+  animation: none !important;
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(var(--motion-section-reveal-translate-x)) translateY(-var(--motion-section-reveal-translate-y));
+  }
+}
+
+/* Theme toggle: 200ms transition color tokens only */
+[data-theme-toggle] {
+  transition: color 0.2s ease-out;
+}
+/* ============================================================
+   PHASE 4.3: Global prefers-reduced-motion: reduce
+   Disables non-essential transitions and all loops
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable all transitions and animations except user-triggered */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Exceptions: user-triggered state changes (hover, focus, active) */
+  button:hover,
+  button:focus,
+  button:active,
+  a:hover,
+  a:focus,
+  a:active,
+  input:focus,
+  select:focus,
+  textarea:focus {
+    animation: none !important;
+    transition: all 0.1s ease-out !important;
+  }
+
+  /* Keep theme toggle color transition (200ms) for dark/light switch */
+  [data-theme-toggle] {
+    transition: color 0.2s ease-out !important;
+  }
+}
+
+/* ============================================================
+   PHASE 4.4: Pause control for animations > 5s
+   Nothing may flash > 3 times/second
+   ============================================================ */
+
+/* Ensure no animation flashes > 3Hz (max 3 flashes/sec = min 333ms cycle) */
+@keyframes safe-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* For any infinite animation that must persist, ensure >= 333ms cycle */
+.loop-safe {
+  animation-duration: 2.5s !important; /* minimum for 2.5-4s pulse loops */
+}
+
+/* Pause control pattern: add [data-pause-control] for animations > 5s */
+[data-pause-control] {
+  position: relative;
+}
+[data-pause-control]::before {
+  content: '❚❚';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--color-bg-tertiary);
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ============================================================
+   PHASE 4.5: Counters — only animate when real data arrives,
+   start from real value, never count up from zero
+   ============================================================ */
+[data-counter] {
+  opacity: 1;
+  transition: opacity 0.3s ease-out;
+}
+
+/* Only animate if data-counter-animate="true" set by JS when real data available */
+[data-counter-animate="true"] {
+  /* Animation defined inline when data arrives */
+}
+

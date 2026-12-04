@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '../../lib/utils';
+import { Flag } from '../ui/Flag';
 
 export interface MarketCardProps extends HTMLAttributes<HTMLDivElement> {
   name: string;
