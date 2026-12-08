@@ -55,6 +55,11 @@
   --color-route-cc: #f43f5e;    /* Rose 500 */
   --color-route-cc-fg: #ffffff;
 
+  /* Signal — active/live indicators (brand blue as anchor, signal for state) */
+  --color-signal: #22d3a6;   /* green-cyan for live indicators */
+  --color-signal-100: #d1fae5;
+  --color-signal-600: #059669;
+
   /* Surface */
   --color-bg: #ffffff;
   --color-bg-secondary: #f8fafc; /* Slate 50 */
@@ -203,6 +208,9 @@
     --color-danger-fg: #000000;
     --color-success: #4CAF50;
     --color-success-fg: #000000;
+    --color-signal: #00E5A0;
+    --color-signal-100: #0A3B2E;
+    --color-signal-600: #00E5A0;
     --color-primary-900: #003366;
     --color-info-900: #003366;
     --color-fg-inverse-900: #FFFFFF;

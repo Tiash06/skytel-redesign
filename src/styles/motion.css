@@ -10,10 +10,16 @@
   --motion-duration-180: 180ms;
   --motion-duration-240: 240ms;
   --motion-duration-450: 450ms;
+  --duration-fast: 120ms;
+  --duration-ui: 180ms;
+  --duration-panel: 240ms;
+  --duration-reveal: 450ms;
 
   /* Easing functions (ease-out / ease-in-out) */
   --motion-ease-out: cubic-bezier(0.2, 0, 0.8, 1);
   --motion-ease-in-out: cubic-bezier(0.2, 0, 0.8, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Hover/focus lift & transition */
   --motion-hover-lift: 2px;
@@ -62,7 +68,7 @@ a,
 input,
 select,
 textarea {
-  transition: all 0.15s ease-out;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1) ease-out;
 }
 
 button:focus,
