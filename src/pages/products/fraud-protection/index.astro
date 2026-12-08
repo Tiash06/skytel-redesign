@@ -4,6 +4,7 @@ import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
 import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 const { Zap, Shield, AlertCircle, Clock, Users, Settings } = LucideIcons;
 ---
 
@@ -54,6 +55,8 @@ const { Zap, Shield, AlertCircle, Clock, Users, Settings } = LucideIcons;
                 <span class="text-signal-600 text-xl font-bold">{s.title}</span>
               </div>
               <h3 class="text-lg font-semibold text-fg mb-2">{s.title}</h3>
+              <ProductSpotArt type="fraud-protection" />
+
               <p class="text-sm text-fg-muted mb-4">{s.body}</p>
             </div>
           ))}
@@ -81,9 +84,9 @@ const { Zap, Shield, AlertCircle, Clock, Users, Settings } = LucideIcons;
     <CTABar
       title="Ready to build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
-      primaryCTALabel="Start Free"
+      primaryCTALabel="Start free, $25 credit"
       primaryCTAHref="/signup/"
-      secondaryCTALabel="Talk to Sales"
+      secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
     />
   </main>

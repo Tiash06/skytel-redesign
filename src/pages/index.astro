@@ -3,7 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { NavMenu, Footer, CTABar, FeatureCard } from "../components/composite";
 import { Container, Stack, Grid, Section, Inline } from "../components/layout";
 import { Button, Badge, Card, CardContent } from "../components/ui";
-import HeroRouteMap from "../components/visuals/HeroRouteMap.astro";
+import CallPathMap from "../components/visuals/CallPathMap.astro";
+import ProductSpotArt from "../components/visuals/ProductSpotArt.astro";
 import * as LucideIcons from 'lucide-react';
 import TabbedCodePanel from "../components/visuals/TabbedCodePanel.astro";
 import { siteFacts } from "../data/site-facts";
@@ -45,7 +46,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
             </div>
           </div>
           <div class="w-full">
-            <HeroRouteMap />
+            <CallPathMap />
           </div>
         </div>
       </Container>
@@ -149,6 +150,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
               <h3 class="text-lg font-semibold text-fg mb-2">Voice API</h3>
               <p class="text-muted-foreground text-sm mb-4 flex-1">Programmatic call control, media streaming, and real-time transcription.</p>
               <Button variant="ghost" size="sm" href="/products/voice-api/" aria-label="Learn more about Voice API">Learn More →</Button>
+              <ProductSpotArt type="voice-api" />
             </div>
           </div>
           <div class="card-card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-200">
@@ -157,6 +159,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
                 <Phone size={24} />
               </div>
               <h3 class="text-lg font-semibold text-fg mb-2">CC Routes</h3>
+              <ProductSpotArt type="cc-routes" />
               <p class="text-muted-foreground text-sm mb-4 flex-1">High-CPS termination for predictive dialers with 99.99% uptime SLA.</p>
               <Button variant="ghost" size="sm" href="/products/cc-routes/" aria-label="Learn more about CC Routes">Learn More →</Button>
             </div>
@@ -167,6 +170,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
                 <Server size={24} />
               </div>
               <h3 class="text-lg font-semibold text-fg mb-2">SIP Trunking</h3>
+              <ProductSpotArt type="sip-trunking" />
               <p class="text-muted-foreground text-sm mb-4 flex-1">Elastic channels, Teams Direct Routing, and BYOC for contact centers.</p>
               <Button variant="ghost" size="sm" href="/products/sip-trunking/" aria-label="Learn more about SIP Trunking">Learn More →</Button>
             </div>
@@ -177,6 +181,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
                 <Globe size={24} />
               </div>
               <h3 class="text-lg font-semibold text-fg mb-2">Global DIDs</h3>
+              <ProductSpotArt type="phone-numbers" />
               <p class="text-muted-foreground text-sm mb-4 flex-1">Phone numbers across {siteFacts.marketCount} Markets with instant provisioning and number porting.</p>
               <Button variant="ghost" size="sm" href="/products/phone-numbers/" aria-label="Learn more about Phone Numbers">Learn More →</Button>
             </div>
@@ -187,6 +192,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
                 <Users size={24} />
               </div>
               <h3 class="text-lg font-semibold text-fg mb-2">Enterprise Voice</h3>
+              <ProductSpotArt type="enterprise-voice" />
               <p class="text-muted-foreground text-sm mb-4 flex-1">Dedicated infrastructure, custom SLA, and managed migration for large-scale deployments.</p>
               <Button variant="ghost" size="sm" href="/products/enterprise-voice/" aria-label="Learn more about Enterprise Voice">Learn More →</Button>
             </div>

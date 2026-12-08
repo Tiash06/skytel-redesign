@@ -4,6 +4,7 @@ import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
 import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 const { Rocket, Globe, Server, Shield, Zap, Code, Phone } = LucideIcons;
 
 const snippetCreate = `POST /v1/calls HTTP/1.1
@@ -106,7 +107,7 @@ const examples = [
     <Hero
       title="Voice API"
       description="Programmatic call control, media forking, recording, transcription, and DTMF — all via REST and WebSocket."
-      primaryCTALabel="Get Started"
+      primaryCTALabel="Start free, $25 credit"
       primaryCTAHref="/signup/"
       secondaryCTALabel="View Pricing"
       secondaryCTAHref="/pricing/"
@@ -146,6 +147,7 @@ const examples = [
                 <span class={`text-${s.tone}-600 text-xl font-bold`}>{s.n}</span>
               </div>
               <h3 class="text-lg font-semibold text-fg mb-2">{s.title}</h3>
+              <ProductSpotArt type="voice-api" />
               <p class="text-sm text-fg-muted mb-4">{s.body}</p>
               <pre class="mt-auto overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono leading-relaxed text-fg-secondary"><code>{s.code}</code></pre>
             </div>
@@ -174,9 +176,9 @@ const examples = [
     <CTABar
       title="Ready to build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
-      primaryCTALabel="Start Free"
+      primaryCTALabel="Start free, $25 credit"
       primaryCTAHref="/signup/"
-      secondaryCTALabel="Talk to Sales"
+      secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
     />
   </main>

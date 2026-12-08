@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import DidProvisionFlip from "../../../components/visuals/DidProvisionFlip.astro";
 import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
@@ -51,9 +52,9 @@ const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
     <CTABar
       title="Ready to Build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
-      primaryCTALabel="Start Free"
+      primaryCTALabel="Start free, $25 credit"
       primaryCTAHref="/signup/"
-      secondaryCTALabel="Talk to Sales"
+      secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
     />
   </main>
