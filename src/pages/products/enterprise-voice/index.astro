@@ -3,46 +3,62 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
-const { Shield, Users, Building, Zap, FileText, Lock, Cpu } = LucideIcons;
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+const { Server, Shield, Users, Phone, Signal, Cpu, Code, Globe, Zap } = LucideIcons;
 ---
 
-<BaseLayout title="Enterprise Voice — SkyTel Services" description="Cloud PBX, 50+ features, comprehensive unified communications platform">
+<BaseLayout title="Enterprise Voice — SkyTel Services" description="Cloud PBX, 50+ features, CRM integration, white-label">
   <NavMenu />
   <main id="main-content">
     <Hero
-      title="Enterprise Voice"
-      description="Cloud PBX, 50+ features, comprehensive unified communications platform for enterprises."
-      primaryCTALabel="Talk to Sales"
-      primaryCTAHref="/contact/"
-      secondaryCTALabel="View Demo"
-      secondaryCTAHref="/developers/demo/"
-    />
+      title="Enterprise VoIP"
+      description="Cloud PBX, 50+ features, CRM integration, white-label. Deploy in minutes."
+      primaryCTALabel="Get Started"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Pricing"
+      secondaryCTAHref="/pricing/"
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="enterprise-voice" />
+      </div>
+    </Hero>
 
-    <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Features</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Full unified communications for modern enterprises.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Core Features</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Everything you need to replace your legacy PBX.</p>
         </div>
         <Grid cols={3} gap="lg">
-          <FeatureCard icon={Shield} title="Security" description="End-to-end encryption, compliance certifications" />
-          <FeatureCard icon={Users} title="Team Collaboration" description="Video, voice, chat, and screen sharing" />
-          <FeatureCard icon={Building} title="Integrations" description="CRM, Helpdesk, and ERP integrations" />
+          <FeatureCard icon={Server} title="Cloud PBX" description="Hosted PBX with 50+ features, auto-attendant, call queues, and extension management." />
+          <FeatureCard icon={Shield} title="Compliance &amp; Security" description="PCI-DSS, GDPR, and TRAI-compliant data handling with encrypted storage." />
+          <FeatureCard icon={Users} title="Multi-User Management" description="Role-based access, department hierarchies, and device assignments." />
+          <FeatureCard icon={Code} title="CRM Integration" description="Sync contacts, logs, and call data with Salesforce, HubSpot, and Pipedrive." />
+          <FeatureCard icon={Signal} title="Call Analytics" description="Real-time dashboards, CDR exports, and custom reporting." />
+          <FeatureCard icon={Globe} title="Global Reach" description="15+ markets with local DIDs, toll-free numbers, and direct routing." />
         </Grid>
       </Container>
     </Section>
 
-    <Section>
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Integrations</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Salesforce, Zendesk, HubSpot, and custom ERP integrations.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">50+ Features Overview</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Built for enterprise communication needs.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm text-fg-muted">
+          <div>
+            <strong>Auto-Attendant</strong><br/>Multi-level IVR, time-based routing, music-on-hold<br/> <strong>Call Queues</strong><br/>Skills-based routing, callback, wait-time displays<br/> <strong>Call Recording</strong><br/>On-demand or always-on, PCI-compliant storage<br/> <strong>Conferencing</strong><br/>Up to 50 participants, PIN-protected, recordable<br/> <strong>Music on Hold</strong><br/>Custom audio streams or static playback
+          </div>
+          <div>
+            <strong>Voicemail-to-Email</strong><br/>Automatic transcription and delivery<br/> <strong>Find Me / Follow Me</strong><br/>Ring multiple devices sequentially or simultaneously<br/> <strong>Number Porting</strong><br/>Seamless porting from legacy providers (7-21 days)<br/> <strong>SIP Trunking</strong><br/>Connect existing PBX or softphones to our network<br/> <strong>Webhooks</strong><br/>Real-time event delivery for call lifecycle and recordings
+          </div>
         </div>
       </Container>
     </Section>
 
     <CTABar
-      title="Ready to Build?"
+      title="Ready to build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
       primaryCTALabel="Start Free"
       primaryCTAHref="/signup/"

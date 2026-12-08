@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { NavMenu, Footer, CTABar, FeatureCard } from "../../components/composite";
 import { Container, Grid, Section } from "../../components/layout";
 import * as LucideIcons from 'lucide-react';
-import { destinations } from '../../data/destinations';
+import { destinations, getDestination, needsHumanInput } from "../../data/destinations";
 import MarketCard from "../../components/visuals/DestinationCard.astro";
 const { Globe, CheckCircle, ArrowRight } = LucideIcons;
 ---
@@ -11,19 +11,16 @@ const { Globe, CheckCircle, ArrowRight } = LucideIcons;
 <BaseLayout title="Global Destinations — SkyTel Services" description="Explore our global footprint with per-market silhouettes and rate cards. Click any market to see local DIDs and provisioning details.">
   <NavMenu />
   <main id="main-content">
-    <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24 stagger-children">
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24 stagger-children">
         <div class="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Global Destinations</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">SkyTel serves 6 major markets across 15+ countries with instant provisioning.</p>
+          <h2 class="display-md text-fg mb-4">Global Destinations</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">SkyTel serves 6 major markets across 15+ countries with instant provisioning.</p>
         </div>
         <Grid cols={3} gap="lg">
           {destinations.map((dest) => (
-            <div key={dest.code} className="col-span-2 md:col-span-1">
+            <div key={dest.code} class="col-span-2 md:col-span-1">
               <MarketCard code={dest.code} />
-              <a href={`/destinations/${dest.code}/`} class="btn btn-ghost btn-sm mt-4">
-                View full details →
-              </a>
             </div>
           ))}
         </Grid>

@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
-import SipCallFlow from "../components/visuals/SipCallFlow.astro";
 const { Wifi, Server, Signal, Link2, Globe, CheckCircle, Users, Phone } = LucideIcons;
 ---
 
@@ -11,19 +11,23 @@ const { Wifi, Server, Signal, Link2, Globe, CheckCircle, Users, Phone } = Lucide
   <NavMenu />
   <main id="main-content">
     <Hero
-      title="SIP Trunking"
-      description="Elastic SIP trunks with Teams Direct Routing, emergency services, and number porting."
-      primaryCTALabel="Get Started"
-      primaryCTAHref="/signup/"
-      secondaryCTALabel="View Pricing"
-      secondaryCTAHref="/pricing/"
-    />
+        title="SIP Trunking"
+        description="Elastic SIP trunks with Teams Direct Routing, emergency services, and number porting."
+        primaryCTALabel="Get Started"
+        primaryCTAHref="/signup/"
+        secondaryCTALabel="View Pricing"
+        secondaryCTAHref="/pricing/"
+      >
+        <div class="mt-8 w-full">
+          <ProductHeroVisual type="sip-trunking" />
+        </div>
+      </Hero>
 
-    <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Features</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Enterprise-grade SIP trunking for any PBX.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Features</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Enterprise-grade SIP trunking for any PBX.</p>
         </div>
         <Grid cols={3} gap="lg">
           <FeatureCard icon={Wifi} title="Elastic Channels" description="Scale channels up or down on demand" />
@@ -34,10 +38,10 @@ const { Wifi, Server, Signal, Link2, Globe, CheckCircle, Users, Phone } = Lucide
     </Section>
 
     <Section>
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Configuration</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">FreePBX, Asterisk, 3CX, and Grandstream configurations available.</p>
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Configuration</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">FreePBX, Asterisk, 3CX, and Grandstream configurations available.</p>
         </div>
       </Container>
     </Section>

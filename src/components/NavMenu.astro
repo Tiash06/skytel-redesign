@@ -73,7 +73,7 @@ import { navigation } from '../data/nav';
         <a href="/signup/" class="px-4 py-2 text-sm font-medium bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors">Start free, $25 credit</a>
       </div>
 
-      <button id="mobile-menu-button" class="lg:hidden p-2 rounded-lg hover:bg-muted transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-muted transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12" />
           <line x1="3" y1="6" x2="21" y2="6" />
@@ -154,6 +154,20 @@ import { navigation } from '../data/nav';
         if (e.key === 'Escape') { hide(); toggle.focus(); }
       });
       content.addEventListener('click', () => hide());
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+      containers.forEach((container) => {
+        const content = container.querySelector('[data-nav-content]');
+        const toggle = container.querySelector('[data-nav-toggle]');
+        if (content && !content.classList.contains('hidden') &&
+            !container.contains(e.target) && e.target !== toggle) {
+          content.classList.add('hidden');
+          const bridge = container.querySelector('.absolute.top-full');
+          if (bridge) bridge.style.visibility = 'hidden';
+        }
+      });
     });
   }
 

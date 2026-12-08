@@ -1,25 +1,24 @@
 /**
  * Per-market data shared by DestinationCard, destinations index, and pricing table.
+ * Rates now come from unified source at src/data/rates-unified.ts
  */
+import { rates, getRate, needsHumanInput, type Rate } from './rates-unified';
+
 export interface Destination {
   code: string;
   name: string;
   flag: string;
-  rates: {
-    landline: number;
-    mobile: number;
-    sms: number;
-  };
+  rates: Rate;
   // Silhouette SVG path for each market (centered 48x48 viewBox).
   silhouette: string;
+  needsHumanInput: boolean;
 }
 
-export const destinations: Destination[] = [
+const destinationMeta = [
   {
     code: 'in',
     name: 'India',
     flag: 'in',
-    rates: { landline: 0.0018, mobile: 0.0018, sms: 0.0050 },
     silhouette:
       'M24 8c-6.6 0-12 5.4-12 12h0c0 4 1.6 7.6 4 10.2l4.8 12c1.6 4 5.2 4 6.8 0l4.8-12c2.4-2.6 4-6.2 4-10.2h0c0-6.6-5.4-12-12-12z',
   },
@@ -27,7 +26,6 @@ export const destinations: Destination[] = [
     code: 'pk',
     name: 'Pakistan',
     flag: 'pk',
-    rates: { landline: 0.0018, mobile: 0.0018, sms: 0.0050 },
     silhouette:
       'M24 10c-7.7 0-14 6.3-14 14h0c0 4.4 1.7 8.4 4.5 11.2L14.5 38c1.6 4 5.3 4 6.9 0l4.4-11c2.8-2.8 4.5-6.8 4.5-11.2h0c0-7.7-6.3-14-14-14z',
   },
@@ -35,7 +33,6 @@ export const destinations: Destination[] = [
     code: 'ph',
     name: 'Philippines',
     flag: 'ph',
-    rates: { landline: 0.003, mobile: 0.005, sms: 0.004 },
     silhouette:
       'M24 6c-7 0-13 5-13 13h0c0 3.9 1.5 7.5 4 10L16 32c1.5 3.8 5 3.8 6.5 0l4-10c2.5-2.5 4-6.1 4-10h0c0-7-6-13-13-13z',
   },
@@ -43,7 +40,6 @@ export const destinations: Destination[] = [
     code: 'za',
     name: 'South Africa',
     flag: 'za',
-    rates: { landline: 0.0022, mobile: 0.01, sms: 0.003 },
     silhouette:
       'M24 9c-6.6 0-12 6-12 12h0c0 3.8 1.4 7.4 3.6 10l3.6 8c1.5 3.5 5 3.5 6.8 0l3.6-8c2.2-2.6 3.6-6.2 3.6-10h0c0-6-5.4-12-12-12z',
   },
@@ -51,7 +47,6 @@ export const destinations: Destination[] = [
     code: 'zw',
     name: 'Zimbabwe',
     flag: 'zw',
-    rates: { landline: 0.0025, mobile: 0.012, sms: 0.0035 },
     silhouette:
       'M24 8c-6 0-11 4.5-11 11h0c0 3.4 1.3 6.6 3.4 9l3.4 7c1.4 3.1 4.6 3.1 6 0l3.4-7c2-2.4 3.4-5.6 3.4-9h0c0-6-5-11-11-11z',
   },
@@ -59,11 +54,25 @@ export const destinations: Destination[] = [
     code: 'gb',
     name: 'United Kingdom',
     flag: 'gb',
-    rates: { landline: 0.0020, mobile: 0.0085, sms: 0.0075 },
     silhouette:
       'M24 10c-7 0-13 6-13 12h0c0 4 1.6 7.8 4.2 10.6l4.2 10.4c1.4 3.5 4.7 3.5 6.2 0l4.2-10.4c2.6-2.8 4.2-6.6 4.2-10.6h0c0-6-6-12-13-12z',
   },
-];
+] as const;
+
+export const destinations: Destination[] = destinationMeta.map((meta) => {
+  const rate = getRate(meta.code);
+  if (!rate) {
+    throw new Error(`Missing rate for market ${meta.code}`);
+  }
+  return {
+    code: meta.code,
+    name: meta.name,
+    flag: meta.flag,
+    rates: rate,
+    silhouette: meta.silhouette,
+    needsHumanInput: needsHumanInput(meta.code),
+  };
+});
 
 export function getDestination(code: string): Destination | undefined {
   return destinations.find((d) => d.code === code);

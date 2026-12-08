@@ -1,0 +1,357 @@
+---
+/**
+ * ProductHeroVisual.astro — call-flow diagram / mock dashboard panel for product pages.
+ * Pure inline SVG, no external deps. Supports light/dark themes via CSS variables.
+ * Reduced-motion respected via @media (prefers-reduced-motion: reduce).
+ */
+interface Props {
+  type: 'voice-api' | 'cc-routes' | 'sip-trunking' | 'phone-numbers' | 'enterprise-voice' | 'fraud-protection';
+}
+
+const { type } = Astro.props;
+
+const views = {
+  'voice-api': {
+    title: 'Voice API Call Flow',
+    svg: `
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--color-brand-500)" />
+        </marker>
+      </defs>
+      <!-- App Server -->
+      <rect x="20" y="40" width="140" height="70" rx="8" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <text x="90" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Your App</text>
+      <text x="90" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">POST /calls</text>
+
+      <!-- SkyTel API Gateway -->
+      <rect x="220" y="40" width="160" height="70" rx="8" fill="var(--color-signal-100)" stroke="var(--color-signal)" stroke-width="2"/>
+      <text x="300" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">SkyTel API</text>
+      <text x="300" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">REST / WebSocket</text>
+
+      <!-- Media Fork -->
+      <rect x="440" y="40" width="140" height="70" rx="8" fill="var(--color-accent-100)" stroke="var(--color-accent)" stroke-width="2"/>
+      <text x="510" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Media Fork</text>
+      <text x="510" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">RTP / WebRTC</text>
+
+      <!-- PSTN -->
+      <rect x="640" y="40" width="120" height="70" rx="8" fill="var(--color-muted-100)" stroke="var(--color-fg-muted)" stroke-width="2"/>
+      <text x="700" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">PSTN / SIP</text>
+      <text x="700" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Carrier Network</text>
+
+      <!-- Arrows -->
+      <path d="M160 75 H220" stroke="var(--color-brand-500)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M380 75 H440" stroke="var(--color-signal)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M580 75 H640" stroke="var(--color-accent)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+      <!-- Features below -->
+      <rect x="20" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="110" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Call Control</text>
+      <text x="110" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Create, answer, hangup</text>
+      <text x="110" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">DTMF, playback, record</text>
+
+      <rect x="220" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Media Ops</text>
+      <text x="310" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Fork, record, transcribe</text>
+      <text x="310" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">TTS, STT, silence</text>
+
+      <rect x="440" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="530" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Webhooks</text>
+      <text x="530" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">call.initiated</text>
+      <text x="530" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">call.answered, call.ended</text>
+
+      <rect x="640" y="140" width="140" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="710" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Compliance</text>
+      <text x="710" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Recording consent</text>
+      <text x="710" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">PCI, GDPR, TRAI</text>
+    `,
+  },
+  'cc-routes': {
+    title: 'CC Routes Architecture',
+    svg: `
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--color-signal)" />
+        </marker>
+      </defs>
+      <!-- Dialer -->
+      <rect x="20" y="40" width="160" height="70" rx="8" fill="var(--color-signal-100)" stroke="var(--color-signal)" stroke-width="2"/>
+      <text x="100" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Predictive Dialer</text>
+      <text x="100" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">SIP / Asterisk / FreeSWITCH</text>
+
+      <!-- SBC -->
+      <rect x="240" y="40" width="160" height="70" rx="8" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <text x="320" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">SkyTel SBC</text>
+      <text x="320" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Rate limiting, transcoding</text>
+
+      <!-- Route Engine -->
+      <rect x="460" y="40" width="160" height="70" rx="8" fill="var(--color-accent-100)" stroke="var(--color-accent)" stroke-width="2"/>
+      <text x="540" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Route Engine</text>
+      <text x="540" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">LCR + QoS scoring</text>
+
+      <!-- Carriers -->
+      <rect x="680" y="40" width="140" height="70" rx="8" fill="var(--color-muted-100)" stroke="var(--color-fg-muted)" stroke-width="2"/>
+      <text x="750" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Carrier Pool</text>
+      <text x="750" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Tier-1 & Tier-2</text>
+
+      <path d="M180 75 H240" stroke="var(--color-signal)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M400 75 H460" stroke="var(--color-brand-500)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M620 75 H680" stroke="var(--color-accent)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+      <rect x="20" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="110" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">CLI Routes</text>
+      <text x="110" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Premium quality</text>
+      <text x="110" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Verified caller ID</text>
+
+      <rect x="220" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">NCLI Routes</text>
+      <text x="310" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Cost optimized</text>
+      <text x="310" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Gray CLI support</text>
+
+      <rect x="420" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="510" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">CC Routes</text>
+      <text x="510" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">High CPS burst</text>
+      <text x="510" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Predictive dialer ready</text>
+
+      <rect x="620" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="710" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Real-time CDR</text>
+      <text x="710" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Per-second billing</text>
+      <text x="710" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Webhook streaming</text>
+    `,
+  },
+  'sip-trunking': {
+    title: 'SIP Trunking Architecture',
+    svg: `
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--color-accent)" />
+        </marker>
+      </defs>
+      <!-- PBX -->
+      <rect x="20" y="40" width="160" height="70" rx="8" fill="var(--color-accent-100)" stroke="var(--color-accent)" stroke-width="2"/>
+      <text x="100" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">IP-PBX / Teams</text>
+      <text x="100" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Asterisk, FreeSWITCH, 3CX</text>
+
+      <!-- SBC -->
+      <rect x="240" y="40" width="160" height="70" rx="8" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <text x="320" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">SkyTel SBC</text>
+      <text x="320" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">TLS/SRTP, topology hiding</text>
+
+      <!-- Failover -->
+      <rect x="460" y="40" width="160" height="70" rx="8" fill="var(--color-signal-100)" stroke="var(--color-signal)" stroke-width="2"/>
+      <text x="540" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Geo Failover</text>
+      <text x="540" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Active-active, <500ms</text>
+
+      <!-- PSTN -->
+      <rect x="680" y="40" width="140" height="70" rx="8" fill="var(--color-muted-100)" stroke="var(--color-fg-muted)" stroke-width="2"/>
+      <text x="750" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">PSTN / Mobile</text>
+      <text x="750" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Global termination</text>
+
+      <path d="M180 75 H240" stroke="var(--color-accent)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M400 75 H460" stroke="var(--color-brand-500)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M620 75 H680" stroke="var(--color-signal)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+      <rect x="20" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="110" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Elastic Channels</text>
+      <text x="110" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Scale up/down instantly</text>
+      <text x="110" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">No minimum commit</text>
+
+      <rect x="220" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Teams Direct Routing</text>
+      <text x="310" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Certified SBC</text>
+      <text x="310" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Number porting</text>
+
+      <rect x="420" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="510" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">DID + TFN</text>
+      <text x="510" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">15+ markets</text>
+      <text x="510" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Instant provisioning</text>
+
+      <rect x="620" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="710" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Failover</text>
+      <text x="710" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)"><500ms switchover</text>
+      <text x="710" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Multi-region SBCs</text>
+    `,
+  },
+  'phone-numbers': {
+    title: 'Phone Numbers Provisioning',
+    svg: `
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--color-brand-500)" />
+        </marker>
+      </defs>
+      <!-- Search -->
+      <rect x="20" y="40" width="160" height="70" rx="8" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <text x="100" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Search & Order</text>
+      <text x="100" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">API / Portal / Bulk CSV</text>
+
+      <!-- Provisioning -->
+      <rect x="240" y="40" width="160" height="70" rx="8" fill="var(--color-signal-100)" stroke="var(--color-signal)" stroke-width="2"/>
+      <text x="320" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Auto-Provision</text>
+      <text x="320" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Instant DID/TFN activation</text>
+
+      <!-- Config -->
+      <rect x="460" y="40" width="160" height="70" rx="8" fill="var(--color-accent-100)" stroke="var(--color-accent)" stroke-width="2"/>
+      <text x="540" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Configure</text>
+      <text x="540" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Voice, SMS, forwarding</text>
+
+      <!-- Active -->
+      <rect x="680" y="40" width="140" height="70" rx="8" fill="var(--color-muted-100)" stroke="var(--color-fg-muted)" stroke-width="2"/>
+      <text x="750" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Active Numbers</text>
+      <text x="750" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Real-time dashboard</text>
+
+      <path d="M180 75 H240" stroke="var(--color-brand-500)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M400 75 H460" stroke="var(--color-signal)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M620 75 H680" stroke="var(--color-accent)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+      <rect x="20" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="110" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Local DIDs</text>
+      <text x="110" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">City-level coverage</text>
+      <text x="110" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">15+ markets</text>
+
+      <rect x="220" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Toll-Free</text>
+      <text x="310" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">800/888/877/866</text>
+      <text x="310" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Shared cost</text>
+
+      <rect x="420" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="510" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Mobile Numbers</text>
+      <text x="510" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">SMS + Voice capable</text>
+      <text x="510" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">2-way messaging</text>
+
+      <rect x="620" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="710" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Porting</text>
+      <text x="710" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">7-21 days standard</text>
+      <text x="710" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">ZW: 14-30 days</text>
+    `,
+  },
+  'enterprise-voice': {
+    title: 'Enterprise VoIP Platform',
+    svg: `
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--color-signal)" />
+        </marker>
+      </defs>
+      <!-- Users -->
+      <rect x="20" y="40" width="160" height="70" rx="8" fill="var(--color-signal-100)" stroke="var(--color-signal)" stroke-width="2"/>
+      <text x="100" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">End Users</text>
+      <text x="100" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Desktop / Mobile / Web</text>
+
+      <!-- PBX -->
+      <rect x="240" y="40" width="160" height="70" rx="8" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <text x="320" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Cloud PBX</text>
+      <text x="320" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">50+ features</text>
+
+      <!-- CRM -->
+      <rect x="460" y="40" width="160" height="70" rx="8" fill="var(--color-accent-100)" stroke="var(--color-accent)" stroke-width="2"/>
+      <text x="540" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">CRM Integration</text>
+      <text x="540" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Salesforce, HubSpot, Pipedrive</text>
+
+      <!-- Analytics -->
+      <rect x="680" y="40" width="140" height="70" rx="8" fill="var(--color-muted-100)" stroke="var(--color-fg-muted)" stroke-width="2"/>
+      <text x="750" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Analytics</text>
+      <text x="750" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Real-time dashboards</text>
+
+      <path d="M180 75 H240" stroke="var(--color-signal)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M400 75 H460" stroke="var(--color-brand-500)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M620 75 H680" stroke="var(--color-accent)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+      <rect x="20" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="110" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Auto-Attendant</text>
+      <text x="110" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Multi-level IVR</text>
+      <text x="110" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Time-based routing</text>
+
+      <rect x="220" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Call Queues</text>
+      <text x="310" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Skills-based routing</text>
+      <text x="310" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Callback, wait time</text>
+
+      <rect x="420" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="510" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Recording</text>
+      <text x="510" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">On-demand / always</text>
+      <text x="510" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">PCI-compliant storage</text>
+
+      <rect x="620" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="710" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">White-Label</text>
+      <text x="710" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Custom branding</text>
+      <text x="710" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Reseller portal</text>
+    `,
+  },
+  'fraud-protection': {
+    title: 'Fraud Protection & Monitoring',
+    svg: `
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="var(--color-accent)" />
+        </marker>
+      </defs>
+      <!-- Traffic -->
+      <rect x="20" y="40" width="160" height="70" rx="8" fill="var(--color-accent-100)" stroke="var(--color-accent)" stroke-width="2"/>
+      <text x="100" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Live Traffic</text>
+      <text x="100" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Call streams, CDR feed</text>
+
+      <!-- Detection -->
+      <rect x="240" y="40" width="160" height="70" rx="8" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <text x="320" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">AI Detection</text>
+      <text x="320" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Anomaly, pattern, volume</text>
+
+      <!-- Rules -->
+      <rect x="460" y="40" width="160" height="70" rx="8" fill="var(--color-signal-100)" stroke="var(--color-signal)" stroke-width="2"/>
+      <text x="540" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Rule Engine</text>
+      <text x="540" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Custom thresholds, geo</text>
+
+      <!-- Action -->
+      <rect x="680" y="40" width="140" height="70" rx="8" fill="var(--color-muted-100)" stroke="var(--color-fg-muted)" stroke-width="2"/>
+      <text x="750" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="var(--color-fg)">Auto Block</text>
+      <text x="750" y="92" text-anchor="middle" font-size="11" fill="var(--color-fg-muted)">Quarantine, alert, log</text>
+
+      <path d="M180 75 H240" stroke="var(--color-accent)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M400 75 H460" stroke="var(--color-brand-500)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M620 75 H680" stroke="var(--color-signal)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+      <rect x="20" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="110" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Real-time Alerts</text>
+      <text x="110" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Webhook, email, SMS</text>
+      <text x="110" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)"><30s detection</text>
+
+      <rect x="220" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Geo-Fencing</text>
+      <text x="310" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Block high-risk countries</text>
+      <text x="310" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Per-account policies</text>
+
+      <rect x="420" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="510" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Spend Caps</text>
+      <text x="510" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Daily/monthly limits</text>
+      <text x="510" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Auto-throttle</text>
+
+      <rect x="620" y="140" width="180" height="100" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+      <text x="710" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">IRSF/STIR</text>
+      <text x="710" y="185" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Fraud DB integration</text>
+      <text x="710" y="200" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">Global blocklists</text>
+    `,
+  },
+};
+
+const view = views[type] || views['voice-api'];
+---
+
+<div class="product-hero-visual" style="width: 100%; max-width: 880px; margin: 0 auto;">
+  <svg viewBox="0 0 880 280" class="w-full h-auto" aria-labelledby="product-visual-title" role="img">
+    <title id="product-visual-title">{view.title}</title>
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+      }
+      text { font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+    {view.svg}
+  </svg>
+</div>
+
+<style>
+  .product-hero-visual { transition: opacity 0.3s ease; }
+  @media (max-width: 900px) {
+    .product-hero-visual svg { font-size: 12px; }
+  }
+</style>

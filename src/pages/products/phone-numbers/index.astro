@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import DidProvisionFlip from "../../../components/visuals/DidProvisionFlip.astro";
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
@@ -17,13 +18,17 @@ const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
       primaryCTAHref="/destinations/india/"
       secondaryCTALabel="View Rates"
       secondaryCTAHref="/pricing/"
-    />
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="phone-numbers" />
+      </div>
+    </Hero>
 
-    <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Featured Numbers</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Popular destinations with instant availability.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Featured Numbers</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Popular destinations with instant availability.</p>
         </div>
         <Grid cols={3} gap="lg">
           <FeatureCard icon={MapPin} title="Local Numbers" description="Select area codes across 15+ markets" />
@@ -35,10 +40,10 @@ const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
     </Section>
 
     <Section>
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Coverage</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">15+ markets including US, Canada, UK, India, Pakistan, South Africa, Zimbabwe.</p>
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Coverage</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">15+ markets including US, Canada, UK, India, Pakistan, South Africa, Zimbabwe.</p>
         </div>
       </Container>
     </Section>

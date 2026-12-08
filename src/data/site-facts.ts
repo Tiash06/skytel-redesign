@@ -80,6 +80,7 @@ export interface SiteFacts {
     company: { label: string; href: string; isDraft: boolean }[];
     legal: { label: string; href: string; isDraft: boolean }[];
     status: { label: string; href: string; isDraft: boolean }[];
+    social: { label: string; href: string; icon: string; verified: boolean }[];
   };
 }
 
@@ -146,6 +147,13 @@ export const siteFacts: SiteFacts = {
     ],
     status: [
       { label: 'System Status', href: '/status/', isDraft: true },
+    ],
+    social: [
+      { label: 'GitHub', href: 'https://github.com/skytel', icon: 'github', verified: true },
+      { label: 'Twitter', href: 'https://twitter.com/skytel', icon: 'twitter', verified: false },
+      { label: 'LinkedIn', href: 'https://linkedin.com/company/skytel', icon: 'linkedin', verified: true },
+      { label: 'Discord', href: 'https://discord.gg/skytel', icon: 'discord', verified: false },
+      { label: 'Email', href: 'mailto:hello@skytelservices.com', icon: 'mail', verified: false },
     ],
   },
 };

@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import FraudShield from "../../../components/visuals/FraudShield.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
 const { Zap, Shield, AlertCircle, Clock, Users, Settings } = LucideIcons;
 ---
 
@@ -17,34 +17,69 @@ const { Zap, Shield, AlertCircle, Clock, Users, Settings } = LucideIcons;
       primaryCTAHref="/signup/"
       secondaryCTALabel="View Features"
       secondaryCTAHref="/products/"
-    />
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="fraud-protection" />
+      </div>
+    </Hero>
 
-    <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Threat Detection</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">AI-powered fraud prevention for inbound and outbound voice traffic.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Threat Detection</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">AI-powered fraud prevention for inbound and outbound voice traffic.</p>
         </div>
         <Grid cols={3} gap="lg">
           <FeatureCard icon={Zap} title="Real-Time Detection" description="AI identifies fraud patterns as they happen" />
-          <FeatureCard icon={Shield} title="Prevention" description="Automatically block suspicious traffic" />
+          <FeatureCard icon={Shield} title="Prevention" description="Automatically block suspicious traffic with geo-fencing" />
           <FeatureCard icon={Clock} title="Forensic Analytics" description="Detailed logs and after-action reports" />
         </Grid>
-        <FraudShield />
       </Container>
     </Section>
 
     <Section>
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Features</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Blacklist management, rate limiting, geographic restrictions, and alert notifications.</p>
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">How We Protect You</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Three layers of defense against voice fraud.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          {[
+            { title: 'AI Detection', body: 'Machine learning models analyze call patterns, volume anomalies, and routing irregularities in real-time. Flags suspicious activity within seconds.' },
+            { title: 'Geo-Fencing', body: 'Configure country-level blocks. Auto-quarantine high-risk regions like regions with inflated international fraud rates. Per-account policies available.' },
+            { title: 'Spend Caps', body: 'Set daily and monthly spend limits per account. Auto-throttle outgoing calls when thresholds are reached. Prevent bill-shock and fraud loss.' },
+          ].map((s) => (
+            <div class="rounded-xl border border-border bg-bg-secondary p-6">
+              <div class="mb-4 h-12 w-12 items-center justify-center rounded-lg bg-signal-100">
+                <span class="text-signal-600 text-xl font-bold">{s.title}</span>
+              </div>
+              <h3 class="text-lg font-semibold text-fg mb-2">{s.title}</h3>
+              <p class="text-sm text-fg-muted mb-4">{s.body}</p>
+            </div>
+          ))}
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Integration</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Our fraud detection works with your existing stack.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm text-fg-muted">
+          <div>
+            <strong>API Integration</strong><br/>REST endpoints for real-time status checks, block/unblock actions, and quarantine management.<br/><strong>Webhook Alerts</strong><br/>Instant notifications via webhook when fraud is detected, including threat level and recommended action.
+          </div>
+          <div>
+            <strong>SIEM Integration</strong><br/>Forward alerts to Splunk, Datadog, or Elastic via standardized webhook format. Export audit logs for compliance reviews.<br/><strong>Reporting Dashboard</strong><br/>Real-time visibility into fraud metrics, blocked calls, and false-positive rates via your admin portal.
+          </div>
         </div>
       </Container>
     </Section>
 
     <CTABar
-      title="Ready to Build?"
+      title="Ready to build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
       primaryCTALabel="Start Free"
       primaryCTAHref="/signup/"

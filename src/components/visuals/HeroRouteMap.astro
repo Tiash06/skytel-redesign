@@ -1,0 +1,55 @@
+---
+/**
+ * HeroRouteMap.astro — route-map (call path) visual for the homepage hero.
+ * Nodes with drawn arcs and pulsing packets. Pure inline SVG.
+ * Uses theme CSS variables, so it works in light and dark themes.
+ * Reduced-motion fallback is handled via a media query.
+ */
+const arcs = [
+  { id: 'arc1', d: 'M 40 100 C 120 100 120 40 200 40', color: 'var(--color-brand-500)', dash: '4 6' },
+  { id: 'arc2', d: 'M 200 40 C 280 40 280 100 360 100', color: 'var(--color-signal-600)', dash: '4 6' },
+  { id: 'arc3', d: 'M 360 100 C 440 100 440 40 520 40', color: 'var(--color-accent-600)', dash: '4 6' },
+  { id: 'arc4', d: 'M 520 40 C 600 40 600 40 680 40', color: 'var(--color-accent-600)', dash: '4 6' },
+];
+const nodes = [
+  { x: 40, y: 100, label: 'Your App', sub: 'HTTP / WebSocket' },
+  { x: 200, y: 40, label: 'SkyTel API', sub: 'REST gateway' },
+  { x: 360, y: 100, label: 'Media', sub: 'RTP / WebRTC' },
+  { x: 520, y: 40, label: 'PSTN', sub: 'Carrier' },
+];
+---
+<div class="hero-route-map" role="img" aria-label="Route map: Your App calls through the SkyTel API, media path and PSTN">
+  <svg viewBox="0 0 700 180" class="hero-route-map-svg" aria-hidden="true" focusable="false">
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .hero-route-map .pulse { animation: none !important; }
+        .hero-route-map .arc { stroke-dashoffset: 0 !important; }
+      }
+      .hero-route-map .arc { fill: none; stroke-width: 2; opacity: 0.7; }
+      .hero-route-map .pulse { animation: heroPulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+      @keyframes heroPulse {
+        0%, 100% { opacity: 0.15; r: 4; }
+        50% { opacity: 0.9; r: 14; }
+      }
+    </style>
+    {arcs.map((a) => (
+      <path class="arc" d={a.d} stroke={a.color} stroke-dasharray={a.dash} />
+    ))}
+    {nodes.map((n) => (
+      <g class="node">
+        <circle cx={n.x} cy={n.y} r="14" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+        <circle cx={n.x} cy={n.y} r="14" class="pulse" fill="none" stroke="var(--color-brand-500)" stroke-width="2"/>
+        <text x={n.x} y={n.y - 22} text-anchor="middle" font-size="13" font-weight="600" fill="var(--color-fg)">{n.label}</text>
+        <text x={n.x} y={n.y - 6} text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">{n.sub}</text>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .hero-route-map { width: 100%; max-width: 640px; margin: 0 auto; }
+  .hero-route-map-svg { width: 100%; height: auto; display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-route-map .pulse { animation: none !important; }
+  }
+</style>

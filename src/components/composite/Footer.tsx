@@ -1,6 +1,7 @@
 import { Container, Stack, Inline, Grid } from '../layout';
 import { Button } from '../ui';
 import { X, Mail, MessageSquare } from 'lucide-react';
+import { siteFacts } from '../../data/site-facts';
 
 const footerLinks = {
   products: [
@@ -42,13 +43,6 @@ const LinkedinIcon = () => (
   </svg>
 );
 
-const socialLinks = [
-  { icon: <GithubIcon />, href: 'https://github.com/skytel', label: 'GitHub' },
-  { icon: <X size={20} />, href: 'https://twitter.com/skytel', label: 'Twitter' },
-  { icon: <LinkedinIcon />, href: 'https://linkedin.com/company/skytel', label: 'LinkedIn' },
-  { icon: <MessageSquare size={20} />, href: 'https://discord.gg/skytel', label: 'Discord' },
-  { icon: <Mail size={20} />, href: 'mailto:hello@skytelservices.com', label: 'Email' },
-];
 
 export function Footer() {
   return (
@@ -68,18 +62,23 @@ export function Footer() {
               Infrastructure for global voice connectivity. Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, per-second billing, and no minimum commit.
             </p>
             <Inline gap="md">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-muted transition-colors"
-                  aria-label={social.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {social.icon}
-                </a>
-              ))}
+              {siteFacts.footer.social
+                .filter((s) => s.verified)
+                .map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    className="inline-flex items-center gap-3 p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-muted transition-colors"
+                    aria-label={social.label}
+                  >
+                    {social.icon === 'github' && <GithubIcon />}
+                    {social.icon === 'twitter' && <X size={20} />}
+                    {social.icon === 'linkedin' && <LinkedinIcon />}
+                    {social.icon === 'discord' && <MessageSquare size={20} />}
+                    {social.icon === 'mail' && <Mail size={20} />}
+                    {social.label}
+                  </a>
+                ))}
             </Inline>
           </div>
 
@@ -87,7 +86,7 @@ export function Footer() {
             <h3 className="font-semibold text-fg mb-4">Products</h3>
             <Stack gap="sm">
               {footerLinks.products.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
+                <a key={link.href} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
                   {link.label}
                 </a>
               ))}
@@ -128,12 +127,9 @@ export function Footer() {
             <h3 className="font-semibold text-fg mb-4">Legal</h3>
             <Stack gap="sm">
               {legalLinks.map((link) => (
-                <a key={link.label} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
+                <a key={link.label} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
                   {link.label}
                 </a>
-              ))}
-              {legalLinks.filter(l => l.isDraft).map((link) => (
-                <span key={`draft-${link.label}`} className="text-xs text-fg-muted ml-2">(draft)</span>
               ))}
             </Stack>
           </div>
@@ -150,8 +146,8 @@ export function Footer() {
               © {new Date().getFullYear()} SkyTel Services. All rights reserved.
             </p>
             <Inline gap="lg">
-              <a href="/signup/" className="text-sm text-fg-muted hover:text-fg transition-colors">Start free, $25 credit</a>
-              <a href="/contact/" className="text-sm text-fg-muted hover:text-fg transition-colors">Contact</a>
+              <a href="/signup/" className="block text-sm text-fg-muted hover:text-fg transition-colors">Start free, $25 credit</a>
+              <a href="/contact/" className="block text-sm text-fg-muted hover:text-fg transition-colors">Contact sales</a>
             </Inline>
           </Inline>
         </div>

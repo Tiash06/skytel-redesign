@@ -1,6 +1,5 @@
 ---
-// #8 Tabbed Code Panel — cURL / Node.js / Python with accessible tabs, crossfade, copy
-import { siteFacts } from '../../data/site-facts';
+import { curlCode, nodeCode, pythonCode, snippets } from './codeSnippets';
 ---
 
 <div class="code-panel glass rounded-xl overflow-hidden w-full max-w-3xl mx-auto" data-code-panel>
@@ -14,66 +13,29 @@ import { siteFacts } from '../../data/site-facts';
   </button>
   <div class="code-body p-4 bg-ink-950/80 min-h-[180px] relative" style="--transition-duration: 200ms;">
     <div role="tabpanel" id="panel-curl" aria-labelledby="tab-curl" class="code-panel-content" data-panel="curl" style="position: absolute; inset: 0; opacity: 1; transition: opacity var(--transition-duration) ease;">
-      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content></code></pre>
+      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{curlCode}</code></pre>
     </div>
     <div role="tabpanel" id="panel-node" aria-labelledby="tab-node" class="code-panel-content" data-panel="node" style="position: absolute; inset: 0; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
-      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content></code></pre>
+      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{nodeCode}</code></pre>
     </div>
     <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" class="code-panel-content" data-panel="python" style="position: absolute; inset: 0; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
-      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content></code></pre>
+      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{pythonCode}</code></pre>
     </div>
   </div>
 </div>
 
 <script is:inline>
   (function () {
-    const snippets = {
-      curl: `curl -X POST https://api.skytelservices.com/v1/calls \\\\
-  -H "Authorization: Bearer $SKYTEL_API_KEY" \\\\
-  -H "Content-Type: application/json" \\\\
-  -d '{
-    "from": "+15551234567",
-    "to": "+442012345678",
-    "route": "premium"
-  }'`,
-      node: `import SkyTel from '@skytel/sdk';
-
-const client = new SkyTel({ apiKey: process.env.SKYTEL_API_KEY });
-
-const call = await client.calls.create({
-  from: '+15551234567',
-  to: '+442012345678',
-  route: 'premium',
-});
-
-console.log(call.id);`,
-      python: `from skytel import SkyTel
-import os
-
-client = SkyTel(api_key=os.environ["SKYTEL_API_KEY"])
-
-call = client.calls.create(
-    from_="+15551234567",
-    to="+442012345678",
-    route="premium",
-)
-
-print(call.id)`
-    };
-
     function init() {
       const root = document.querySelector('[data-code-panel]');
       if (!root || root.dataset.init) return;
       root.dataset.init = '1';
-
       const tabs = root.querySelectorAll('[role="tab"][data-tab]');
       const panels = root.querySelectorAll('[role="tabpanel"][data-panel]');
       const copyBtn = root.querySelector('[data-copy]');
       let current = 'curl';
-
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const duration = reduce ? 0 : 200;
-
       function showPanel(targetTab) {
         tabs.forEach((tab) => {
           const isActive = tab.dataset.tab === targetTab;
@@ -89,7 +51,6 @@ print(call.id)`
         });
         current = targetTab;
       }
-
       tabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => showPanel(tab.dataset.tab));
         tab.addEventListener('keydown', (e) => {
@@ -102,7 +63,6 @@ print(call.id)`
           }
         });
       });
-
       copyBtn?.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(snippets[current]);
@@ -112,10 +72,8 @@ print(call.id)`
           }, 1500);
         } catch {}
       });
-
       showPanel('curl');
     }
-
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
     document.addEventListener('astro:page-load', init);

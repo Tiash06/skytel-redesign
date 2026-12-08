@@ -167,7 +167,7 @@ textarea:active {
   position: relative;
 }
 [data-pause-control]::before {
-  content: '❚❚';
+  content: '||';
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;

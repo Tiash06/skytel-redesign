@@ -1,112 +1,212 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavMenu, Footer, Hero, CTABar } from "../../components/composite";
-import { Container, Section } from "../../components/layout";
+import { NavMenu, Footer, CTABar } from "../../components/composite";
+import { Container } from "../../components/layout";
 import { Button } from "../../components/ui";
 import { rates, maxRate } from "../../data/pricing";
+import { siteFacts } from "../../data/site-facts";
+
+const entries = Object.entries(rates);
 ---
 
-
-<BaseLayout title="Pricing — SkyTel Services" description="Transparent, per-second billing for Voice API, CC Routes, SIP Trunking, and Phone Numbers. Multi-destination modeling, commit-tier simulator, and destination rate heatmap.">
+<BaseLayout title="Pricing — SkyTel Services" description="Transparent, per-second billing for Voice API, CC Routes, SIP Trunking, and Phone Numbers. Multi-destination modeling and published destination rates.">
   <NavMenu />
 
   <main id="main-content">
-
-    <!-- Sticky Tabs -->
-    <div class="tabs-list" role="tablist" aria-label="Pricing sections">
-      <button class="tabs-trigger data-tab='heatmap'" aria-selected="true">Heatmap</button>
-      <button class="tabs-trigger data-tab='modeler'" aria-selected="true">Cost Modeler</button>
-      <button class="tabs-trigger data-tab='rates'" aria-selected="true">All Rates</button>
-    </div>
-
-    <section class="bg-bg-secondary stagger-children py-16 lg:py-24">
-      <Container className="text-center mb-12">
-        <h2 class="display-md text-fg mb-4">Destination Rate Heatmap</h2>
-        <p class="lead text-fg-muted max-w-2xl mx-auto">Mobile termination rates by destination. Deeper color = higher rate.</p>
+    <section class="section-xl hero-glow grid_bg">
+      <Container class="text-center">
+        <h1 class="display-lg text-fg mb-6">Pricing</h1>
+        <p class="lead text-fg-muted max-w-3xl mx-auto">Published per-minute rates, {siteFacts.marketCount} markets, 1s/1s billing and no minimum commit.</p>
       </Container>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        {Object.entries(rates).map(([code, r]) => (
-          <div key={code} className="flex flex-col items-center gap-3">
-            <span className="w-32 text-sm text-fg-muted">{r.name}</span>
-            <div style="width: ${(r.mobile / 0.015) * 100}%; height: 100%;" class="flex-1 bg-brand-50 rounded h-6 border border-brand-200 overflow-hidden"></div>
-            <span className="text-xs text-fg-muted">${r.mobile.toFixed(4)}</span>
-          </div>
-        ))}
-      </div>
     </section>
 
-    <section class="py-16 lg:py-24 stagger-children">
-      <Container className="py-16 lg:py-24 stagger-children">
-        <div className="text-center mb-12">
-          <h2 class="display-md text-fg mb-4">Multi-Destination Cost Modeler</h2>
-          <p class="lead text-fg-muted max-w-2xl mx-auto">Select destinations, enter monthly minutes, and see the stacked landline/mobile breakdown.</p>
+    <section class="py-16 lg:py-24" aria-labelledby="heatmap-heading">
+      <Container>
+        <div class="text-center mb-12">
+          <h2 id="heatmap-heading" class="display-md text-fg mb-4">Destination Rate Heatmap</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Mobile termination rates by destination. Longer bar = higher rate.</p>
+        </div>
+        <div class="max-w-3xl mx-auto space-y-3">
+          {entries.map(([code, r]) => (
+            <div class="grid grid-cols-[8rem_1fr_5rem] items-center gap-3">
+              <span class="text-sm text-fg-muted">{r.name}</span>
+              <div class="h-6 rounded bg-brand-50 border border-brand-200 overflow-hidden" role="img" aria-label={`${r.name} mobile rate $${r.mobile.toFixed(4)} per minute`}>
+                <div class="h-full bg-brand-500" style={`width: ${Math.max(4, (r.mobile / maxRate) * 100)}%`}></div>
+              </div>
+              <span class="text-xs text-fg-muted text-right">${r.mobile.toFixed(4)}</span>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <section class="bg-bg-secondary py-16 lg:py-24" aria-labelledby="modeler-heading">
+      <Container>
+        <div class="text-center mb-12">
+          <h2 id="modeler-heading" class="display-md text-fg mb-4">Multi-Destination Cost Modeler</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Select destinations, enter monthly minutes, choose a commit tier, and see the cost per destination.</p>
         </div>
         <div class="card card-bordered max-w-3xl mx-auto p-8">
-          <form id="calc-form" className="space-y-4" onsubmit="return false;">
-            {Object.entries(rates).map(([code, r]) => (
-              <div key={code} className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center border-b border-border pb-3">
-                <label className="flex items-center gap-2 text-sm text-fg">
-                  <input type="checkbox" className="dest-check" data-code={code} checked /> {r.name}
-                </label>
-                <div className="flex flex-col gap-1">
-                  <span className="text-xs text-fg-muted">Landline min/mo</span>
-                  <input type="number" min="0" step="1" value="0" className="landline-min border rounded-md p-2 w-full data-code={code}" />
+          <form id="calc-form" class="space-y-4">
+            <fieldset class="space-y-3">
+              <legend class="sr-only">Destinations and monthly minutes</legend>
+              {entries.map(([code, r]) => (
+                <div class="grid grid-cols-1 md:grid-cols-[1fr_8rem_8rem] gap-3 items-end border-b border-border pb-3" data-dest-row={code}>
+                  <label class="flex items-center gap-2 text-sm text-fg">
+                    <input type="checkbox" class="dest-check h-4 w-4" data-code={code} data-landline={r.landline} data-mobile={r.mobile} data-name={r.name} checked />
+                    {r.name}
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="text-xs text-fg-muted">Landline min/mo</span>
+                    <input type="number" min="0" step="10" value="0" class="landline-min border border-border rounded-md px-2 py-1.5 w-full bg-bg text-fg" data-code={code} aria-label={`${r.name} landline minutes per month`} />
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="text-xs text-fg-muted">Mobile min/mo</span>
+                    <input type="number" min="0" step="10" value="0" class="mobile-min border border-border rounded-md px-2 py-1.5 w-full bg-bg text-fg" data-code={code} aria-label={`${r.name} mobile minutes per month`} />
+                  </label>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <span className="text-xs text-fg-muted">Mobile min/mo</span>
-                  <input type="number" min="0" step="1" value="0" className="mobile-min border rounded-md p-2 w-full data-code={code}" />
-                </div>
-              </div>
-            ))}
-            <div className="flex flex-col gap-2 pt-2">
-              <label className="text-sm text-fg-muted">Commit tier</label>
-              <input type="range" min="1.0" max="1.5" step="0.05" value="1" className="border rounded-md p-2 w-full" id="tier-slider" aria-label="Volume tier multiplier" />
+              ))}
+            </fieldset>
+            <div class="flex flex-col gap-2 pt-2">
+              <label for="tier-select" class="text-sm font-medium text-fg">Commit tier</label>
+              <select id="tier-select" class="border border-border rounded-md px-3 py-2 w-full bg-bg text-fg">
+                <option value="1.0">No commit — list rate</option>
+                <option value="0.9">$500/mo commit — 10% off</option>
+                <option value="0.8">$2,500/mo commit — 20% off</option>
+                <option value="0.7">$10,000/mo commit — 30% off</option>
+              </select>
             </div>
-            <Button variant="primary" type="button" id="calc-btn" className="w-full">Calculate</Button>
+            <Button variant="primary" type="submit" id="calc-btn" class="w-full">Calculate cost</Button>
           </form>
-          <div id="calc-result" className="mt-8 p-6 rounded-lg bg-brand-50 border border-brand-200 hidden">
-            <h3 className="text-lg font-semibold text-fg mb-2">Estimated Monthly Cost</h3>
-            <div className="text-3xl font-bold text-brand-600">$<span id="calc-total">0.00</span></div>
-            <div className="mt-3 text-sm text-fg-muted">Stacked breakdown below</div>
+
+          <div id="calc-empty" class="mt-6 rounded-lg border border-dashed border-border p-6 text-center text-sm text-fg-muted">
+            Enter minutes for at least one destination and press Calculate.
+          </div>
+
+          <div id="calc-result" class="mt-6 hidden">
+            <h3 class="text-lg font-semibold text-fg mb-3">Estimated Monthly Cost</h3>
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-fg-muted text-left">
+                  <th class="py-1 pr-2">Destination</th>
+                  <th class="py-1 pr-2 text-right">Landline</th>
+                  <th class="py-1 pr-2 text-right">Mobile</th>
+                  <th class="py-1 text-right">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="calc-rows"></tbody>
+              <tfoot>
+                <tr class="border-t border-border font-semibold text-fg">
+                  <td class="py-2" colspan="3">Total</td>
+                  <td class="py-2 text-right text-brand-600">$<span id="calc-total">0.00</span></td>
+                </tr>
+              </tfoot>
+            </table>
           </div>
         </div>
       </Container>
     </section>
 
-    <section class="bg-bg-secondary stagger-children py-16 lg:py-24">
-      <Container className="text-center mb-12">
-        <h2 class="display-md text-fg mb-4">All Published Rates</h2>
-        <p class="lead text-fg-muted max-w-2xl mx-auto">Full rate deck available via API at /ai/pricing.json</p>
-      </Container>
-      <div class="overflow-x-auto">
-        <table className="w-full bg-bg border border-border rounded-lg">
-          <thead>
-            <tr><th className="p-3 text-left">Destination</th><th className="p-3 text-right">Landline</th><th className="p-3 text-right">Mobile</th><th className="p-3 text-right">SMS</th></tr>
-          </thead>
-          <tbody>
-            {Object.entries(rates).map(([code, r]) => (
-              <tr key={code}>
-                <td className="p-3 border border-border">{r.name}</td>
-                <td className="p-3 border border-border text-right">${r.landline.toFixed(4)}</td>
-                <td className="p-3 border border-border text-right">${r.mobile.toFixed(4)}</td>
-                <td className="p-3 border border-border text-right">${r.sms.toFixed(4)}</td>
+    <section class="py-16 lg:py-24" aria-labelledby="rates-heading">
+      <Container>
+        <div class="text-center mb-12">
+          <h2 id="rates-heading" class="display-md text-fg mb-4">All Published Rates</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">USD per minute. Full rate deck available via API at <a href="/ai/pricing.json" class="underline hover:text-brand-600">/ai/pricing.json</a>.</p>
+        </div>
+        <div class="overflow-x-auto max-w-3xl mx-auto">
+          <table class="w-full bg-bg border border-border rounded-lg text-sm">
+            <thead>
+              <tr class="text-fg-muted text-left">
+                <th class="p-3">Destination</th>
+                <th class="p-3 text-right">Landline</th>
+                <th class="p-3 text-right">Mobile</th>
+                <th class="p-3 text-right">SMS</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <a href="/ai/pricing.json" class="btn btn-secondary btn-lg"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0l-4 4m4-4v12"/></svg>Full Rate Deck (JSON)</a>
+            </thead>
+            <tbody>
+              {entries.map(([code, r]) => (
+                <tr key={code} class="border-t border-border">
+                  <td class="p-3 text-fg">{r.name}</td>
+                  <td class="p-3 text-right text-fg-muted">${r.landline.toFixed(4)}</td>
+                  <td class="p-3 text-right text-fg-muted">${r.mobile.toFixed(4)}</td>
+                  <td class="p-3 text-right text-fg-muted">${r.sms.toFixed(4)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Container>
     </section>
 
     <CTABar
-      title="Ready to Launch?"
-      description="Sign up and get $25 in free credit to test our global voice network."
-      primaryCTALabel="Get Started Free"
-      primaryCTAHref="/signup/"
-      secondaryCTALabel="Contact Sales"
-      secondaryCTAHref="/contact/"
-    />
-
+          title="Ready to Launch?"
+          description="Sign up and get $25 in free credit to test our global voice network."
+          primaryCTALabel="Start free, $25 credit"
+          primaryCTAHref="/signup/"
+          secondaryCTALabel="Contact sales"
+          secondaryCTAHref="/contact/"
+        />
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  function calcTotal(form: HTMLFormElement) {
+    const rows = form.querySelector<HTMLTableSectionElement>('#calc-rows');
+    const totalEl = form.querySelector<HTMLSpanElement>('#calc-total');
+    const empty = form.querySelector<HTMLDivElement>('#calc-empty');
+    const result = form.querySelector<HTMLDivElement>('#calc-result');
+    if (!rows || !totalEl || !result) return;
+    let total = 0;
+    const lines: string[] = [];
+    form.querySelectorAll<HTMLInputElement>('.dest-check').forEach((cb) => {
+      if (!cb.checked) return;
+      const name = cb.dataset.name || cb.dataset.code || '';
+      const landlineRate = parseFloat(cb.dataset.landline || '0');
+      const mobileRate = parseFloat(cb.dataset.mobile || '0');
+      const llInput = form.querySelector<HTMLInputElement>(`.landline-min[data-code="${cb.dataset.code}"]`);
+      const mbInput = form.querySelector<HTMLInputElement>(`.mobile-min[data-code="${cb.dataset.code}"]`);
+      const llMin = Math.max(0, parseInt(llInput?.value || '0', 10) || 0);
+      const mbMin = Math.max(0, parseInt(mbInput?.value || '0', 10) || 0);
+      if (llMin === 0 && mbMin === 0) return;
+      const llCost = llMin * landlineRate;
+      const mbCost = mbMin * mobileRate;
+      const subtotal = llCost + mbCost;
+      total += subtotal;
+      lines.push(
+        `<tr class="border-t border-border"><td class="py-1 pr-2 text-fg">${name}</td>` +
+        `<td class="py-1 pr-2 text-right text-fg-muted">$${llCost.toFixed(2)}</td>` +
+        `<td class="py-1 pr-2 text-right text-fg-muted">$${mbCost.toFixed(2)}</td>` +
+        `<td class="py-1 text-right text-fg">$${subtotal.toFixed(2)}</td></tr>`
+      );
+    });
+    if (lines.length === 0) {
+      result.classList.add('hidden');
+      empty?.classList.remove('hidden');
+      return;
+    }
+    empty?.classList.add('hidden');
+    rows.innerHTML = lines.join('');
+    totalEl.textContent = total.toFixed(2);
+    result.classList.remove('hidden');
+  }
+
+  function initCalc() {
+    const form = document.getElementById('calc-form') as HTMLFormElement | null;
+    if (!form) return;
+    const tierSelect = document.getElementById('tier-select') as HTMLSelectElement | null;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calcTotal(form);
+    });
+    form.addEventListener('input', () => calcTotal(form));
+    form.addEventListener('change', () => calcTotal(form));
+    tierSelect?.addEventListener('change', () => calcTotal(form));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCalc);
+  } else {
+    initCalc();
+  }
+</script>

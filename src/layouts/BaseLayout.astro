@@ -20,7 +20,7 @@ const {
 } = Astro.props;
 
 const siteUrl = siteFacts.siteUrl;
-const canonicalUrl = canonical ? `${siteUrl}${canonical}` : Astro.url.pathname;
+const canonicalUrl = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
 // Base structured data applied to every page: Organization + WebSite
@@ -105,7 +105,7 @@ const baseJsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=optional"
       rel="stylesheet"
     />
 

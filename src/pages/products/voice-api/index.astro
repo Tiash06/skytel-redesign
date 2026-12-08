@@ -3,10 +3,104 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
-const { Rocket, Globe, Server, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = LucideIcons;
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+const { Rocket, Globe, Server, Shield, Zap, Code, Phone } = LucideIcons;
+
+const snippetCreate = `POST /v1/calls HTTP/1.1
+Host: api.skytel.com
+Authorization: Bearer sk_live_...
+Content-Type: application/json
+
+{
+  "from": "+12025550123",
+  "to": "+442071838750",
+  "webhook_url": "https://api.example.com/callback"
+}`;
+
+const snippetEvent = `{
+  "event": "call.answered",
+  "call_id": "ca_123456",
+  "timestamp": "2026-12-05T10:30:00Z",
+  "from": "+12025550123",
+  "to": "+442071838750"
+}`;
+
+const snippetComplete = `POST /v1/calls/ca_123456/hangup
+
+GET /v1/recordings?call_id=ca_123456
+GET /v1/transcripts/ca_123456`;
+
+const snippetCurl = `curl -X POST https://api.skytel.com/v1/calls \\
+  -H "Authorization: Bearer $SKYTEL_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "from": "+12025550123",
+    "to": "+442071838750"
+  }'`;
+
+const snippetNode = `import fetch from 'node-fetch';
+
+const res = await fetch('https://api.skytel.com/v1/calls', {
+  method: 'POST',
+  headers: {
+    Authorization: \`Bearer \${process.env.SKYTEL_API_KEY}\`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    from: '+12025550123',
+    to: '+442071838750',
+  }),
+});
+
+const call = await res.json();
+console.log(call.id);`;
+
+const snippetPython = `import os
+import requests
+
+res = requests.post(
+    "https://api.skytel.com/v1/calls",
+    headers={
+        "Authorization": f"Bearer {os.environ['SKYTEL_API_KEY']}",
+        "Content-Type": "application/json",
+    },
+    json={
+        "from": "+12025550123",
+        "to": "+442071838750",
+    },
+)
+
+call = res.json()
+print(call["id"])`;
+
+const snippetSip = `[general]
+context=from-sip
+allowguest=no
+transport=udp,tcp,tls
+
+[skytel]
+type=peer
+host=sip.skytel.com
+secret=your_secret
+fromuser=your_username
+disallow=all
+allow=ulaw,alaw,opus`;
+
+const steps = [
+  { n: '1', title: 'Create Call', body: 'POST /v1/calls with your API key. Specify the destination, caller ID, and optional webhook URLs.', code: snippetCreate, tone: 'brand' },
+  { n: '2', title: 'Handle Events', body: 'Receive real-time call events via webhooks. Fork media, record, or transcribe as needed.', code: snippetEvent, tone: 'signal' },
+  { n: '3', title: 'Complete Call', body: 'Hang up via API or let the call end naturally. Retrieve recordings and transcripts on demand.', code: snippetComplete, tone: 'accent' },
+];
+
+const examples = [
+  { title: 'cURL', code: snippetCurl },
+  { title: 'Node.js', code: snippetNode },
+  { title: 'Python', code: snippetPython },
+  { title: 'SIP config', code: snippetSip },
+];
 ---
 
-<BaseLayout title="Voice API — SkyTel Services" description="Programmatic call control &amp; media with REST and WebSocket endpoints">
+<BaseLayout title="Voice API — SkyTel Services" description="Programmatic call control and media with REST and WebSocket endpoints">
   <NavMenu />
   <main id="main-content">
     <Hero
@@ -16,33 +110,69 @@ const { Rocket, Globe, Server, Shield, Phone, Zap, CheckCircle, ArrowRight, Code
       primaryCTAHref="/signup/"
       secondaryCTALabel="View Pricing"
       secondaryCTAHref="/pricing/"
-    />
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="voice-api" />
+      </div>
+    </Hero>
 
-    <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Features</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Full-spectrum voice API capabilities for enterprises and developers.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Capabilities</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Full-spectrum voice control for developers and enterprises.</p>
         </div>
         <Grid cols={3} gap="lg">
-          <FeatureCard icon={Rocket} title="Call Control" description="Make and receive calls via REST and WebSocket endpoints" />
-          <FeatureCard icon={Globe} title="Media Forking" description="Distribute calls across multiple endpoints simultaneously" />
-          <FeatureCard icon={Server} title="Recording" description="Compliant call recording with secure storage" />
+          <FeatureCard icon={Rocket} title="Call Control" description="Create, answer, transfer and hang up calls via REST and WebSocket endpoints." />
+          <FeatureCard icon={Globe} title="Media Forking" description="Stream audio to multiple endpoints simultaneously for live monitoring and ASR." />
+          <FeatureCard icon={Server} title="Recording" description="Consent-aware call recording with encrypted, compliant storage." />
+          <FeatureCard icon={Shield} title="Compliance" description="Recording consent, PII redaction, and audit trails built into the API." />
+          <FeatureCard icon={Zap} title="Low Latency" description="Direct-to-carrier routing with 1s/1s billing and sub-second call setup." />
+          <FeatureCard icon={Code} title="Webhooks" description="Signed, retried event delivery for call lifecycle and media events." />
         </Grid>
       </Container>
     </Section>
 
     <Section>
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Get Started</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Build voice features in minutes with our REST API.</p>
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">How it works</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">From your application to the PSTN in three steps.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          {steps.map((s) => (
+            <div class="rounded-xl border border-border bg-bg-secondary p-6 flex flex-col">
+              <div class={`mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-${s.tone}-100`}>
+                <span class={`text-${s.tone}-600 text-xl font-bold`}>{s.n}</span>
+              </div>
+              <h3 class="text-lg font-semibold text-fg mb-2">{s.title}</h3>
+              <p class="text-sm text-fg-muted mb-4">{s.body}</p>
+              <pre class="mt-auto overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono leading-relaxed text-fg-secondary"><code>{s.code}</code></pre>
+            </div>
+          ))}
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Code examples</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Copy, paste, and make your first call.</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          {examples.map((ex) => (
+            <div class="rounded-xl border border-border bg-bg p-6">
+              <h3 class="mb-4 text-lg font-semibold text-fg">{ex.title}</h3>
+              <pre class="overflow-x-auto rounded-lg bg-muted p-4 text-xs font-mono leading-relaxed text-fg-secondary"><code>{ex.code}</code></pre>
+            </div>
+          ))}
         </div>
       </Container>
     </Section>
 
     <CTABar
-      title="Ready to Build?"
+      title="Ready to build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
       primaryCTALabel="Start Free"
       primaryCTAHref="/signup/"

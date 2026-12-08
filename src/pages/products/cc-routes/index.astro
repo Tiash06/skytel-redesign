@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
 const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = LucideIcons;
 ---
 
@@ -16,33 +17,49 @@ const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = Lucide
       primaryCTAHref="/signup/"
       secondaryCTALabel="View Pricing"
       secondaryCTAHref="/pricing/"
-    />
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="cc-routes" />
+      </div>
+    </Hero>
 
-    <Section className="bg-bg-secondary">
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">Features</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">Carrier-grade call termination built for scale.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Features</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Carrier-grade call termination built for scale.</p>
         </div>
         <Grid cols={3} gap="lg">
-          <FeatureCard icon={Cpu} title="High-CPS Termination" description="Handle thousands of concurrent calls" />
-          <FeatureCard icon={Users} title="Predictive Dialing" description="Integrate with your dialer for max connect rates" />
-          <FeatureCard icon={Shield} title="Compliance" description="POPIA, TRAI, PTA compliant routes" />
+          <FeatureCard icon={Cpu} title="High-CPS Termination" description="Handle thousands of concurrent calls." />
+          <FeatureCard icon={Users} title="Predictive Dialing" description="Integrate with your dialer for max connect rates." />
+          <FeatureCard icon={Shield} title="Compliance" description="POPIA, TRAI, PTA compliant routes." />
+          <FeatureCard icon={Phone} title="CLI, NCLI & CC" description="Three termination route types with published rates." />
+          <FeatureCard icon={Zap} title="Real-time CDR" description="Per-second billing with webhook event streaming." />
+          <FeatureCard icon={Code} title="Dialer Integration" description="Webhooks and APIs for live routing control." />
         </Grid>
       </Container>
     </Section>
 
-    <Section>
-      <Container className="py-16 lg:py-24">
-        <div className="text-center mb-12">
-          <h2 className="display-md text-fg mb-4">SLA &amp; Compliance</h2>
-          <p className="lead text-fg-muted max-w-2xl mx-auto">99.99% uptime, 1s/1s billing, enterprise-grade routing.</p>
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Guarantees</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Built to meet enterprise SLAs.</p>
+        </div>
+        <div class="text-center">
+          <ul class="inline list-disc list-inside text-fg-muted">
+            <li>99.99% uptime SLA</li>
+            <li>1s/1s billing, no minimum</li>
+            <li>LCR + QoS scoring</li>
+            <li>Verified carrier pool</li>
+            <li>Multi-region failover</li>
+          </ul>
         </div>
       </Container>
     </Section>
 
     <CTABar
-      title="Ready to Build?"
+      title="Ready to build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
       primaryCTALabel="Start Free"
       primaryCTAHref="/signup/"
