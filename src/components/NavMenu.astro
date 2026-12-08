@@ -82,7 +82,7 @@ import { navigation } from '../data/nav';
       </button>
     </div>
 
-    <div id="mobile-menu" class="lg:hidden fixed inset-0 z-modal bg-bg border-t border-border animate-slide-down hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div id="mobile-menu" class="md:hidden fixed inset-0 z-modal bg-bg border-t border-border animate-slide-down hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
       <div class="container py-8 px-6">
         <nav role="navigation" aria-label="Mobile main navigation">
           {navigation.map((item) => {
@@ -124,99 +124,131 @@ import { navigation } from '../data/nav';
 </nav>
 
 <script is:inline>
-  // Nav dropdown behavior: hover with pt-2 bridge, click/tap toggle, keyboard Enter/Space/Escape.
-  // Listeners bound via astro:page-load; state reset on astro:before-swap so dropdowns
-  // work reliably across Astro View Transitions on desktop and mobile.
+  // Nav dropdown behavior: global event delegation via window.__navBound
+  // Works across Astro View Transitions without duplicating listeners.
 
-  function setupDesktopDropdowns() {
-    const containers = document.querySelectorAll('.desktop-nav-item');
-    containers.forEach((container) => {
-      const toggle = container.querySelector('[data-nav-toggle]');
-      const content = container.querySelector('[data-nav-content]');
-      if (!toggle || !content) return;
-      // pt-2 hover bridge so menus never collapse mid-move between trigger and menu
-      const bridge = document.createElement('div');
-      bridge.className = 'absolute top-full left-0 right-0 h-2 w-full';
-      bridge.style.visibility = 'hidden';
-      container.appendChild(bridge);
-      const show = () => { content.classList.remove('hidden'); bridge.style.visibility = 'visible'; };
-      const hide = () => { content.classList.add('hidden'); bridge.style.visibility = 'hidden'; };
-      toggle.addEventListener('mouseenter', () => show());
-      container.addEventListener('mouseleave', (e) => { if (!bridge.contains(e.relatedTarget)) hide(); });
-      bridge.addEventListener('mouseenter', () => show());
-      bridge.addEventListener('mouseleave', () => hide());
-      toggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (content.classList.contains('hidden')) show(); else hide();
-      });
-      toggle.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (content.classList.contains('hidden')) show(); else hide(); }
-        if (e.key === 'Escape') { hide(); toggle.focus(); }
-      });
-      content.addEventListener('click', () => hide());
-    });
+  function initNav() {
+    if (window.__navBound) return;
+    window.__navBound = true;
 
-    // Close dropdowns when clicking outside
+    // Desktop dropdown toggle
     document.addEventListener('click', (e) => {
-      containers.forEach((container) => {
-        const content = container.querySelector('[data-nav-content]');
-        const toggle = container.querySelector('[data-nav-toggle]');
-        if (content && !content.classList.contains('hidden') &&
-            !container.contains(e.target) && e.target !== toggle) {
+      const toggle = e.target.closest('[data-nav-toggle]');
+      if (toggle) {
+        e.preventDefault();
+        const container = toggle.closest('.desktop-nav-item');
+        const content = container?.querySelector('[data-nav-content]');
+        if (!content) return;
+        const isHidden = content.classList.contains('hidden');
+        // Close all other open dropdowns
+        document.querySelectorAll('[data-nav-content]').forEach(c => {
+          if (!c.classList.contains('hidden')) {
+            c.classList.add('hidden');
+            const b = c.closest('.desktop-nav-item')?.querySelector('.absolute.top-full');
+            if (b) b.style.visibility = 'hidden';
+          }
+        });
+        if (isHidden) {
+          content.classList.remove('hidden');
+          const bridge = container.querySelector('.absolute.top-full');
+          if (bridge) bridge.style.visibility = 'visible';
+        } else {
           content.classList.add('hidden');
           const bridge = container.querySelector('.absolute.top-full');
           if (bridge) bridge.style.visibility = 'hidden';
         }
-      });
-    });
-  }
+        toggle.setAttribute('aria-expanded', String(isHidden));
+        return;
+      }
 
-  function setupMobileToggles() {
-    document.querySelectorAll('[data-mobile-toggle]').forEach((toggle) => {
-      toggle.addEventListener('click', () => {
-        const content = document.getElementById(toggle.getAttribute('aria-controls') || '');
+      // Close dropdowns when clicking outside
+      if (!e.target.closest('.desktop-nav-item')) {
+        document.querySelectorAll('[data-nav-content]').forEach(c => {
+          if (!c.classList.contains('hidden')) {
+            c.classList.add('hidden');
+            const b = c.closest('.desktop-nav-item')?.querySelector('.absolute.top-full');
+            if (b) b.style.visibility = 'hidden';
+          }
+        });
+        document.querySelectorAll('[data-nav-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+      }
+    });
+
+    // Keyboard navigation for desktop dropdowns
+    document.addEventListener('keydown', (e) => {
+      const toggle = e.target.closest('[data-nav-toggle]');
+      if (toggle) {
+        const container = toggle.closest('.desktop-nav-item');
+        const content = container?.querySelector('[data-nav-content]');
+        if (!content) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const isHidden = content.classList.contains('hidden');
+          document.querySelectorAll('[data-nav-content]').forEach(c => c.classList.add('hidden'));
+          document.querySelectorAll('[data-nav-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+          if (isHidden) {
+            content.classList.remove('hidden');
+            const bridge = container.querySelector('.absolute.top-full');
+            if (bridge) bridge.style.visibility = 'visible';
+            toggle.setAttribute('aria-expanded', 'true');
+          }
+        } else if (e.key === 'Escape') {
+          content.classList.add('hidden');
+          const bridge = container.querySelector('.absolute.top-full');
+          if (bridge) bridge.style.visibility = 'hidden';
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      }
+    });
+
+    // Mobile menu toggles (data-mobile-toggle)
+    document.addEventListener('click', (e) => {
+      const toggle = e.target.closest('[data-mobile-toggle]');
+      if (toggle) {
+        const contentId = toggle.getAttribute('aria-controls');
+        const content = document.getElementById(contentId);
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
         if (content) content.classList.toggle('hidden', expanded);
+      }
+    });
+
+    // Mobile menu drawer open/close
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        menu.classList.toggle('hidden', !open);
       });
-    });
+    }
+
+    // Theme toggle
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    if (themeBtn) {
+      const html = document.documentElement;
+      const apply = (dark) => {
+        if (dark) html.classList.add('dark'); else html.classList.remove('dark');
+        themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      };
+      const saved = localStorage.getItem('skytel-theme');
+      const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      apply(dark);
+      themeBtn.addEventListener('click', () => {
+        const newDark = !html.classList.contains('dark');
+        apply(newDark);
+        localStorage.setItem('skytel-theme', newDark ? 'dark' : 'light');
+      });
+    }
   }
 
-  document.addEventListener('astro:page-load', () => {
-    setupDesktopDropdowns();
-    setupMobileToggles();
-  });
+  // Initialize on page load (Astro view transitions + full loads)
+  document.addEventListener('astro:page-load', initNav);
   document.addEventListener('astro:before-swap', () => {
-    document.querySelectorAll('[data-nav-content]').forEach((el) => el.classList.add('hidden'));
+    document.querySelectorAll('[data-nav-content]').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('[data-nav-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+    window.__navBound = false; // allow re-initialization after swap
   });
-  document.addEventListener('astro:page-load', setupMobileToggles);
-
-  // Mobile menu open/close
-  const btn = document.getElementById('mobile-menu-button');
-  const menu = document.getElementById('mobile-menu');
-  if (btn && menu) {
-    btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      menu.classList.toggle('hidden', !open);
-    });
-  }
-
-  // Theme toggle
-  const themeBtn = document.querySelector('[data-theme-toggle]');
-  if (themeBtn) {
-    const html = document.documentElement;
-    const apply = (dark) => {
-      if (dark) html.classList.add('dark'); else html.classList.remove('dark');
-      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    };
-    const saved = localStorage.getItem('skytel-theme');
-    const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    apply(dark);
-    themeBtn.addEventListener('click', () => {
-      const newDark = !html.classList.contains('dark');
-      apply(newDark);
-      localStorage.setItem('skytel-theme', newDark ? 'dark' : 'light');
-    });
-  }
 </script>

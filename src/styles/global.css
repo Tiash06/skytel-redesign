@@ -29,9 +29,9 @@
   --color-primary-active: var(--color-brand-800);
   --color-primary-fg: #ffffff;
 
-  --color-secondary: #475569;   /* Slate 600 */
-  --color-secondary-hover: #334155;
-  --color-secondary-active: #1e293b;
+  --color-secondary: var(--color-brand-600);   /* Brand Blue 600 */
+  --color-secondary-hover: var(--color-brand-500);
+  --color-secondary-active: var(--color-brand-800);
   --color-secondary-fg: #ffffff;
 
   --color-destructive: #dc2626; /* Red 600 */
@@ -70,8 +70,8 @@
 
   /* Text */
   --color-fg: #0f172a;           /* Slate 900 */
-  --color-fg-secondary: #475569; /* Slate 600 */
-  --color-fg-muted: #475569;     /* Slate 600 — min 4.5:1 on all surfaces */
+  --color-fg-secondary: var(--color-brand-500); /* Brand Blue 500 */
+  --color-fg-muted: var(--color-brand-200);    /* Brand Blue 200 */
   --color-fg-inverse: #ffffff;
 
   /* Focus */
@@ -209,6 +209,11 @@
     --color-success: #4CAF50;
     --color-success-fg: #000000;
     --color-signal: #00E5A0;
+  --color-secondary: #3B82F6;
+  --color-secondary-hover: #60A5FA;
+  --color-secondary-active: #2563EB;
+  --color-fg-secondary: #60A5FA;
+  --color-fg-muted: #93c5fd;
     --color-signal-100: #0A3B2E;
     --color-signal-600: #00E5A0;
     --color-primary-900: #003366;

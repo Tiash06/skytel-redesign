@@ -60,7 +60,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
           {Object.entries(rates).slice(0, 8).map(([key, r]) => (
-            <div key={key} class="card-card text-center animate-fade-up">
+            <div key={key} class="card text-center animate-fade-up">
               <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-4">
                 <Globe class="w-6 h-6" />
               </div>
@@ -81,17 +81,17 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
     <section class="py-16 lg:py-24" aria-label="Audience routing">
       <Container class="text-center">
         <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto stagger-children">
-          <div class="card-card text-center">
+          <div class="card text-center">
             <h3 class="display-sm text-fg mb-3">Developers</h3>
             <p class="text-fg-muted mb-4">Programmable voice API for building telecom applications</p>
             <Button variant="outline" size="sm" href="/developers/docs/" aria-label="Learn more about the Developer platform">Learn More →</Button>
           </div>
-          <div class="card-card text-center">
+          <div class="card text-center">
             <h3 class="display-sm text-fg mb-3">Contact centres</h3>
             <p class="text-fg-muted mb-4">CC routes and trunking solutions for high-volume calling</p>
             <Button variant="outline" size="sm" href="/products/cc-routes/" aria-label="Learn more about CC Routes">Learn More →</Button>
           </div>
-          <div class="card-card text-center">
+          <div class="card text-center">
             <h3 class="display-sm text-fg mb-3">Numbers & SIP</h3>
             <p class="text-fg-muted mb-4">Buy phone numbers and SIP trunking configurations</p>
             <Button variant="outline" size="sm" href="/products/phone-numbers/" aria-label="Learn more about Phone Numbers">Learn More →</Button>
@@ -142,7 +142,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
           <p class="lead text-fg-muted max-w-2xl mx-auto">Choose the voice building blocks you need.</p>
         </div>
         <Grid cols={2} gap="lg">
-          <div class="card-card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-100">
+          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-100">
             <div class="card-content" class="p-6 flex flex-col h-full">
               <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
                 <Code size={24} />
@@ -153,7 +153,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
               <ProductSpotArt type="voice-api" />
             </div>
           </div>
-          <div class="card-card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-200">
+          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-200">
             <div class="card-content" class="p-6 flex flex-col h-full">
               <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
                 <Phone size={24} />
@@ -164,7 +164,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
               <Button variant="ghost" size="sm" href="/products/cc-routes/" aria-label="Learn more about CC Routes">Learn More →</Button>
             </div>
           </div>
-          <div class="card-card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-300">
+          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-300">
             <div class="card-content" class="p-6 flex flex-col h-full">
               <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
                 <Server size={24} />
@@ -175,7 +175,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
               <Button variant="ghost" size="sm" href="/products/sip-trunking/" aria-label="Learn more about SIP Trunking">Learn More →</Button>
             </div>
           </div>
-          <div class="card-card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-400">
+          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-400">
             <div class="card-content" class="p-6 flex flex-col h-full">
               <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
                 <Globe size={24} />
@@ -186,7 +186,7 @@ const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight,
               <Button variant="ghost" size="sm" href="/products/phone-numbers/" aria-label="Learn more about Phone Numbers">Learn More →</Button>
             </div>
           </div>
-          <div class="card-card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-500">
+          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-500">
             <div class="card-content" class="p-6 flex flex-col h-full">
               <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
                 <Users size={24} />
