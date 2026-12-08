@@ -1,0 +1,134 @@
+---
+/**
+ * ProductSpotArt.astro — 5 bespoke product spot illustrations sharing one unified visual language.
+ * Consistent line weight (2px), rounded corners (4px), two base tokens (--color-brand-500, --color-signal) + one accent.
+ * Embeds across homepage product grid and /products/* pages.
+ * Reduced-motion respected via @media (prefers-reduced-motion: reduce).
+ */
+
+interface Props {
+  type: 'voice-api' | 'cc-routes' | 'sip-trunking' | 'phone-numbers' | 'enterprise-voice';
+}
+
+const { type } = Astro.props;
+
+const views = {
+  'voice-api': {
+    title: 'Voice API',
+    desc: 'Audio waveform intertwined with a clean code bracket',
+    svg: `
+      <defs>
+        <marker id="voice-wave-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,8 L7,4 Z" fill="currentColor" />
+        </marker>
+      </defs>
+      <!-- Code bracket -->
+      <path d="M20 40 V 80 H 40 V 40 Z" fill="none" stroke="var(--color-brand-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40 40 L 40 80 L 20 60 Z" fill="none" stroke="var(--color-brand-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Audio waveform -->
+      <path d="M45 40 L 50 48 L 55 40 L 60 32 L 65 48 L 70 40 L 75 52 L 80 40" fill="none" stroke="var(--color-signal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Pulse dots -->
+      <circle cx="50" cy="48" r="2" fill="var(--color-signal)"/>
+      <circle cx="65" cy="48" r="2" fill="var(--color-signal)"/>
+      <text x="52" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Voice API</text>
+    `,
+  },
+  'cc-routes': {
+    title: 'CC Routes',
+    desc: 'Multiple parallel call streams converging into one high-capacity trunk',
+    svg: `
+      <!-- Parallel call streams -->
+      <path d="M20 45 H 90" fill="none" stroke="var(--color-brand-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+      <path d="M20 55 H 90" fill="none" stroke="var(--color-brand-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+      <path d="M20 65 H 90" fill="none" stroke="var(--color-brand-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+      <!-- Converging trunk -->
+      <path d="M90 55 L 140 55 L 140 95 L 90 95 Z" fill="none" stroke="var(--color-signal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Arrows into trunk -->
+      <path d="M88 48 L 90 55 L 88 62" fill="none" stroke="var(--color-signal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M88 58 L 90 55 L 88 52" fill="none" stroke="var(--color-signal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="100" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">CC Routes</text>
+    `,
+  },
+  'sip-trunking': {
+    title: 'SIP Trunking',
+    desc: 'Primary SIP trunk splitting into elastic concurrent channels',
+    svg: `
+      <!-- Primary trunk -->
+      <path d="M20 55 H 80" fill="none" stroke="var(--color-brand-500)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Split into elastic channels -->
+      <path d="M80 55 L 120 40 L 120 45" fill="none" stroke="var(--color-signal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M80 55 L 120 55 L 120 55" fill="none" stroke="var(--color-signal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M80 55 L 120 70 L 120 65" fill="none" stroke="var(--color-signal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Channel labels -->
+      <path d="M122 40 H 150" fill="none" stroke="var(--color-fg-muted)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M122 55 H 150" fill="none" stroke="var(--color-fg-muted)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M122 70 H 150" fill="none" stroke="var(--color-fg-muted)" stroke-width="1" stroke-linecap="round"/>
+      <text x="110" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">SIP Trunking</text>
+    `,
+  },
+  'phone-numbers': {
+    title: 'Phone Numbers',
+    desc: 'Dial keypad / DID number tile paired with a flag motif',
+    svg: `
+      <!-- Dial keypad -->
+      <rect x="20" y="45" width="40" height="40" rx="4" fill="none" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <rect x="22" y="47" width="12" height="8" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="1.5"/>
+      <rect x="36" y="47" width="12" height="8" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="1.5"/>
+      <rect x="22" y="55" width="12" height="8" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="1.5"/>
+      <rect x="36" y="55" width="12" height="8" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="1.5"/>
+      <rect x="22" y="63" width="12" height="8" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="1.5"/>
+      <rect x="36" y="63" width="12" height="8" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="1.5"/>
+      <!-- DID number tile -->
+      <rect x="70" y="45" width="50" height="40" rx="4" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <text x="95" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">+1 (800) 555-0199</text>
+      <text x="95" y="74" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">DID Number</text>
+      <!-- Flag motif (USA rounded rect) -->
+      <rect x="75" y="75" width="14" height="14" rx="2" fill="var(--color-bg-secondary)" stroke="var(--color-border-strong)" />
+      <text x="82" y="86" text-anchor="middle" font-size="8" fontWeight="600" fill="var(--color-fg-muted)">US</text>
+      <text x="110" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Phone Numbers</text>
+    `,
+  },
+  'enterprise-voice': {
+    title: 'Enterprise Voice',
+    desc: 'Cloud PBX / switchboard routing matrix motif',
+    svg: `
+      <!-- Switchboard matrix -->
+      <rect x="20" y="45" width="50" height="10" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <rect x="20" y="55" width="50" height="10" rx="1" fill="none" stroke="var(--color-signal)" stroke-width="2"/>
+      <rect x="20" y="65" width="50" height="10" rx="1" fill="none" stroke="var(--color-brand-500)" stroke-width="2"/>
+      <rect x="20" y="75" width="50" height="10" rx="1" fill="none" stroke="var(--color-signal)" stroke-width="2"/>
+      <!-- Connecting dots -->
+      <circle cx="22" cy="50" r="2" fill="var(--color-brand-500)"/>
+      <circle cx="68" cy="50" r="2" fill="var(--color-brand-500)"/>
+      <circle cx="22" cy="60" r="2" fill="var(--color-signal)"/>
+      <circle cx="68" cy="60" r="2" fill="var(--color-signal)"/>
+      <circle cx="22" cy="70" r="2" fill="var(--color-brand-500)"/>
+      <circle cx="68" cy="70" r="2" fill="var(--color-brand-500)"/>
+      <circle cx="22" cy="80" r="2" fill="var(--color-signal)"/>
+      <circle cx="68" cy="80" r="2" fill="var(--color-signal)"/>
+      <text x="65" y="105" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-fg)">Enterprise Voice</text>
+    `,
+  },
+};
+
+const view = views[type] || views['voice-api'];
+---
+
+<div class="product-spot-art" style="width: 100%; max-width: 160px; margin: 0 auto;">
+  <svg viewBox="0 0 140 140" class="w-full h-auto" aria-labelledby="spot-title" role="img">
+    <title id="spot-title">{view.title}</title>
+    <desc>{view.desc}</desc>
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+      }
+      text { font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+    {view.svg}
+  </svg>
+</div>
+
+<style>
+  .product-spot-art { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .product-spot-art svg { width: 100%; height: auto; }
+</style>

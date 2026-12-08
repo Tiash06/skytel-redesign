@@ -1,0 +1,231 @@
+---
+/**
+ * CallPathMap.astro — inline SVG route map for homepage hero.
+ * Nodes at South Africa, India, Pakistan, Zimbabwe + additional markets.
+ * Thin arcs draw in via stroke-dashoffset (600-800ms each, staggered).
+ * Low-contrast pulses travel along arcs in 2.5-4s linear loop.
+ * Pauses via IntersectionObserver & visibilitychange.
+ * Respects prefers-reduced-motion: reduce (static final state).
+ * Accessible <title>/<desc>, themed with CSS tokens, < 60 KB.
+ */
+
+const arcs = [
+  { id: 1, d: 'M 40 100 C 120 100 120 40 200 40', color: 'var(--color-signal)', dash: '8 12', dashLen: 20 },
+  { id: 2, d: 'M 200 40 C 280 40 280 100 360 100', color: 'var(--color-signal)', dash: '8 12', dashLen: 20 },
+  { id: 3, d: 'M 360 100 C 440 100 440 40 520 40', color: 'var(--color-accent)', dash: '8 12', dashLen: 20 },
+  { id: 4, d: 'M 520 40 C 600 40 600 100 680 100', color: 'var(--color-accent)', dash: '8 12', dashLen: 20 },
+];
+
+const nodes = [
+  { x: 40,  y: 100, label: 'South Africa', sub: 'POPIA' },
+  { x: 200, y: 40,  label: 'India',      sub: 'TRAI' },
+  { x: 360, y: 100, label: 'Pakistan',   sub: 'PTA' },
+  { x: 520, y: 40,  label: 'Zimbabwe',   sub: 'POTRAZ' },
+  { x: 680, y: 100, label: 'United Kingdom', sub: '' },
+];
+
+const totalArcLength = 4;
+const arcDelay = 800; // ms per arc (stagger)
+const pulseDuration = 3500; // ms
+---
+
+<div class="call-path-map" role="img" aria-label="Global voice termination routes: South Africa, India, Pakistan, Zimbabwe, United Kingdom connected via SkyTel's network">
+  <svg viewBox="0 0 760 180" class="call-path-map-svg" aria-hidden="true" focusable="false">
+    <title>Global Voice Termination Routes</title>
+    <desc>Animated route map showing SkyTel voice termination paths connecting South Africa, India, Pakistan, Zimbabwe, and the United Kingdom. Arcs draw in sequentially, then low-contrast pulses indicate live traffic.</desc>
+
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .call-path-map .arc {
+          stroke-dashoffset: 0 !important;
+          stroke-dasharray: none !important;
+        }
+        .call-path-map .pulse { animation: none !important; }
+      }
+
+      .call-path-map .arc {
+        fill: none;
+        stroke-width: 2;
+        opacity: 0.6;
+        stroke-dashoffset: var(--dash-offset, 0);
+        transition: stroke-dashoffset var(--draw-duration, 700ms) var(--draw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+      }
+
+      .call-path-map .node {
+        cursor: default;
+        user-select: none;
+      }
+
+      .call-path-map .pulse {
+        animation: heroPulse var(--pulse-duration, 3.5s) linear infinite;
+        transform-origin: center;
+        transform-box: fill-box;
+        will-change: r, opacity;
+      }
+
+      @keyframes heroPulse {
+        0%, 100% { opacity: 0.15; r: 4; }
+        50% { opacity: 0.85; r: 12; }
+      }
+    </style>
+
+    <!-- Arcs -->
+    {arcs.map((a, i) => (
+      <path
+        key={i}
+        class="arc"
+        d={a.d}
+        stroke={a.color}
+        stroke-dasharray={a.dash}
+        stroke-dashoffset={a.dashLen}
+        style={`--draw-duration: ${700 + i * 100}ms; --draw-delay: ${i * arcDelay}ms;`}
+      />
+    ))}
+
+    <!-- Nodes -->
+    {nodes.map((n, i) => (
+      <g key={i} class="node">
+        <circle cx={n.x} cy={n.y} r="14" fill="var(--color-brand-100)" stroke="var(--color-brand-500)" stroke-width="2" />
+        <circle
+          cx={n.x}
+          cy={n.y}
+          r="14"
+          class="pulse"
+          fill="none"
+          stroke="var(--color-brand-500)"
+          stroke-width="2"
+          style={`--pulse-duration: ${pulseDuration}ms; animation-delay: ${i * 150}ms;`}
+        />
+        <text x={n.x} y={n.y - 22} text-anchor="middle" font-size="13" font-weight="600" fill="var(--color-fg)">{n.label}</text>
+        <text x={n.x} y={n.y - 6} text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">{n.sub}</text>
+      </g>
+    ))}
+  </svg>
+
+  <!-- Pause/Resume button for continuous animation -->
+  <button
+    class="animation-pause-btn"
+    type="button"
+    aria-label="Pause route animation"
+    aria-pressed="false"
+    data-paused="false"
+    style="display: none;"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="6" y="4" width="4" height="16" />
+      <rect x="14" y="4" width="4" height="16" />
+    </svg>
+  </button>
+
+  <script is:inline>
+    // IntersectionObserver + visibilitychange pause/resume for hero animations
+    (() => {
+      const container = document.querySelector('.call-path-map');
+      if (!container) return;
+
+      const pauseBtn = container.querySelector('.animation-pause-btn');
+      const arcs = container.querySelectorAll('.arc');
+      const pulses = container.querySelectorAll('.pulse');
+
+      let isPaused = false;
+
+      function setPaused(paused) {
+        isPaused = paused;
+        if (pauseBtn) {
+          pauseBtn.setAttribute('aria-pressed', paused.toString());
+          pauseBtn.setAttribute('data-paused', paused.toString());
+          pauseBtn.setAttribute('aria-label', paused ? 'Resume route animation' : 'Pause route animation');
+          pauseBtn.innerHTML = paused
+            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+        }
+
+        arcs.forEach((arc) => {
+          arc.style.animationPlayState = paused ? 'paused' : 'running';
+        });
+        pulses.forEach((pulse) => {
+          pulse.style.animationPlayState = paused ? 'paused' : 'running';
+        });
+      }
+
+      // Show pause button when animation duration > 5s total
+      const totalAnimationTime = arcs.length * arcDelay + pulseDuration;
+      if (totalAnimationTime > 5000 && pauseBtn) {
+        pauseBtn.style.display = 'inline-flex';
+      }
+
+      // IntersectionObserver - pause when off-screen
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) setPaused(true);
+            else if (!document.hidden) setPaused(false);
+          });
+        },
+        { root: null, rootMargin: '100px', threshold: 0.1 }
+      );
+      observer.observe(container);
+
+      // Page visibility
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) setPaused(true);
+        else if (!isPaused) setPaused(false);
+      });
+
+      // Pause button click
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => setPaused(!isPaused));
+      }
+
+      // Respect prefers-reduced-motion
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reducedMotion.matches) {
+        setPaused(true);
+        if (pauseBtn) pauseBtn.style.display = 'none';
+      }
+    })();
+  </script>
+</div>
+
+<style>
+  .call-path-map {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .call-path-map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .animation-pause-btn {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: background var(--duration-ui) var(--ease-out), border-color var(--duration-ui) var(--ease-out);
+  }
+  .animation-pause-btn:hover {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-strong);
+  }
+  .animation-pause-btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animation-pause-btn { display: none !important; }
+  }
+</style>
