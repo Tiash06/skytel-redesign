@@ -1,0 +1,9 @@
+{
+  "base": "http://localhost:4321",
+  "pages": 65,
+  "non_200": [],
+  "empty_sections": [],
+  "duplicate_card_links": [],
+  "images_missing_alt": [],
+  "elements_missing_name": []
+}

@@ -5,6 +5,7 @@ import { Badge } from "../../../components/ui";
 import { Container, Grid, Section, Inline } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
 import MarketCard from "../../../components/visuals/DestinationCard.astro";
+import { siteFacts } from "../../../data/site-facts";
 const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -34,7 +35,7 @@ const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
           <FeatureCard icon={MapPin} title="Local DIDs" description="Instant provisioning of local numbers." />
           <FeatureCard icon={Globe} title="CC Traffic" description="High-CPS termination for predictive dialers. 99.99% uptime SLA, 1s/1s billing." />
           <FeatureCard icon={ArrowRight} title="SIP Trunking" description="Elastic SIP trunks with Teams Direct Routing, emergency services." />
-          <FeatureCard icon={CheckCircle} title="Phone Numbers" description="DID and toll-free numbers in 15+ markets." />
+          <FeatureCard icon={CheckCircle} title="Phone Numbers" description={`DID and toll-free numbers in ${siteFacts.marketCount} markets.`} />
         </Grid>
       </Container>
     </Section>

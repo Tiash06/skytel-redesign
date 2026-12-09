@@ -5,6 +5,7 @@ import { Container, Stack, Grid, Section, Inline } from "../../components/layout
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
 import CarrierRouting from "../components/visuals/CarrierRouting.astro";
+import { siteFacts } from "../../data/site-facts";
 const { Globe, Phone, Server, Shield, Users, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -41,7 +42,7 @@ const { Globe, Phone, Server, Shield, Users, CheckCircle, ArrowRight } = LucideI
         <Grid cols={3} gap="lg">
           <FeatureCard icon={Server} title="Wholesale Termination" description="High-CPS wholesale voice termination for global carriers." />
           <FeatureCard icon={Globe} title="Wholesale CC Traffic" description="CC traffic routes for predictive dialers with burst allowance." />
-          <FeatureCard icon={Phone} title="Wholesale DIDs" description="Bulk DID provisioning across 15+ markets with number porting." />
+          <FeatureCard icon={Phone} title="Wholesale DIDs" description={`Bulk DID provisioning across ${siteFacts.marketCount} markets with number porting.`} />
         </Grid>
       </Container>
     </Section>

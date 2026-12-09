@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NavMenu from "../components/NavMenu.astro";
 import { Footer } from "../components/composite";
+import TabbedCodePanel from "../components/visuals/TabbedCodePanel.astro";
+import HeroRouteMap from "../components/visuals/HeroRouteMap.astro";
 
 const audienceCards = [
   {
@@ -105,8 +107,6 @@ const aiCapabilities = [
   "Conversation analytics",
 ];
 
-const heroSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="300" viewBox="0 0 800 300"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#071426"/><stop offset="100%" stop-color="#0B1F38"/></linearGradient></defs><g stroke="var(--color-cyan)" stroke-width="2" fill="none"><line x1="400" y1="150" x2="200" y2="100"/><line x1="400" y1="150" x2="600" y2="100"/><line x1="400" y1="150" x2="400" y2="200"/><line x1="200" y1="100" x2="400" y2="200"/><line x1="600" y1="100" x2="400" y2="200"/><circle cx="400" cy="150" r="12" fill="var(--color-electric)"/></g><text x="400" y="280" text-anchor="middle" font-size="16" fill="white" font-family="Montserrat">SkyTel Core</text></svg>`;
-
 const aiWorkflowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="200" viewBox="0 0 800 200"><defs><linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#22D3EE"/></linearGradient></defs><g stroke="var(--color-cyan)" stroke-width="3" fill="none"><path d="M 100 100 Q 200 80 300 100 T 400 100 T 500 100 T 600 100"/></g><circle cx="100" cy="100" r="10" fill="var(--color-electric)"/><circle cx="300" cy="100" r="10" fill="var(--color-cyan)"/><circle cx="500" cy="100" r="10" fill="var(--color-cyan)"/><text x="100" y="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">CRM Lead</text><text x="300" cy="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">AI Dialer</text><text x="500" cy="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">Customer Conversation</text><text x="600" cy="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">CRM Update</text></svg>`;
 ---
 
@@ -126,7 +126,7 @@ const aiWorkflowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" heig
           <a href="/contact/" class="btn btn-outline btn-lg">Talk to Sales</a>
         </div>
         <div class="w-full mt-8">
-          <Fragment set:html={heroSVG} />
+          <HeroRouteMap />
         </div>
       </div>
     </section>
@@ -201,6 +201,13 @@ const aiWorkflowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" heig
             </div>
           ))}
         </div>
+      </div>
+    </section>
+    <section class="bg-dark-section py-24" aria-labelledby="api-heading">
+      <div class="container max-w-3xl mx-auto">
+        <h2 id="api-heading" class="display-md text-white font-bold mb-4 text-center">One API call to start a conversation</h2>
+        <p class="lead text-gray-300 mb-8 text-center">REST-first, with Node.js and Python SDKs. Real request, real response format.</p>
+        <TabbedCodePanel />
       </div>
     </section>
   </main>

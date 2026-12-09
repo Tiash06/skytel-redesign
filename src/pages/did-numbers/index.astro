@@ -4,12 +4,13 @@ import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/com
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
+import { siteFacts } from "../../data/site-facts";
 const { Phone, MapPin, Shield, Globe, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
 <BaseLayout
   title="DID Numbers — Buy DID Numbers for Business"
-  description="Buy DID numbers from SkyTel. Virtual phone numbers in 15+ markets. Instant DID provisioning with regulatory compliance."
+  description={`Buy DID numbers from SkyTel. Virtual phone numbers in ${siteFacts.marketCount} markets. Instant DID provisioning with regulatory compliance.`}
 >
   <NavMenu />
   <main id="main-content">

@@ -6,15 +6,16 @@ import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
+import { siteFacts } from "../../../data/site-facts";
 const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
 ---
 
-<BaseLayout title="Phone Numbers — SkyTel Services" description="DID + Toll-free in 15+ markets with instant provisioning and porting API">
+<BaseLayout title="Phone Numbers — SkyTel Services" description={`DID + Toll-free in ${siteFacts.marketCount} markets with instant provisioning and porting API`}>
   <NavMenu />
   <main id="main-content">
     <Hero
       title="Phone Numbers"
-      description="DID and toll-free numbers in 15+ markets. Instant provisioning, porting API, and regulatory compliance."
+      description={`DID and toll-free numbers in ${siteFacts.marketCount} markets. Instant provisioning, porting API, and regulatory compliance.`}
       primaryCTALabel="Search Numbers"
       primaryCTAHref="/destinations/india/"
       secondaryCTALabel="View Rates"
@@ -32,7 +33,7 @@ const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
           <p class="lead text-fg-muted max-w-2xl mx-auto">Popular destinations with instant availability.</p>
         </div>
         <Grid cols={3} gap="lg">
-          <FeatureCard icon={MapPin} title="Local Numbers" description="Select area codes across 15+ markets" />
+          <FeatureCard icon={MapPin} title="Local Numbers" description={`Select area codes across ${siteFacts.marketCount} markets`} />
           <FeatureCard icon={Globe} title="Toll-Free Numbers" description="800, 888, 877 prefixes available" />
           <FeatureCard icon={CheckCircle} title="Porting API" description="Port existing numbers to SkyTel" />
         </Grid>
@@ -44,7 +45,7 @@ const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
       <Container class="py-16 lg:py-24">
         <div class="text-center mb-12">
           <h2 class="display-md text-fg mb-4">Coverage</h2>
-          <p class="lead text-fg-muted max-w-2xl mx-auto">15+ markets including US, Canada, UK, India, Pakistan, South Africa, Zimbabwe.</p>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">{siteFacts.marketCount} markets including US, Canada, UK, India, Pakistan, South Africa, Zimbabwe.</p>
         </div>
       </Container>
     </Section>

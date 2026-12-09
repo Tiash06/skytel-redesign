@@ -5,6 +5,7 @@ import { Badge } from "../../../components/ui";
 import { Container, Grid, Section, Inline } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
 import MarketCard from "../../../components/visuals/DestinationCard.astro";
+import { siteFacts } from "../../../data/site-facts";
 const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -34,7 +35,7 @@ const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
           <FeatureCard icon={Globe} title="Voice API" description="Programmatic call control, media forking, recording, transcription, and DTMF — all via REST and WebSocket." />
           <FeatureCard icon={CheckCircle} title="CC Routes" description="High-CPS termination for predictive dialers. 99.99% uptime SLA, 1s/1s billing, no minimum commit." />
           <FeatureCard icon={ArrowRight} title="SIP Trunking" description="Elastic SIP trunks with Teams Direct Routing, emergency services, and number porting." />
-          <FeatureCard icon={MapPin} title="Phone Numbers" description="DID and toll-free numbers in 15+ markets. Instant provisioning, porting API, and regulatory compliance." />
+          <FeatureCard icon={MapPin} title="Phone Numbers" description={`DID and toll-free numbers in ${siteFacts.marketCount} markets. Instant provisioning, porting API, and regulatory compliance.`} />
         </Grid>
       </Container>
     </Section>

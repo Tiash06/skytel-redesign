@@ -5,6 +5,7 @@ import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
 import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
 import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
+import { siteFacts } from "../../../data/site-facts";
 const { Server, Shield, Users, Phone, Signal, Cpu, Code, Globe, Zap } = LucideIcons;
 ---
 
@@ -36,7 +37,7 @@ const { Server, Shield, Users, Phone, Signal, Cpu, Code, Globe, Zap } = LucideIc
           <FeatureCard icon={Users} title="Multi-User Management" description="Role-based access, department hierarchies, and device assignments." />
           <FeatureCard icon={Code} title="CRM Integration" description="Sync contacts, logs, and call data with Salesforce, HubSpot, and Pipedrive." />
           <FeatureCard icon={Signal} title="Call Analytics" description="Real-time dashboards, CDR exports, and custom reporting." />
-          <FeatureCard icon={Globe} title="Global Reach" description="15+ markets with local DIDs, toll-free numbers, and direct routing." />
+          <FeatureCard icon={Globe} title="Global Reach" description={`${siteFacts.marketCount} markets with local DIDs, toll-free numbers, and direct routing.`} />
         </Grid>
       </Container>
     </Section>

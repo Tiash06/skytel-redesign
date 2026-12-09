@@ -2,6 +2,8 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import NavMenu from "../../../components/NavMenu.astro";
 import { Footer } from "../../../components/composite";
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+import TabbedCodePanel from "../../../components/visuals/TabbedCodePanel.astro";
 const title = "Multi-User Calling";
 ---
 <BaseLayout title={`${title} — SkyTel Services`} description={`${title} — enterprise voice, numbers and intelligent calling on one SkyTel platform.`}>
@@ -18,8 +20,32 @@ const title = "Multi-User Calling";
       </div>
     </section>
     <section class="bg-light-section py-16">
+      <div class="container max-w-4xl mx-auto">
+        <ProductHeroVisual type="generic" />
+      </div>
+    </section>
+    <section class="bg-light-section py-16">
+      <div class="container max-w-3xl mx-auto">
+        <h2 class="display-md font-bold mb-6 text-center">How {title} works</h2>
+        <ol class="space-y-4">
+          <li><strong>Configure.</strong> Set up {title} in the SkyTel platform or via the API.</li>
+          <li><strong>Route.</strong> Calls run over the SkyTel network at published per-minute rates — see <a href="/pricing/" class="underline">Pricing</a>.</li>
+          <li><strong>Measure.</strong> Per-second (1s/1s) billing with no minimum commit, so you only pay for completed calls.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bg-light-section py-16">
       <div class="container max-w-3xl mx-auto text-center">
         <p class="text-text-secondary">Talk to our team about multi-user calling for your business, or explore pricing and destinations to get started.</p>
+      </div>
+    </section>
+
+    <section class="bg-dark-section py-16">
+      <div class="container max-w-3xl mx-auto">
+        <h2 class="display-md text-white font-bold mb-4 text-center">Example API call</h2>
+        <p class="lead text-gray-300 mb-8 text-center">The same REST API powers every SkyTel product.</p>
+        <TabbedCodePanel />
       </div>
     </section>
   </main>

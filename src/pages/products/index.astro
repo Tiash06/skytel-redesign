@@ -4,6 +4,7 @@ import { NavMenu, Footer, Hero, ProductDetail, FeatureCard, CTABar, MarketCard }
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
+import { siteFacts } from "../../data/site-facts";
 const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -41,7 +42,7 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
             description="High-CPS termination for predictive dialers. 99.99% uptime SLA, 1s/1s billing, no minimum commit."
             price="From $0.001/min"
             href="/products/cc-routes/"
-            features={["10,000+ CPS capacity", "Local caller ID in 50+ countries", "Real-time CDR streaming", "Fraud protection included"]}
+            features={["10,000+ CPS capacity", "Local caller ID in 15+ countries", "Real-time CDR streaming", "Fraud protection included"]}
           />
           <ProductDetail
             icon={Server}
@@ -54,7 +55,7 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
           <ProductDetail
             icon={Globe}
             title="Phone Numbers"
-            description="DID and toll-free numbers in 15+ markets. Instant provisioning, porting API, and regulatory compliance."
+            description={`DID and toll-free numbers in ${siteFacts.marketCount} markets. Instant provisioning, porting API, and regulatory compliance.`}
             price="From $0.50/mo"
             href="/products/phone-numbers/"
             features={["Local & toll-free numbers", "Instant API provisioning", "Porting automation", "Regulatory handling"]}

@@ -5,8 +5,8 @@ import { cn } from '../../lib/utils';
 export interface CTABarProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
   description: string;
-  primaryCTALabel: string;
-  primaryCTAHref: string;
+  primaryCTALabel?: string;
+  primaryCTAHref?: string;
   secondaryCTALabel?: string;
   secondaryCTAHref?: string;
 }
@@ -25,7 +25,9 @@ export const CTABar = forwardRef<HTMLDivElement, CTABarProps>(
       <h2 className={cn('display-sm text-white mb-3')}>{title}</h2>
       <p className={cn('lead lead-text-brand-200 mb-8 max-w-2xl mx-auto')}>{description}</p>
       <div className={cn('flex flex-col sm:flex-row gap-4 justify-center')}>
-        <Button size="lg" href={primaryCTAHref}>{primaryCTALabel}</Button>
+        {primaryCTALabel && primaryCTAHref && (
+          <Button size="lg" href={primaryCTAHref}>{primaryCTALabel}</Button>
+        )}
         {secondaryCTALabel && secondaryCTAHref && (
           <Button size="lg" variant="secondary" href={secondaryCTAHref}>{secondaryCTALabel}</Button>
         )}

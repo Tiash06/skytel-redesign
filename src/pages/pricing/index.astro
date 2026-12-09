@@ -70,10 +70,10 @@ const entries = Object.entries(rates);
             <div class="flex flex-col gap-2 pt-2">
               <label for="tier-select" class="text-sm font-medium text-fg">Commit tier</label>
               <select id="tier-select" class="border border-border rounded-md px-3 py-2 w-full bg-bg text-fg">
-                <option value="1.0">No commit — list rate</option>
-                <option value="0.9">$500/mo commit — 10% off</option>
-                <option value="0.8">$2,500/mo commit — 20% off</option>
-                <option value="0.7">$10,000/mo commit — 30% off</option>
+                <option value="1.0">Standard — list rate</option>
+                <option value="0.95">Growth — 5% off (100k+ min/mo)</option>
+                <option value="0.90">Scale — 10% off (500k+ min/mo)</option>
+                <option value="1.0" disabled>Enterprise — custom pricing (contact sales)</option>
               </select>
             </div>
             <Button variant="primary" type="submit" id="calc-btn" class="w-full">Calculate cost</Button>
@@ -157,6 +157,8 @@ const entries = Object.entries(rates);
     const empty = form.querySelector<HTMLDivElement>('#calc-empty');
     const result = form.querySelector<HTMLDivElement>('#calc-result');
     if (!rows || !totalEl || !result) return;
+    const tierSelect = form.querySelector<HTMLSelectElement>('#tier-select');
+    const tier = parseFloat(tierSelect?.value || '1') || 1;
     let total = 0;
     const lines: string[] = [];
     form.querySelectorAll<HTMLInputElement>('.dest-check').forEach((cb) => {
@@ -169,8 +171,8 @@ const entries = Object.entries(rates);
       const llMin = Math.max(0, parseInt(llInput?.value || '0', 10) || 0);
       const mbMin = Math.max(0, parseInt(mbInput?.value || '0', 10) || 0);
       if (llMin === 0 && mbMin === 0) return;
-      const llCost = llMin * landlineRate;
-      const mbCost = mbMin * mobileRate;
+      const llCost = llMin * landlineRate * tier;
+      const mbCost = mbMin * mobileRate * tier;
       const subtotal = llCost + mbCost;
       total += subtotal;
       lines.push(

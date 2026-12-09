@@ -4,12 +4,13 @@ import { NavMenu, Footer, Hero, CTABar, FeatureCard } from "../../components/com
 import { Container, Stack, Grid, Section, Inline } from "../../components/layout";
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
+import { siteFacts } from "../../data/site-facts";
 const { Phone, Globe, Cloud, Users, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
 <BaseLayout
   title="Virtual Numbers — Cloud Virtual Phone Numbers"
-  description="SkyTel virtual phone numbers for business. Virtual numbers in 15+ markets with call forwarding, voicemail, and CRM integration."
+  description={`SkyTel virtual phone numbers for business. Virtual numbers in ${siteFacts.marketCount} markets with call forwarding, voicemail, and CRM integration.`}
 >
   <NavMenu />
   <main id="main-content">
