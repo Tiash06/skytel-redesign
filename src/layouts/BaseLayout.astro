@@ -20,7 +20,9 @@ const {
 } = Astro.props;
 
 const siteUrl = siteFacts.siteUrl;
-const canonicalUrl = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
+// Relative canonical/og:url so preview hosts don't claim the production URL;
+// og:image stays absolute (Open Graph requires it) on the production host.
+const canonicalUrl = canonical ?? Astro.url.pathname;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
 // Base structured data applied to every page: Organization + WebSite
