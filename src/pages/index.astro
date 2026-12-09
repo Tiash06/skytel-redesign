@@ -1,289 +1,208 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { NavMenu, Footer, CTABar, FeatureCard } from "../components/composite";
-import { Container, Stack, Grid, Section, Inline } from "../components/layout";
-import { Button, Badge, Card, CardContent } from "../components/ui";
-import CallPathMap from "../components/visuals/CallPathMap.astro";
-import ProductSpotArt from "../components/visuals/ProductSpotArt.astro";
-import * as LucideIcons from 'lucide-react';
-import TabbedCodePanel from "../components/visuals/TabbedCodePanel.astro";
-import { siteFacts } from "../data/site-facts";
-import { rates } from "../data/pricing";
-const { CheckCircle, Shield, Zap, Globe, Phone, Server, Code, Users, ArrowRight, Timer } = LucideIcons;
+import NavMenu from "../components/NavMenu.astro";
+import { Footer } from "../components/composite";
+
+const audienceCards = [
+  {
+    title: "Telecom Operators",
+    description: "Scalable voice infrastructure, global termination, SIP connectivity, and telecom services built for operators.",
+    cta: "Explore Operator Solutions",
+    href: "/solutions/telecom-operators/",
+  },
+  {
+    title: "Enterprise & Contact Centers",
+    description: "Reliable enterprise calling, intelligent routing, CRM-connected workflows, and AI-powered customer communication.",
+    cta: "Explore Enterprise Solutions",
+    href: "/solutions/contact-centers/",
+  },
+  {
+    title: "Retail & Business VoIP",
+    description: "Flexible cloud calling, business phone systems, virtual numbers, and professional communication tools.",
+    cta: "Explore Business VoIP",
+    href: "/solutions/business-voip/",
+  },
+];
+
+const productCategories = [
+  {
+    title: "Voice Infrastructure",
+    items: [
+      { label: "SIP Trunking", href: "/products/sip-trunking/" },
+      { label: "Voice Termination", href: "/products/voice-termination/" },
+      { label: "Voice Origination", href: "/products/voice-origination/" },
+      { label: "Global Voice Routing", href: "/products/global-voice-routing/" },
+      { label: "Wholesale Voice", href: "/products/wholesale-voice/" },
+      { label: "Enterprise Voice", href: "/products/enterprise-voice/" },
+    ],
+  },
+  {
+    title: "Numbers & Connectivity",
+    items: [
+      { label: "Global DID Numbers", href: "/products/phone-numbers/" },
+      { label: "Toll-Free Numbers (TFN)", href: "/products/toll-free-numbers/" },
+      { label: "Number Provisioning", href: "/products/number-provisioning/" },
+      { label: "Number Management", href: "/products/number-management/" },
+      { label: "Call Forwarding", href: "/products/call-forwarding/" },
+      { label: "Number Portability", href: "/products/number-portability/" },
+    ],
+  },
+  {
+    title: "Business Calling",
+    items: [
+      { label: "Cloud PBX", href: "/products/cloud-pbx/" },
+      { label: "Business VoIP", href: "/solutions/business-voip/" },
+      { label: "Class 5 Calling", href: "/products/class-5-calling/" },
+      { label: "Multi-User Calling", href: "/products/multi-user-calling/" },
+      { label: "Call Transfer", href: "/products/call-transfer/" },
+      { label: "Call Waiting", href: "/products/call-waiting/" },
+      { label: "Voicemail", href: "/products/voicemail/" },
+    ],
+  },
+  {
+    title: "Intelligent Communication",
+    items: [
+      { label: "Agentic AI Dialer", href: "/solutions/ai-dialer/" },
+      { label: "AI Calling Workflows", href: "/products/ai-calling-workflows/" },
+      { label: "CRM-Connected Calling", href: "/integrations/crm/" },
+      { label: "Automated Call Management", href: "/products/automated-call-management/" },
+      { label: "Call Analytics", href: "/products/call-analytics/" },
+    ],
+  },
+];
+
+const class5Calling = [
+  {
+    title: "Subscriber Management",
+    items: ["Subscriber and account management", "User provisioning", "Calling permissions", "Number assignment"],
+  },
+  {
+    title: "Calling Features",
+    items: ["Call Forwarding", "Call Waiting", "Call Hold", "Call Transfer", "Caller ID", "Do Not Disturb", "Speed Dial", "Three-Way Calling"],
+  },
+  {
+    title: "Business PBX Features",
+    items: ["IVR", "Auto Attendant", "Ring Groups", "Hunt Groups", "Call Queues", "Voicemail", "Business Hours Routing", "Multi-Location Calling"],
+  },
+  {
+    title: "Routing & Control",
+    items: ["SIP Routing", "Least-Cost Routing", "Time-Based Routing", "Failover Routing", "Number Routing"],
+  },
+  {
+    title: "Monitoring & Management",
+    items: ["Call Detail Records", "Call Monitoring", "Usage Reports", "Account Management", "Fraud Prevention Features"],
+  },
+];
+
+const aiCapabilities = [
+  "AI-assisted outbound calling",
+  "Automated call workflows",
+  "CRM-connected customer context",
+  "Call scheduling",
+  "Lead follow-up",
+  "Call outcome tracking",
+  "Intelligent call routing",
+  "Conversation analytics",
+];
+
+const heroSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="300" viewBox="0 0 800 300"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#071426"/><stop offset="100%" stop-color="#0B1F38"/></linearGradient></defs><g stroke="var(--color-cyan)" stroke-width="2" fill="none"><line x1="400" y1="150" x2="200" y2="100"/><line x1="400" y1="150" x2="600" y2="100"/><line x1="400" y1="150" x2="400" y2="200"/><line x1="200" y1="100" x2="400" y2="200"/><line x1="600" y1="100" x2="400" y2="200"/><circle cx="400" cy="150" r="12" fill="var(--color-electric)"/></g><text x="400" y="280" text-anchor="middle" font-size="16" fill="white" font-family="Montserrat">SkyTel Core</text></svg>`;
+
+const aiWorkflowSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="200" viewBox="0 0 800 200"><defs><linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#22D3EE"/></linearGradient></defs><g stroke="var(--color-cyan)" stroke-width="3" fill="none"><path d="M 100 100 Q 200 80 300 100 T 400 100 T 500 100 T 600 100"/></g><circle cx="100" cy="100" r="10" fill="var(--color-electric)"/><circle cx="300" cy="100" r="10" fill="var(--color-cyan)"/><circle cx="500" cy="100" r="10" fill="var(--color-cyan)"/><text x="100" y="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">CRM Lead</text><text x="300" cy="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">AI Dialer</text><text x="500" cy="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">Customer Conversation</text><text x="600" cy="110" text-anchor="middle" font-size="14" fill="var(--color-text-dark)">CRM Update</text></svg>`;
 ---
 
-<BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Retail VoIP routes, CC traffic, SIP trunking, and phone numbers with published rates and no minimum commitment.">
+<BaseLayout title="SkyTel Services — Global Voice Connectivity" description="Enterprise-grade telecommunications platform with comprehensive voice, number, and AI communication solutions.">
   <NavMenu />
 
   <main id="main-content">
-      <section class="section-xl hero-glow grid_bg">
-      <Container>
-        <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div class="text-center lg:text-left">
-            <h1 class="display-lg text-fg mb-6">Voice termination with public rates and no minimums.</h1>
-            <p class="lead text-fg-muted mb-10 max-w-3xl mx-auto lg:mx-0">Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, no minimum commitment.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-              <Button size="lg" variant="primary" href="/signup/" class="text-sm text-fg">
-                Start free, $25 credit
-              </Button>
-              <Button size="lg" variant="outline" href="/contact/" class="text-sm text-fg">
-                Contact sales
-              </Button>
-            </div>
-            <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto lg:mx-0 text-left">
-              <div>
-                <p class="font-semibold text-fg mb-1">99.99% SLA</p>
-                <p class="text-xs text-fg-muted">Global reliability</p>
-              </div>
-              <div>
-                <p class="font-semibold text-fg mb-1">1s/1s Billing</p>
-                <p class="text-xs text-fg-muted">Per-second</p>
-              </div>
-              <div>
-                <p class="font-semibold text-fg mb-1">{siteFacts.marketCount} Markets</p>
-                <p class="text-xs text-fg-muted">Global coverage</p>
-              </div>
-            </div>
-          </div>
-          <div class="w-full">
-            <CallPathMap />
-          </div>
+    <!-- Hero: deep navy -->
+    <section class="bg-hero py-24">
+      <div class="container max-w-4xl mx-auto text-center">
+        <h1 class="display-lg text-white font-bold mb-6">One platform. Every business conversation.</h1>
+        <p class="lead text-white text-gray-300 mb-10 max-w-3xl mx-auto">
+          Enterprise voice, global numbers, intelligent dialing, and cloud calling solutions—connected in one powerful communications platform.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <a href="/solutions/" class="btn btn-primary btn-lg">Explore Solutions</a>
+          <a href="/contact/" class="btn btn-outline btn-lg">Talk to Sales</a>
         </div>
-      </Container>
+        <div class="w-full mt-8">
+          <Fragment set:html={heroSVG} />
+        </div>
+      </div>
     </section>
 
-    <Section>
-      <Container class="py-16 lg:py-24">
-        <div class="text-center mb-12">
-          <h2 class="display-md text-fg mb-4">Rate Preview</h2>
-          <p class="lead text-fg-muted max-w-2xl mx-auto">Per-minute rates for top destinations. <a href="/pricing/" class="underline hover:text-brand-600">View full calculator</a>.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
-          {Object.entries(rates).slice(0, 8).map(([key, r]) => (
-            <div key={key} class="card text-center animate-fade-up">
-              <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-4">
-                <Globe class="w-6 h-6" />
-              </div>
-              <h3 class="text-lg font-semibold text-fg mb-2">{r.name}</h3>
-              <p class="text-3xl font-semibold text-brand-600">{r.landline}</p>
-              <p class="text-sm text-fg-muted">{r.increment} billing</p>
+    <!-- Audience-Based Solutions: white -->
+    <section class="bg-light-section py-24">
+      <div class="container text-center">
+        <h2 class="display-md text-text-dark font-bold mb-4">Communication solutions built for every business.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          {audienceCards.map((card) => (
+            <div class="card text-center card-padded">
+              <h3 class="text-xl font-semibold text-text-dark mb-2">{card.title}</h3>
+              <p class="text-text-secondary mb-4">{card.description}</p>
+              <a href={card.href} class="text-electric hover:underline">{card.cta} →</a>
             </div>
           ))}
         </div>
-        <div class="text-center mt-8">
-          <a href="/pricing/" class="text-primary hover:underline">View full rate calculator →</a>
-          <a href="/destinations/" class="text-primary hover:underline ml-4">Destinations page →</a>
-        </div>
-      </Container>
-    </Section>
-
-
-    <section class="py-16 lg:py-24" aria-label="Audience routing">
-      <Container class="text-center">
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto stagger-children">
-          <div class="card text-center">
-            <h3 class="display-sm text-fg mb-3">Developers</h3>
-            <p class="text-fg-muted mb-4">Programmable voice API for building telecom applications</p>
-            <Button variant="outline" size="sm" href="/developers/docs/" aria-label="Learn more about the Developer platform">Learn More →</Button>
-          </div>
-          <div class="card text-center">
-            <h3 class="display-sm text-fg mb-3">Contact centres</h3>
-            <p class="text-fg-muted mb-4">CC routes and trunking solutions for high-volume calling</p>
-            <Button variant="outline" size="sm" href="/products/cc-routes/" aria-label="Learn more about CC Routes">Learn More →</Button>
-          </div>
-          <div class="card text-center">
-            <h3 class="display-sm text-fg mb-3">Numbers & SIP</h3>
-            <p class="text-fg-muted mb-4">Buy phone numbers and SIP trunking configurations</p>
-            <Button variant="outline" size="sm" href="/products/phone-numbers/" aria-label="Learn more about Phone Numbers">Learn More →</Button>
-          </div>
-        </div>
-      </Container>
+      </div>
     </section>
-    <Section class="bg-bg-secondary">
-      <Container>
-        <Stack gap="xl" class="py-16 lg:py-24 stagger-children">
-          <div class="text-center mb-12">
-            <h2 class="display-md text-fg mb-4">Why SkyTel?</h2>
-            <p class="lead text-fg-muted max-w-2xl mx-auto">Built for scale, transparency, and developer velocity.</p>
-          </div>
-          <Grid cols={3} gap="lg">
-            <FeatureCard
-              icon={Shield}
-              title="Published Rates"
-              description="No hidden fees, no surprises. Every destination rate is public and versioned."
-            />
-            <FeatureCard
-              icon={Zap}
-              title="1s/1s Billing"
-              description="Per-second billing from the first second. No rounding, no minimum duration."
-            />
-            <FeatureCard
-              icon={Globe}
-              title={`${siteFacts.marketCount} Markets`}
-              description="DID and toll-free numbers across major markets with instant provisioning."
-            />
-          </Grid>
-          <Inline justify="center" gap="md" class="mt-8">
-            <Badge variant="outline" class="flex items-center gap-1">POPIA (South Africa)</Badge>
-            <Badge variant="outline" class="flex items-center gap-1">TRAI (India)</Badge>
-            <Badge variant="outline" class="flex items-center gap-1">PTA (Pakistan)</Badge>
-            <Badge variant="outline" class="flex items-center gap-1">POTRAZ (Zimbabwe)</Badge>
-            <Badge variant="outline" class="flex items-center gap-1">PCI DSS</Badge>
-            <Badge variant="outline" class="flex items-center gap-1">ISO 27001</Badge>
-          </Inline>
-        </Stack>
-      </Container>
-    </Section>
 
-    <Section>
-      <Container class="py-16 lg:py-24 stagger-children">
-        <div class="text-center mb-12">
-          <h2 class="display-md text-fg mb-4">Products</h2>
-          <p class="lead text-fg-muted max-w-2xl mx-auto">Choose the voice building blocks you need.</p>
-        </div>
-        <Grid cols={2} gap="lg">
-          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-100">
-            <div class="card-content" class="p-6 flex flex-col h-full">
-              <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
-                <Code size={24} />
-              </div>
-              <h3 class="text-lg font-semibold text-fg mb-2">Voice API</h3>
-              <p class="text-muted-foreground text-sm mb-4 flex-1">Programmatic call control, media streaming, and real-time transcription.</p>
-              <Button variant="ghost" size="sm" href="/products/voice-api/" aria-label="Learn more about Voice API">Learn More →</Button>
-              <ProductSpotArt type="voice-api" />
-            </div>
-          </div>
-          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-200">
-            <div class="card-content" class="p-6 flex flex-col h-full">
-              <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
-                <Phone size={24} />
-              </div>
-              <h3 class="text-lg font-semibold text-fg mb-2">CC Routes</h3>
-              <ProductSpotArt type="cc-routes" />
-              <p class="text-muted-foreground text-sm mb-4 flex-1">High-CPS termination for predictive dialers with 99.99% uptime SLA.</p>
-              <Button variant="ghost" size="sm" href="/products/cc-routes/" aria-label="Learn more about CC Routes">Learn More →</Button>
-            </div>
-          </div>
-          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-300">
-            <div class="card-content" class="p-6 flex flex-col h-full">
-              <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
-                <Server size={24} />
-              </div>
-              <h3 class="text-lg font-semibold text-fg mb-2">SIP Trunking</h3>
-              <ProductSpotArt type="sip-trunking" />
-              <p class="text-muted-foreground text-sm mb-4 flex-1">Elastic channels, Teams Direct Routing, and BYOC for contact centers.</p>
-              <Button variant="ghost" size="sm" href="/products/sip-trunking/" aria-label="Learn more about SIP Trunking">Learn More →</Button>
-            </div>
-          </div>
-          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-400">
-            <div class="card-content" class="p-6 flex flex-col h-full">
-              <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
-                <Globe size={24} />
-              </div>
-              <h3 class="text-lg font-semibold text-fg mb-2">Global DIDs</h3>
-              <ProductSpotArt type="phone-numbers" />
-              <p class="text-muted-foreground text-sm mb-4 flex-1">Phone numbers across {siteFacts.marketCount} Markets with instant provisioning and number porting.</p>
-              <Button variant="ghost" size="sm" href="/products/phone-numbers/" aria-label="Learn more about Phone Numbers">Learn More →</Button>
-            </div>
-          </div>
-          <div class="card" variant="bordered" class="h-full flex flex-col animate-fade-up delay-500">
-            <div class="card-content" class="p-6 flex flex-col h-full">
-              <div class="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
-                <Users size={24} />
-              </div>
-              <h3 class="text-lg font-semibold text-fg mb-2">Enterprise Voice</h3>
-              <ProductSpotArt type="enterprise-voice" />
-              <p class="text-muted-foreground text-sm mb-4 flex-1">Dedicated infrastructure, custom SLA, and managed migration for large-scale deployments.</p>
-              <Button variant="ghost" size="sm" href="/products/enterprise-voice/" aria-label="Learn more about Enterprise Voice">Learn More →</Button>
-            </div>
-          </div>
-        </Grid>
-      </Container>
-    </Section>
-
-
-    <Section class="bg-bg-secondary">
-      <Container class="py-16 lg:py-24">
-        <div class="text-center mb-12">
-          <h2 class="display-md text-fg mb-4">Compliance & Trust</h2>
-          <p class="lead text-fg-muted max-w-2xl mx-auto">Trusted by enterprises and carriers worldwide with full compliance certifications.</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <!-- Certifications row - gated by site-facts flags -->
-          {siteFacts.compliance.iso27001 || siteFacts.compliance.pciDss || siteFacts.compliance.gdprCcpa ? (
-            <div class="bg-brand-50 rounded-lg p-6 border border-brand-200">
-              <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-3">
-                <Shield class="w-4 h-4 text-brand-600" />
-              </div>
-              <h4 class="font-semibold text-fg mb-2">Certifications</h4>
-              <ul style={{listStyle: 'none'}}>
-                {siteFacts.compliance.iso27001 && (
-                  <li><a href={siteFacts.trustEvidenceUrls.iso27001} class="badge bg-brand-100 text-brand-600 hover:text-brand-700">ISO 27001</a></li>
-                )}
-                {siteFacts.compliance.pciDss && (
-                  <li><a href={siteFacts.trustEvidenceUrls.pciDss} class="badge bg-brand-100 text-brand-600 hover:text-brand-700">PCI DSS</a></li>
-                )}
-                {siteFacts.compliance.gdprCcpa && (
-                  <li><a href={siteFacts.trustEvidenceUrls.gdprCcpa} class="badge bg-brand-100 text-brand-600 hover:text-brand-700">GDPR/CCPA</a></li>
-                )}
+    <!-- Product Architecture: light slate -->
+    <section class="bg-light-slate-section py-24">
+      <div class="container text-center">
+        <h2 class="display-md text-text-dark font-bold mb-4">Everything your voice business needs.</h2>
+        <p class="text-text-secondary mb-10">Choose the building blocks for your voice business.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+          {productCategories.map((cat) => (
+            <div class="card card-padded">
+              <h3 class="text-xl font-semibold text-text-dark mb-4">{cat.title}</h3>
+              <ul class="list-disc pl-6 text-text-secondary text-sm">
+                {cat.items.map((item) => (
+                  <li key={item.label}><a href={item.href} class="text-electric hover:underline">{item.label}</a></li>
+                ))}
               </ul>
             </div>
-          ) : null}
-          <!-- Licensed in row - gated by site-facts flags -->
-          {siteFacts.compliance.popia || siteFacts.compliance.trai || siteFacts.compliance.pta || siteFacts.compliance.potraz ? (
-            <div class="bg-brand-50 rounded-lg p-6 border border-brand-200">
-              <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-3">
-                <Shield class="w-4 h-4 text-brand-600" />
-              </div>
-              <h4 class="font-semibold text-fg mb-2">Licensed in</h4>
-              <ul style={{listStyle: 'none'}}>
-                {siteFacts.compliance.popia && (
-                  <li><a href={siteFacts.trustEvidenceUrls.popia} class="badge bg-brand-100 text-brand-600 hover:text-brand-700">South Africa (POPIA)</a></li>
-                )}
-                {siteFacts.compliance.trai && (
-                  <li><a href={siteFacts.trustEvidenceUrls.trai} class="badge bg-brand-100 text-brand-600 hover:text-brand-700">India (TRAI)</a></li>
-                )}
-                {siteFacts.compliance.pta && (
-                  <li><a href={siteFacts.trustEvidenceUrls.pta} class="badge bg-brand-100 text-brand-600 hover:text-brand-700">Pakistan (PTA)</a></li>
-                )}
-                {siteFacts.compliance.potraz && (
-                  <li><a href={siteFacts.trustEvidenceUrls.potraz} class="badge bg-brand-100 text-brand-600 hover:text-brand-700">Zimbabwe (POTRAZ)</a></li>
-                )}
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Agentic AI Dialer featured section: dark blue -->
+    <section class="bg-dark-section py-24">
+      <div class="container text-center max-w-4xl mx-auto">
+        <h2 class="display-md text-white font-bold mb-4">Turn conversations into intelligent workflows.</h2>
+        <p class="lead text-gray-300 mb-10 max-w-2xl mx-auto">
+          Bring intelligent calling, automated workflows, and connected customer data into one powerful communication experience.
+        </p>
+        <div class="w-full mb-8">
+          <Fragment set:html={aiWorkflowSVG} />
+        </div>
+        <ul class="list-disc pl-6 text-gray-300 text-sm inline-block text-left">
+          {aiCapabilities.map((cap) => (
+            <li key={cap}>{cap}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Class 5 Calling Solutions: white -->
+    <section class="bg-light-section py-24">
+      <div class="container text-center">
+        <h2 class="display-md text-text-dark font-bold mb-4">Complete Class 5 calling capabilities.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          {class5Calling.map((cat) => (
+            <div class="card text-center card-padded" key={cat.title}>
+              <h3 class="text-xl font-semibold text-text-dark mb-2">{cat.title}</h3>
+              <ul class="list-disc pl-5 text-text-secondary text-sm text-left">
+                {cat.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </div>
-          ) : null}
+          ))}
         </div>
-        {/* TODO notice when no verified items */}
-        {(!siteFacts.compliance.iso27001 && !siteFacts.compliance.pciDss && !siteFacts.compliance.gdprCcpa && !siteFacts.compliance.popia && !siteFacts.compliance.trai && !siteFacts.compliance.pta && !siteFacts.compliance.potraz) && (
-          <p class="text-center text-sm text-fg-muted mt-6">Compliance claims are verified on the <a href="/trust/" class="underline hover:text-brand-600">Trust page</a>. No items verified yet.</p>
-        )}
-      </Container>
-    </Section>
-
-    <div class="bottom-banner animate-fade-up">
-      <Container class="py-8 lg:py-12">
-        <div class="flex flex-col sm:flex-row gap-6 items-center justify-center">
-          <div class="text-center md:text-left">
-            <h3 class="display-md text-fg mb-2">Ready to Transform Your Voice Infrastructure?</h3>
-            <p class="lead text-fg-muted">Start your free $25 credit trial today — no commitment, no risk.</p>
-            <div class="mt-4">
-              <Button size="lg" variant="primary" href="/signup/">
-                Start free, $25 credit
-              </Button>
-            </div>
-          </div>
-          <div class="flex justify-center md:justify-end">
-            <div class="bg-brand-100 p-6 rounded-lg border border-brand-200 text-center">
-              <p class="text-xl font-semibold text-fg">$25 Free Credit</p>
-              <p class="text-sm text-fg-muted">No minimum commitment</p>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </div>
-
-    <TabbedCodePanel />
-
+      </div>
+    </section>
   </main>
 
   <Footer />

@@ -1776,3 +1776,23 @@
     animation: reveal-in 0.6s ease-out forwards;
   }
 }
+
+/* ============================================================
+   PHASE 2: ENTERPRISE PALETTE EXTENSIONS
+   ============================================================ */
+:root {
+  --color-navy: #071426;
+  --color-navy-dark: #0B1F38;
+  --color-electric: #2563EB;
+  --color-cyan: #22D3EE;
+  --color-white: #FFFFFF;
+  --color-light-slate: #F5F8FC;
+  --color-text-dark: #111827;
+  --color-text-secondary: #64748B;
+}
+
+/* Section background utility classes */
+.bg-hero { background-color: var(--color-navy); }
+.bg-dark-section { background-color: var(--color-navy-dark); }
+.bg-light-section { background-color: var(--color-white); }
+.bg-light-slate-section { background-color: var(--color-light-slate); }

@@ -6,30 +6,45 @@ export interface NavItem {
   label: string;
   href?: string;
   children?: NavItem[];
-  /** If true, renders as a top-level link without dropdown */
   simple?: boolean;
 }
 
 export const navigation = [
   {
-    label: 'Products',
+    label: 'Solutions',
     children: [
-      { label: 'Voice API', href: '/products/voice-api/', description: 'Programmatic call control & media' },
-      { label: 'CC Routes', href: '/products/cc-routes/', description: 'High-CPS termination for dialers' },
-      { label: 'SIP Trunking', href: '/products/sip-trunking/', description: 'Elastic channels, Teams Direct Routing' },
-      { label: 'Phone Numbers', href: '/products/phone-numbers/', description: 'DID + Toll-free in 15+ markets' },
-      { label: 'Enterprise Voice', href: '/products/enterprise-voice/', description: 'Cloud PBX, 50+ features' },
+      { label: 'Telecom Operators', href: '/solutions/telecom-operators/' },
+      { label: 'Enterprise Voice', href: '/solutions/enterprise-voice/' },
+      { label: 'Business VoIP', href: '/solutions/business-voip/' },
+      { label: 'Contact Centers', href: '/solutions/contact-centers/' },
+      { label: 'AI Dialer', href: '/solutions/ai-dialer/' },
     ],
   },
-  { label: 'Pricing', href: '/pricing/', simple: true },
-  { label: 'Destinations', href: '/destinations/', simple: true },
   {
-    label: 'Developers',
+    label: 'Products',
     children: [
-      { label: 'Documentation', href: '/developers/docs/' },
-      { label: 'Quickstarts', href: '/developers/quickstarts/' },
-      { label: 'MCP Server', href: '/developers/mcp/' },
-      { label: 'Agent Skills', href: '/developers/agent-skills/' },
+      { label: 'SIP Trunking', href: '/products/sip-trunking/' },
+      { label: 'Phone Numbers', href: '/products/phone-numbers/' },
+      { label: 'Toll-Free Numbers', href: '/products/toll-free-numbers/' },
+      { label: 'Class 5 Calling', href: '/products/class-5-calling/' },
+      { label: 'Call Forwarding', href: '/products/call-forwarding/' },
+      { label: 'Voice API', href: '/products/voice-api/' },
+    ],
+  },
+  {
+    label: 'Integrations',
+    children: [
+      { label: 'CRM Integrations', href: '/integrations/crm/' },
+      { label: 'AI Integrations', href: '/integrations/ai/' },
+      { label: 'Developer Resources', href: '/developers/' },
+    ],
+  },
+  {
+    label: 'Company',
+    children: [
+      { label: 'About Skytel', href: '/about/' },
+      { label: 'Contact', href: '/contact/' },
+      { label: 'Support', href: '/support/' },
     ],
   },
 ];

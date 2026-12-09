@@ -1,0 +1,11 @@
+{
+  "name": "SkyTel Services",
+  "short_name": "SkyTel",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#2563EB",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
