@@ -2,7 +2,7 @@
 import { navigation } from '../data/nav';
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-sticky bg-bg-80 backdrop-blur-md border-b border-border" aria-label="Site navigation">
+<nav class="fixed top-0 left-0 right-0 z-[200] bg-bg/80 backdrop-blur-md border-b border-border" aria-label="Site navigation">
   <div class="container mx-auto px-6">
     <div class="flex items-center justify-between h-16">
       <a href="/" class="flex items-center gap-2" aria-label="SkyTel Services Home">
@@ -14,7 +14,7 @@ import { navigation } from '../data/nav';
         <span class="font-display font-bold text-xl text-fg">SkyTel</span>
       </a>
 
-      <div class="hidden lg:flex items-center gap-1" role="navigation" aria-label="Main navigation">
+      <div class="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
         {navigation.map((item) => {
           const hasChildren = item.children && item.children.length > 0;
           return (
@@ -36,8 +36,9 @@ import { navigation } from '../data/nav';
                   <div
                     id={`nav-content-${(item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-')}`}
                     data-nav-content
-                    class="absolute top-full left-0 mt-2 w-72 bg-background border border-border rounded-xl shadow-lg p-3 z-dropdown group-hover:block hidden"
+                    class="absolute top-full left-0 pt-2 w-72 z-[100] opacity-0 invisible pointer-events-none transition-opacity duration-150 group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto"
                   >
+                    <div class="bg-bg border border-border rounded-xl shadow-lg p-3">
                     {item.children.map((child) => (
                       <a
                         key={child.href}
@@ -50,6 +51,7 @@ import { navigation } from '../data/nav';
                         )}
                       </a>
                     ))}
+                    </div>
                   </div>
                 </>
               ) : (
@@ -62,7 +64,7 @@ import { navigation } from '../data/nav';
         })}
       </div>
 
-      <div class="hidden lg:flex items-center gap-4">
+      <div class="hidden md:flex items-center gap-4">
       <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle" aria-pressed="false" data-theme-toggle>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5" />
@@ -82,7 +84,7 @@ import { navigation } from '../data/nav';
       </button>
     </div>
 
-    <div id="mobile-menu" class="md:hidden fixed inset-0 z-modal bg-bg border-t border-border animate-slide-down hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div id="mobile-menu" class="md:hidden fixed inset-0 z-[500] bg-bg border-t border-border hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
       <div class="container py-8 px-6">
         <nav role="navigation" aria-label="Mobile main navigation">
           {navigation.map((item) => {
@@ -114,7 +116,7 @@ import { navigation } from '../data/nav';
           })}
         </nav>
         <div class="mt-8 pt-4 border-t border-border space-y-4">
-          <button class="w-full text-left px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">Theme</button>
+          <button data-theme-toggle aria-pressed="false" class="w-full text-left px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">Theme</button>
           <a href="/contact/" class="block px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">Contact sales</a>
           <a href="/signup/" class="block px-4 py-3 text-base font-medium bg-brand-600 text-white text-center hover:bg-brand-700 transition-colors rounded-lg">Start free, $25 credit</a>
         </div>
@@ -127,78 +129,70 @@ import { navigation } from '../data/nav';
   // Nav dropdown behavior: global event delegation via window.__navBound
   // Works across Astro View Transitions without duplicating listeners.
 
+  var OPEN_CLASSES = ['opacity-100', 'visible', 'pointer-events-auto'];
+  var CLOSED_CLASSES = ['opacity-0', 'invisible', 'pointer-events-none'];
+
+  function panelFor(toggle) {
+    var id = toggle.getAttribute('aria-controls');
+    return id ? document.getElementById(id) : null;
+  }
+
+  function setPanel(panel, open) {
+    if (!panel) return;
+    panel.classList.remove(...(open ? CLOSED_CLASSES : OPEN_CLASSES));
+    panel.classList.add(...(open ? OPEN_CLASSES : CLOSED_CLASSES));
+  }
+
+  function closeAllDropdowns(exceptPanel) {
+    document.querySelectorAll('[data-nav-content]').forEach(function (panel) {
+      if (panel !== exceptPanel) setPanel(panel, false);
+    });
+    document.querySelectorAll('[data-nav-toggle]').forEach(function (toggle) {
+      if (panelFor(toggle) !== exceptPanel) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function closeMobileMenu() {
+    var menu = document.getElementById('mobile-menu');
+    var btn = document.getElementById('mobile-menu-button');
+    if (menu) menu.classList.add('hidden');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function syncThemeButtons() {
+    var dark = document.documentElement.classList.contains('dark');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(dark));
+    });
+  }
+
   function initNav() {
     if (window.__navBound) return;
     window.__navBound = true;
 
-    // Desktop dropdown toggle
+    // Desktop dropdown toggle + outside-click close (single delegated listener)
     document.addEventListener('click', (e) => {
       const toggle = e.target.closest('[data-nav-toggle]');
       if (toggle) {
-        e.preventDefault();
-        const container = toggle.closest('.desktop-nav-item');
-        const content = container?.querySelector('[data-nav-content]');
-        if (!content) return;
-        const isHidden = content.classList.contains('hidden');
-        // Close all other open dropdowns
-        document.querySelectorAll('[data-nav-content]').forEach(c => {
-          if (!c.classList.contains('hidden')) {
-            c.classList.add('hidden');
-            const b = c.closest('.desktop-nav-item')?.querySelector('.absolute.top-full');
-            if (b) b.style.visibility = 'hidden';
-          }
-        });
-        if (isHidden) {
-          content.classList.remove('hidden');
-          const bridge = container.querySelector('.absolute.top-full');
-          if (bridge) bridge.style.visibility = 'visible';
-        } else {
-          content.classList.add('hidden');
-          const bridge = container.querySelector('.absolute.top-full');
-          if (bridge) bridge.style.visibility = 'hidden';
-        }
-        toggle.setAttribute('aria-expanded', String(isHidden));
+        const panel = panelFor(toggle);
+        if (!panel) return;
+        const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+        closeAllDropdowns(panel);
+        setPanel(panel, willOpen);
+        toggle.setAttribute('aria-expanded', String(willOpen));
         return;
       }
 
-      // Close dropdowns when clicking outside
-      if (!e.target.closest('.desktop-nav-item')) {
-        document.querySelectorAll('[data-nav-content]').forEach(c => {
-          if (!c.classList.contains('hidden')) {
-            c.classList.add('hidden');
-            const b = c.closest('.desktop-nav-item')?.querySelector('.absolute.top-full');
-            if (b) b.style.visibility = 'hidden';
-          }
-        });
-        document.querySelectorAll('[data-nav-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
-      }
+      // Close dropdowns when clicking outside a desktop nav item
+      if (!e.target.closest('.desktop-nav-item')) closeAllDropdowns(null);
     });
 
-    // Keyboard navigation for desktop dropdowns
+    // Global Escape: close dropdowns + mobile drawer (Enter/Space on buttons
+    // natively fire click, which the delegated handler above already covers)
     document.addEventListener('keydown', (e) => {
-      const toggle = e.target.closest('[data-nav-toggle]');
-      if (toggle) {
-        const container = toggle.closest('.desktop-nav-item');
-        const content = container?.querySelector('[data-nav-content]');
-        if (!content) return;
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const isHidden = content.classList.contains('hidden');
-          document.querySelectorAll('[data-nav-content]').forEach(c => c.classList.add('hidden'));
-          document.querySelectorAll('[data-nav-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
-          if (isHidden) {
-            content.classList.remove('hidden');
-            const bridge = container.querySelector('.absolute.top-full');
-            if (bridge) bridge.style.visibility = 'visible';
-            toggle.setAttribute('aria-expanded', 'true');
-          }
-        } else if (e.key === 'Escape') {
-          content.classList.add('hidden');
-          const bridge = container.querySelector('.absolute.top-full');
-          if (bridge) bridge.style.visibility = 'hidden';
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.focus();
-        }
+      if (e.key === 'Escape') {
+        closeAllDropdowns(null);
+        closeMobileMenu();
       }
     });
 
@@ -214,34 +208,25 @@ import { navigation } from '../data/nav';
       }
     });
 
-    // Mobile menu drawer open/close
-    const btn = document.getElementById('mobile-menu-button');
-    const menu = document.getElementById('mobile-menu');
-    if (btn && menu) {
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        menu.classList.toggle('hidden', !open);
-      });
-    }
+    // Mobile menu drawer open/close (delegated: survives view transitions)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('#mobile-menu-button');
+      if (!btn) return;
+      const menu = document.getElementById('mobile-menu');
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      if (menu) menu.classList.toggle('hidden', open);
+    });
 
-    // Theme toggle
-    const themeBtn = document.querySelector('[data-theme-toggle]');
-    if (themeBtn) {
+    // Theme toggle (delegated; syncs all toggle buttons)
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-theme-toggle]')) return;
       const html = document.documentElement;
-      const apply = (dark) => {
-        if (dark) html.classList.add('dark'); else html.classList.remove('dark');
-        themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      };
-      const saved = localStorage.getItem('skytel-theme');
-      const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      apply(dark);
-      themeBtn.addEventListener('click', () => {
-        const newDark = !html.classList.contains('dark');
-        apply(newDark);
-        localStorage.setItem('skytel-theme', newDark ? 'dark' : 'light');
-      });
-    }
+      const dark = !html.classList.contains('dark');
+      if (dark) html.classList.add('dark'); else html.classList.remove('dark');
+      try { localStorage.setItem('skytel-theme', dark ? 'dark' : 'light'); } catch (err) {}
+      syncThemeButtons();
+    });
   }
 
   // Initialize on page load (Astro view transitions + full loads)
@@ -253,8 +238,9 @@ import { navigation } from '../data/nav';
     initNav();
   }
   document.addEventListener('astro:before-swap', () => {
-    document.querySelectorAll('[data-nav-content]').forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('[data-nav-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
-    window.__navBound = false; // allow re-initialization after swap
+    closeAllDropdowns(null);
+    closeMobileMenu();
+    // window.__navBound stays true: document listeners persist across swaps.
   });
+  document.addEventListener('astro:page-load', syncThemeButtons);
 </script>

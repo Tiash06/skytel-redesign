@@ -48,7 +48,7 @@ export interface ToastProviderProps {
 
 export function ToastProvider({ children }: ToastProviderProps) {
   return (
-    <div className="fixed bottom-6 right-6 z-toast flex flex-col gap-3 pointer-events-none" id="toast-container">
+    <div className="fixed bottom-6 right-6 z-[800] flex flex-col gap-3 pointer-events-none" id="toast-container">
       {children}
     </div>
   );

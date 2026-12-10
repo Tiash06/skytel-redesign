@@ -179,6 +179,14 @@
      Z-INDEX
      ----------------------------------------------------------------- */
 
+  /* Legacy brand tokens (used by index.astro utilities) */
+  --color-navy: #071426;
+  --color-navy-dark: #0B1F38;
+  --color-electric: #2563EB;
+  --color-light-slate: #F5F8FC;
+  --color-text-dark: #111827;
+  --color-text-secondary: #64748B;
+
   --z-dropdown: 100;
   --z-sticky: 200;
   --z-fixed: 300;
