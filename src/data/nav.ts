@@ -31,22 +31,9 @@ export const navigation = [
       { label: 'Voice API', href: '/products/voice-api/' },
     ],
   },
-  {
-    label: 'Integrations',
-    children: [
-      { label: 'CRM Integrations', href: '/integrations/crm/' },
-      { label: 'AI Integrations', href: '/integrations/ai/' },
-      { label: 'Developer Resources', href: '/developers/' },
-    ],
-  },
-  {
-    label: 'Company',
-    children: [
-      { label: 'About Skytel', href: '/about/' },
-      { label: 'Contact', href: '/contact/' },
-      { label: 'Support', href: '/support/' },
-    ],
-  },
+  { label: 'Pricing', href: '/pricing/', simple: true },
+  { label: 'Destinations', href: '/destinations/', simple: true },
+  { label: 'Developers', href: '/developers/', simple: true },
 ];
 
 // Footer navigation groups (for Footer.astro)

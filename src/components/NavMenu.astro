@@ -63,13 +63,14 @@ import { navigation } from '../data/nav';
       </div>
 
       <div class="hidden lg:flex items-center gap-4">
-      <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle" aria-pressed="false" >
+      <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle" aria-pressed="false" data-theme-toggle>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5" />
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
           </svg>
         </button>
-        <a href="/contact/" class="px-4 py-2 text-sm font-medium bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors">Talk to Sales</a>
+        <a href="/contact/" class="px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted transition-colors">Contact sales</a>
+        <a href="/signup/" class="px-4 py-2 text-sm font-medium bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors">Start free, $25 credit</a>
       </div>
 
       <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-muted transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -245,6 +246,12 @@ import { navigation } from '../data/nav';
 
   // Initialize on page load (Astro view transitions + full loads)
   document.addEventListener('astro:page-load', initNav);
+  // Also initialize on DOMContentLoaded for static builds
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNav);
+  } else {
+    initNav();
+  }
   document.addEventListener('astro:before-swap', () => {
     document.querySelectorAll('[data-nav-content]').forEach(el => el.classList.add('hidden'));
     document.querySelectorAll('[data-nav-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));

@@ -14,6 +14,9 @@ export interface SiteFacts {
   /** Site URL for canonical/og URLs — single source for absolute URLs */
   siteUrl: string;
 
+  /** Public API host for code samples and developer docs */
+  apiHost: string;
+
   /** Compliance certification flags — default to false until verified */
   compliance: {
     /** ISO 27001 Information Security Management */
@@ -89,6 +92,7 @@ export const siteFacts: SiteFacts = {
   marketCount: 6,
   countryCount: 15,
   siteUrl: 'https://skytelservices.com',
+  apiHost: 'https://api.skytelservices.com',
 
   compliance: {
     iso27001: false, // TODO: Verify and set true when certified
