@@ -145,7 +145,7 @@ const apiHost = siteFacts.apiHost;
 <BaseLayout title="SkyTel Services: global voice, priced in the open" description="SIP trunking, phone numbers and a voice API with published rates, per-second billing and no minimum commit.">
   <NavMenu />
 
-  <main id="main">
+  <main id="main-content">
     <!-- ===== SECTION 1: HERO + INTERACTIVE RATE CHECKER ===== -->
     <section class="hero-band" aria-labelledby="hero-heading">
       <div class="container hero-grid">
@@ -154,25 +154,25 @@ const apiHost = siteFacts.apiHost;
           <p class="lead text-white/80 mb-6 max-w-2xl">SIP trunking, phone numbers and a voice API with published rates, per-second billing and no minimum commit.</p>
           <div class="flex flex-col sm:flex-row gap-3 mb-8">
             <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
-            <a href="#rates" class="btn btn-outline btn-lg">See the rates</a>
+            <a href="#rates" class="btn btn-secondary btn-lg">See the rates</a>
           </div>
         </div>
 
         <!-- Rate Finder Widget -->
         <div class="rate-finder card card-padded" role="group" aria-labelledby="rate-finder-heading">
-          <h2 id="rate-finder-heading" class="text-lg font-semibold text-text-dark mb-3">Check a rate</h2>
-          <label for="dest-select" class="block text-text-secondary text-sm mb-1">Destination</label>
-          <select id="dest-select" class="w-full h-12 bg-gray-50 border border-gray-200 rounded-lg px-3 text-text-dark focus:outline-none focus:ring-2 focus:ring-electric" aria-describedby="rate-note">
+          <h2 id="rate-finder-heading" class="text-lg font-semibold text-fg mb-3">Check a rate</h2>
+          <label for="dest-select" class="block text-fg-secondary text-sm mb-1">Destination</label>
+          <select id="dest-select" class="w-full h-12 rounded-lg px-3 text-fg focus:outline-none focus:ring-2 focus:ring-electric" aria-describedby="rate-note">
             {rateData.map((r, i) => (
               <option value={r.code} selected={i === 0}>{r.name}</option>
             ))}
           </select>
-          <dl class="grid grid-cols-3 gap-2 mt-4 p-3 bg-gray-50 rounded-lg" aria-live="polite">
-            <div><dt class="text-xs text-text-secondary">Landline</dt><dd id="r-landline" class="text-xl font-mono font-semibold tabular-nums text-text-dark">{ '$' + rateData[0].landline.toFixed(4) }</dd></div>
-            <div><dt class="text-xs text-text-secondary">Mobile</dt><dd id="r-mobile" class="text-xl font-mono font-semibold tabular-nums text-text-dark">{ '$' + rateData[0].mobile.toFixed(4) }</dd></div>
-            <div><dt class="text-xs text-text-secondary">SMS</dt><dd id="r-sms" class="text-xl font-mono font-semibold tabular-nums text-text-dark">{ '$' + rateData[0].sms.toFixed(4) }</dd></div>
+          <dl class="grid grid-cols-3 gap-2 mt-4 p-3 rounded-lg bg-bg-secondary" aria-live="polite">
+            <div><dt class="text-xs text-fg-secondary">Landline</dt><dd id="r-landline" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].landline.toFixed(4) }</dd></div>
+            <div><dt class="text-xs text-fg-secondary">Mobile</dt><dd id="r-mobile" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].mobile.toFixed(4) }</dd></div>
+            <div><dt class="text-xs text-fg-secondary">SMS</dt><dd id="r-sms" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].sms.toFixed(4) }</dd></div>
           </dl>
-          <p id="rate-note" class="text-xs text-text-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" class="text-electric hover:underline">Open the cost calculator</a></p>
+          <p id="rate-note" class="text-xs text-fg-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" class="text-electric hover:underline">Open the cost calculator</a></p>
         </div>
       </div>
 
@@ -199,15 +199,15 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 2: AUDIENCE ROUTING ===== -->
-    <section id="solutions" class="py-24 bg-white" aria-labelledby="solutions-heading">
+    <section id="solutions" class="py-24 bg-bg" aria-labelledby="solutions-heading">
       <div class="container">
-        <h2 id="solutions-heading" class="display-md text-text-dark font-bold text-center mb-12">Start from what you are building.</h2>
+        <h2 id="solutions-heading" class="display-md text-fg font-bold text-center mb-12">Start from what you are building.</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {audiences.map((aud) => (
             <article class="card card-padded text-center">
               <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true" set:html={icons[aud.icon]}></div>
-              <h3 class="text-xl font-semibold text-text-dark mb-2">{aud.title}</h3>
-              <p class="text-text-secondary mb-4">{aud.desc}</p>
+              <h3 class="text-xl font-semibold text-fg mb-2">{aud.title}</h3>
+              <p class="text-fg-secondary mb-4">{aud.desc}</p>
               <a href={aud.href} class="text-electric hover:underline font-medium">{aud.cta} →</a>
             </article>
           ))}
@@ -216,28 +216,28 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 3: OPEN RATE TABLE ===== -->
-    <section id="rates" class="py-24 bg-light-slate" aria-labelledby="rates-heading">
+    <section id="rates" class="py-24 bg-bg-secondary" aria-labelledby="rates-heading">
       <div class="container">
-        <h2 id="rates-heading" class="display-md text-text-dark font-bold text-center mb-3">The rates are on the page.</h2>
-        <p class="text-text-secondary text-center mb-10 max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
+        <h2 id="rates-heading" class="display-md text-fg font-bold text-center mb-3">The rates are on the page.</h2>
+        <p class="text-fg-secondary text-center mb-10 max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
 
-        <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+        <div class="overflow-x-auto rounded-xl border border-border bg-bg">
           <table class="w-full min-w-[520px]" role="table">
-            <thead class="bg-gray-50">
+            <thead class="bg-bg-secondary">
               <tr>
-                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-text-secondary uppercase tracking-wider">Destination</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-text-secondary uppercase tracking-wider tabular-nums">Landline</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-text-secondary uppercase tracking-wider tabular-nums">Mobile</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-text-secondary uppercase tracking-wider tabular-nums">SMS</th>
+                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Destination</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">Landline</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">Mobile</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">SMS</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
+            <tbody class="divide-y divide-border">
               {rateData.map((r, i) => (
-                <tr class={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'} onMouseEnter={() => {}} onMouseLeave={() => {}}>
-                  <th scope="row" class="px-5 py-3.5 font-medium text-text-dark flex items-center gap-2">{flagMap[r.code] || ''}{r.name}</th>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-text-dark">${r.landline.toFixed(4)}</td>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-text-dark">${r.mobile.toFixed(4)}</td>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-text-dark">${r.sms.toFixed(4)}</td>
+                <tr class={i % 2 === 0 ? 'bg-bg' : 'bg-bg-secondary'} onMouseEnter={() => {}} onMouseLeave={() => {}}>
+                  <th scope="row" class="px-5 py-3.5 font-medium text-fg flex items-center gap-2">{flagMap[r.code] || ''}{r.name}</th>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.landline.toFixed(4)}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.mobile.toFixed(4)}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.sms.toFixed(4)}</td>
                 </tr>
               ))}
             </tbody>
@@ -252,15 +252,15 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 4: FIVE-PRODUCT GRID ===== -->
-    <section id="products" class="py-24 bg-white" aria-labelledby="products-heading">
+    <section id="products" class="py-24 bg-bg" aria-labelledby="products-heading">
       <div class="container">
-        <h2 id="products-heading" class="display-md text-text-dark font-bold text-center mb-3">Five products, one account.</h2>
+        <h2 id="products-heading" class="display-md text-fg font-bold text-center mb-3">Five products, one account.</h2>
         <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" role="list">
           {products.map((p) => (
             <li class="card card-padded flex flex-col" role="listitem">
               <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-electric/10 text-electric mb-3" aria-hidden="true" set:html={icons[p.icon]}></div>
-              <h3 class="text-lg font-semibold text-text-dark mb-1">{p.title}</h3>
-              <p class="text-text-secondary text-sm mb-4 flex-1">{p.desc}</p>
+              <h3 class="text-lg font-semibold text-fg mb-1">{p.title}</h3>
+              <p class="text-fg-secondary text-sm mb-4 flex-1">{p.desc}</p>
               <a href={p.href} class="text-electric hover:underline font-medium self-start"><span aria-hidden="true">Explore →</span><span class="sr-only">Details about {p.title}</span></a>
             </li>
           ))}
@@ -285,12 +285,12 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 6: INTERACTIVE QUICKSTART CODE PANEL ===== -->
-    <section id="developers" class="py-24 bg-light-slate" aria-labelledby="dev-heading">
+    <section id="developers" class="py-24 bg-bg-secondary" aria-labelledby="dev-heading">
       <div class="container">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5">
-            <h2 id="dev-heading" class="display-md text-text-dark font-bold mb-4">Make your first call in minutes.</h2>
-            <p class="text-text-secondary mb-4">Create an account, copy an API key, and send a request. The same account works for AI agents through the MCP server.</p>
+            <h2 id="dev-heading" class="display-md text-fg font-bold mb-4">Make your first call in minutes.</h2>
+            <p class="text-fg-secondary mb-4">Create an account, copy an API key, and send a request. The same account works for AI agents through the MCP server.</p>
             <div class="flex flex-col sm:flex-row gap-3">
               <a href="/developers/quickstarts/" class="btn btn-primary">Read the quickstart</a>
               <a href="/developers/mcp/" class="btn btn-outline">Connect an agent</a>
@@ -304,17 +304,17 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 7: FAQ + FINAL CTA + FOOTER ===== -->
-    <section id="faq" class="py-24 bg-white" aria-labelledby="faq-heading">
+    <section id="faq" class="py-24 bg-bg" aria-labelledby="faq-heading">
       <div class="container max-w-3xl mx-auto">
-        <h2 id="faq-heading" class="display-md text-text-dark font-bold text-center mb-10">Common questions</h2>
+        <h2 id="faq-heading" class="display-md text-fg font-bold text-center mb-10">Common questions</h2>
         <dl class="faq-list space-y-2" aria-labelledby="faq-heading">
           {faqs.map((faq) => (
-            <details class="group border-b border-gray-200 py-4">
-              <summary class="flex items-center justify-between cursor-pointer list-none text-lg font-medium text-text-dark min-h-[44px]" aria-expanded="false">
+            <details class="group border-b border-border py-4">
+              <summary class="flex items-center justify-between cursor-pointer list-none text-lg font-medium text-fg min-h-[44px]" aria-expanded="false">
                 {faq.q}
-                <svg class="w-5 h-5 text-text-secondary flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg class="w-5 h-5 text-fg-secondary flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               </summary>
-              <dd class="text-text-secondary mt-2 pb-2">{faq.a}</dd>
+              <dd class="text-fg-secondary mt-2 pb-2">{faq.a}</dd>
             </details>
           ))}
         </dl>
@@ -328,7 +328,7 @@ const apiHost = siteFacts.apiHost;
         <p class="text-white/70 mb-6 max-w-xl mx-auto">No contract and no minimum commit. Cancel any time.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
-          <a href="/contact/" class="btn btn-outline btn-lg">Contact sales</a>
+          <a href="/contact/" class="btn btn-secondary btn-lg">Contact sales</a>
         </div>
       </div>
     </section>
@@ -591,22 +591,18 @@ const apiHost = siteFacts.apiHost;
     color: #f2f6ff;
     padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem;
   }
-  .hero-band a { color: var(--color-brand-400); }
-  .hero-band .btn-primary { background: var(--color-brand-500); border-color: var(--color-brand-500); color: #07111d; }
-  .hero-band .btn-primary:hover { background: var(--color-brand-400); border-color: var(--color-brand-400); }
-  .hero-band .btn-outline { color: #f2f6ff; border-color: #4a6590; background: transparent; }
-  .hero-band .btn-outline:hover { border-color: var(--color-signal-500); color: var(--color-signal-400); }
+  .hero-band a:not(.btn) { color: var(--color-brand-400); }
 
   .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: end; }
   @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
 
   .rate-finder {
-    background: #0c1c31;
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 12px;
     padding: 1.25rem;
   }
-  .rate-finder select { background: #07111d; color: #f2f6ff; border: 1px solid #35507a; }
+  .rate-finder select { background: var(--color-bg-secondary); color: var(--color-fg); border: 1px solid var(--color-border); }
 
   /* World map */
   .hero-map-wrapper { position: relative; }
@@ -617,20 +613,20 @@ const apiHost = siteFacts.apiHost;
   .proof-strip { color: #a9bbd6; font-weight: 500; }
 
   /* Section backgrounds */
-  #solutions { background: #ffffff; }
-  #rates { background: #f5f8fc; }
-  #products { background: #ffffff; }
-  #agents { background: #0b1f38; }
-  #developers { background: #f5f8fc; }
-  #faq { background: #ffffff; }
+  #solutions { background: var(--color-bg); }
+  #rates { background: var(--color-bg-secondary); }
+  #products { background: var(--color-bg); }
+  #agents { background: var(--color-navy-dark); }
+  #developers { background: var(--color-bg-secondary); }
+  #faq { background: var(--color-bg); }
 
-  .final-cta { background: #07111d; }
+  .final-cta { background: var(--color-navy); }
 
   /* Rate table */
   .overflow-x-auto table { border-collapse: collapse; }
-  .overflow-x-auto th, .overflow-x-auto td { padding: 0.85rem 1.25rem; border-top: 1px solid #e2e8f0; }
-  .overflow-x-auto th { font-weight: 500; color: #64748b; }
-  .overflow-x-auto tbody tr:hover { background: #f8fafc; }
+  .overflow-x-auto th, .overflow-x-auto td { padding: 0.85rem 1.25rem; border-top: 1px solid var(--color-border); }
+  .overflow-x-auto th { font-weight: 500; color: var(--color-fg-secondary); }
+  .overflow-x-auto tbody tr:hover { background: var(--color-bg-tertiary); }
 
   /* Product grid cards */
   #products .card { display: flex; flex-direction: column; }

@@ -163,7 +163,7 @@ const baseJsonLd = {
     <!-- Sticky header hairline: add hairline after 8px scroll -->
     <script is:inline>
       (function () {
-        var nav = document.querySelector('nav[role="banner"]');
+        var nav = document.querySelector('nav[aria-label="Site navigation"]');
         if (!nav) return;
         var onScroll = function () {
           if (window.scrollY > 8) {
@@ -177,19 +177,4 @@ const baseJsonLd = {
       })();
     </script>
   </body>
-  <script is:inline>
-    (function () {
-      var nav = document.querySelector('nav[role="banner"]');
-      if (!nav) return;
-      var onScroll = function () {
-        if (window.scrollY > 8) {
-          nav.classList.add('header-hairline');
-        } else {
-          nav.classList.remove('header-hairline');
-        }
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
-  </script>
 </html>
