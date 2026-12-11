@@ -1,0 +1,164 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NavMenu, Footer } from "@/components/composite";
+import { Container, Grid, Section } from "@/components/layout";
+import * as LucideIcons from 'lucide-react';
+const { MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, Users, Settings, ArrowRight, Layers, Mail, Lock, Headphones, Cpu } = LucideIcons;
+const UsersIcon = LucideIcons.Users;
+---
+
+<BaseLayout title="Use Cases &amp; Playbooks — SkyTel Services" description="Proven implementation guides for voice and messaging. AI agents, contact centers, number masking, 2FA, and enterprise SIP migration.">
+  <NavMenu />
+  <main id="main-content">
+    <section class="py-24 bg-navy tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h1 id="hero-heading" class="display-lg text-white font-bold text-center mb-4">Proven playbooks for voice and messaging.</h1>
+        <p class="lead text-white/70 text-center mb-10 max-w-3xl mx-auto">Battle-tested architectures for AI agents, high-CPS contact centers, privacy-preserving number masking, omnichannel verification, and Teams migration. Copy, adapt, deploy.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center" data-reveal-up>
+          <a href="/developers/quickstarts/" class="btn btn-primary btn-lg">View all quickstarts</a>
+          <a href="/contact/" class="btn btn-outline btn-lg">Request custom playbook</a>
+        </div>
+      </Container>
+    </section>
+
+    <Section class="bg-bg tech-grid-bg" aria-labelledby="playbooks-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="playbooks-heading" class="display-md text-fg font-bold text-center mb-3">Implementation Playbooks</h2>
+        <p class="text-fg-secondary text-center mb-10 max-w-2xl mx-auto">Each playbook includes architecture diagrams, code samples, webhook schemas, scaling guidance, and compliance checklists.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- AI Voice & WhatsApp Agents -->
+          <article class="card card-padded glass-panel spotlight-card group" data-reveal-up>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true">
+              <Cpu class="w-6 h-6" />
+            </div>
+            <h3 class="text-xl font-semibold text-fg mb-2">AI Voice &amp; WhatsApp Agents</h3>
+            <p class="text-fg-secondary mb-4">Build conversational agents that place and receive calls, send WhatsApp messages, and escalate seamlessly between channels.</p>
+            <ul class="space-y-2 text-sm text-fg-muted mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> MCP server integration for LLM tool calling</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Unified voice + WhatsApp webhooks</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Real-time media streaming to STT/TTS</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Agent skills for common workflows</li>
+            </ul>
+            <a href="/use-cases/ai-voice-whatsapp-agents/" class="text-electric hover:underline font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-gap">Read playbook <ArrowRight class="w-4 h-4" /></a>
+          </article>
+
+          <!-- Outbound Contact Centers -->
+          <article class="card card-padded glass-panel spotlight-card group" data-reveal-up>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true">
+              <Headphones class="w-6 h-6" />
+            </div>
+            <h3 class="text-xl font-semibold text-fg mb-2">Outbound Contact Centers &amp; Dialers</h3>
+            <p class="text-fg-secondary mb-4">High-CPS termination with real-time routing control, per-second billing, and dialer-friendly webhooks for predictive, preview, and progressive modes.</p>
+            <ul class="space-y-2 text-sm text-fg-muted mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> 10,000+ CPS per account</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Live CDR streaming + SIP RECVONLY</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> LCR + QoS scoring per destination</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> TCPA/POPIA/TRAI compliance built-in</li>
+            </ul>
+            <a href="/use-cases/outbound-contact-centers/" class="text-electric hover:underline font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-gap">Read playbook <ArrowRight class="w-4 h-4" /></a>
+          </article>
+
+          <!-- Global Number Masking -->
+          <article class="card card-padded glass-panel spotlight-card group" data-reveal-up>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true">
+              <Lock class="w-6 h-6" />
+            </div>
+            <h3 class="text-xl font-semibold text-fg mb-2">Global Number Masking &amp; Privacy</h3>
+            <p class="text-fg-secondary mb-4">Anonymize caller identity across voice and WhatsApp. Dynamic proxy numbers with configurable TTL, geo-matching, and call recording controls.</p>
+            <ul class="space-y-2 text-sm text-fg-muted mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Voice + WhatsApp number masking</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Per-session or persistent proxies</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Geo-matched local caller ID</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> GDPR/POPIA compliant data handling</li>
+            </ul>
+            <a href="/use-cases/number-masking/" class="text-electric hover:underline font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-gap">Read playbook <ArrowRight class="w-4 h-4" /></a>
+          </article>
+
+          <!-- 2FA & Omnichannel Verification -->
+          <article class="card card-padded glass-panel spotlight-card group" data-reveal-up>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true">
+              <Shield class="w-6 h-6" />
+            </div>
+            <h3 class="text-xl font-semibold text-fg mb-2">2FA &amp; Omnichannel Verification</h3>
+            <p class="text-fg-secondary mb-4">Deliver OTPs via voice call, SMS, and WhatsApp with intelligent fallback. Template management, rate limiting, and fraud signals included.</p>
+            <ul class="space-y-2 text-sm text-fg-muted mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Voice (TTS), SMS, WhatsApp channels</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Smart fallback: WhatsApp → SMS → Voice</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Template management + approval sync</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Fraud signals: velocity, SIM swap, VOIP</li>
+            </ul>
+            <a href="/use-cases/omnichannel-verification/" class="text-electric hover:underline font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-gap">Read playbook <ArrowRight class="w-4 h-4" /></a>
+          </article>
+
+          <!-- Enterprise SIP & Teams Migration -->
+          <article class="card card-padded glass-panel spotlight-card group" data-reveal-up>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true">
+              <UsersIcon class="w-6 h-6" />
+            </div>
+            <h3 class="text-xl font-semibold text-fg mb-2">Enterprise SIP &amp; Teams Migration</h3>
+            <p class="text-fg-secondary mb-4">Direct Routing and Operator Connect for Microsoft Teams. Elastic SIP trunks with emergency services, number porting, and hybrid coexistence.</p>
+            <ul class="space-y-2 text-sm text-fg-muted mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Teams Direct Routing certified</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Operator Connect partner</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> E911 + dynamic emergency routing</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> FreePBX, 3CX, Asterisk configs included</li>
+            </ul>
+            <a href="/use-cases/enterprise-sip-migration/" class="text-electric hover:underline font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-gap">Read playbook <ArrowRight class="w-4 h-4" /></a>
+          </article>
+
+          <!-- All Playbooks -->
+          <article class="card card-padded glass-panel spotlight-card group border-2 border-electric/30" data-reveal-up>
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true">
+              <Layers class="w-6 h-6" />
+            </div>
+            <h3 class="text-xl font-semibold text-fg mb-2">All Playbooks &amp; Blueprints</h3>
+            <p class="text-fg-secondary mb-4">Browse the complete library of implementation guides, reference architectures, and starter kits.</p>
+            <ul class="space-y-2 text-sm text-fg-muted mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> 12+ production-ready playbooks</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Copy-paste Terraform &amp; Kubernetes</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Webhook schema registry</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Compliance checklists per region</li>
+            </ul>
+            <a href="/use-cases/" class="btn btn-primary">Browse all playbooks</a>
+          </article>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="resources-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="resources-heading" class="display-md text-fg font-bold text-center mb-12">Resources &amp; Tooling</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div class="card card-padded glass-panel spotlight-card text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mx-auto mb-4"><Code class="w-6 h-6" /></div>
+            <h3 class="text-lg font-semibold text-fg mb-2">Starter Kits</h3>
+            <p class="text-fg-secondary mb-4">Node.js, Python, Go starter repos with auth, webhooks, and deployment configs pre-wired.</p>
+            <a href="/developers/quickstarts/" class="text-electric hover:underline font-medium">Explore starter kits →</a>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mx-auto mb-4"><Globe class="w-6 h-6" /></div>
+            <h3 class="text-lg font-semibold text-fg mb-2">Terraform Modules</h3>
+            <p class="text-fg-secondary mb-4">Infrastructure-as-code modules for SIP trunks, phone numbers, webhook endpoints, and secrets management.</p>
+            <a href="/developers/docs/" class="text-electric hover:underline font-medium">View Terraform registry →</a>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mx-auto mb-4"><Shield class="w-6 h-6" /></div>
+            <h3 class="text-lg font-semibold text-fg mb-2">Compliance Checklists</h3>
+            <p class="text-fg-secondary mb-4">Region-specific checklists for GDPR, POPIA, TRAI, PTA, TCPA, and PCI-DSS. Export as PDF or Markdown.</p>
+            <a href="/trust/" class="text-electric hover:underline font-medium">Download checklists →</a>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-navy tech-grid-bg" aria-labelledby="cta-heading" data-reveal-up>
+      <Container class="text-center" data-reveal-up>
+        <h2 id="cta-heading" class="display-md text-white font-bold mb-4">Need a custom implementation guide?</h2>
+        <p class="text-white/70 mb-6 max-w-xl mx-auto">Our solutions engineers can co-author a playbook for your specific architecture. Free for qualified prospects.</p>
+        <a href="/contact/" class="btn btn-secondary btn-lg">Request custom playbook</a>
+      </Container>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,205 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NavMenu, Footer } from "@/components/composite";
+import { Container, Section } from "@/components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Cpu, MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, ArrowLeft, Layers, FileCode, Terminal, Users, Settings } = LucideIcons;
+const GlobeIcon = LucideIcons.Globe;
+
+// Code samples as template literals
+const agentQuickstartNode = `import { SkyTelMCP } from '@skytel/mcp-client';
+
+const mcp = new SkyTelMCP({ apiKey: process.env.SKYTEL_API_KEY });
+
+// 1. Place a call
+const call = await mcp.tools.place_call({
+  from: '+15551234567',
+  to: '+15559876543',
+  media: { bidirectional: true }, // enables WebSocket audio stream
+  webhook_url: 'https://your-app.com/webhooks/voice',
+});
+
+console.log('Call placed:', call.id);
+
+// 2. Send WhatsApp message
+const msg = await mcp.tools.send_whatsapp({
+  from: '+15551234567',
+  to: '+15559876543',
+  template: { name: 'appointment_reminder', language: 'en', components: [{ type: 'body', parameters: [{ type: 'text', text: 'Dr. Smith' }, { type: 'text', text: '2:00 PM' }] }] },
+  webhook_url: 'https://your-app.com/webhooks/whatsapp',
+});
+
+console.log('WhatsApp sent:', msg.id);
+
+// 3. Listen for unified webhooks (both voice + WhatsApp)
+// POST /webhooks/voice → { event: 'call.answered', channel: 'voice', call_id: '...' }
+// POST /webhooks/whatsapp → { event: 'message.delivered', channel: 'whatsapp', message_id: '...' }`;
+---
+
+<BaseLayout title="AI Voice &amp; WhatsApp Agents — Playbook" description="Build conversational agents that place/receive calls and send WhatsApp messages. MCP server integration, unified webhooks, real-time media streaming.">
+  <NavMenu />
+  <main id="main-content">
+    <section class="py-16 bg-navy tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <nav class="mb-6" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-white/60">
+            <li><a href="/use-cases/" class="hover:text-white">Playbooks</a></li>
+            <li class="text-white/40">/</li>
+            <li class="text-white" aria-current="page">AI Voice &amp; WhatsApp Agents</li>
+          </ol>
+        </nav>
+        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">AI Voice &amp; WhatsApp Agents</h1>
+        <p class="lead text-white/70 max-w-3xl">Build conversational agents that place and receive PSTN calls, send and receive WhatsApp messages, and escalate seamlessly between channels — all from a single LLM tool-call interface.</p>
+        <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
+          <a href="/developers/quickstarts/" class="btn btn-primary">Quickstart</a>
+          <a href="/developers/mcp/" class="btn btn-outline">MCP Server Docs</a>
+          <a href="/products/voice-api/" class="btn btn-outline">Voice API</a>
+          <a href="/products/whatsapp-api/" class="btn btn-outline">WhatsApp API</a>
+        </div>
+      </Container>
+    </section>
+
+    <Section class="bg-bg tech-grid-bg" aria-labelledby="overview-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="overview-heading" class="display-md text-fg font-bold mb-8">Architecture Overview</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Cpu class="w-5 h-5 text-electric" /> How it works</h3>
+            <ol class="space-y-4 text-fg-secondary">
+              <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">1</span><div><strong>LLM invokes tool</strong> — <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">place_call</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">send_whatsapp</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">escalate_to_voice</code> via MCP server</div></li>
+              <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">2</span><div><strong>MCP validates &amp; routes</strong> — Checks permissions, rate limits, converts to SkyTel API calls</div></li>
+              <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">3</span><div><strong>SkyTel executes</strong> — Places PSTN call via SIP or sends WhatsApp message via META</div></li>
+              <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">4</span><div><strong>Real-time events stream back</strong> — <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.answered</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">message.delivered</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.recording_ready</code> via webhooks</div></li>
+              <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">5</span><div><strong>Agent decides next action</strong> — LLM receives webhook, invokes next tool, loop continues</div></li>
+            </ol>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Layers class="w-5 h-5 text-electric" /> Key components</h3>
+            <dl class="space-y-4 text-fg-secondary">
+              <dt class="font-medium"><code class="bg-muted px-2 py-1 rounded text-xs font-mono">@skytel/mcp-server</code></dt>
+              <dd class="mt-1">MCP server exposing 12 tools: <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">place_call</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">send_whatsapp</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">create_conference</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">get_recording</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">list_numbers</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">buy_number</code>, etc.</dd>
+              <dt class="font-medium"><code class="bg-muted px-2 py-1 rounded text-xs font-mono">Agent Skills</code></dt>
+              <dd class="mt-1">Pre-built skill packages: <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">outbound-dialer</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">appointment-reminder</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">verification-otp</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">support-escalation</code>. Install via <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">skytel skills install</code>.</dd>
+              <dt class="font-medium"><code class="bg-muted px-2 py-1 rounded text-xs font-mono">Media Streams</code></dt>
+              <dd class="mt-1">WebSocket bidirectional audio (μ-law/Opus) for real-time STT/TTS. Connect to Deepgram, ElevenLabs, OpenAI Realtime, or custom models.</dd>
+              <dt class="font-medium"><code class="bg-muted px-2 py-1 rounded text-xs font-mono">Unified Webhooks</code></dt>
+              <dd class="mt-1">Single endpoint receives both <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.*</code> and <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">message.*</code> events. Differentiate by <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">channel: "voice" | "whatsapp" | "sms"</code>.</dd>
+            </dl>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="tools-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="tools-heading" class="display-md text-fg font-bold mb-8">Available MCP Tools</h2>
+        <div class="overflow-x-auto rounded-xl border border-border bg-bg">
+          <table class="w-full min-w-[600px]" role="table">
+            <thead class="bg-bg-secondary">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Tool</th>
+                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Description</th>
+                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Channels</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="bg-bg"><td class="px-5 py-3.5 font-mono text-fg">place_call</td><td class="px-5 py-3.5 text-fg-secondary">Place outbound PSTN call with media options</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span></td></tr>
+              <tr class="bg-bg-secondary"><td class="px-5 py-3.5 font-mono text-fg">send_whatsapp</td><td class="px-5 py-3.5 text-fg-secondary">Send WhatsApp template or free-form message</td><td class="px-5 py-3.5"><span class="badge badge-success">WhatsApp</span></td></tr>
+              <tr class="bg-bg"><td class="px-5 py-3.5 font-mono text-fg">escalate_to_voice</td><td class="px-5 py-3.5 text-fg-secondary">Escalate WhatsApp chat to live voice call</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span> <span class="badge badge-success">WhatsApp</span></td></tr>
+              <tr class="bg-bg-secondary"><td class="px-5 py-3.5 font-mono text-fg">create_conference</td><td class="px-5 py-3.5 text-fg-secondary">Create ad-hoc conference bridge</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span></td></tr>
+              <tr class="bg-bg"><td class="px-5 py-3.5 font-mono text-fg">get_recording</td><td class="px-5 py-3.5 text-fg-secondary">Retrieve call recording + transcript</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span></td></tr>
+              <tr class="bg-bg-secondary"><td class="px-5 py-3.5 font-mono text-fg">list_numbers</td><td class="px-5 py-3.5 text-fg-secondary">List owned phone numbers (DID/TFN)</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span> <span class="badge badge-success">WhatsApp</span></td></tr>
+              <tr class="bg-bg"><td class="px-5 py-3.5 font-mono text-fg">buy_number</td><td class="px-5 py-3.5 text-fg-secondary">Provision new local/toll-free number</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span> <span class="badge badge-success">WhatsApp</span></td></tr>
+              <tr class="bg-bg-secondary"><td class="px-5 py-3.5 font-mono text-fg">send_sms</td><td class="px-5 py-3.5 text-fg-secondary">Send SMS (fallback channel)</td><td class="px-5 py-3.5"><span class="badge badge-info">SMS</span></td></tr>
+              <tr class="bg-bg"><td class="px-5 py-3.5 font-mono text-fg">get_call_status</td><td class="px-5 py-3.5 text-fg-secondary">Real-time call state + media stats</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span></td></tr>
+              <tr class="bg-bg-secondary"><td class="px-5 py-3.5 font-mono text-fg">list_recordings</td><td class="px-5 py-3.5 text-fg-secondary">Paginated recording index with filters</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span></td></tr>
+              <tr class="bg-bg"><td class="px-5 py-3.5 font-mono text-fg">create_webhook</td><td class="px-5 py-3.5 text-fg-secondary">Register webhook endpoint with filters</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span> <span class="badge badge-success">WhatsApp</span> <span class="badge badge-info">SMS</span></td></tr>
+              <tr class="bg-bg-secondary"><td class="px-5 py-3.5 font-mono text-fg">verify_webhook</td><td class="px-5 py-3.5 text-fg-secondary">Test webhook delivery with sample payload</td><td class="px-5 py-3.5"><span class="badge badge-primary">Voice</span> <span class="badge badge-success">WhatsApp</span> <span class="badge badge-info">SMS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg" aria-labelledby="code-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="code-heading" class="display-md text-fg font-bold mb-8">Quickstart: Your First Agent</h2>
+        <div class="card card-padded glass-panel spotlight-card">
+          <p class="text-fg-secondary mb-4">This Node.js example uses the MCP server to place a call and send a WhatsApp message in a single conversation flow.</p>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-language">Node.js</span>
+              <button class="code-block-copy" aria-label="Copy to clipboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+            <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code>{agentQuickstartNode}</code></pre>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="media-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="media-heading" class="display-md text-fg font-bold mb-8">Real-time Media Streams (STT/TTS)</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Terminal class="w-5 h-5 text-electric" /> WebSocket Audio</h3>
+            <p class="text-fg-secondary mb-4">When <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">media.bidirectional: true</code>, SkyTel opens a WebSocket for raw audio frames.</p>
+            <ul class="space-y-2 text-sm text-fg-secondary">
+              <li><strong>Format:</strong> μ-law 8kHz (default) or Opus 48kHz</li>
+              <li><strong>Direction:</strong> Bidirectional — send TTS, receive STT</li>
+              <li><strong>Protocol:</strong> JSON frames with <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">event: "media"</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">payload: base64</code></li>
+              <li><strong>Latency:</strong> <50ms end-to-end (edge PoPs)</li>
+            </ul>
+            <div class="mt-4 p-3 bg-ink-950/80 rounded-lg overflow-x-auto">
+              <pre class="text-xs text-green-300 font-mono"><code>{`{ "event": "media", "streamSid": "MZ...", "media": { "payload": "UklGRiQ...", "track": "inbound" } }`}</code></pre>
+            </div>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Cpu class="w-5 h-5 text-electric" /> Integration Partners</h3>
+            <p class="text-fg-secondary mb-4">Pre-built connectors for popular STT/TTS providers:</p>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><GlobeIcon class="w-5 h-5 text-electric" /><div><strong>Deepgram</strong> — Nova-2 streaming, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">npm i @skytel/connector-deepgram</code></div></li>
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><GlobeIcon class="w-5 h-5 text-electric" /><div><strong>ElevenLabs</strong> — Multilingual TTS, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">npm i @skytel/connector-elevenlabs</code></div></li>
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><GlobeIcon class="w-5 h-5 text-electric" /><div><strong>OpenAI Realtime</strong> — GPT-4o audio, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">npm i @skytel/connector-openai-realtime</code></div></li>
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><GlobeIcon class="w-5 h-5 text-electric" /><div><strong>Custom</strong> — Bring your own model via generic WebSocket connector</div></li>
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg" aria-labelledby="skills-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="skills-heading" class="display-md text-fg font-bold mb-8">Agent Skills (Pre-built Workflows)</h2>
+        <p class="text-fg-secondary mb-8 max-w-2xl">Install ready-made skill packages that handle common conversational patterns end-to-end.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { name: 'outbound-dialer', desc: 'Predictive/progressive dialing with AMD, DNC scrubbing, TCR compliance', icon: Phone },
+            { name: 'appointment-reminder', desc: 'Multi-channel reminders (Voice + WhatsApp + SMS) with confirm/reschedule', icon: MessageSquare },
+            { name: 'verification-otp', desc: 'OTP delivery with smart fallback: WhatsApp → SMS → Voice call', icon: Shield },
+            { name: 'support-escalation', desc: 'Chat → Voice escalation with context transfer, queue management, recording', icon: Users },
+          ].map((skill) => (
+            <article class="card card-padded glass-panel spotlight-card group">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-electric/10 text-electric mb-3"><skill.icon class="w-5 h-5" /></div>
+              <h3 class="font-semibold text-fg mb-1">{skill.name}</h3>
+              <p class="text-fg-secondary text-sm mb-3">{skill.desc}</p>
+              <code class="text-xs bg-muted px-2 py-1 rounded font-mono">skytel skills install {skill.name}</code>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
+      <Container class="text-center" data-reveal-up>
+        <h2 id="next-heading" class="display-md text-white font-bold mb-4">Ready to build your first agent?</h2>
+        <p class="text-white/70 mb-6 max-w-xl mx-auto">Start with $25 free credit. MCP server, sandbox numbers, and agent skills included.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/developers/mcp/" class="btn btn-outline btn-lg">MCP Server Documentation</a>
+        </div>
+      </Container>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

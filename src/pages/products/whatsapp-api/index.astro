@@ -1,0 +1,166 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductHeroVisual from "@/components/visuals/ProductHeroVisual.astro";
+import ProductSpotArt from "@/components/visuals/ProductSpotArt.astro";
+import { NavMenu, Footer, Hero, FeatureCard } from "@/components/composite";
+import { Container, Grid, Section } from "@/components/layout";
+import * as LucideIcons from 'lucide-react';
+const { MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, Users, Settings, ArrowRight, Layers } = LucideIcons;
+
+// Template code sample
+const templateVariables = `// Body with variables
+{{1}} = 6-digit code, {{2}} = expiry minutes`;
+---
+
+<BaseLayout title="WhatsApp API — SkyTel Services" description="Official WhatsApp Business API with programmable messaging, templates, voice-enabled flows, and unified voice+WhatsApp orchestration.">
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title="WhatsApp API"
+      description="Official WhatsApp Business API with programmable messaging, template management, voice-enabled flows, and unified orchestration with Voice API on one platform."
+      primaryCTALabel="Start free, $25 credit"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Documentation"
+      secondaryCTAHref="/developers/docs/"
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="whatsapp-api" />
+      </div>
+    </Hero>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Built for conversational scale</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">One API for WhatsApp messaging, template management, and voice-enabled conversational flows.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={MessageSquare} title="Programmable Messaging" description="Send and receive WhatsApp messages via REST API. Support for text, media, location, contacts, and interactive messages." />
+          <FeatureCard icon={Layers} title="Template Management" description="Create, submit, and manage WhatsApp message templates with real-time approval status. Version control and A/B testing built-in." />
+          <FeatureCard icon={Phone} title="Voice-Enabled Flows" description="Seamlessly escalate WhatsApp chats to voice calls. Unified orchestration with Voice API — same call control, same webhooks." />
+          <FeatureCard icon={Zap} title="Real-time Webhooks" description="Delivery receipts, read receipts, inbound messages, and template status changes delivered instantly to your endpoints." />
+          <FeatureCard icon={Shield} title="Compliance &amp; Opt-in" description="Built-in consent management, opt-out handling, and 24-hour customer care window enforcement. GDPR and TCPA ready." />
+          <FeatureCard icon={Code} title="Developer Experience" description="SDKs for Node.js, Python, Go. Interactive API explorer. Sandbox environment with test WhatsApp numbers." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Unified Voice + WhatsApp Orchestration</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">SkyTel is the only platform where Voice API and WhatsApp API share the same account, same webhooks, and same call control logic.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-3 flex items-center gap-2"><Phone class="w-5 h-5 text-electric" /> Shared call control</h3>
+            <p class="text-fg-secondary">Use the same <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">calls.create()</code> interface for both PSTN calls and WhatsApp voice calls. Identical webhook payloads, identical state machines.</p>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-3 flex items-center gap-2"><MessageSquare class="w-5 h-5 text-whatsapp" /> Unified messaging webhooks</h3>
+            <p class="text-fg-secondary">One webhook endpoint receives <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">message.sent</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">message.delivered</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">message.read</code> for both SMS and WhatsApp. Differentiate by <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">channel</code> field.</p>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-3 flex items-center gap-2"><Zap class="w-5 h-5 text-electric" /> Escalation flows</h3>
+            <p class="text-fg-secondary">Escalate a WhatsApp chat to a live voice call with a single API call. Context (conversation ID, customer profile) transfers automatically. No separate integration needed.</p>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-3 flex items-center gap-2"><Globe class="w-5 h-5 text-electric" /> Global reach, one contract</h3>
+            <p class="text-fg-secondary">WhatsApp Business API available in 180+ countries through SkyTel's direct META partnership. Same per-second billing, same $25 free credit, same no-minimum-commit terms.</p>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Template Management</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Full lifecycle template management with real-time META approval status.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-2">Create &amp; Submit</h3>
+            <p class="text-fg-secondary mb-4">Create templates via API or dashboard. Automatic validation against META guidelines before submission.</p>
+            <ul class="space-y-2 text-sm text-fg-secondary">
+              <li>✓ Header (text, image, video, document, location)</li>
+              <li>✓ Body with variables <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">{templateVariables}</code></li>
+              <li>✓ Footer text</li>
+              <li>✓ Buttons (quick reply, URL, phone number)</li>
+            </ul>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-2">Real-time Status</h3>
+            <p class="text-fg-secondary mb-4">Webhook notifications for every template state change.</p>
+            <ul class="space-y-2 text-sm text-fg-secondary">
+              <li><span class="badge badge-success">APPROVED</span> Ready to send</li>
+              <li><span class="badge badge-warning">PENDING</span> Under META review</li>
+              <li><span class="badge badge-destructive">REJECTED</span> Reason provided</li>
+              <li><span class="badge badge-info">DISABLED</span> Policy violation</li>
+            </ul>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-2">Version Control</h3>
+            <p class="text-fg-secondary mb-4">Maintain multiple template versions. A/B test content. Rollback instantly.</p>
+            <ul class="space-y-2 text-sm text-fg-secondary">
+              <li>Semantic versioning (v1.0, v1.1, v2.0)</li>
+              <li>Side-by-side comparison</li>
+              <li>Gradual rollout with traffic splitting</li>
+              <li>Audit log for compliance</li>
+            </ul>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-2">Language Support</h3>
+            <p class="text-fg-secondary mb-4">60+ languages with automatic fallback.</p>
+            <ul class="space-y-2 text-sm text-fg-secondary">
+              <li>Auto-detect user language from profile</li>
+              <li>Fallback chain: user lang → English → default</li>
+              <li>RTL support for Arabic, Hebrew, Urdu</li>
+              <li>Character limit validation per language</li>
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Pricing</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Per-conversation pricing with no monthly fees. Same account as Voice API.</p>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-border bg-bg">
+          <table class="w-full min-w-[520px]" role="table">
+            <thead class="bg-bg-secondary">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Conversation Type</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">Rate (USD)</th>
+                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Details</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">User-initiated (service)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.005</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, first 1,000 free/mo</td></tr>
+              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (marketing)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.015</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, template required</td></tr>
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (utility)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.010</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, template required</td></tr>
+              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (authentication)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.012</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, OTP templates</td></tr>
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Voice calls via WhatsApp</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.008/min</td><td class="px-5 py-3.5 text-fg-secondary">Per second billing, same as Voice API</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-fg-secondary text-center mt-4">Rates are indicative. Volume discounts available. <a href="/pricing/" class="text-electric hover:underline">Open full calculator</a></p>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24 text-center">
+        <h2 class="display-md text-fg font-bold mb-4">Ready to build on WhatsApp?</h2>
+        <p class="lead text-fg-muted mb-8 max-w-xl mx-auto">Start with $25 free credit. No contract, no minimum commit, sandbox environment included.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/developers/docs/" class="btn btn-outline btn-lg">Read the docs</a>
+        </div>
+      </Container>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

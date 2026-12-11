@@ -1,0 +1,143 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NavMenu, Footer } from "@/components/composite";
+import { Container, Section } from "@/components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, Users, Settings, Activity, BarChart3, RotateCcw, TrendingUp } = LucideIcons;
+
+// Code samples with curly braces that would be parsed by Astro
+const apiControlCode = `PATCH /routes/{id} { priority, max_rate }`;
+---
+
+<BaseLayout title="Outbound Contact Centers &amp; Dialers — Playbook" description="High-CPS termination with real-time routing control, per-second billing, and dialer-friendly webhooks for predictive, preview, and progressive modes.">
+  <NavMenu />
+  <main id="main-content">
+    <section class="py-16 bg-navy tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <nav class="mb-6" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-white/60">
+            <li><a href="/use-cases/" class="hover:text-white">Playbooks</a></li>
+            <li class="text-white/40">/</li>
+            <li class="text-white" aria-current="page">Outbound Contact Centers &amp; Dialers</li>
+          </ol>
+        </nav>
+        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">Outbound Contact Centers &amp; Dialers</h1>
+        <p class="lead text-white/70 max-w-3xl">High-CPS termination with real-time routing control, per-second billing, and dialer-friendly webhooks for predictive, preview, and progressive dialing modes.</p>
+        <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
+          <a href="/products/cc-routes/" class="btn btn-primary">CC Routes Product</a>
+          <a href="/pricing/" class="btn btn-outline">Pricing Calculator</a>
+          <a href="/developers/docs/" class="btn btn-outline">API Docs</a>
+        </div>
+      </Container>
+    </section>
+
+    <Section class="bg-bg tech-grid-bg" aria-labelledby="modes-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="modes-heading" class="display-md text-fg font-bold mb-8">Dialing Modes Supported</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { mode: 'Predictive', icon: Activity, desc: 'ML-powered pacing algorithm. Real-time answer rate monitoring. Dynamic line allocation per campaign. AMD (Answering Machine Detection) with <500ms latency.', features: ['Adaptive pacing per agent skill', 'Real-time connect rate optimization', 'DNC/TCPA scrubbing per dial', 'Campaign-level concurrency caps'] },
+            { mode: 'Progressive', icon: TrendingUp, desc: 'Agent-first dialing. Next number queued only when agent wraps up. Guarantees 1:1 agent:call ratio. Ideal for complex sales and compliance-heavy verticals.', features: ['Zero abandon rate guarantee', 'Agent preview before dial', 'CRM screen-pop integration', 'Wrap-up time configurable'] },
+            { mode: 'Preview', icon: BarChart3, desc: 'Agent reviews contact record before dialing. Manual or auto-dial after preview. Full TCPA/POPIA/TRAI compliance with consent verification.', features: ['Full record preview', 'Consent status display', 'Do-not-call flag enforcement', 'Custom disposition codes'] },
+          ].map((item) => (
+            <article class="card card-padded glass-panel spotlight-card">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4"><item.icon class="w-6 h-6" /></div>
+              <h3 class="text-xl font-semibold text-fg mb-2">{item.mode}</h3>
+              <p class="text-fg-secondary mb-4">{item.desc}</p>
+              <ul class="space-y-2 text-sm text-fg-muted">
+                {item.features.map(f => <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" />{f}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="routing-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="routing-heading" class="display-md text-fg font-bold mb-8">Real-time Routing Control</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Zap class="w-5 h-5 text-electric" /> LCR + QoS Scoring</h3>
+            <p class="text-fg-secondary mb-4">Least Cost Routing with Quality of Service scoring per carrier route.</p>
+            <ul class="space-y-3 text-sm">
+              <li class="p-3 bg-bg rounded-lg"><strong>Per-destination scoring:</strong> ASR, ACD, PDD, MOS tracked per carrier</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>Dynamic failover:</strong> Automatic route switch on quality degradation > threshold</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>Cost guardrails:</strong> Max cost per minute per destination enforced</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>API control:</strong> <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">{apiControlCode}</code></li>
+            </ul>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><RotateCcw class="w-5 h-5 text-electric" /> Live CDR Streaming</h3>
+            <p class="text-fg-secondary mb-4">Per-second billing with real-time CDR webhooks for dialer synchronization.</p>
+            <ul class="space-y-3 text-sm">
+              <li class="p-3 bg-bg rounded-lg"><strong>Events:</strong> <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.initiated</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.answered</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.ended</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.failed</code></li>
+              <li class="p-3 bg-bg rounded-lg"><strong>Payload:</strong> duration_ms, cost_usd, route_id, carrier, termination_code, MOS</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>Delivery:</strong> HTTPS webhook (retry with exponential backoff) or WebSocket</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>Dialer sync:</strong> Match CDR to campaign/agent/lead in <100ms</li>
+            </ul>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Shield class="w-5 h-5 text-electric" /> Compliance Built-in</h3>
+            <p class="text-fg-secondary mb-4">Automatic enforcement of major regulatory frameworks.</p>
+            <ul class="space-y-3 text-sm">
+              <li class="p-3 bg-bg rounded-lg"><strong>TCPA (US):</strong> DNC scrubbing, time-zone restrictions, abandon rate <3%</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>POPIA (ZA):</strong> Consent verification, opt-out registry sync, data minimization</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>TRAI (IN):</strong> DLT registration, header/template scrub, 100k/day caps</li>
+              <li class="p-3 bg-bg rounded-lg"><strong>Ofcom (UK):</strong> CLI presentation rules, silent call limits</li>
+            </ul>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Settings class="w-5 h-5 text-electric" /> Dialer Integration</h3>
+            <p class="text-fg-secondary mb-4">Native integrations and webhooks for major dialers.</p>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><Activity class="w-5 h-5 text-electric" /><div><strong>Five9 / NICE / Genesys:</strong> SIP trunk + CDR webhook</div></li>
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><Activity class="w-5 h-5 text-electric" /><div><strong>Custom (Asterisk/FreeSWITCH):</strong> SIP + ARI/AMI control</div></li>
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><Activity class="w-5 h-5 text-electric" /><div><strong>Cloud dialers (Kixie, PhoneBurner):</strong> REST API + webhooks</div></li>
+              <li class="flex items-center gap-3 p-3 bg-bg rounded-lg"><Activity class="w-5 h-5 text-electric" /><div><strong>AI dialers (Regal, Balto):</strong> MCP server tool calling</div></li>
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg" aria-labelledby="pricing-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="pricing-heading" class="display-md text-fg font-bold mb-8">Per-Second Billing — No Minimums</h2>
+        <div class="overflow-x-auto rounded-xl border border-border bg-bg">
+          <table class="w-full min-w-[520px]" role="table">
+            <thead class="bg-bg-secondary">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Destination</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">CLI Rate</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">NCLI Rate</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">CC Rate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">United States</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0015</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0015</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0075</td></tr>
+              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">India</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0018</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0018</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0050</td></tr>
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Pakistan</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0018</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0018</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0050</td></tr>
+              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Philippines</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0030</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0050</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0040</td></tr>
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">South Africa</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0022</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0100</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0030</td></tr>
+              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Brazil</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0030</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0150</td><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.0100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-fg-secondary text-center mt-4">1s/1s billing increments. No minimum commit. Volume discounts from 1M min/mo. <a href="/pricing/" class="text-electric hover:underline">Full calculator →</a></p>
+      </Container>
+    </Section>
+
+    <Section class="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
+      <Container class="text-center" data-reveal-up>
+        <h2 id="next-heading" class="display-md text-white font-bold mb-4">Launch your contact center today</h2>
+        <p class="text-white/70 mb-6 max-w-xl mx-auto">$25 free credit. No contract. Instant SIP credentials. CC routes live in minutes.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/contact/" class="btn btn-outline btn-lg">Talk to solutions engineer</a>
+        </div>
+      </Container>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NavMenu, Footer } from "@/components/composite";
+import { Container, Section } from "@/components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, Users, Settings, Server, Layers, HardDrive, Wifi, Link2, RotateCcw, Activity } = LucideIcons;
+---
+
+<BaseLayout title="Enterprise SIP &amp; Teams Migration — Playbook" description="Direct Routing and Operator Connect for Microsoft Teams. Elastic SIP trunks with emergency services, number porting, and hybrid coexistence.">
+  <NavMenu />
+  <main id="main-content">
+    <section class="py-16 bg-navy tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <nav class="mb-6" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-white/60">
+            <li><a href="/use-cases/" class="hover:text-white">Playbooks</a></li>
+            <li class="text-white/40">/</li>
+            <li class="text-white" aria-current="page">Enterprise SIP &amp; Teams Migration</li>
+          </ol>
+        </nav>
+        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">Enterprise SIP &amp; Teams Migration</h1>
+        <p class="lead text-white/70 max-w-3xl">Direct Routing and Operator Connect for Microsoft Teams. Elastic SIP trunks with emergency services, number porting, and hybrid coexistence. Certified Microsoft partner.</p>
+        <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
+          <a href="/products/sip-trunking/" class="btn btn-primary">SIP Trunking Product</a>
+          <a href="/products/enterprise-voice/" class="btn btn-outline">Enterprise Voice</a>
+          <a href="/contact/" class="btn btn-outline">Migration Assessment</a>
+        </div>
+      </Container>
+    </section>
+
+    <Section class="bg-bg tech-grid-bg" aria-labelledby="paths-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="paths-heading" class="display-md text-fg font-bold mb-8">Two Migration Paths</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <article class="card card-padded glass-panel spotlight-card border-2 border-electric/30">
+            <div class="flex items-center gap-3 mb-4"><div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric"><Link2 class="w-6 h-6" /></div><div><h3 class="text-xl font-semibold text-fg">Teams Direct Routing</h3><p class="text-fg-secondary text-sm">Bring your own carrier to Teams</p></div></div>
+            <ul class="space-y-3 text-fg-secondary mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Full control over dial plans &amp; policies</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Use existing numbers + port new ones</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> SBC redundancy (active-active, multi-region)</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Certified SBC configs: AudioCodes, Ribbon, Oracle</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Emergency calling (E911) with dynamic location</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Call recording, transcription, compliance</li>
+            </ul>
+            <a href="/products/sip-trunking/#direct-routing" class="text-electric hover:underline font-medium inline-flex items-center gap-1">Direct Routing guide <ArrowRight class="w-4 h-4" /></a>
+          </article>
+          <article class="card card-padded glass-panel spotlight-card border-2 border-whatsapp/30">
+            <div class="flex items-center gap-3 mb-4"><div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-whatsapp/10 text-whatsapp"><Users class="w-6 h-6" /></div><div><h3 class="text-xl font-semibold text-fg">Operator Connect</h3><p class="text-fg-secondary text-sm">Managed Teams calling from Microsoft</p></div></div>
+            <ul class="space-y-3 text-fg-secondary mb-6">
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Microsoft manages SBC &amp; PSTN connectivity</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Numbers provisioned in Teams Admin Center</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Simplified billing (per-user/month)</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> SkyTel as certified Operator Connect partner</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Global coverage via SkyTel network</li>
+              <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" /> Hybrid: Operator Connect + Direct Routing</li>
+            </ul>
+            <a href="/products/sip-trunking/#operator-connect" class="text-electric hover:underline font-medium inline-flex items-center gap-1">Operator Connect guide <ArrowRight class="w-4 h-4" /></a>
+          </article>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="features-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="features-heading" class="display-md text-fg font-bold mb-8">Enterprise-Grade Features</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { title: 'Elastic SIP Trunks', icon: Server, desc: 'Scale channels up/down via API. No capacity planning. Burst to 10k+ concurrent. Per-second billing.', badge: 'SIP' },
+            { title: 'E911 + Dynamic Location', icon: Shield, desc: 'Compliant emergency calling. PIDF-LO location per endpoint. Automatic PSAP routing. Test mode included.', badge: 'Safety' },
+            { title: 'Number Porting', icon: RotateCcw, desc: 'Port existing DIDs/TFNs to SkyTel. Project management included. LNP API for bulk. Typical 7-21 days.', badge: 'Migration' },
+            { title: 'Hybrid Coexistence', icon: Layers, desc: 'Run Direct Routing + Operator Connect simultaneously. Migrate users gradually. Shared dial plan.', badge: 'Teams' },
+            { title: 'SBC High Availability', icon: HardDrive, desc: 'Active-active SBC pairs across 3 regions. <1s failover. Health checks via SIP OPTIONS. DNS SRV + NAPTR.', badge: 'Reliability' },
+            { title: 'Call Recording &amp; Compliance', icon: Settings, desc: 'Full-call recording (stereo/mono). Encryption at rest. Retention policies. PCI/DSS, GDPR, MiFID II.', badge: 'Compliance' },
+            { title: 'Teams-Certified Codecs', icon: Wifi, desc: 'Opus, SILK, G.722, G.711. Transcoding at edge. Media bypass for lowest latency. ICE/STUN/TURN.', badge: 'Quality' },
+            { title: 'Provisioning API', icon: Code, desc: 'REST API for trunks, numbers, users, policies. Terraform provider. GitOps-ready. Webhook events.', badge: 'Automation' },
+          ].map((item) => (
+            <article class="card card-padded glass-panel spotlight-card">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4"><item.icon class="w-6 h-6" /></div>
+              <h3 class="text-lg font-semibold text-fg mb-2">{item.title}</h3>
+              <p class="text-fg-secondary mb-3">{item.desc}</p>
+              <span class="badge badge-primary text-xs">{item.badge}</span>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg" aria-labelledby="migration-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="migration-heading" class="display-md text-fg font-bold mb-8">Migration Playbook: 4-Phase Approach</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { phase: 1, title: 'Assess &amp; Design', icon: Activity, steps: ['Inventory current PBX/trunks/numbers', 'Map call flows &amp; dial plans', 'Define Teams voice policies', 'Design SBC topology &amp; redundancy', 'Compliance requirements review'] },
+            { phase: 2, title: 'Pilot &amp; Validate', icon: Shield, steps: ['Provision pilot trunks (10-50 ch)', 'Port 5-10 test numbers', 'Configure SBC + Teams policies', 'Test: PSTN, internal, emergency', 'Validate recording, CDR, QoS'] },
+            { phase: 3, title: 'Phased Migration', icon: RotateCcw, steps: ['Migrate by department/location', 'Parallel run: legacy + Teams', 'User training &amp; adoption', 'Number porting waves', 'Decommission legacy trunks'] },
+            { phase: 4, title: 'Optimize &amp; Operate', icon: Globe, steps: ['Monitor QoS dashboards', 'Right-size channel capacity', 'Enable advanced features', 'Quarterly business reviews', '24/7 NOC escalation path'] },
+          ].map((item) => (
+            <article class="card card-padded glass-panel spotlight-card">
+              <div class="flex items-center gap-3 mb-4"><div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric"><item.icon class="w-6 h-6" /></div><div><span class="text-xs text-electric font-medium">PHASE {item.phase}</span><h3 class="text-xl font-semibold text-fg">{item.title}</h3></div></div>
+              <ol class="space-y-2 text-sm text-fg-secondary">
+                {item.steps.map(s => <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" />{s}</li>)}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="configs-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="configs-heading" class="display-md text-fg font-bold mb-8">Ready-to-Deploy SBC Configurations</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { vendor: 'AudioCodes', models: 'Mediatrix 4000, Mediant 9000/VE', features: ['Teams Direct Routing validated', 'Media bypass + ICE', 'HA: active-active + geo-redundancy', 'CLI + Web UI + REST API'], link: '/developers/docs/sbc/audiocodes' },
+            { vendor: 'Ribbon', models: 'SBC SWe, SBC 5000/7000', features: ['Operator Connect certified', 'Transcoding farm integration', 'Centralized config management', 'Kubernetes deployment option'], link: '/developers/docs/sbc/ribbon' },
+            { vendor: 'Oracle (Acme Packet)', models: 'AP 6300/4600, VME', features: ['Direct Routing + Operator Connect', 'Session-aware load balancing', 'Advanced fraud detection', 'ACLI + REST + SNMP'], link: '/developers/docs/sbc/oracle' },
+          ].map((item) => (
+            <article class="card card-padded glass-panel spotlight-card">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4"><Server class="w-6 h-6" /></div>
+              <h3 class="text-xl font-semibold text-fg mb-2">{item.vendor}</h3>
+              <p class="text-fg-secondary text-sm mb-3">{item.models}</p>
+              <ul class="space-y-2 text-sm text-fg-secondary mb-4">
+                {item.features.map(f => <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" />{f}</li>)}
+              </ul>
+              <a href={item.link} class="text-electric hover:underline font-medium text-sm">Config guide &amp; download <ArrowRight class="w-4 h-4" /></a>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
+      <Container class="text-center" data-reveal-up>
+        <h2 id="next-heading" class="display-md text-white font-bold mb-4">Plan your Teams migration</h2>
+        <p class="text-white/70 mb-6 max-w-xl mx-auto">Free migration assessment. Certified engineers. SBC configs included. $25 credit to start.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/contact/" class="btn btn-primary btn-lg">Request migration assessment</a>
+          <a href="/products/sip-trunking/" class="btn btn-outline btn-lg">View SIP trunking</a>
+        </div>
+      </Container>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

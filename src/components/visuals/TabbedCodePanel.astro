@@ -1,5 +1,5 @@
 ---
-import { curlCode, nodeCode, pythonCode, snippets } from './codeSnippets';
+import { curlCode, nodeCode, pythonCode, whatsappCode, snippets } from './codeSnippets';
 ---
 
 <div class="code-panel glass rounded-xl overflow-hidden w-full max-w-3xl mx-auto" data-code-panel>
@@ -7,6 +7,7 @@ import { curlCode, nodeCode, pythonCode, snippets } from './codeSnippets';
     <button role="tab" aria-selected="true" aria-controls="panel-curl" id="tab-curl" class="code-tab px-4 py-2 text-sm font-medium text-fg" data-tab="curl">cURL</button>
     <button role="tab" aria-selected="false" aria-controls="panel-node" id="tab-node" class="code-tab px-4 py-2 text-sm font-medium text-fg-muted" data-tab="node">Node.js</button>
     <button role="tab" aria-selected="false" aria-controls="panel-python" id="tab-python" class="code-tab px-4 py-2 text-sm font-medium text-fg-muted" data-tab="python">Python</button>
+    <button role="tab" aria-selected="false" aria-controls="panel-whatsapp" id="tab-whatsapp" class="code-tab px-4 py-2 text-sm font-medium text-fg-muted" data-tab="whatsapp">WhatsApp API</button>
   </div>
   <button role="button" class="code-copy ml-auto px-4 py-2 text-sm text-fg-muted hover:text-fg transition-colors" data-copy aria-label="Copy code to clipboard">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -20,6 +21,9 @@ import { curlCode, nodeCode, pythonCode, snippets } from './codeSnippets';
     </div>
     <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" class="code-panel-content" data-panel="python" style="position: absolute; inset: 0; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
       <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{pythonCode}</code></pre>
+    </div>
+    <div role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" class="code-panel-content" data-panel="whatsapp" style="position: absolute; inset: 0; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
+      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{whatsappCode}</code></pre>
     </div>
   </div>
 </div>

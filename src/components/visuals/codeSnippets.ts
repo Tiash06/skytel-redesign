@@ -1,6 +1,6 @@
-export const curlCode = `curl -X POST https://api.skytelservices.com/v1/calls \\
-  -H "Authorization: Bearer ***" \\
-  -H "Content-Type: application/json" \\
+export const curlCode = `curl -X POST https://api.skytelservices.com/v1/calls \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
   -d '{
     "from": "+155****4567",
     "to": "+442****5678",
@@ -32,4 +32,22 @@ call = client.calls.create(
 
 print(call.id)`;
 
-export const snippets = { curl: curlCode, node: nodeCode, python: pythonCode };
+export const whatsappCode = `curl -X POST https://api.skytelservices.com/v1/messages/whatsapp \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": "+155****4567",
+    "to": "+442****5678",
+    "template": {
+      "name": "order_confirmation",
+      "language": "en",
+      "components": [
+        { "type": "body", "parameters": [
+          { "type": "text", "text": "ORD-12345" },
+          { "type": "text", "text": "$89.99" }
+        ]}
+      ]
+    }
+  }'`;
+
+export const snippets = { curl: curlCode, node: nodeCode, python: pythonCode, whatsapp: whatsappCode };

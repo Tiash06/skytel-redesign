@@ -1,0 +1,178 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NavMenu, Footer } from "@/components/composite";
+import { Container, Section } from "@/components/layout";
+import * as LucideIcons from 'lucide-react';
+const { Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, Users, Settings, MessageSquare, Mail, Smartphone, RotateCcw, Activity, Key } = LucideIcons;
+
+// Code samples as template literals
+const verifyStartCurl = `curl -X POST https://api.skytelservices.com/v1/verify/start \\
+  -H "Authorization: Bearer $SKYTEL_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "to": "+15551234567",
+    "channel_order": ["whatsapp", "sms", "voice"],
+    "template": "otp_code",
+    "locale": "en",
+    "metadata": { "user_id": "usr_abc123", "action": "login" },
+    "fraud_checks": ["velocity", "sim_swap", "voip", "geo_velocity"],
+    "webhook_url": "https://app.example.com/webhooks/verify"
+  }'`;
+
+const verifyCheckNode = `import SkyTel from '@skytel/sdk';
+const client = new SkyTel({ apiKey: process.env.SKYTEL_API_KEY });
+
+const result = await client.verify.check({
+  verification_id: 'ver_abc123',
+  code: '123456',
+});
+
+if (result.valid) {
+  console.log('Verified! Channel used:', result.channel); // 'whatsapp' | 'sms' | 'voice'
+  console.log('Fraud signals:', result.fraud_signals);   // [] or ['sim_swap', 'voip']
+} else {
+  console.log('Invalid/expired. Attempts left:', result.attempts_remaining);
+}`;
+
+// Template code samples
+const otpTemplates = `// WhatsApp: otp_code template
+// {{1}} = 6-digit code, {{2}} = expiry minutes
+
+// SMS:
+Your verification code is {{1}}. Valid for {{2}} minutes.
+
+// Voice:
+Your verification code is <say-as interpret-as="digits">{{1}}</say-as>. I repeat: <say-as interpret-as="digits">{{1}}</say-as>.`;
+---
+
+<BaseLayout title="2FA &amp; Omnichannel Verification — Playbook" description="Deliver OTPs via voice call, SMS, and WhatsApp with intelligent fallback. Template management, rate limiting, and fraud signals included.">
+  <NavMenu />
+  <main id="main-content">
+    <section class="py-16 bg-navy tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <nav class="mb-6" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-white/60">
+            <li><a href="/use-cases/" class="hover:text-white">Playbooks</a></li>
+            <li class="text-white/40">/</li>
+            <li class="text-white" aria-current="page">2FA &amp; Omnichannel Verification</li>
+          </ol>
+        </nav>
+        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">2FA &amp; Omnichannel Verification</h1>
+        <p class="lead text-white/70 max-w-3xl">Deliver one-time passwords via voice call (TTS), SMS, and WhatsApp with intelligent fallback routing. Template management, rate limiting, and fraud signals included.</p>
+        <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
+          <a href="/products/voice-api/" class="btn btn-primary">Voice API</a>
+          <a href="/products/whatsapp-api/" class="btn btn-outline">WhatsApp API</a>
+          <a href="/pricing/" class="btn btn-outline">Pricing</a>
+        </div>
+      </Container>
+    </section>
+
+    <Section class="bg-bg tech-grid-bg" aria-labelledby="channels-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="channels-heading" class="display-md text-fg font-bold mb-8">Three Channels, One API</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { channel: 'WhatsApp', icon: MessageSquare, color: 'text-whatsapp', badge: 'Primary', desc: 'Rich templates, read receipts, interactive buttons. Lowest cost per delivery. 60+ languages.', features: ['Template-based (META approved)', 'Read receipts + delivery confirm', 'Interactive buttons (CTA, quick reply)', 'Media support (images, docs)'] },
+            { channel: 'SMS', icon: Smartphone, color: 'text-blue-500', badge: 'Fallback 1', desc: 'Universal reach. No app required. Works on feature phones. High deliverability.', features: ['Global coverage (190+ countries)', 'Concatenated messages >160 chars', 'Alphanumeric sender ID (where allowed)', 'DLT/REG compliance built-in'] },
+            { channel: 'Voice (TTS)', icon: Phone, color: 'text-electric', badge: 'Fallback 2', desc: 'Text-to-speech calls. Works on landlines. Accessibility-friendly. Caller ID control.', features: ['Neural TTS (50+ voices)', 'Repeat/DTMF capture options', 'Answering machine detection', 'Per-second billing'] },
+          ].map((item) => (
+            <article class="card card-padded glass-panel spotlight-card">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 {item.color} mb-4"><item.icon class="w-6 h-6" /></div>
+              <div class="flex items-center justify-between mb-2"><h3 class="text-xl font-semibold text-fg">{item.channel}</h3><span class="badge badge-primary text-xs">{item.badge}</span></div>
+              <p class="text-fg-secondary mb-4">{item.desc}</p>
+              <ul class="space-y-2 text-sm text-fg-muted">
+                {item.features.map(f => <li class="flex items-center gap-2"><CheckCircle class="w-4 h-4 text-signal" />{f}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="fallback-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="fallback-heading" class="display-md text-fg font-bold mb-8">Intelligent Fallback Routing</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><RotateCcw class="w-5 h-5 text-electric" /> Fallback Logic</h3>
+            <p class="text-fg-secondary mb-4">Configurable cascade with per-channel timeouts and failure detection.</p>
+            <div class="space-y-3">
+              <div class="p-3 bg-bg rounded-lg border-l-4 border-electric"><strong>Step 1 — WhatsApp (default)</strong><br/><span class="text-sm text-fg-secondary">Send template message. Wait for <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">delivered</code> webhook (timeout: 30s).</span></div>
+              <div class="p-3 bg-bg rounded-lg border-l-4 border-blue-500"><strong>Step 2 — SMS</strong><br/><span class="text-sm text-fg-secondary">If WhatsApp fails/times out, send SMS. Wait for carrier DLR (timeout: 60s).</span></div>
+              <div class="p-3 bg-bg rounded-lg border-l-4 border-electric"><strong>Step 3 — Voice Call</strong><br/><span class="text-sm text-fg-secondary">If SMS fails/times out, place TTS call. Play OTP 2x. DTMF capture optional.</span></div>
+            </div>
+            <div class="mt-4 p-3 bg-electric/5 rounded-lg text-sm"><strong>Customizable:</strong> Reorder channels, set per-channel timeouts, add retry counts, configure per-destination overrides.</div>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Key class="w-5 h-5 text-electric" /> OTP Template Management</h3>
+            <p class="text-fg-secondary mb-4">Pre-approved templates for each channel with variable interpolation.</p>
+            <div class="space-y-3">
+              <div class="code-block">
+                <div class="code-block-header"><span class="code-block-language">Templates</span></div>
+                <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code>{otpTemplates}</code></pre>
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-electric/5 rounded-lg text-sm"><strong>Features:</strong> Auto-translation (60+ langs), character limit validation, META/DLT sync, version control, A/B testing.</div>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg" aria-labelledby="fraud-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="fraud-heading" class="display-md text-fg font-bold mb-8">Fraud Signals &amp; Rate Limiting</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { title: 'Velocity Limits', icon: Activity, desc: 'Per-phone, per-IP, per-account limits. Sliding windows: 1/min, 5/hr, 20/day. Configurable per use case.', badge: 'Rate Limiting' },
+            { title: 'SIM Swap Detection', icon: Shield, desc: 'Real-time SIM change signals via MNO partnerships. Block OTP delivery on recent swap. Webhook: <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.sim_swap</code>.', badge: 'Fraud Signal' },
+            { title: 'VoIP/Virtual Number Detect', icon: Smartphone, desc: 'Identify virtual/VoIP numbers (Google Voice, TextNow, etc.). Force voice channel or block. Carrier type in lookup API.', badge: 'Fraud Signal' },
+            { title: 'Geo-Velocity', icon: Globe, desc: 'Impossible travel detection. OTP requested from NYC then London in 10 min = block. Configurable radius/speed.', badge: 'Fraud Signal' },
+            { title: 'Failed Attempt Tracking', icon: Key, desc: 'Track failed verifications per user. Progressive delays: 1s, 5s, 30s, 5min. Lockout after 5 failures.', badge: 'Rate Limiting' },
+            { title: 'Webhook Fraud Events', icon: Zap, desc: 'Real-time: <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.velocity_exceeded</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.sim_swap</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.voip_detected</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.geo_anomaly</code>.', badge: 'Integration' },
+          ].map((item) => (
+            <article class="card card-padded glass-panel spotlight-card">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4"><item.icon class="w-6 h-6" /></div>
+              <h3 class="text-lg font-semibold text-fg mb-2">{item.title}</h3>
+              <p class="text-fg-secondary mb-3">{item.desc}</p>
+              <span class="badge badge-primary text-xs">{item.badge}</span>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary" aria-labelledby="api-heading" data-reveal-up>
+      <Container data-reveal-up>
+        <h2 id="api-heading" class="display-md text-fg font-bold mb-8">Verification API</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4">Start Verification</h3>
+            <div class="code-block">
+              <div class="code-block-header"><span class="code-block-language">cURL</span></div>
+              <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code>{verifyStartCurl}</code></pre>
+            </div>
+          </div>
+          <div class="card card-padded glass-panel spotlight-card">
+            <h3 class="text-lg font-semibold text-fg mb-4">Check Verification Code</h3>
+            <div class="code-block">
+              <div class="code-block-header"><span class="code-block-language">Node.js</span></div>
+              <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code>{verifyCheckNode}</code></pre>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
+      <Container class="text-center" data-reveal-up>
+        <h2 id="next-heading" class="display-md text-white font-bold mb-4">Secure your authentication flows</h2>
+        <p class="text-white/70 mb-6 max-w-xl mx-auto">$25 free credit. All three channels included. Fraud signals free. Compliance templates ready.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/developers/docs/" class="btn btn-outline btn-lg">API Documentation</a>
+        </div>
+      </Container>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>
