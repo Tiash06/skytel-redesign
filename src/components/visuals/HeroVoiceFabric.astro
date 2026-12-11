@@ -1,0 +1,242 @@
+---
+/**
+ * HeroVoiceFabric.astro — layered architectural globe / network fabric.
+ * Packet travel + radar rings use CSS transform/opacity/stroke-dashoffset only.
+ * Pause/Play toggles animation-play-state on the whole fabric.
+ */
+const nodes = [
+  { code: 'US', name: 'United States', x: 164, y: 84, dx: 10, anchor: 'start' },
+  { code: 'BR', name: 'Brazil', x: 266, y: 212, dx: 10, anchor: 'start' },
+  { code: 'UK', name: 'United Kingdom', x: 358, y: 58, dx: -10, anchor: 'end' },
+  { code: 'ZA', name: 'South Africa', x: 408, y: 220, dx: -10, anchor: 'end' },
+  { code: 'ZW', name: 'Zimbabwe', x: 422, y: 200, dx: 10, anchor: 'start' },
+  { code: 'PK', name: 'Pakistan', x: 502, y: 102, dx: -10, anchor: 'end' },
+  { code: 'IN', name: 'India', x: 518, y: 118, dx: 10, anchor: 'start' },
+  { code: 'PH', name: 'Philippines', x: 604, y: 136, dx: 10, anchor: 'start' },
+] as const;
+
+const arcs = [
+  ['M164 84 C 240 30 300 30 358 58', '#22D3EE'],
+  ['M164 84 C 190 150 220 190 266 212', '#3B82F6'],
+  ['M358 58 C 360 140 380 190 408 220', '#22D3EE'],
+  ['M358 58 C 420 60 470 80 502 102', '#3B82F6'],
+  ['M266 212 C 320 230 370 228 408 220', '#3B82F6'],
+  ['M408 220 C 414 206 418 204 422 200', '#22D3EE'],
+  ['M408 220 C 450 180 490 140 518 118', '#22D3EE'],
+  ['M502 102 C 512 110 514 114 518 118', '#3B82F6'],
+  ['M518 118 C 560 124 585 130 604 136', '#22D3EE'],
+] as const;
+
+const chips = nodes.map((n) => ({
+  code: n.code,
+  name: n.name,
+  tz: {
+    US: 'America/New_York', BR: 'America/Sao_Paulo', UK: 'Europe/London',
+    ZA: 'Africa/Johannesburg', ZW: 'Africa/Harare', PK: 'Asia/Karachi',
+    IN: 'Asia/Kolkata', PH: 'Asia/Manila',
+  }[n.code],
+}));
+---
+
+<div
+  class="hero-voice-fabric"
+  data-hero-fabric
+  role="img"
+  aria-labelledby="fabric-title fabric-desc"
+>
+  <svg class="fabric-svg" viewBox="0 0 720 290" aria-hidden="true" focusable="false">
+    <title id="fabric-title">SkyTel worldwide routes</title>
+    <desc id="fabric-desc">
+      An animated globe fabric connecting the United States, Brazil, the United
+      Kingdom, South Africa, Zimbabwe, Pakistan, India and the Philippines.
+    </desc>
+
+    <!-- Layered globe wireframe -->
+    <g class="fabric-globe" fill="none" stroke="rgba(96,165,250,0.35)" stroke-width="1">
+      <circle cx="360" cy="145" r="118" />
+      <ellipse cx="360" cy="145" rx="118" ry="40" />
+      <ellipse cx="360" cy="145" rx="40" ry="118" />
+      <ellipse cx="360" cy="145" rx="82" ry="118" />
+      <ellipse cx="360" cy="145" rx="118" ry="80" />
+      <line x1="242" y1="145" x2="478" y2="145" />
+      <line x1="360" y1="27" x2="360" y2="263" />
+    </g>
+
+    <!-- Bezier arcs with flowing dash -->
+    <g fill="none" stroke-width="1.6" stroke-linecap="round">
+      {arcs.map(([d, color], i) => (
+        <path class={`fabric-arc arc-${i}`} d={d} stroke={color} opacity="0.75" />
+      ))}
+    </g>
+
+    <!-- Data packets travelling the arcs (CSS offset-path) -->
+    <g fill="#22D3EE">
+      {arcs.map((_, i) => (
+        <circle class={`fabric-packet packet-${i}`} r="3.2" style={`animation-delay:${(-i * 0.9).toFixed(1)}s`} />
+      ))}
+    </g>
+
+    <!-- PoP nodes: radar rings + hover highlight target -->
+    <g>
+      {nodes.map((n, i) => (
+        <g class="pop-node" tabindex="0" aria-label={`${n.name} point of presence`}>
+          <title>{`${n.code} — ${n.name}`}</title>
+          <circle class="radar-ring" cx={n.x} cy={n.y} r="6" fill="none" stroke="#22D3EE" stroke-width="1.4" style={`animation-delay:${(-i * 0.45).toFixed(2)}s`} />
+          <circle class="radar-ring ring-2" cx={n.x} cy={n.y} r="6" fill="none" stroke="#3B82F6" stroke-width="1.2" style={`animation-delay:${(-i * 0.45 - 1.1).toFixed(2)}s`} />
+          <circle class="pop-core" cx={n.x} cy={n.y} r="4.5" fill="#fff" stroke="#22D3EE" stroke-width="2" />
+          <text class="pop-label" x={n.x + n.dx} y={n.y + 4} text-anchor={n.anchor}>{n.code}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+
+  <button
+    type="button"
+    class="fabric-toggle"
+    data-fabric-toggle
+    aria-pressed="false"
+    aria-label="Pause animation"
+    title="Pause animation"
+  >
+    <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>
+    <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+  </button>
+
+  <ul class="fabric-chips" aria-label="Markets and their local time">
+    {chips.map((c) => (
+      <li>
+        <span class="fabric-chip">
+          <span>{c.name}</span>
+          <time class="font-mono" data-tz={c.tz} datetime="">{c.code}</time>
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <p class="fabric-note">Routes are illustrative. Times are local to each market. Hover or focus a node to highlight its PoP.</p>
+</div>
+
+<style>
+  .hero-voice-fabric { position: relative; }
+  .fabric-svg { width: 100%; display: block; aspect-ratio: 720 / 290; overflow: visible; }
+
+  .fabric-arc {
+    stroke-dasharray: 6 7;
+    animation: fabric-flow 2.4s linear infinite;
+  }
+  @keyframes fabric-flow { to { stroke-dashoffset: -52; } }
+
+  .fabric-packet { offset-rotate: 0deg; animation-name: fabric-travel; animation-duration: 5s; animation-timing-function: linear; animation-iteration-count: infinite; }
+  @keyframes fabric-travel {
+    0% { offset-distance: 0%; opacity: 0; }
+    12% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+  .packet-0 { offset-path: path('M164 84 C 240 30 300 30 358 58'); }
+  .packet-1 { offset-path: path('M164 84 C 190 150 220 190 266 212'); }
+  .packet-2 { offset-path: path('M358 58 C 360 140 380 190 408 220'); animation-duration: 6s; }
+  .packet-3 { offset-path: path('M358 58 C 420 60 470 80 502 102'); }
+  .packet-4 { offset-path: path('M266 212 C 320 230 370 228 408 220'); }
+  .packet-5 { offset-path: path('M408 220 C 414 206 418 204 422 200'); animation-duration: 3s; }
+  .packet-6 { offset-path: path('M408 220 C 450 180 490 140 518 118'); animation-duration: 6.5s; }
+  .packet-7 { offset-path: path('M502 102 C 512 110 514 114 518 118'); animation-duration: 3s; }
+  .packet-8 { offset-path: path('M518 118 C 560 124 585 130 604 136'); animation-duration: 4s; }
+
+  .radar-ring { transform-box: fill-box; transform-origin: center; animation: radar-ping 2.6s ease-out infinite; }
+  @keyframes radar-ping {
+    0% { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(3.4); opacity: 0; }
+  }
+
+  .pop-label { font: 500 11px var(--font-mono, monospace); fill: #dbeafe; }
+  .pop-node { cursor: pointer; outline: none; }
+  .pop-node .pop-core { transition: transform 200ms ease; transform-box: fill-box; transform-origin: center; }
+  .pop-node:hover .pop-core, .pop-node:focus-visible .pop-core, .pop-node:focus .pop-core { transform: scale(1.6); stroke: #fff; }
+  .pop-node:hover .pop-label, .pop-node:focus-visible .pop-label { fill: #22D3EE; }
+
+  .fabric-toggle {
+    position: absolute; top: 0.5rem; right: 0.5rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #e2e8f0; cursor: pointer;
+  }
+  .fabric-toggle:hover { border-color: #22D3EE; color: #fff; }
+  .fabric-toggle .icon-play { display: none; }
+  .hero-voice-fabric[data-paused="true"] .fabric-toggle .icon-play { display: block; }
+  .hero-voice-fabric[data-paused="true"] .fabric-toggle .icon-pause { display: none; }
+  .hero-voice-fabric[data-paused="true"] .fabric-svg * { animation-play-state: paused !important; }
+
+  .fabric-chips { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; }
+  .fabric-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+    background: rgba(7, 20, 38, 0.5); border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff; font-size: 0.875rem;
+  }
+  .fabric-chip time { color: rgba(255, 255, 255, 0.6); }
+  .fabric-note { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); text-align: center; margin-top: 0.75rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fabric-arc, .fabric-packet, .radar-ring { animation: none !important; }
+    .fabric-packet { opacity: 0; }
+    .radar-ring { opacity: 0.35; transform: scale(1.8); }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    if (window.__fabricBound) return;
+    window.__fabricBound = true;
+
+    function initFabric() {
+      var wrap = document.querySelector('[data-hero-fabric]');
+      if (!wrap) return;
+
+      var toggle = wrap.querySelector('[data-fabric-toggle]');
+      if (toggle && !toggle.dataset.bound) {
+        toggle.dataset.bound = 'true';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          wrap.dataset.paused = 'true';
+          toggle.setAttribute('aria-pressed', 'true');
+          toggle.setAttribute('aria-label', 'Play animation');
+          toggle.title = 'Play animation';
+        }
+        toggle.addEventListener('click', function () {
+          var paused = wrap.dataset.paused === 'true';
+          wrap.dataset.paused = paused ? 'false' : 'true';
+          toggle.setAttribute('aria-pressed', paused ? 'false' : 'true');
+          toggle.setAttribute('aria-label', paused ? 'Pause animation' : 'Play animation');
+          toggle.title = paused ? 'Pause animation' : 'Play animation';
+        });
+      }
+
+      // Local times for each market chip.
+      var formatters = {};
+      wrap.querySelectorAll('time[data-tz]').forEach(function (timeEl) {
+        var tz = timeEl.getAttribute('data-tz');
+        if (!tz) return;
+        if (!formatters[tz]) {
+          formatters[tz] = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+        }
+        timeEl.dataset.fmt = tz;
+      });
+      function tick() {
+        var now = new Date();
+        wrap.querySelectorAll('time[data-fmt]').forEach(function (timeEl) {
+          var fmt = formatters[timeEl.dataset.fmt];
+          if (fmt) timeEl.textContent = fmt.format(now);
+        });
+      }
+      tick();
+      if (!wrap.dataset.clockBound) {
+        wrap.dataset.clockBound = 'true';
+        setInterval(tick, 30000);
+      }
+    }
+
+    document.addEventListener('astro:page-load', initFabric);
+    initFabric();
+  })();
+</script>

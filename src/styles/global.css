@@ -1869,3 +1869,162 @@
 .bg-dark-section { background-color: var(--color-navy-dark); }
 .bg-light-section { background-color: var(--color-white); }
 .bg-light-slate-section { background-color: var(--color-light-slate); }
+
+/* ============================================================
+   NEXT-GEN GLASSMORPHISM, AMBIENT LIGHTING & BENTO GRID SYSTEM
+   ============================================================ */
+
+/* Layered Frosted Glass Cards (.glass-panel) */
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 20, 38, 0.88) 100%);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius-xl);
+  }
+
+  .dark .glass-panel {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 20, 38, 0.88) 100%);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  }
+
+  .light .glass-panel,
+  :not(.dark) .glass-panel {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 12px 32px -10px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Cursor-Tracking Spotlight Glow (.spotlight-card) */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: radial-gradient(
+      600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(37, 99, 235, 0.15) 0%,
+      rgba(34, 211, 238, 0.1) 30%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spotlight-card::before {
+      display: none;
+    }
+  }
+
+  /* Architectural Grid & Radial Glow Backdrops (.tech-grid-bg) */
+  .tech-grid-bg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tech-grid-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .tech-grid-bg::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(34, 211, 238, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .dark .tech-grid-bg::before {
+    background-image:
+      linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  }
+
+  /* Bento Grid System */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, minmax(280px, auto));
+    gap: var(--space-4);
+  }
+
+  .bento-grid-item {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .bento-grid-item--large {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .bento-grid-item--tall {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  @media (max-width: 1024px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+    .bento-grid-item--large,
+    .bento-grid-item--tall {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  /* IntersectionObserver Reveal Animations */
+  [data-reveal-up] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-reveal-up].revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal-up] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}

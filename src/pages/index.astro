@@ -3,6 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import NavMenu from "../components/NavMenu.astro";
 import { Footer } from "../components/composite";
 import TabbedCodePanel from "../components/visuals/TabbedCodePanel.astro";
+import HeroVoiceFabric from "../components/visuals/HeroVoiceFabric.astro";
+import BentoProductVisuals from "../components/visuals/BentoProductVisuals.astro";
+import AgentWorkflowSvg from "../components/visuals/AgentWorkflowSvg.astro";
 import { rates, getRate } from "../data/rates-unified";
 import { siteFacts } from "../data/site-facts";
 
@@ -56,38 +59,13 @@ const audiences = [
   },
 ];
 
-// --- Product cards ---
+// --- Product cards (for bento grid) ---
 const products = [
-  {
-    title: 'Voice API',
-    desc: 'Programmatic call control and media.',
-    href: '/products/voice-api/',
-    icon: 'code',
-  },
-  {
-    title: 'CC Routes',
-    desc: 'High-CPS termination for dialers.',
-    href: '/products/cc-routes/',
-    icon: 'phone-call',
-  },
-  {
-    title: 'SIP Trunking',
-    desc: 'Elastic channels and Teams Direct Routing.',
-    href: '/products/sip-trunking/',
-    icon: 'server',
-  },
-  {
-    title: 'Phone Numbers',
-    desc: 'Local and toll-free numbers.',
-    href: '/products/phone-numbers/',
-    icon: 'hash',
-  },
-  {
-    title: 'Enterprise Voice',
-    desc: 'Cloud PBX for teams.',
-    href: '/products/enterprise-voice/',
-    icon: 'users',
-  },
+  { title: 'Voice API', desc: 'Programmatic call control and media.', href: '/products/voice-api/', icon: 'code', visual: 'voice-api' as const },
+  { title: 'CC Routes', desc: 'High-CPS termination for dialers.', href: '/products/cc-routes/', icon: 'phone-call', visual: 'cc-routes' as const },
+  { title: 'SIP Trunking', desc: 'Elastic channels and Teams Direct Routing.', href: '/products/sip-trunking/', icon: 'server', visual: 'sip-trunking' as const },
+  { title: 'Phone Numbers', desc: 'Local and toll-free numbers.', href: '/products/phone-numbers/', icon: 'hash', visual: 'phone-numbers' as const },
+  { title: 'Enterprise Voice', desc: 'Cloud PBX for teams.', href: '/products/enterprise-voice/', icon: 'users', visual: 'enterprise-voice' as const },
 ];
 
 // --- AI Agent cards ---
@@ -108,26 +86,11 @@ const agentCards = [
 
 // --- FAQ ---
 const faqs = [
-  {
-    q: 'Is there a minimum commit?',
-    a: 'No. There is no minimum commit and no contract.',
-  },
-  {
-    q: 'How is billing calculated?',
-    a: 'Per second, at the published rates.',
-  },
-  {
-    q: 'Can I see rates before I sign up?',
-    a: 'Yes. The rate table and cost calculator are public.',
-  },
-  {
-    q: 'What do I get when I sign up?',
-    a: '$25 in free credit to test the network.',
-  },
-  {
-    q: 'Can AI agents use SkyTel?',
-    a: 'Yes, through the voice API, SIP trunks, the MCP server and agent skills.',
-  },
+  { q: 'Is there a minimum commit?', a: 'No. There is no minimum commit and no contract.' },
+  { q: 'How is billing calculated?', a: 'Per second, at the published rates.' },
+  { q: 'Can I see rates before I sign up?', a: 'Yes. The rate table and cost calculator are public.' },
+  { q: 'What do I get when I sign up?', a: '$25 in free credit to test the network.' },
+  { q: 'Can AI agents use SkyTel?', a: 'Yes, through the voice API, SIP trunks, the MCP server and agent skills.' },
 ];
 
 // SVG icons (inline, no external deps)
@@ -147,7 +110,7 @@ const apiHost = siteFacts.apiHost;
 
   <main id="main-content">
     <!-- ===== SECTION 1: HERO + INTERACTIVE RATE CHECKER ===== -->
-    <section class="hero-band" aria-labelledby="hero-heading">
+    <section class="hero-band tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
       <div class="container hero-grid">
         <div class="hero-content">
           <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">Global voice, priced in the open.</h1>
@@ -159,7 +122,7 @@ const apiHost = siteFacts.apiHost;
         </div>
 
         <!-- Rate Finder Widget -->
-        <div class="rate-finder card card-padded" role="group" aria-labelledby="rate-finder-heading">
+        <div class="rate-finder glass-panel card-padded" role="group" aria-labelledby="rate-finder-heading" data-reveal-up>
           <h2 id="rate-finder-heading" class="text-lg font-semibold text-fg mb-3">Check a rate</h2>
           <label for="dest-select" class="block text-fg-secondary text-sm mb-1">Destination</label>
           <select id="dest-select" class="w-full h-12 rounded-lg px-3 text-fg focus:outline-none focus:ring-2 focus:ring-electric" aria-describedby="rate-note">
@@ -176,17 +139,9 @@ const apiHost = siteFacts.apiHost;
         </div>
       </div>
 
-      <!-- World Route Map -->
-      <div class="container mt-6">
-        <div class="hero-map-wrapper" role="img" aria-labelledby="map-title map-desc">
-          <svg id="world-map" class="world-map" viewBox="0 0 720 290" aria-hidden="true">
-            <title id="map-title">SkyTel worldwide routes</title>
-            <desc id="map-desc">A dotted world map with routes linking the United States, Brazil, the United Kingdom, South Africa, Zimbabwe, Pakistan, India and the Philippines.</desc>
-            <!-- Dotted land paths generated by script -->
-          </svg>
-          <ul id="market-chips" class="market-chips" aria-label="Markets and their local time"></ul>
-          <p class="text-xs text-white/60 text-center mt-3">Routes are illustrative. Times are local to each market. Hover or focus a market to see its routes. <button type="button" id="pause-anim" class="text-white/80 hover:text-white underline">Pause animation</button></p>
-        </div>
+      <!-- World Route Map (HeroVoiceFabric) -->
+      <div class="container mt-6" data-reveal-up>
+        <HeroVoiceFabric />
 
         <!-- Proof strip -->
         <div class="container proof-strip flex flex-wrap gap-4 md:gap-8 mt-6 pt-4 border-t border-white/10 text-white/70 text-sm font-medium" aria-label="Key facts">
@@ -199,12 +154,12 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 2: AUDIENCE ROUTING ===== -->
-    <section id="solutions" class="py-24 bg-bg" aria-labelledby="solutions-heading">
-      <div class="container">
+    <section id="solutions" class="py-24 bg-bg tech-grid-bg" aria-labelledby="solutions-heading" data-reveal-up>
+      <div class="container" data-reveal-up>
         <h2 id="solutions-heading" class="display-md text-fg font-bold text-center mb-12">Start from what you are building.</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {audiences.map((aud) => (
-            <article class="card card-padded text-center">
+            <article class="card card-padded text-center spotlight-card" data-reveal-up>
               <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true" set:html={icons[aud.icon]}></div>
               <h3 class="text-xl font-semibold text-fg mb-2">{aud.title}</h3>
               <p class="text-fg-secondary mb-4">{aud.desc}</p>
@@ -216,12 +171,12 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 3: OPEN RATE TABLE ===== -->
-    <section id="rates" class="py-24 bg-bg-secondary" aria-labelledby="rates-heading">
-      <div class="container">
+    <section id="rates" class="py-24 bg-bg-secondary tech-grid-bg" aria-labelledby="rates-heading" data-reveal-up>
+      <div class="container" data-reveal-up>
         <h2 id="rates-heading" class="display-md text-fg font-bold text-center mb-3">The rates are on the page.</h2>
         <p class="text-fg-secondary text-center mb-10 max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
 
-        <div class="overflow-x-auto rounded-xl border border-border bg-bg">
+        <div class="overflow-x-auto rounded-xl border border-border bg-bg" data-reveal-up>
           <table class="w-full min-w-[520px]" role="table">
             <thead class="bg-bg-secondary">
               <tr>
@@ -244,51 +199,58 @@ const apiHost = siteFacts.apiHost;
           </table>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8" data-reveal-up>
           <a href="/pricing/" class="btn btn-primary">Open the cost calculator</a>
           <a href="/destinations/" class="btn btn-outline">Browse all destinations</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 4: FIVE-PRODUCT GRID ===== -->
-    <section id="products" class="py-24 bg-bg" aria-labelledby="products-heading">
-      <div class="container">
+    <!-- ===== SECTION 4: BENTO GRID PRODUCT VISUALS ===== -->
+    <section id="products" class="py-24 bg-bg tech-grid-bg" aria-labelledby="products-heading" data-reveal-up>
+      <div class="container" data-reveal-up>
         <h2 id="products-heading" class="display-md text-fg font-bold text-center mb-3">Five products, one account.</h2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" role="list">
+        <div class="bento-grid" role="list">
           {products.map((p) => (
-            <li class="card card-padded flex flex-col" role="listitem">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-electric/10 text-electric mb-3" aria-hidden="true" set:html={icons[p.icon]}></div>
-              <h3 class="text-lg font-semibold text-fg mb-1">{p.title}</h3>
-              <p class="text-fg-secondary text-sm mb-4 flex-1">{p.desc}</p>
-              <a href={p.href} class="text-electric hover:underline font-medium self-start"><span aria-hidden="true">Explore →</span><span class="sr-only">Details about {p.title}</span></a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== SECTION 5: HUMAN + AI AGENT ARCHITECTURE ===== -->
-    <section id="agents" class="py-24 bg-navy" aria-labelledby="agents-heading">
-      <div class="container">
-        <h2 id="agents-heading" class="display-md text-white font-bold text-center mb-12">Built for people and for agents.</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {agentCards.map((card) => (
-            <article class="card card-padded bg-navy/50 border border-white/10">
-              <h3 class="text-lg font-semibold text-white mb-2">{card.title}</h3>
-              <p class="text-white/70 mb-4">{card.desc}</p>
-              <a href={card.href} class="text-electric hover:underline font-medium inline-flex items-center gap-1">{card.cta} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <article class="bento-grid-item glass-panel spotlight-card" role="listitem" data-reveal-up>
+              <a href={p.href} class="block h-full p-6 flex flex-col">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-electric/10 text-electric mb-3" aria-hidden="true" set:html={icons[p.icon]}></div>
+                <h3 class="text-lg font-semibold text-fg mb-1">{p.title}</h3>
+                <p class="text-fg-secondary text-sm mb-4 flex-1">{p.desc}</p>
+                <BentoProductVisuals type={p.visual} />
+                <span class="text-electric hover:underline font-medium self-start mt-auto"><span aria-hidden="true">Explore →</span><span class="sr-only">Details about {p.title}</span></span>
+              </a>
             </article>
           ))}
         </div>
       </div>
     </section>
 
+    <!-- ===== SECTION 5: HUMAN + AI AGENT ARCHITECTURE ===== -->
+    <section id="agents" class="py-24 bg-navy tech-grid-bg" aria-labelledby="agents-heading" data-reveal-up>
+      <div class="container" data-reveal-up>
+        <h2 id="agents-heading" class="display-md text-white font-bold text-center mb-12">Built for people and for agents.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {agentCards.map((card) => (
+            <article class="card card-padded bg-navy/50 border border-white/10 spotlight-card" data-reveal-up>
+              <h3 class="text-lg font-semibold text-white mb-2">{card.title}</h3>
+              <p class="text-white/70 mb-4">{card.desc}</p>
+              <a href={card.href} class="text-electric hover:underline font-medium inline-flex items-center gap-1">{card.cta} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </article>
+          ))}
+        </div>
+        <!-- Agent Workflow Motion Diagram -->
+        <div class="mt-12" data-reveal-up>
+          <AgentWorkflowSvg />
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SECTION 6: INTERACTIVE QUICKSTART CODE PANEL ===== -->
-    <section id="developers" class="py-24 bg-bg-secondary" aria-labelledby="dev-heading">
-      <div class="container">
+    <section id="developers" class="py-24 bg-bg-secondary tech-grid-bg" aria-labelledby="dev-heading" data-reveal-up>
+      <div class="container" data-reveal-up>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5" data-reveal-up>
             <h2 id="dev-heading" class="display-md text-fg font-bold mb-4">Make your first call in minutes.</h2>
             <p class="text-fg-secondary mb-4">Create an account, copy an API key, and send a request. The same account works for AI agents through the MCP server.</p>
             <div class="flex flex-col sm:flex-row gap-3">
@@ -296,7 +258,7 @@ const apiHost = siteFacts.apiHost;
               <a href="/developers/mcp/" class="btn btn-outline">Connect an agent</a>
             </div>
           </div>
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-7" data-reveal-up>
             <TabbedCodePanel />
           </div>
         </div>
@@ -304,12 +266,12 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 7: FAQ + FINAL CTA + FOOTER ===== -->
-    <section id="faq" class="py-24 bg-bg" aria-labelledby="faq-heading">
-      <div class="container max-w-3xl mx-auto">
+    <section id="faq" class="py-24 bg-bg tech-grid-bg" aria-labelledby="faq-heading" data-reveal-up>
+      <div class="container max-w-3xl mx-auto" data-reveal-up>
         <h2 id="faq-heading" class="display-md text-fg font-bold text-center mb-10">Common questions</h2>
         <dl class="faq-list space-y-2" aria-labelledby="faq-heading">
           {faqs.map((faq) => (
-            <details class="group border-b border-border py-4">
+            <details class="group border-b border-border py-4 spotlight-card" data-reveal-up>
               <summary class="flex items-center justify-between cursor-pointer list-none text-lg font-medium text-fg min-h-[44px]" aria-expanded="false">
                 {faq.q}
                 <svg class="w-5 h-5 text-fg-secondary flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -322,11 +284,11 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- Final CTA Band -->
-    <section class="final-cta bg-navy py-16 text-center" aria-labelledby="final-cta-heading">
-      <div class="container">
+    <section class="final-cta bg-navy py-16 text-center tech-grid-bg" aria-labelledby="final-cta-heading" data-reveal-up>
+      <div class="container" data-reveal-up>
         <h2 id="final-cta-heading" class="display-md text-white font-bold mb-3">Try it with $25 of credit.</h2>
         <p class="text-white/70 mb-6 max-w-xl mx-auto">No contract and no minimum commit. Cancel any time.</p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <div class="flex flex-col sm:flex-row gap-3 justify-center" data-reveal-up>
           <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
           <a href="/contact/" class="btn btn-secondary btn-lg">Contact sales</a>
         </div>
@@ -337,11 +299,9 @@ const apiHost = siteFacts.apiHost;
   <Footer />
 </BaseLayout>
 
-<!-- ===== HERO MAP & RATE FINDER SCRIPTS ===== -->
+<!-- ===== HERO MAP & RATE FINDER + SPOTLIGHT TRACKING + REVEAL SCRIPTS ===== -->
 <script is:inline>
   // --- Rate Finder Widget ---
-  // Delegated change listener (bound once) + sync on astro:page-load.
-  // Initial values are server-rendered (US rates), so no dashes ever show.
   (function () {
     var RATE_DATA = {
       us: { landline: 0.0015, mobile: 0.0015, sms: 0.0075 },
@@ -376,211 +336,60 @@ const apiHost = siteFacts.apiHost;
     syncRateFinder();
   })();
 
-  // --- World Route Map (Dotted Land + Arcs) ---
+  // --- Spotlight Cursor Tracking for .spotlight-card ---
   (function () {
-    const svg = document.getElementById('world-map');
-    const chipsUl = document.getElementById('market-chips');
-    const pauseBtn = document.getElementById('pause-anim');
-    if (!svg || !chipsUl) return;
+    if (window.__spotlightBound) return;
+    window.__spotlightBound = true;
 
-    const NS = 'http://www.w3.org/2000/svg';
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function el(name, attrs, parent = svg) {
-      const e = document.createElementNS(NS, name);
-      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-      parent.appendChild(e);
-      return e;
-    }
-    const X = (lon) => (lon + 180) * 2;
-    const Y = (lat) => (80 - lat) * 2;
-
-    // Dotted land mask (coarse, same as prototype)
-    const landRows = [
-      [70, [[-165, -140], [-125, -80], [-55, -25], [20, 180]]],
-      [65, [[-168, -60], [-52, -22], [-24, -14], [10, 180]]],
-      [60, [[-165, -60], [-48, -42], [-6, 0], [5, 180]]],
-      [55, [[-160, -55], [-9, 1], [8, 142], [155, 165]]],
-      [50, [[-128, -55], [-5, 140]]],
-      [45, [[-124, -62], [-9, 28], [30, 143]]],
-      [40, [[-124, -70], [-9, 3], [8, 18], [19, 130], [132, 142]]],
-      [35, [[-120, -77], [-6, 10], [26, 125], [130, 140]]],
-      [30, [[-115, -81], [-16, 35], [35, 122], [130, 132]]],
-      [25, [[-112, -97], [-82, -80], [-17, 122]]],
-      [20, [[-105, -87], [-85, -75], [-17, 58], [70, 88], [92, 110]]],
-      [15, [[-92, -83], [-17, 42], [74, 80], [98, 108], [120, 125]]],
-      [10, [[-85, -60], [-15, 52], [76, 80], [99, 107], [121, 126]]],
-      [5, [[-78, -50], [-10, 50], [95, 105], [109, 118], [132, 150]]],
-      [0, [[-80, -50], [9, 42], [98, 104], [110, 118], [132, 150]]],
-      [-5, [[-80, -35], [12, 40], [105, 115], [135, 150]]],
-      [-10, [[-78, -37], [13, 40], [105, 115], [140, 150]]],
-      [-15, [[-72, -40], [12, 40], [125, 145]]],
-      [-20, [[-70, -40], [12, 40], [44, 50], [115, 152]]],
-      [-25, [[-70, -48], [15, 35], [44, 48], [114, 153]]],
-      [-30, [[-71, -50], [17, 32], [115, 153]]],
-      [-35, [[-72, -58], [18, 28], [116, 150]]],
-      [-40, [[-73, -62], [145, 148], [172, 176]]],
-      [-45, [[-73, -66], [168, 175]]],
-      [-50, [[-74, -69]]],
-      [-55, [[-70, -66]]],
-    ];
-
-    let landPath = '';
-    landRows.forEach(([lat, segments]) => {
-      for (let lon = -180; lon < 180; lon += 5) {
-        if (segments.some(([a, b]) => lon >= a && lon <= b)) {
-          landPath += `M${X(lon)} ${Y(lat)}h0 `;
-        }
-      }
-    });
-    el('path', { d: landPath, class: 'map-land', fill: 'none', stroke: 'var(--color-brand-500)', 'stroke-width': '1.2', opacity: '0.5' });
-
-    // Markets: code -> [name, lon, lat, tz, labelSide]
-    const markets = {
-      US: ['United States', -98, 39, 'America/New_York', 1],
-      BR: ['Brazil', -47, -15, 'America/Sao_Paulo', 1],
-      UK: ['United Kingdom', -1, 52, 'Europe/London', -1],
-      ZA: ['South Africa', 24, -29, 'Africa/Johannesburg', -1],
-      ZW: ['Zimbabwe', 30, -19, 'Africa/Harare', 1],
-      PK: ['Pakistan', 70, 30, 'Asia/Karachi', -1],
-      IN: ['India', 78, 22, 'Asia/Kolkata', 1],
-      PH: ['Philippines', 122, 13, 'Asia/Manila', 1],
-    };
-
-    // Links between markets
-    const links = [
-      ['US', 'UK'],
-      ['US', 'BR'],
-      ['UK', 'ZA'],
-      ['UK', 'IN'],
-      ['UK', 'PK'],
-      ['BR', 'ZA'],
-      ['ZA', 'ZW'],
-      ['ZA', 'IN'],
-      ['PK', 'IN'],
-      ['IN', 'PH'],
-    ];
-
-    const arcs = [];
-    const nodes = {};
-
-    // Draw arcs
-    links.forEach(([a, b], i) => {
-      const ma = markets[a];
-      const mb = markets[b];
-      const x1 = X(ma[1]), y1 = Y(ma[2]);
-      const x2 = X(mb[1]), y2 = Y(mb[2]);
-      const dist = Math.hypot(x2 - x1, y2 - y1);
-      const cx = (x1 + x2) / 2;
-      const cy = (y1 + y2) / 2 - dist * 0.3;
-      const d = `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`;
-      const path = el('path', { d, class: 'map-arc', fill: 'none', stroke: 'var(--color-brand-500)', 'stroke-width': '1.5', opacity: '0.6', 'stroke-dasharray': '1', 'stroke-dashoffset': '1', style: `animation: mapDraw 1.1s cubic-bezier(0.2,0.7,0.2,1) forwards; animation-delay: ${i * 140}ms;` });
-      arcs.push({ keys: [a, b], el: path });
-
-      // Pulse animation
-      if (!prefersReduced) {
-        const pulse = el('circle', { r: '3', class: 'map-pulse', fill: 'var(--color-signal-500)' });
-        el('animateMotion', { dur: `${3 + i * 0.35}s`, begin: `${i * 0.6}s`, repeatCount: 'indefinite', path: d }, pulse);
-      }
-    });
-
-    // Draw market nodes + labels
-    Object.entries(markets).forEach(([code, m]) => {
-      const x = X(m[1]), y = Y(m[2]);
-      nodes[code] = el('circle', { cx: x, cy: y, r: '4.5', class: 'map-node', fill: 'white', stroke: 'var(--color-signal-500)', 'stroke-width': '2' });
-      const textEl = el('text', { x: x + m[4] * 9, y: y + 4, 'text-anchor': m[4] > 0 ? 'start' : 'end', class: 'map-label', font: '500 11px var(--font-mono)', fill: 'var(--color-brand-100)' });
-      textEl.textContent = code;
-    });
-
-    // Focus interactions
-    function focusMarket(code) {
-      svg.classList.add('map-focus');
-      arcs.forEach((arc) => arc.el.classList.toggle('map-arc-on', arc.keys.includes(code)));
-      nodes[code]?.classList.add('map-node-on');
-    }
-    function blurMarket() {
-      svg.classList.remove('map-focus');
-      arcs.forEach((arc) => arc.el.classList.remove('map-arc-on'));
-      Object.values(nodes).forEach((n) => n.classList.remove('map-node-on'));
-    }
-
-    // Market chips with live local time
-    const formatters = {};
-    Object.entries(markets).forEach(([code, m]) => {
-      const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'market-chip px-3 py-2 bg-navy/50 border border-white/10 rounded-lg text-white text-sm flex items-center justify-between gap-2 min-h-[44px]';
-      btn.innerHTML = `<span>${m[0]}</span><time class="font-mono text-white/60"></time>`;
-      li.appendChild(btn);
-      chipsUl.appendChild(li);
-      btn.onmouseenter = btn.onfocus = () => focusMarket(code);
-      btn.onmouseleave = btn.onblur = blurMarket;
-      formatters[code] = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: m[3] });
-    });
-
-    // Update times every 30s
-    function tickTimes() {
-      const now = new Date();
-      Object.entries(formatters).forEach(([code, fmt]) => {
-        const btn = chipsUl.querySelector(`button:has(+ time)`);
-        const timeEl = btn?.querySelector('time');
-        if (timeEl) timeEl.textContent = fmt.format(now);
-      });
-      // Fix: find the right button for each code
-      chipsUl.querySelectorAll('button').forEach((btn) => {
-        const span = btn.querySelector('span');
-        if (!span) return;
-        const name = span.textContent;
-        const code = Object.keys(markets).find(k => markets[k][0] === name);
-        if (code && formatters[code]) {
-          btn.querySelector('time').textContent = formatters[code].format(now);
-        }
+    function trackSpotlight(e) {
+      var cards = document.querySelectorAll('.spotlight-card');
+      var x = e.clientX;
+      var y = e.clientY;
+      cards.forEach(function (card) {
+        var rect = card.getBoundingClientRect();
+        var relX = ((x - rect.left) / rect.width) * 100;
+        var relY = ((y - rect.top) / rect.height) * 100;
+        // Clamp
+        if (relX < 0) relX = 0; if (relX > 100) relX = 100;
+        if (relY < 0) relY = 0; if (relY > 100) relY = 100;
+        card.style.setProperty('--mouse-x', relX + '%');
+        card.style.setProperty('--mouse-y', relY + '%');
       });
     }
-    tickTimes();
-    setInterval(tickTimes, 30000);
 
-    // Pause/Play animation
-    let userPaused = false;
-    let visible = true;
-    function syncAnim() {
-      const shouldPause = userPaused || !visible || document.hidden;
-      shouldPause ? svg.pauseAnimations() : svg.unpauseAnimations();
-    }
-    if (prefersReduced) {
-      pauseBtn.hidden = true;
-    } else {
-      pauseBtn.onclick = () => {
-        userPaused = !userPaused;
-        pauseBtn.textContent = userPaused ? 'Play animation' : 'Pause animation';
-        syncAnim();
-      };
+    function initSpotlight() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.addEventListener('mousemove', trackSpotlight, { passive: true });
     }
 
-    // IntersectionObserver for visibility
-    if (!prefersReduced && 'IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        syncAnim();
-      }).observe(svg);
-      document.addEventListener('visibilitychange', syncAnim);
+    document.addEventListener('astro:page-load', initSpotlight);
+    initSpotlight();
+  })();
+
+  // --- IntersectionObserver Reveal Animations ---
+  (function () {
+    if (window.__revealBound) return;
+    window.__revealBound = true;
+
+    function initReveal() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('[data-reveal-up]').forEach(function (el) { el.classList.add('revealed'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+
+      document.querySelectorAll('[data-reveal-up]').forEach(function (el) { observer.observe(el); });
     }
 
-    // CSS for map animations (injected once)
-    if (!document.getElementById('map-styles')) {
-      const style = document.createElement('style');
-      style.id = 'map-styles';
-      style.textContent = `
-        @keyframes mapDraw { to { stroke-dashoffset: 0 } }
-        .map-focus .map-arc { opacity: 0.12; }
-        .map-focus .map-arc.map-arc-on { opacity: 1; stroke: var(--color-signal-500); }
-        .map-node-on { r: 7; }
-        @media (prefers-reduced-motion: reduce) {
-          .map-arc { stroke-dashoffset: 0 !important; animation: none !important; }
-        }
-      `;
-      document.head.appendChild(style);
-    }
+    document.addEventListener('astro:page-load', initReveal);
+    initReveal();
   })();
 </script>
 
@@ -603,14 +412,6 @@ const apiHost = siteFacts.apiHost;
     padding: 1.25rem;
   }
   .rate-finder select { background: var(--color-bg-secondary); color: var(--color-fg); border: 1px solid var(--color-border); }
-
-  /* World map */
-  .hero-map-wrapper { position: relative; }
-  .world-map { width: 100%; display: block; aspect-ratio: 720/290; }
-  .market-chips { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.5rem; }
-  .market-chip:hover, .market-chip:focus-visible { border-color: var(--color-signal-500); }
-
-  .proof-strip { color: #a9bbd6; font-weight: 500; }
 
   /* Section backgrounds */
   #solutions { background: var(--color-bg); }
@@ -635,4 +436,8 @@ const apiHost = siteFacts.apiHost;
   .faq-list details summary::-webkit-details-marker { display: none; }
   .faq-list details summary { list-style: none; }
   .faq-list details[open] summary svg { transform: rotate(180deg); }
+
+  /* Bento grid items */
+  .bento-grid-item a { text-decoration: none; color: inherit; }
+  .bento-grid-item a:hover { text-decoration: none; }
 </style>
