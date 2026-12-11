@@ -1,244 +1,167 @@
 ---
 /**
- * BentoProductVisuals.astro — one live animated inline SVG per product.
- * Animations animate only transform / opacity / stroke-dashoffset and are
- * disabled under prefers-reduced-motion (global + local rules).
- * Now includes WhatsApp API visual (6 products total).
+ * BentoProductVisuals — fixed-height framed viewports (h-40) per product.
+ * overflow-hidden rounded-xl wrapper ensures nothing spills.
  */
 interface Props {
   type: 'voice-api' | 'whatsapp-api' | 'cc-routes' | 'sip-trunking' | 'phone-numbers' | 'enterprise-voice';
 }
-
 const { type } = Astro.props;
-
 const labels: Record<string, string> = {
-  'voice-api': 'Voice API live audio equalizer and event stream',
-  'whatsapp-api': 'WhatsApp API chat bubbles and webhook delivery pulse',
-  'cc-routes': 'CC Routes lanes converging into one carrier trunk',
-  'sip-trunking': 'SIP trunking call ladder from INVITE to RTP media',
-  'phone-numbers': 'Phone numbers tile grid for global DIDs',
-  'enterprise-voice': 'Enterprise voice cloud PBX routing matrix',
+  'voice-api': 'Voice API live audio waveform',
+  'whatsapp-api': 'WhatsApp message syncing to API endpoint',
+  'cc-routes': 'CC Routes lanes converging into carrier trunk',
+  'sip-trunking': 'SIP ladder PBX to SBC to Carrier',
+  'phone-numbers': 'Global DID tiles',
+  'enterprise-voice': 'Cloud PBX hub and spoke routing',
 };
-
-const eqBars = [14, 22, 34, 18, 40, 26, 12, 30, 44, 20, 36, 16, 28, 38, 15, 24];
-const dids = ['+1', '+44', '+91', '+27', '+63', '+92', '+263', '+55'];
+const eqBars = [18, 28, 42, 22, 48, 32, 16, 38, 52, 24, 44, 20];
+const dids = [
+  { code: '+1', label: 'US' }, { code: '+44', label: 'UK' }, { code: '+91', label: 'IN' }, { code: '+27', label: 'ZA' },
+  { code: '+63', label: 'PH' }, { code: '+92', label: 'PK' }, { code: '+263', label: 'ZW' }, { code: '+55', label: 'BR' },
+];
 ---
 
-<div class="bento-product-visual" role="img" aria-label={labels[type] ?? 'Product visual'}>
+<div class="bpv-viewport" role="img" aria-label={labels[type] ?? 'Product visual'}>
   {type === 'voice-api' && (
-    <svg viewBox="0 0 320 170" class="bpv-svg" aria-hidden="true" focusable="false">
-      <g>
-        {eqBars.map((h, i) => (
-          <rect class="eq-bar" x={18 + i * 18} y={118 - h} width="9" height={h} rx="3" fill={i % 3 === 0 ? '#22D3EE' : '#3B82F6'} style={`animation-delay:${(-i * 0.13).toFixed(2)}s`} />
-        ))}
-        <line x1="12" y1="118" x2="308" y2="118" stroke="rgba(100,116,139,0.45)" stroke-width="1" />
-      </g>
+    <svg viewBox="0 0 320 160" class="bpv-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+      {eqBars.map((h, i) => (
+        <rect class="eq-bar" x={36 + i * 21} y={105 - h} width="10" height={h} rx="3" fill={i % 3 === 0 ? '#22D3EE' : '#3B82F6'} style={`animation-delay:${(-i * 0.13).toFixed(2)}s`} />
+      ))}
+      <line x1="24" y1="105" x2="296" y2="105" stroke="rgba(148,163,184,0.5)" stroke-width="1" />
       <g class="bpv-badge">
-        <rect x="150" y="18" width="158" height="30" rx="7" fill="rgba(37,99,235,0.14)" stroke="#3B82F6" />
-        <text x="162" y="37" font-size="11" fill="currentColor" font-family="monospace">event: call.answered</text>
+        <rect x="78" y="14" width="164" height="26" rx="13" fill="#0F172A" stroke="#3B82F6" />
+        <text x="160" y="31" text-anchor="middle" font-size="10.5" fill="#E2E8F0" font-family="monospace">POST /v1/calls · 200 OK</text>
       </g>
-      <circle class="bpv-packet packet-a" r="3" fill="#22D3EE" />
-      <circle class="bpv-packet packet-b" r="3" fill="#3B82F6" />
     </svg>
   )}
 
   {type === 'whatsapp-api' && (
-    <svg viewBox="0 0 320 170" class="bpv-svg" aria-hidden="true" focusable="false">
-      <!-- WhatsApp chat bubbles flowing -->
-      <g class="wa-bubbles">
-        <g class="bubble-row" style="animation-delay:0s">
-          <circle class="wa-bubble" cx="40" cy="35" r="14" fill="#128C7E" />
-          <circle class="wa-bubble" cx="75" cy="35" r="14" fill="#075E54" />
-          <circle class="wa-bubble" cx="110" cy="35" r="14" fill="#128C7E" />
-        </g>
-        <g class="bubble-row" style="animation-delay:-0.6s">
-          <circle class="wa-bubble" cx="210" cy="35" r="14" fill="#DCF8C6" />
-          <circle class="wa-bubble" cx="245" cy="35" r="14" fill="#128C7E" />
-          <circle class="wa-bubble" cx="280" cy="35" r="14" fill="#DCF8C6" />
-        </g>
-        <g class="bubble-row" style="animation-delay:-1.2s">
-          <circle class="wa-bubble" cx="40" cy="85" r="14" fill="#DCF8C6" />
-          <circle class="wa-bubble" cx="75" cy="85" r="14" fill="#128C7E" />
-          <circle class="wa-bubble" cx="110" cy="85" r="14" fill="#DCF8C6" />
-        </g>
-        <g class="bubble-row" style="animation-delay:-1.8s">
-          <circle class="wa-bubble" cx="210" cy="85" r="14" fill="#128C7E" />
-          <circle class="wa-bubble" cx="245" cy="85" r="14" fill="#DCF8C6" />
-          <circle class="wa-bubble" cx="280" cy="85" r="14" fill="#128C7E" />
-        </g>
+    <svg viewBox="0 0 320 160" class="bpv-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+      <g class="wa-msg">
+        <rect x="28" y="48" width="104" height="52" rx="16" fill="#22C55E" />
+        <path d="M44 100 L44 118 L66 100 Z" fill="#22C55E" />
+        <circle cx="58" cy="68" r="5" fill="#fff" opacity="0.9" />
+        <circle cx="80" cy="68" r="5" fill="#fff" opacity="0.9" />
+        <circle cx="102" cy="68" r="5" fill="#fff" opacity="0.9" />
+        <text x="80" y="135" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">WhatsApp</text>
       </g>
-
-      <!-- Webhook delivery pulse -->
-      <g class="wa-webhook">
-        <rect x="140" y="130" width="40" height="24" rx="4" fill="#128C7E" />
-        <text x="160" y="146" text-anchor="middle" font-size="10" fill="#fff" font-weight="600" font-family="monospace">webhook</text>
-        <circle class="wa-pulse" cx="160" cy="142" r="6" fill="none" stroke="#128C7E" stroke-width="1.5" />
-        <circle class="wa-pulse pulse-2" cx="160" cy="142" r="6" fill="none" stroke="#128C7E" stroke-width="1.5" style="animation-delay:-1.2s" />
+      <path class="wa-wire" d="M132 74 C 175 55, 195 70, 228 74" fill="none" stroke="#22C55E" stroke-width="2" stroke-dasharray="6 5" />
+      <circle class="bpv-packet wa-packet" r="4" fill="#22C55E" />
+      <g class="wa-endpoint">
+        <rect x="228" y="44" width="64" height="60" rx="12" fill="rgba(15,23,42,0.85)" stroke="#22D3EE" />
+        <text x="260" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#E2E8F0" font-family="monospace">&lt;/&gt;</text>
+        <text x="260" y="88" text-anchor="middle" font-size="9" fill="#22D3EE" font-family="monospace">webhook</text>
+        <circle class="wa-pulse-ring" cx="260" cy="74" r="10" fill="none" stroke="#22C55E" stroke-width="1.4" />
       </g>
-
-      <!-- Voice + WhatsApp unification icon -->
-      <g class="wa-unified" transform="translate(160, 16)">
-        <circle class="unified-ring" cx="0" cy="0" r="24" fill="none" stroke="#22D3EE" stroke-width="1.5" />
-        <circle class="unified-ring ring-2" cx="0" cy="0" r="24" fill="none" stroke="#128C7E" stroke-width="1.5" style="animation-delay:-1.5s" />
-        <path d="M-10 -2 L0 8 L10 -2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="-14" cy="-8" r="3" fill="#2563EB" />
-        <circle cx="14" cy="-8" r="3" fill="#128C7E" />
-      </g>
-
-      <text x="160" y="162" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.75">Voice + WhatsApp unified API</text>
     </svg>
   )}
 
   {type === 'cc-routes' && (
-    <svg viewBox="0 0 320 170" class="bpv-svg" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 320 160" class="bpv-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
       <g fill="none" stroke-width="2" stroke-linecap="round">
-        <path class="lane" d="M18 38 C 120 38 180 70 238 78" stroke="#3B82F6" />
-        <path class="lane" d="M18 85 C 120 85 180 85 238 85" stroke="#22D3EE" />
-        <path class="lane" d="M18 132 C 120 132 180 100 238 92" stroke="#3B82F6" />
-        <path class="trunk-line" d="M238 85 H 300" stroke="#22D3EE" stroke-width="4" />
+        <path class="lane" d="M16 28 C 110 28, 175 62, 232 74" stroke="#3B82F6" />
+        <path class="lane" d="M16 58 C 110 58, 175 70, 232 78" stroke="#22D3EE" />
+        <path class="lane" d="M16 88 H 232" stroke="#3B82F6" />
+        <path class="lane" d="M16 118 C 110 118, 175 96, 232 86" stroke="#22D3EE" />
+        <path class="lane" d="M16 148 C 110 148, 175 104, 232 90" stroke="#3B82F6" />
+        <path class="trunk-line" d="M232 82 H 304" stroke="#22D3EE" stroke-width="5" />
       </g>
-      <rect x="240" y="64" width="62" height="42" rx="8" fill="rgba(34,211,238,0.12)" stroke="#22D3EE" />
-      <text x="271" y="89" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">Trunk</text>
-      <circle class="bpv-packet cc-a" r="3.2" fill="#22D3EE" />
-      <circle class="bpv-packet cc-b" r="3.2" fill="#22D3EE" style="animation-delay:-1.6s" />
-      <circle class="bpv-packet cc-c" r="3.2" fill="#3B82F6" style="animation-delay:-3s" />
-      <text x="18" y="22" font-size="10" fill="currentColor" opacity="0.75">1000s CPS</text>
+      <circle class="bpv-packet cc-0" r="3.4" fill="#22D3EE" />
+      <circle class="bpv-packet cc-1" r="3.4" fill="#22D3EE" style="animation-delay:-1.1s" />
+      <circle class="bpv-packet cc-2" r="3.4" fill="#3B82F6" style="animation-delay:-2.2s" />
+      <circle class="bpv-packet cc-3" r="3.4" fill="#22D3EE" style="animation-delay:-0.6s" />
+      <circle class="bpv-packet cc-4" r="3.4" fill="#3B82F6" style="animation-delay:-1.7s" />
+      <text x="268" y="68" text-anchor="middle" font-size="9" fill="currentColor" font-weight="700">TRUNK</text>
     </svg>
   )}
 
   {type === 'sip-trunking' && (
-    <svg viewBox="0 0 320 170" class="bpv-svg" aria-hidden="true" focusable="false">
-      <line x1="70" y1="18" x2="70" y2="148" stroke="rgba(100,116,139,0.5)" />
-      <line x1="250" y1="18" x2="250" y2="148" stroke="rgba(100,116,139,0.5)" />
-      <text x="70" y="162" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">PBX</text>
-      <text x="250" y="162" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">SkyTel SBC</text>
-      <g font-size="11" font-weight="600">
-        <line class="sip-line" x1="70" y1="38" x2="250" y2="38" stroke="#3B82F6" stroke-width="2" marker-end="url(#bpv-arrow)" />
-        <text x="160" y="31" text-anchor="middle" fill="#3B82F6">INVITE</text>
-        <line class="sip-line" x1="250" y1="68" x2="70" y2="68" stroke="#22D3EE" stroke-width="2" style="animation-delay:-1s" />
-        <text x="160" y="61" text-anchor="middle" fill="#22D3EE">180 RINGING</text>
-        <line class="sip-line" x1="250" y1="98" x2="70" y2="98" stroke="#22D3EE" stroke-width="2" style="animation-delay:-2s" />
-        <text x="160" y="91" text-anchor="middle" fill="#22D3EE">200 OK</text>
-        <line class="sip-line" x1="70" y1="128" x2="250" y2="128" stroke="#3B82F6" stroke-width="2" stroke-dasharray="5 5" style="animation-delay:-3s" />
-        <text x="160" y="121" text-anchor="middle" fill="#3B82F6">ACK / RTP</text>
+    <svg viewBox="0 0 320 160" class="bpv-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+      <line x1="55" y1="22" x2="55" y2="132" stroke="rgba(100,116,139,0.55)" stroke-width="1.4" />
+      <line x1="160" y1="22" x2="160" y2="132" stroke="rgba(37,99,235,0.55)" stroke-width="1.4" />
+      <line x1="265" y1="22" x2="265" y2="132" stroke="rgba(100,116,139,0.55)" stroke-width="1.4" />
+      <text x="55" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">PBX</text>
+      <text x="160" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">SkyTel SBC</text>
+      <text x="265" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Carrier</text>
+      <g font-size="9.5" font-weight="700" font-family="monospace">
+        <g class="sip-row"><line x1="55" y1="38" x2="160" y2="38" stroke="#3B82F6" stroke-width="2" /><path d="M150 33 L160 38 L150 43 Z" fill="#3B82F6" /><text x="108" y="30" text-anchor="middle" fill="#2563EB">INVITE →</text></g>
+        <g class="sip-row" style="animation-delay:-1s"><line x1="160" y1="66" x2="55" y2="66" stroke="#22D3EE" stroke-width="2" /><path d="M65 61 L55 66 L65 71 Z" fill="#22D3EE" /><text x="108" y="58" text-anchor="middle" fill="#0891B2">← 180</text></g>
+        <g class="sip-row" style="animation-delay:-2s"><line x1="160" y1="94" x2="55" y2="94" stroke="#22D3EE" stroke-width="2" /><path d="M65 89 L55 94 L65 99 Z" fill="#22D3EE" /><text x="108" y="86" text-anchor="middle" fill="#0891B2">← 200 OK</text></g>
+        <g class="sip-row" style="animation-delay:-3s"><line x1="160" y1="122" x2="265" y2="122" stroke="#3B82F6" stroke-width="2" /><path d="M255 117 L265 122 L255 127 Z" fill="#3B82F6" /><text x="212" y="114" text-anchor="middle" fill="#2563EB">RTP ⇄</text></g>
       </g>
-      <defs>
-        <marker id="bpv-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-          <path d="M0 0 L8 4 L0 8 z" fill="#3B82F6" />
-        </marker>
-      </defs>
-      <circle class="bpv-packet sip-a" r="3" fill="#22D3EE" />
     </svg>
   )}
 
   {type === 'phone-numbers' && (
-    <svg viewBox="0 0 320 170" class="bpv-svg" aria-hidden="true" focusable="false">
-      {dids.map((code, i) => {
-        const col = i % 4;
-        const row = Math.floor(i / 4);
-        const x = 16 + col * 74;
-        const y = 28 + row * 64;
+    <svg viewBox="0 0 320 160" class="bpv-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+      {dids.map((d, i) => {
+        const col = i % 4, row = Math.floor(i / 4);
+        const x = 18 + col * 74, y = 18 + row * 62;
         return (
           <g class="did-tile" style={`animation-delay:${(-i * 0.35).toFixed(2)}s`}>
-            <rect x={x} y={y} width="62" height="48" rx="9" fill="rgba(37,99,235,0.10)" stroke="#3B82F6" />
-            <text x={x + 31} y={y + 30} text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">{code}</text>
+            <rect x={x} y={y} width="62" height="48" rx="10" fill="rgba(37,99,235,0.10)" stroke="#3B82F6" stroke-width="1.3" />
+            <text x={x + 31} y={y + 24} text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">{d.code}</text>
+            <text x={x + 31} y={y + 39} text-anchor="middle" font-size="9" font-weight="600" fill="currentColor" opacity="0.7">{d.label}</text>
           </g>
         );
       })}
-      <text x="160" y="162" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.75">Local + toll-free DIDs</text>
     </svg>
   )}
 
   {type === 'enterprise-voice' && (
-    <svg viewBox="0 0 320 170" class="bpv-svg" aria-hidden="true" focusable="false">
-      <g stroke="rgba(59,130,246,0.55)" stroke-width="1.4">
-        <path d="M60 45 H 260" />
-        <path d="M60 85 H 260" />
-        <path d="M60 125 H 260" />
-        <path d="M60 45 V 125" />
-        <path d="M160 45 V 125" />
-        <path d="M260 45 V 125" />
+    <svg viewBox="0 0 320 160" class="bpv-svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+      <g stroke="rgba(59,130,246,0.6)" stroke-width="1.6" fill="none">
+        <path d="M160 80 L52 32" /><path d="M160 80 L52 80" /><path d="M160 80 L52 128" />
+        <path d="M160 80 L268 32" /><path d="M160 80 L268 80" /><path d="M160 80 L268 128" />
+      </g>
+      <g font-size="8.5" font-weight="700" fill="currentColor" text-anchor="middle">
+        <text x="52" y="22">Remote</text><text x="52" y="70">Softphone</text><text x="52" y="142">IVR Queue</text>
+        <text x="268" y="22">Teams</text><text x="268" y="70">Contact Ctr</text><text x="268" y="142">Mobile</text>
       </g>
       <g fill="#22D3EE">
-        {[60, 160, 260].map((x) =>
-          [45, 85, 125].map((y, j) => (
-            <circle class="pbx-node" cx={x} cy={y} r="6" fill={j === 1 ? '#3B82F6' : '#22D3EE'} style={`animation-delay:${(-((x + y) % 9) * 0.3).toFixed(2)}s`} />
-          ))
-        )}
+        <circle class="pbx-node" cx="52" cy="32" r="7" /><circle class="pbx-node" cx="52" cy="80" r="7" fill="#3B82F6" /><circle class="pbx-node" cx="52" cy="128" r="7" />
+        <circle class="pbx-node" cx="268" cy="32" r="7" /><circle class="pbx-node" cx="268" cy="80" r="7" fill="#3B82F6" /><circle class="pbx-node" cx="268" cy="128" r="7" />
       </g>
-      <rect x="118" y="64" width="84" height="42" rx="9" fill="rgba(15,23,42,0.55)" stroke="#22D3EE" />
-      <text x="160" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Cloud PBX</text>
+      <rect x="112" y="58" width="96" height="44" rx="11" fill="rgba(7,20,38,0.92)" stroke="#22D3EE" stroke-width="1.4" />
+      <text x="160" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#E0F2FE">Cloud PBX</text>
+      <text x="160" y="93" text-anchor="middle" font-size="8" fill="#22D3EE" font-family="monospace">hub · routing</text>
+      <circle class="bpv-packet pbx-p1" r="3.2" fill="#22D3EE" />
+      <circle class="bpv-packet pbx-p2" r="3.2" fill="#3B82F6" style="animation-delay:-1.4s" />
     </svg>
   )}
 </div>
 
 <style>
-  .bento-product-visual { width: 100%; color: var(--color-fg, #0f172a); }
-  .bpv-svg { width: 100%; height: auto; display: block; }
-
+  .bpv-viewport { height: 10rem; overflow: hidden; border-radius: 0.75rem; background: rgba(15,23,42,0.04); border: 1px solid rgba(148,163,184,0.14); display: flex; align-items: center; justify-content: center; color: var(--color-fg, #0f172a); flex-shrink: 0; }
+  .bpv-svg { width: 100%; height: 100%; display: block; color: inherit; }
   .eq-bar { transform-box: fill-box; transform-origin: bottom center; animation: eq-bounce 1.1s ease-in-out infinite alternate; }
   @keyframes eq-bounce { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
-
   .bpv-badge { animation: badge-pulse 2.2s ease-in-out infinite; }
-  @keyframes badge-pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-
-  .bpv-packet { offset-rotate: 0deg; animation: bpv-travel 4.5s linear infinite; }
-  @keyframes bpv-travel {
-    0% { offset-distance: 0%; opacity: 0; }
-    15% { opacity: 1; }
-    85% { opacity: 1; }
-    100% { offset-distance: 100%; opacity: 0; }
-  }
-  .packet-a { offset-path: path('M18 118 H 300'); }
-  .packet-b { offset-path: path('M300 118 H 18'); animation-delay: -2.2s; }
-  .cc-a { offset-path: path('M18 38 C 120 38 180 70 238 78'); }
-  .cc-b { offset-path: path('M18 85 C 120 85 180 85 238 85'); }
-  .cc-c { offset-path: path('M18 132 C 120 132 180 100 238 92'); }
-  .cc-a, .cc-b, .cc-c { animation-duration: 3.2s; }
-  .sip-a { offset-path: path('M70 38 H 250'); animation-duration: 4s; }
-
-  .lane { stroke-dasharray: 5 6; animation: lane-flow 1.2s linear infinite; }
+  @keyframes badge-pulse { 0%,100% { opacity: .8; } 50% { opacity: 1; } }
+  .bpv-packet { offset-rotate: 0deg; animation: bpv-travel 4s linear infinite; }
+  @keyframes bpv-travel { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  .wa-packet { offset-path: path('M132 74 C 175 55, 195 70, 228 74'); animation-duration: 2.8s; }
+  .cc-0 { offset-path: path('M16 28 C 110 28, 175 62, 232 74'); animation-duration: 3s; }
+  .cc-1 { offset-path: path('M16 58 C 110 58, 175 70, 232 78'); animation-duration: 3s; }
+  .cc-2 { offset-path: path('M16 88 H 232'); animation-duration: 3s; }
+  .cc-3 { offset-path: path('M16 118 C 110 118, 175 96, 232 86'); animation-duration: 3s; }
+  .cc-4 { offset-path: path('M16 148 C 110 148, 175 104, 232 90'); animation-duration: 3s; }
+  .pbx-p1 { offset-path: path('M52 32 L 160 80'); animation-duration: 3.2s; }
+  .pbx-p2 { offset-path: path('M268 80 L 160 80'); animation-duration: 3.2s; }
+  .lane { stroke-dasharray: 5 6; animation: lane-flow 1.1s linear infinite; }
   .trunk-line { stroke-dasharray: 7 5; animation: lane-flow 0.8s linear infinite; }
+  .wa-wire { animation: lane-flow 1s linear infinite; }
   @keyframes lane-flow { to { stroke-dashoffset: -22; } }
-
-  .sip-line { stroke-dasharray: 180; stroke-dashoffset: 0; animation: sip-pulse 4s ease-in-out infinite; }
-  @keyframes sip-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-
+  .sip-row { animation: sip-pulse 4s ease-in-out infinite; }
+  @keyframes sip-pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
   .did-tile { transform-box: fill-box; transform-origin: center; animation: did-shimmer 2.8s ease-in-out infinite; }
-  @keyframes did-shimmer {
-    0%, 100% { opacity: 0.72; transform: translateY(0); }
-    50% { opacity: 1; transform: translateY(-3px); }
-  }
-
+  @keyframes did-shimmer { 0%,100% { opacity: .75; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
   .pbx-node { transform-box: fill-box; transform-origin: center; animation: pbx-pulse 2s ease-in-out infinite; }
-  @keyframes pbx-pulse { 0%, 100% { opacity: 0.5; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
-
-  /* WhatsApp API animations */
-  .wa-bubble { transform-box: fill-box; transform-origin: center; animation: wa-bubble-float 2.4s ease-in-out infinite; }
-  @keyframes wa-bubble-float {
-    0%, 100% { opacity: 0.6; transform: translateY(0) scale(1); }
-    50% { opacity: 1; transform: translateY(-6px) scale(1.08); }
-  }
-  .bubble-row { animation: wa-row-drift 8s linear infinite; }
-  @keyframes wa-row-drift { to { transform: translateX(-40px); } }
-
-  .wa-pulse { transform-box: fill-box; transform-origin: center; animation: wa-pulse-ring 2.4s ease-out infinite; }
-  @keyframes wa-pulse-ring {
-    0% { transform: scale(0.5); opacity: 0.8; }
-    100% { transform: scale(2.5); opacity: 0; }
-  }
-
-  .unified-ring { transform-box: fill-box; transform-origin: center; animation: unified-pulse 3s ease-in-out infinite; }
-  @keyframes unified-pulse {
-    0%, 100% { opacity: 0.4; transform: scale(0.85); }
-    50% { opacity: 1; transform: scale(1.2); }
-  }
-  .wa-unified { animation: wa-unified-float 4s ease-in-out infinite; }
-  @keyframes wa-unified-float { 0%, 100% { transform: translate(160px, 16px); } 50% { transform: translate(160px, 10px); } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .eq-bar, .bpv-badge, .bpv-packet, .lane, .trunk-line, .sip-line, .did-tile, .pbx-node,
-    .wa-bubble, .bubble-row, .wa-pulse, .unified-ring, .wa-unified { animation: none !important; }
-    .bpv-packet, .wa-pulse { opacity: 0; }
-  }
+  @keyframes pbx-pulse { 0%,100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+  .wa-msg { animation: wa-bob 3s ease-in-out infinite; }
+  @keyframes wa-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .wa-pulse-ring { transform-box: fill-box; transform-origin: center; animation: wa-ring 2.2s ease-out infinite; }
+  @keyframes wa-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .eq-bar,.bpv-badge,.bpv-packet,.lane,.trunk-line,.wa-wire,.sip-row,.did-tile,.pbx-node,.wa-msg,.wa-pulse-ring { animation: none !important; } .bpv-packet,.wa-pulse-ring { opacity: 0; } }
 </style>

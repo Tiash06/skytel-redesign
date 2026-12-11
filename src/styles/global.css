@@ -842,36 +842,79 @@
    2026-GEN GLASSMORPHISM, AMBIENT LIGHTING & BENTO GRID
    ============================================================ */
 
-/* Layered Frosted Glass Cards (.glass-panel) — 18px blur, 150% saturate, 1px specular top edge */
+/* Ambient Mesh Backdrops (.ambient-canvas) */
+@layer utilities {
+  .ambient-canvas {
+    position: relative;
+    overflow: hidden;
+  }
+  .ambient-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .ambient-canvas::after {
+    content: '';
+    position: absolute;
+    inset: -15%;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.09), transparent 55%),
+      radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.08), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .dark .ambient-canvas::before,
+  .bg-navy.ambient-canvas::before,
+  .hero-band.ambient-canvas::before,
+  .bg-dark-section.ambient-canvas::before {
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .dark .ambient-canvas::after,
+  .bg-navy.ambient-canvas::after,
+  .hero-band.ambient-canvas::after,
+  .bg-dark-section.ambient-canvas::after {
+    background:
+      radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.28), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(34, 211, 238, 0.18), transparent 45%);
+  }
+}
+
+/* Layered Frosted Glass Cards (.glass-panel) */
 @layer utilities {
   .glass-panel {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 20, 38, 0.88) 100%);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-      0 24px 48px -16px rgba(0, 0, 0, 0.55);
-    border-radius: var(--radius-xl);
-  }
-  .dark .glass-panel {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 20, 38, 0.88) 100%);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-      0 24px 48px -16px rgba(0, 0, 0, 0.55);
-  }
-  .light .glass-panel,
-  :not(.dark) .glass-panel {
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border: 1px solid rgba(15, 23, 42, 0.06);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 250, 252, 0.60) 100%);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    outline: 1px solid rgba(15, 23, 42, 0.08);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-      0 16px 40px -12px rgba(15, 23, 42, 0.10);
+      0 16px 36px -10px rgba(15, 23, 42, 0.10);
+    border-radius: var(--radius-xl);
+  }
+  .dark .glass-panel,
+  .bg-navy .glass-panel,
+  .hero-band .glass-panel,
+  .bg-dark-section .glass-panel {
+    background: linear-gradient(165deg, rgba(15, 23, 42, 0.62) 0%, rgba(7, 20, 38, 0.78) 100%);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    outline: none;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+      0 24px 48px -12px rgba(0, 0, 0, 0.55);
   }
 
   /* Native @starting-style smooth entry for dropdowns and cards */

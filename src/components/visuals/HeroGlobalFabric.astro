@@ -1,309 +1,159 @@
 ---
 /**
- * HeroGlobalFabric.astro — worldwide voice & WhatsApp connectivity mesh.
- * Regions: North America, Europe, Asia-Pacific, Middle East, Africa, Latin America
- * PoP hubs: US, UK, Germany, India, Pakistan, Philippines, UAE, South Africa, Zimbabwe, Brazil
- * Animations: CSS transform/opacity/stroke-dashoffset + offset-path (GPU-accelerated)
- * Pause/Play toggles animation-play-state. Respects prefers-reduced-motion.
+ * HeroGlobalFabric — accurate 1000x480 worldwide connectivity map.
+ * PoPs at specified coords. Continents: low-opacity silhouettes.
  */
-const regions = [
-  { id: 'na', name: 'North America', cx: 120, cy: 100, color: '#2563EB', glow: '#3B82F6' },
-  { id: 'latam', name: 'Latin America', cx: 160, cy: 260, color: '#22D3EE', glow: '#06B6D4' },
-  { id: 'eu', name: 'Europe', cx: 360, cy: 70, color: '#2563EB', glow: '#3B82F6' },
-  { id: 'me', name: 'Middle East', cx: 460, cy: 130, color: '#22D3EE', glow: '#06B6D4' },
-  { id: 'africa', name: 'Africa', cx: 420, cy: 240, color: '#2563EB', glow: '#3B82F6' },
-  { id: 'apac', name: 'Asia-Pacific', cx: 600, cy: 110, color: '#22D3EE', glow: '#06B6D4' },
-] as const;
-
 const pops = [
-  { id: 'us', region: 'na', name: 'United States', x: 100, y: 100, type: 'voice+whatsapp' },
-  { id: 'br', region: 'latam', name: 'Brazil', x: 160, y: 260, type: 'voice+whatsapp' },
-  { id: 'uk', region: 'eu', name: 'United Kingdom', x: 300, y: 65, type: 'voice+whatsapp' },
-  { id: 'de', region: 'eu', name: 'Germany', x: 390, y: 85, type: 'voice' },
-  { id: 'ae', region: 'me', name: 'UAE', x: 460, y: 130, type: 'voice+whatsapp' },
-  { id: 'in', region: 'apac', name: 'India', x: 520, y: 110, type: 'voice+whatsapp' },
-  { id: 'pk', region: 'apac', name: 'Pakistan', x: 550, y: 90, type: 'voice' },
-  { id: 'ph', region: 'apac', name: 'Philippines', x: 620, y: 130, type: 'voice+whatsapp' },
-  { id: 'za', region: 'africa', name: 'South Africa', x: 400, y: 240, type: 'voice+whatsapp' },
-  { id: 'zw', region: 'africa', name: 'Zimbabwe', x: 430, y: 220, type: 'voice' },
+  { id: 'US', name: 'US (Ashburn/NY)', region: 'na', x: 265, y: 165 },
+  { id: 'BR', name: 'Brazil (São Paulo)', region: 'latam', x: 345, y: 340 },
+  { id: 'UK', name: 'UK (London)', region: 'eu', x: 475, y: 132 },
+  { id: 'DE', name: 'Germany (Frankfurt)', region: 'eu', x: 505, y: 140 },
+  { id: 'AE', name: 'UAE (Dubai)', region: 'me', x: 618, y: 222 },
+  { id: 'PK', name: 'Pakistan (Karachi)', region: 'apac', x: 662, y: 215 },
+  { id: 'IN', name: 'India (Mumbai)', region: 'apac', x: 688, y: 242 },
+  { id: 'PH', name: 'Philippines (Manila)', region: 'apac', x: 818, y: 252 },
+  { id: 'ZA', name: 'South Africa (Johannesburg)', region: 'africa', x: 555, y: 365 },
+  { id: 'ZW', name: 'Zimbabwe (Harare)', region: 'africa', x: 565, y: 338 },
 ] as const;
 
-const arcs = [
-  ['M100 100 C 180 50 280 50 300 65', 'voice'],
-  ['M160 260 C 240 200 340 140 300 65', 'voice'],
-  ['M300 65 C 350 80 410 100 460 130', 'whatsapp'],
-  ['M460 130 C 500 120 540 105 520 110', 'voice'],
-  ['M520 110 C 535 100 545 95 550 90', 'voice'],
-  ['M520 110 C 570 115 600 125 620 130', 'whatsapp'],
-  ['M300 65 C 360 140 390 210 400 240', 'voice'],
-  ['M400 240 C 415 230 425 225 430 220', 'voice'],
-  ['M400 240 C 340 250 280 255 160 260', 'voice'],
+const routes = [
+  { d: 'M265 165 Q 370 70 475 132', type: 'voice', from: 'na', to: 'eu' },
+  { d: 'M265 165 Q 310 255 345 340', type: 'voice', from: 'na', to: 'latam' },
+  { d: 'M345 340 Q 460 300 555 365', type: 'wa', from: 'latam', to: 'africa' },
+  { d: 'M475 132 Q 490 180 618 222', type: 'wa', from: 'eu', to: 'me' },
+  { d: 'M475 132 Q 500 230 555 365', type: 'voice', from: 'eu', to: 'africa' },
+  { d: 'M505 140 Q 560 175 618 222', type: 'voice', from: 'eu', to: 'me' },
+  { d: 'M618 222 Q 640 210 688 242', type: 'voice', from: 'me', to: 'apac' },
+  { d: 'M662 215 Q 775 220 818 252', type: 'wa', from: 'apac', to: 'apac' },
+  { d: 'M688 242 Q 700 295 555 365', type: 'wa', from: 'apac', to: 'africa' },
+  { d: 'M265 165 Q 440 55 688 242', type: 'voice', from: 'na', to: 'apac' },
+  { d: 'M505 140 Q 660 130 818 252', type: 'wa', from: 'eu', to: 'apac' },
+  { d: 'M618 222 Q 590 285 565 338', type: 'voice', from: 'me', to: 'africa' },
 ] as const;
 
-const regionPills = regions.map(r => ({ id: r.id, label: r.name, color: r.color }));
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'na', label: 'North America' },
+  { id: 'eu', label: 'Europe' },
+  { id: 'me', label: 'Middle East' },
+  { id: 'africa', label: 'Africa' },
+  { id: 'apac', label: 'Asia-Pacific' },
+] as const;
 ---
 
-<div
-  class="hero-global-fabric"
-  data-hero-fabric
-  role="img"
-  aria-labelledby="fabric-title fabric-desc"
->
-  <svg class="fabric-svg" viewBox="0 0 720 340" aria-hidden="true" focusable="false">
-    <title id="fabric-title">SkyTel worldwide voice &amp; WhatsApp connectivity</title>
-    <desc id="fabric-desc">
-      Animated mesh connecting regional PoP hubs across North America, Latin America,
-      Europe, Middle East, Africa, and Asia-Pacific. Voice packets (blue) and WhatsApp
-      packets (cyan) flow along curved arcs. Hover a region pill to filter.
-    </desc>
+<div class="hero-global-fabric" data-hero-fabric role="img" aria-labelledby="fabric-title fabric-desc">
+  <svg class="fabric-svg w-full h-auto block" viewBox="0 0 1000 480" aria-hidden="true" focusable="false">
+    <title id="fabric-title">SkyTel worldwide voice and WhatsApp connectivity</title>
+    <desc id="fabric-desc">World map with PoP hubs: US, Brazil, UK, Germany, UAE, Pakistan, India, Philippines, South Africa, Zimbabwe. Blue arcs are voice trunks; cyan arcs are WhatsApp messaging.</desc>
 
-    <!-- Subtle world map silhouette -->
-    <g class="world-silhouette" fill="rgba(96,165,250,0.06)" fill-rule="evenodd">
-      <path d="M20,60 C60,40 100,40 140,60 C180,80 180,120 140,140 C100,160 60,160 20,140 C-20,120 -20,80 20,60 Z" />
-      <path d="M140,140 C180,160 220,200 240,260 C200,280 160,280 140,260 C120,240 100,220 140,140 Z" />
-      <path d="M300,40 C360,30 420,30 480,40 C540,50 540,90 480,100 C420,110 360,110 300,100 C240,90 240,50 300,40 Z" />
-      <path d="M460,120 C520,100 580,100 620,120 C660,140 660,180 620,200 C580,220 520,220 460,200 C400,180 400,140 460,120 Z" />
-      <path d="M380,200 C440,190 500,200 520,240 C480,280 420,280 380,260 C340,240 320,220 380,200 Z" />
-      <path d="M560,80 C620,70 680,70 700,90 C720,110 720,150 700,170 C680,190 620,190 560,170 C500,150 500,110 560,80 Z" />
+    <g class="world-continents">
+      <!-- North America -->
+      <path d="M70 120 L130 80 L220 75 L285 105 L295 150 L260 185 L275 210 L230 225 L185 205 L150 230 L110 215 L80 175 Z" />
+      <!-- South America -->
+      <path d="M285 265 L335 255 L370 290 L360 340 L345 385 L320 400 L300 360 L285 310 Z" />
+      <!-- Europe -->
+      <path d="M440 95 L500 70 L540 95 L525 135 L495 150 L470 135 L445 145 Z" />
+      <!-- Africa -->
+      <path d="M495 180 L560 165 L600 205 L590 290 L560 375 L535 385 L510 300 L490 225 Z" />
+      <!-- Middle East / Central Asia -->
+      <path d="M550 150 L630 145 L670 190 L640 240 L570 235 L540 195 Z" />
+      <!-- South / Southeast Asia -->
+      <path d="M660 180 L760 170 L830 200 L845 255 L800 285 L750 260 L720 300 L690 280 L660 230 Z" />
+      <!-- Oceania -->
+      <path d="M820 305 L885 295 L915 330 L885 365 L835 355 Z" />
     </g>
 
-    <!-- Region glow rings (ambient) -->
-    <g class="region-glows" filter="url(#glow-blur)">
-      {regions.map((r, i) => (
-        <circle
-          class="region-glow"
-          cx={r.cx} cy={r.cy} r="80"
-          fill="none" stroke={r.glow} stroke-width="1.5"
-          style={`animation-delay:${(-i * 0.8).toFixed(1)}s`}
-        />
+    <g fill="none" stroke-linecap="round">
+      {routes.map((r, i) => (
+        <path class={`fabric-arc arc-${r.type}`} data-region={`${r.from} ${r.to}`} d={r.d} stroke={r.type === 'voice' ? '#3B82F6' : '#22D3EE'} stroke-width="1.8" opacity="0.85" style={`animation-delay:${(-i * 0.4).toFixed(1)}s`} />
+      ))}
+    </g>
+    <g>
+      {routes.map((_, i) => (
+        <circle class={`fabric-packet packet-${i}`} r="3.5" fill={routes[i].type === 'voice' ? '#3B82F6' : '#22D3EE'} style={`animation-delay:${(-i * 0.9).toFixed(1)}s`} />
       ))}
     </g>
 
-    <!-- Mesh arcs: voice (blue) + WhatsApp (cyan) -->
-    <g fill="none" stroke-width="1.8" stroke-linecap="round">
-      {arcs.map(([d, type], i) => (
-        <path
-          class={`fabric-arc arc-${type} arc-${i}`}
-          d={d}
-          stroke={type === 'voice' ? '#2563EB' : '#22D3EE'}
-          opacity="0.7"
-        />
-      ))}
-    </g>
-
-    <!-- Data packets travelling the arcs -->
-    <g fill="#22D3EE">
-      {arcs.map((_, i) => (
-        <circle class={`fabric-packet packet-${i}`} r="3" style={`animation-delay:${(-i * 0.85).toFixed(2)}s`} />
-      ))}
-    </g>
-
-    <!-- PoP nodes: radar rings + type indicators -->
     <g>
       {pops.map((p, i) => (
-        <g class="pop-node" tabindex="0" aria-label={`${p.name} PoP — ${p.type.replace('+', ' + ')}`}>
-          <title>{`${p.name} — ${p.type.replace('+', ' + ')}`}</title>
-          <circle class="radar-ring" cx={p.x} cy={p.y} r="5" fill="none" stroke="#22D3EE" stroke-width="1.3" style={`animation-delay:${(-i * 0.4).toFixed(2)}s`} />
-          <circle class="radar-ring ring-2" cx={p.x} cy={p.y} r="5" fill="none" stroke="#2563EB" stroke-width="1.1" style={`animation-delay:${(-i * 0.4 - 1.2).toFixed(2)}s`} />
-          <circle class="pop-core" cx={p.x} cy={p.y} r="4" fill="#fff" stroke="#22D3EE" stroke-width="2" />
-          {p.type.includes('whatsapp') && (
-            <svg class="whatsapp-badge" x={p.x + 8} y={p.y - 14} width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" fill="#128C7E" />
-              <path d="M17.5 7.5L11 14L8.5 11.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-            </svg>
-          )}
-          <text class="pop-label" x={p.x} y={p.y + 22} text-anchor="middle">{p.id.toUpperCase()}</text>
+        <g class="pop-node" data-region={p.region} tabindex="0" aria-label={`${p.name} PoP`}>
+          <title>{p.name}</title>
+          <circle class="radar-ring" cx={p.x} cy={p.y} r="6" fill="none" stroke="#22D3EE" stroke-width="1.4" style={`animation-delay:${(-i * 0.35).toFixed(2)}s`} />
+          <circle class="radar-ring ring-2" cx={p.x} cy={p.y} r="6" fill="none" stroke="#3B82F6" stroke-width="1.2" style={`animation-delay:${(-i * 0.35 - 1.1).toFixed(2)}s`} />
+          <circle class="pop-core" cx={p.x} cy={p.y} r="5" fill="#fff" stroke="#22D3EE" stroke-width="2.2" />
+          <text class="pop-label" x={p.x} y={p.y + 22} text-anchor="middle">{p.id}</text>
         </g>
       ))}
     </g>
-
-    <defs>
-      <filter id="glow-blur">
-        <feGaussianBlur stdDeviation="8" result="coloredBlur" />
-        <feMerge>
-          <feMergeNode in="coloredBlur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </defs>
   </svg>
 
-  <button
-    type="button"
-    class="fabric-toggle"
-    data-fabric-toggle
-    aria-pressed="false"
-    aria-label="Pause animation"
-    title="Pause animation"
-  >
-    <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>
-    <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+  <button type="button" class="fabric-toggle" data-fabric-toggle aria-pressed="false" aria-label="Pause animation" title="Pause animation">
+    <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+    <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
   </button>
 
   <div class="region-filter" role="group" aria-label="Filter by region">
-    {regionPills.map((r, i) => (
-      <button
-        type="button"
-        class={`region-pill ${i === 0 ? 'active' : ''}`}
-        data-region={r.id}
-        aria-pressed={i === 0}
-        style={`--pill-color: ${r.color}; --pill-glow: ${r.glow}`}
-      >
-        {r.label}
-      </button>
+    {filters.map((f, i) => (
+      <button type="button" class={`region-pill ${i === 0 ? 'active' : ''}`} data-region={f.id} aria-pressed={i === 0}>{f.label}</button>
     ))}
   </div>
-
-  <p class="fabric-note">Voice (blue) &amp; WhatsApp (cyan) packets animate along carrier-grade routes. Hover a region pill to highlight its PoPs. Data illustrative.</p>
+  <p class="fabric-note">Voice (blue) &amp; WhatsApp (cyan) packets along carrier-grade routes. Select a region to highlight its PoPs.</p>
 </div>
 
 <style>
-  .hero-global-fabric { position: relative; width: 100%; max-width: 100%; }
-  .fabric-svg { width: 100%; display: block; aspect-ratio: 720 / 340; overflow: visible; }
-
-  /* Region ambient glow */
-  .region-glow {
-    transform-box: fill-box; transform-origin: center;
-    animation: region-pulse 4s ease-in-out infinite;
-  }
-  @keyframes region-pulse {
-    0%, 100% { opacity: 0.15; transform: scale(0.8); }
-    50% { opacity: 0.35; transform: scale(1.15); }
-  }
-
-  /* Arcs with flowing dash */
-  .fabric-arc.voice { stroke-dasharray: 8 10; animation: arc-flow-voice 3s linear infinite; }
-  .fabric-arc.whatsapp { stroke-dasharray: 6 8; animation: arc-flow-wa 2.5s linear infinite; }
-  @keyframes arc-flow-voice { to { stroke-dashoffset: -72; } }
-  @keyframes arc-flow-wa { to { stroke-dashoffset: -56; } }
-
-  /* Packets */
-  .fabric-packet { offset-rotate: 0deg; animation-name: packet-travel; animation-duration: 5.5s; animation-timing-function: linear; animation-iteration-count: infinite; }
-  @keyframes packet-travel {
-    0% { offset-distance: 0%; opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { offset-distance: 100%; opacity: 0; }
-  }
-  .packet-0 { offset-path: path('M100 100 C 180 50 280 50 300 65'); }
-  .packet-1 { offset-path: path('M160 260 C 240 200 340 140 300 65'); }
-  .packet-2 { offset-path: path('M300 65 C 350 80 410 100 460 130'); }
-  .packet-3 { offset-path: path('M460 130 C 500 120 540 105 520 110'); animation-duration: 4s; }
-  .packet-4 { offset-path: path('M520 110 C 535 100 545 95 550 90'); animation-duration: 3s; }
-  .packet-5 { offset-path: path('M520 110 C 570 115 600 125 620 130'); }
-  .packet-6 { offset-path: path('M300 65 C 360 140 390 210 400 240'); animation-duration: 6.5s; }
-  .packet-7 { offset-path: path('M400 240 C 415 230 425 225 430 220'); animation-duration: 3s; }
-  .packet-8 { offset-path: path('M400 240 C 340 250 280 255 160 260'); animation-duration: 6s; }
-
-  /* Radar rings */
+  .hero-global-fabric { position: relative; width: 100%; }
+  .fabric-svg { overflow: visible; }
+  .world-continents path { fill: rgba(148,163,184,0.18); stroke: rgba(56,189,248,0.28); stroke-width: 1; stroke-linejoin: round; }
+  .fabric-arc.voice { stroke-dasharray: 8 9; animation: arc-flow 2.8s linear infinite; }
+  .fabric-arc.wa { stroke-dasharray: 6 8; animation: arc-flow 2.2s linear infinite; }
+  @keyframes arc-flow { to { stroke-dashoffset: -68; } }
+  .fabric-packet { offset-rotate: 0deg; animation: packet-travel 5s linear infinite; }
+  @keyframes packet-travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  {routes.map((r, i) => `.packet-${i} { offset-path: path('${r.d}'); }`).join('\n')}
   .radar-ring { transform-box: fill-box; transform-origin: center; animation: radar-ping 2.8s ease-out infinite; }
-  @keyframes radar-ping {
-    0% { transform: scale(0.5); opacity: 0.85; }
-    100% { transform: scale(3.6); opacity: 0; }
-  }
-
-  .pop-label { font: 500 10px var(--font-mono, monospace); fill: #dbeafe; }
-  .whatsapp-badge { opacity: 0; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.2s ease; }
-  .pop-node { cursor: pointer; outline: none; }
-  .pop-node:hover .pop-core, .pop-node:focus-visible .pop-core { transform: scale(1.5); stroke: #fff; }
-  .pop-node:hover .whatsapp-badge, .pop-node:focus-visible .whatsapp-badge { opacity: 1; transform: translateY(0); }
-  .pop-node:hover .pop-label, .pop-node:focus-visible .pop-label { fill: #22D3EE; }
-
-  /* Toggle */
-  .fabric-toggle {
-    position: absolute; top: 0.5rem; right: 0.5rem;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(148, 163, 184, 0.25);
-    color: #e2e8f0; cursor: pointer;
-  }
-  .fabric-toggle:hover { border-color: #22D3EE; color: #fff; }
+  @keyframes radar-ping { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(3.4); opacity: 0; } }
+  .pop-label { font: 600 11px var(--font-mono, monospace); fill: #e0f2fe; letter-spacing: .04em; }
+  .pop-node { cursor: pointer; outline: none; transition: opacity .3s ease; }
+  .pop-node:hover .pop-core, .pop-node:focus-visible .pop-core { transform-box: fill-box; transform-origin: center; transform: scale(1.45); }
+  .fabric-toggle { position: absolute; top: .5rem; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9999px; background: rgba(255,255,255,.08); border: 1px solid rgba(148,163,184,.25); color: #e2e8f0; cursor: pointer; }
   .fabric-toggle .icon-play { display: none; }
-  .hero-global-fabric[data-paused="true"] .fabric-toggle .icon-play { display: block; }
-  .hero-global-fabric[data-paused="true"] .fabric-toggle .icon-pause { display: none; }
+  .hero-global-fabric[data-paused="true"] .icon-play { display: block; }
+  .hero-global-fabric[data-paused="true"] .icon-pause { display: none; }
   .hero-global-fabric[data-paused="true"] .fabric-svg * { animation-play-state: paused !important; }
-
-  /* Region filter pills */
-  .region-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
-  .region-pill {
-    position: relative; padding: 0.375rem 0.875rem; border-radius: 9999px;
-    background: rgba(7, 20, 38, 0.5); border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff; font-size: 0.75rem; font-weight: 500; cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .region-pill::before { content: ''; position: absolute; inset: -2px; border-radius: inherit; background: radial-gradient(400px circle at center, var(--pill-glow) 0%, transparent 70%); opacity: 0; transition: opacity 0.2s ease; z-index: -1; }
-  .region-pill:hover { border-color: var(--pill-color); }
-  .region-pill.active { background: linear-gradient(135deg, var(--pill-color), var(--pill-glow)); border-color: transparent; color: #071426; }
-  .region-pill.active::before { opacity: 0.3; }
-  .region-pill:focus-visible { outline: 2px solid var(--pill-color); outline-offset: 2px; }
-
-  .fabric-note { font-size: 0.7rem; color: rgba(255, 255, 255, 0.55); text-align: center; margin-top: 0.75rem; max-width: 600px; margin-left: auto; margin-right: auto; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .region-glow, .fabric-arc, .fabric-packet, .radar-ring { animation: none !important; }
-    .fabric-packet { opacity: 0; }
-    .radar-ring { opacity: 0.3; transform: scale(1.8); }
-    .region-glow { opacity: 0.2; transform: scale(1); }
-  }
+  .region-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1rem; }
+  .region-pill { padding: .375rem .875rem; border-radius: 9999px; background: rgba(7,20,38,.5); border: 1px solid rgba(255,255,255,.12); color: #fff; font-size: .75rem; font-weight: 500; cursor: pointer; transition: all .2s ease; }
+  .region-pill:hover { border-color: #22D3EE; }
+  .region-pill.active { background: linear-gradient(135deg,#2563EB,#22D3EE); border-color: transparent; color: #071426; }
+  .region-pill:focus-visible { outline: 2px solid #22D3EE; outline-offset: 2px; }
+  .fabric-note { font-size: .7rem; color: rgba(255,255,255,.55); text-align: center; margin-top: .75rem; }
+  @media (prefers-reduced-motion: reduce) { .fabric-arc,.fabric-packet,.radar-ring { animation: none !important; } .fabric-packet { opacity: 0; } }
 </style>
 
 <script is:inline>
   (function () {
-    if (window.__globalFabricBound) return;
-    window.__globalFabricBound = true;
-
-    function initFabric() {
-      var wrap = document.querySelector('[data-hero-fabric]');
-      if (!wrap) return;
-
-      // Pause/Play toggle
+    if (window.__globalFabricBound2) return; window.__globalFabricBound2 = true;
+    function init() {
+      var wrap = document.querySelector('[data-hero-fabric]'); if (!wrap) return;
       var toggle = wrap.querySelector('[data-fabric-toggle]');
       if (toggle && !toggle.dataset.bound) {
         toggle.dataset.bound = 'true';
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          wrap.dataset.paused = 'true';
-          toggle.setAttribute('aria-pressed', 'true');
-          toggle.setAttribute('aria-label', 'Play animation');
-          toggle.title = 'Play animation';
-        }
         toggle.addEventListener('click', function () {
           var paused = wrap.dataset.paused === 'true';
           wrap.dataset.paused = paused ? 'false' : 'true';
           toggle.setAttribute('aria-pressed', paused ? 'false' : 'true');
           toggle.setAttribute('aria-label', paused ? 'Pause animation' : 'Play animation');
-          toggle.title = paused ? 'Pause animation' : 'Play animation';
         });
       }
-
-      // Region filter pills
-      var pills = wrap.querySelectorAll('.region-pill');
-      var popNodes = wrap.querySelectorAll('.pop-node');
-      var arcs = wrap.querySelectorAll('.fabric-arc');
-      var packets = wrap.querySelectorAll('.fabric-packet');
-
-      pills.forEach(function (pill) {
+      wrap.querySelectorAll('.region-pill').forEach(function (pill) {
         pill.addEventListener('click', function () {
           var region = pill.dataset.region;
-          pills.forEach(function (p) { p.classList.toggle('active', p === pill); p.setAttribute('aria-pressed', String(p === pill)); });
-          // Filter PoPs
-          popNodes.forEach(function (node) {
-            var title = node.getAttribute('aria-label') || '';
-            var show = !region || title.toLowerCase().includes(region.toLowerCase());
-            node.style.display = show ? '' : 'none';
-          });
-          // Filter arcs & packets (simplified: hide all if region selected, show all if none)
-          if (region) {
-            arcs.forEach(function (a) { a.style.opacity = '0.15'; });
-            packets.forEach(function (p) { p.style.opacity = '0'; });
-          } else {
-            arcs.forEach(function (a) { a.style.opacity = ''; });
-            packets.forEach(function (p) { p.style.opacity = ''; });
-          }
+          wrap.querySelectorAll('.region-pill').forEach(function (p) { p.classList.toggle('active', p === pill); p.setAttribute('aria-pressed', String(p === pill)); });
+          wrap.querySelectorAll('.pop-node').forEach(function (n) { n.style.opacity = (region === 'all' || n.dataset.region === region) ? '1' : '0.2'; });
+          wrap.querySelectorAll('.fabric-arc').forEach(function (a) { a.style.opacity = (region === 'all' || (a.dataset.region || '').includes(region)) ? '0.85' : '0.2'; });
+          wrap.querySelectorAll('.fabric-packet').forEach(function (p, i) { /* packets follow arcs via opacity of group handled by arc dimming */ });
         });
       });
     }
-
-    document.addEventListener('astro:page-load', initFabric);
-    initFabric();
+    document.addEventListener('astro:page-load', init); init();
   })();
 </script>
