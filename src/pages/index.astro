@@ -119,16 +119,16 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- ===== SECTION 2: SIX PRODUCTS, ONE ACCOUNT (3+3 BENTO GRID) ===== -->
-    <section id="products" class="py-24 bg-bg ambient-canvas" aria-labelledby="products-heading" data-reveal-up>
+    <section id="products" class="py-24 products-stage dark ambient-canvas" aria-labelledby="products-heading" data-reveal-up>
       <div class="container" data-reveal-up>
-        <h2 id="products-heading" class="display-md text-fg font-bold text-center mb-3">Six products, one account.</h2>
+        <h2 id="products-heading" class="display-md text-white font-bold text-center mb-3">Six products, one account.</h2>
         <div class="bento-grid-3-3" role="list">
           {products.map((p) => (
-            <article class="item glass-panel spotlight-card" role="listitem" data-reveal-up>
+            <article class="item glass-panel spotlight-card product-card" role="listitem" data-reveal-up>
               <a href={p.href} class="block h-full p-6 flex flex-col">
                 <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-electric/10 text-electric mb-3" aria-hidden="true" set:html={icons[p.icon]}></div>
-                <h3 class="text-lg font-semibold text-fg mb-1">{p.title}</h3>
-                <p class="text-fg-secondary text-sm mb-4 flex-1">{p.desc}</p>
+                <h3 class="text-lg font-semibold text-white mb-1">{p.title}</h3>
+                <p class="text-white/70 text-sm mb-4 flex-1">{p.desc}</p>
                 <BentoProductVisuals type={p.visual} />
                 <span class="text-electric hover:underline font-medium self-start mt-auto"><span aria-hidden="true">Explore →</span><span class="sr-only">Details about {p.title}</span></span>
               </a>

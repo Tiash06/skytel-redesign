@@ -71,8 +71,8 @@ const continentPaths = JSON.parse(worldContinents);
         ))}
       </g>
 
-      <!-- Connection arcs -->
-      <g fill="none" stroke-linecap="round" stroke-width="1.6">
+      <!-- Connection arcs (thin clean Bezier only) -->
+      <g fill="none" stroke-linecap="round" stroke-width="1.5">
         {routes.map((r, i) => {
           const from = popData.find(p => p.id === r.from);
           const to = popData.find(p => p.id === r.to);
@@ -82,35 +82,27 @@ const continentPaths = JSON.parse(worldContinents);
           const d = `M${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y}`;
           return (
             <path
+              id={`arc-${i}`}
               class={`fabric-arc arc-${r.type}`}
               data-region={`${from.region} ${to.region}`}
               d={d}
               stroke={r.type === 'voice' ? '#3B82F6' : '#22D3EE'}
-              opacity="0.8"
-              style={`animation-delay:${(-i * 0.35).toFixed(2)}s`}
+              opacity="0.75"
             />
           );
         })}
       </g>
 
-      <!-- Animated packets -->
+      <!-- Animated packets: SMIL animateMotion strictly along arcs (no offset-path / 0,0 default) -->
       <g>
-        {routes.map((r, i) => {
-          const from = popData.find(p => p.id === r.from);
-          const to = popData.find(p => p.id === r.to);
-          if (!from || !to) return null;
-          const cx = (from.x + to.x) / 2;
-          const cy = Math.min(from.y, to.y) - 60;
-          const d = `M${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y}`;
-          return (
-            <circle
-              class={`fabric-packet packet-${i}`}
-              r="3"
-              fill={r.type === 'voice' ? '#3B82F6' : '#22D3EE'}
-              style={{ offsetPath: `path('${d}')`, animationDelay: `${(-i * 0.8).toFixed(1)}s` }}
-            />
-          );
-        })}
+        {routes.map((r, i) => (
+          <circle class="fabric-packet" cx="0" cy="0" r="3" fill={r.type === 'voice' ? '#3B82F6' : '#22D3EE'} opacity="0">
+            <animateMotion dur={`${(4 + (i % 4)).toFixed(1)}s`} begin={`${(-i * 0.7).toFixed(1)}s`} repeatCount="indefinite">
+              <mpath href={`#arc-${i}`} />
+            </animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur={`${(4 + (i % 4)).toFixed(1)}s`} begin={`${(-i * 0.7).toFixed(1)}s`} repeatCount="indefinite" />
+          </circle>
+        ))}
       </g>
 
       <!-- PoP nodes -->
@@ -145,8 +137,9 @@ const continentPaths = JSON.parse(worldContinents);
   .hero-global-fabric { position: relative; width: 100%; }
   .fabric-wrapper { width: 100%; overflow: hidden; }
   .fabric-svg { width: 100%; height: auto; display: block; aspect-ratio: 2 / 1; }
-  .fabric-arc.voice { stroke-dasharray: 8 9; animation: arc-flow 3s linear infinite; }
-  .fabric-arc.wa { stroke-dasharray: 6 8; animation: arc-flow 2.4s linear infinite; }
+  .fabric-arc.voice { stroke-dasharray: 7 8; animation: arc-flow 3s linear infinite; }
+  .fabric-arc.wa { stroke-dasharray: 5 7; animation: arc-flow 2.4s linear infinite; }
+  /* packets move via SMIL animateMotion — no CSS offset-path (defaults to 0,0 = streaks) */
   @keyframes arc-flow { to { stroke-dashoffset: -68; } }
   .fabric-packet { offset-rotate: 0deg; animation: packet-travel 5s linear infinite; }
   @keyframes packet-travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
