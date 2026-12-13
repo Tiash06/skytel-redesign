@@ -6,7 +6,31 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   integrations: [react(), sitemap()],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss({
+        safelist: [
+          'glass-panel',
+          'glass',
+          'glass-strong',
+          'hero-glow',
+          'grid_bg',
+          'card-tier-1',
+          'card-tier-2',
+          'card-tier-3',
+          'header-hairline',
+          'spotlight-card',
+          'ambient-canvas',
+          'bpv-viewport',
+          'bpv-svg',
+          'display-hero',
+          'text-brand-200',
+          'lead-text-brand-200',
+          'tabular-nums',
+          'products-stage',
+          'rate-finder',
+        ],
+      }),
+    ],
   },
   output: 'static',
   site: 'https://skytelservices.com',

@@ -5,7 +5,6 @@ import { Footer } from "../components/composite";
 import TabbedCodePanel from "../components/visuals/TabbedCodePanel.astro";
 import HeroGlobalFabric from "../components/visuals/HeroGlobalFabric.astro";
 import BentoProductVisuals from "../components/visuals/BentoProductVisuals.astro";
-import AgentWorkflowSvg from "../components/visuals/AgentWorkflowSvg.astro";
 import { rates, getRate } from "../data/rates-unified";
 import { siteFacts } from "../data/site-facts";
 
@@ -34,22 +33,90 @@ const flagMap: Record<string, string> = {
   zw: '🇿🇼',
 };
 
-// --- 6 Products for bento grid ---
+// --- 6 Products for numbered architecture ---
 const products = [
-  { title: 'Voice API', desc: 'Programmatic call control & media.', href: '/products/voice-api/', icon: 'code', visual: 'voice-api' as const },
-  { title: 'WhatsApp API', desc: 'Programmable messaging, templates & voice flows.', href: '/products/whatsapp-api/', icon: 'message-square', visual: 'whatsapp-api' as const },
-  { title: 'CC Routes', desc: 'High-CPS termination for dialers.', href: '/products/cc-routes/', icon: 'phone-call', visual: 'cc-routes' as const },
-  { title: 'SIP Trunking', desc: 'Elastic channels & Teams Direct Routing.', href: '/products/sip-trunking/', icon: 'server', visual: 'sip-trunking' as const },
-  { title: 'Phone Numbers', desc: 'Local & toll-free DIDs in 150+ markets.', href: '/products/phone-numbers/', icon: 'hash', visual: 'phone-numbers' as const },
-  { title: 'Enterprise Voice', desc: 'Cloud PBX for teams.', href: '/products/enterprise-voice/', icon: 'users', visual: 'enterprise-voice' as const },
+  {
+    index: '001',
+    title: 'Voice API',
+    desc: 'Programmatic call control & media. Real-time voice, SIP integration, and global carrier interconnects.',
+    href: '/products/voice-api/',
+    icon: 'code',
+    visual: 'voice-api' as const,
+    category: ['API', 'Voice', 'Programmable'],
+  },
+  {
+    index: '002',
+    title: 'WhatsApp API',
+    desc: 'Official WhatsApp Business API. Templates, webhooks, session messaging, and voice-enabled flows.',
+    href: '/products/whatsapp-api/',
+    icon: 'message-square',
+    visual: 'whatsapp-api' as const,
+    category: ['API', 'Messaging', 'WhatsApp'],
+  },
+  {
+    index: '003',
+    title: 'CC Routes',
+    desc: 'High-CPS termination for dialers. Premium CLI, predictive dialer optimization, real-time routing control.',
+    href: '/products/cc-routes/',
+    icon: 'phone-call',
+    visual: 'cc-routes' as const,
+    category: ['Termination', 'Dialer', 'High-CPS'],
+  },
+  {
+    index: '004',
+    title: 'SIP Trunking',
+    desc: 'Elastic channels, Teams Direct Routing, Operator Connect, and global DID origination on one trunk.',
+    href: '/products/sip-trunking/',
+    icon: 'server',
+    visual: 'sip-trunking' as const,
+    category: ['SIP', 'Teams', 'Trunking'],
+  },
+  {
+    index: '005',
+    title: 'Phone Numbers',
+    desc: 'Local, national, mobile, and toll-free DIDs in 150+ markets. Instant provisioning, porting, and KYC.',
+    href: '/products/phone-numbers/',
+    icon: 'hash',
+    visual: 'phone-numbers' as const,
+    category: ['DID', 'TFN', 'Numbers'],
+  },
+  {
+    index: '006',
+    title: 'Enterprise Voice',
+    desc: 'Cloud PBX for teams. IVR, queues, recording, analytics, and CRM integrations — zero hardware.',
+    href: '/products/enterprise-voice/',
+    icon: 'users',
+    visual: 'enterprise-voice' as const,
+    category: ['PBX', 'Cloud', 'Enterprise'],
+  },
 ];
 
 // --- Use Cases showcase cards ---
 const useCases = [
-  { title: 'AI Voice + WhatsApp Agents', desc: 'Build conversational agents that call and message. MCP server, unified webhooks, real-time media.', href: '/use-cases/ai-voice-whatsapp-agents/', icon: 'cpu' },
-  { title: 'High-CPS Contact Centers', desc: '10,000+ CPS termination. Predictive, progressive, preview dialing. Real-time routing control.', href: '/use-cases/outbound-contact-centers/', icon: 'headphones' },
-  { title: 'Global Number Masking', desc: 'Anonymize caller identity across voice & WhatsApp. Dynamic proxies, geo-matching, recording controls.', href: '/use-cases/number-masking/', icon: 'lock' },
-  { title: 'Omnichannel 2FA', desc: 'WhatsApp → SMS → Voice fallback. Template management. Fraud signals: SIM swap, VoIP, geo-velocity.', href: '/use-cases/omnichannel-verification/', icon: 'shield' },
+  {
+    title: 'AI Voice + WhatsApp Agents',
+    desc: 'Build conversational agents that call and message. MCP server, unified webhooks, real-time media.',
+    href: '/use-cases/ai-voice-whatsapp-agents/',
+    icon: 'cpu',
+  },
+  {
+    title: 'High-CPS Outbound Contact Centers',
+    desc: '10,000+ CPS termination. Predictive, progressive, preview dialing. Real-time routing control.',
+    href: '/use-cases/outbound-contact-centers/',
+    icon: 'headphones',
+  },
+  {
+    title: 'Global Number Masking',
+    desc: 'Anonymize caller identity across voice & WhatsApp. Dynamic proxies, geo-matching, recording controls.',
+    href: '/use-cases/number-masking/',
+    icon: 'lock',
+  },
+  {
+    title: 'Omnichannel 2FA',
+    desc: 'WhatsApp → SMS → Voice fallback. Template management. Fraud signals: SIM swap, VoIP, geo-velocity.',
+    href: '/use-cases/omnichannel-verification/',
+    icon: 'shield',
+  },
 ];
 
 // SVG icons (inline, no external deps)
@@ -64,6 +131,7 @@ const icons = {
   headphones: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3z"></path></svg>`,
   lock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
   shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
+  external: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
 };
 
 const apiHost = siteFacts.apiHost;
@@ -73,64 +141,133 @@ const apiHost = siteFacts.apiHost;
   <NavMenu />
 
   <main id="main-content">
-    <!-- ===== SECTION 1: HERO + WORLDWIDE CONNECTIVITY ===== -->
-    <section class="hero-band ambient-canvas" aria-labelledby="hero-heading" data-reveal-up>
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">Worldwide voice and WhatsApp connectivity, priced in the open.</h1>
-          <p class="lead text-white/80 mb-6 max-w-2xl">Global SIP trunking, local DIDs, programmable Voice API, and official WhatsApp Business API—connected on one carrier-grade platform with published per-second rates.</p>
-          <div class="flex flex-col sm:flex-row gap-3 mb-8">
-            <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
-            <a href="#rates" class="btn btn-secondary btn-lg">See the rates</a>
+    <!-- ===== SECTION 1: MONUMENTAL HERO + GLOBAL CONNECTIVITY STAGE (#060B16 DARK) ===== -->
+    <section class="hero-band bg-ink-950 ambient-canvas section-xl" aria-labelledby="hero-heading" data-reveal-up>
+      <div class="container">
+        <div class="hero-grid" data-reveal-up>
+          <div class="hero-content">
+            <!-- Eyebrow pill -->
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-600/20 border border-brand-500/30 text-brand-300 text-sm font-medium mb-6" aria-hidden="true">
+              GLOBAL VOICE · WHATSAPP API · AI DIALER
+            </span>
+
+            <!-- Monumental H1 -->
+            <h1 id="hero-heading" class="display-hero text-white font-extrabold mb-4 text-balance">
+              Worldwide voice &amp; WhatsApp infrastructure built to scale.
+            </h1>
+
+            <!-- Value proposition -->
+            <p class="lead text-white/80 mb-8 max-w-2xl">
+              Global SIP trunking, local DIDs, programmable Voice API, and official WhatsApp Business API — connected on one carrier-grade platform with published per-second rates.
+            </p>
+
+            <!-- Dual pill CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3 mb-10">
+              <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+              <a href="#rates" class="btn btn-secondary btn-lg">See the rates</a>
+            </div>
+          </div>
+
+          <!-- Rate Finder Widget (frosted glass) -->
+          <div class="rate-finder glass-strong card-padded-lg revealed" role="group" aria-labelledby="rate-finder-heading" data-reveal-up>
+            <h2 id="rate-finder-heading" class="text-lg font-semibold text-fg mb-4">Check a rate</h2>
+            <label for="dest-select" class="block text-fg-secondary text-sm mb-1">Destination</label>
+            <select id="dest-select" class="w-full h-12 rounded-lg px-3 text-fg bg-bg-secondary/50 border-border/50 focus:outline-none focus:ring-2 focus:ring-brand-500" aria-describedby="rate-note">
+              {rateData.map((r, i) => (
+                <option value={r.code} selected={i === 0}>{r.name}</option>
+              ))}
+            </select>
+            <dl class="grid grid-cols-3 gap-2 mt-4 p-3 rounded-lg bg-bg-secondary/50" aria-live="polite">
+              <div><dt class="text-xs text-fg-secondary">Landline</dt><dd id="r-landline" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].landline.toFixed(4) }</dd></div>
+              <div><dt class="text-xs text-fg-secondary">Mobile</dt><dd id="r-mobile" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].mobile.toFixed(4) }</dd></div>
+              <div><dt class="text-xs text-fg-secondary">SMS</dt><dd id="r-sms" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].sms.toFixed(4) }</dd></div>
+            </dl>
+            <p id="rate-note" class="text-xs text-fg-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" class="text-brand-400 hover:underline">Open the cost calculator</a></p>
           </div>
         </div>
 
-        <!-- Rate Finder Widget -->
-        <div class="rate-finder glass-panel card-padded" role="group" aria-labelledby="rate-finder-heading" data-reveal-up>
-          <h2 id="rate-finder-heading" class="text-lg font-semibold text-fg mb-3">Check a rate</h2>
-          <label for="dest-select" class="block text-fg-secondary text-sm mb-1">Destination</label>
-          <select id="dest-select" class="w-full h-12 rounded-lg px-3 text-fg focus:outline-none focus:ring-2 focus:ring-electric" aria-describedby="rate-note">
-            {rateData.map((r, i) => (
-              <option value={r.code} selected={i === 0}>{r.name}</option>
-            ))}
-          </select>
-          <dl class="grid grid-cols-3 gap-2 mt-4 p-3 rounded-lg bg-bg-secondary" aria-live="polite">
-            <div><dt class="text-xs text-fg-secondary">Landline</dt><dd id="r-landline" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].landline.toFixed(4) }</dd></div>
-            <div><dt class="text-xs text-fg-secondary">Mobile</dt><dd id="r-mobile" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].mobile.toFixed(4) }</dd></div>
-            <div><dt class="text-xs text-fg-secondary">SMS</dt><dd id="r-sms" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].sms.toFixed(4) }</dd></div>
-          </dl>
-          <p id="rate-note" class="text-xs text-fg-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" class="text-electric hover:underline">Open the cost calculator</a></p>
-        </div>
-      </div>
+        <!-- Worldwide Connectivity Visual (HeroGlobalFabric) -->
+        <div class="container mt-8" data-reveal-up>
+          <HeroGlobalFabric />
 
-      <!-- Worldwide Connectivity Visual (HeroGlobalFabric) -->
-      <div class="container mt-6" data-reveal-up>
-        <HeroGlobalFabric />
-
-        <!-- Global Reach Stat Strip -->
-        <div class="container proof-strip flex flex-wrap gap-4 md:gap-8 mt-6 pt-4 border-t border-white/10 text-white/70 text-sm font-medium" aria-label="Key facts">
-          <span>Global Voice + WhatsApp API</span>
-          <span>Per-second billing</span>
-          <span>No minimum commit</span>
-          <span>Rates from <strong id="min-rate-display">{minRateDisplay}</strong> per minute</span>
-          <span>$25 free credit</span>
+          <!-- Global Reach Stat Strip -->
+          <div class="container proof-strip flex flex-wrap gap-4 md:gap-8 mt-6 pt-4 border-t border-white/10 text-white/70 text-sm font-medium" aria-label="Key facts">
+            <span>Global Voice + WhatsApp API</span>
+            <span>Per-second billing</span>
+            <span>No minimum commit</span>
+            <span>Rates from <strong id="min-rate-display">{minRateDisplay}</strong> per minute</span>
+            <span>$25 free credit</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 2: SIX PRODUCTS, ONE ACCOUNT (3+3 BENTO GRID) ===== -->
-    <section id="products" class="py-24 products-stage dark ambient-canvas" aria-labelledby="products-heading" data-reveal-up>
+    <!-- ===== SECTION 2: OVERSIZED PROOF & TRUST METRICS BAND (#FFFFFF LIGHT) ===== -->
+    <section id="proof" class="bg-alabaster-100 section-xl ambient-canvas" aria-labelledby="proof-heading" data-reveal-up>
       <div class="container" data-reveal-up>
-        <h2 id="products-heading" class="display-md text-white font-bold text-center mb-3">Six products, one account.</h2>
-        <div class="bento-grid-3-3" role="list">
+        <div class="proof-grid grid grid-cols-1 md:grid-cols-4 gap-0" role="list">
+          <div class="proof-item flex flex-col items-center py-12 px-6 border-r border-border/50 last:border-r-0" role="listitem" data-reveal-up>
+            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">150+</span>
+            <span class="text-fg-secondary mt-2 text-center">Markets Covered</span>
+          </div>
+          <div class="proof-item flex flex-col items-center py-12 px-6 border-r border-border/50" role="listitem" data-reveal-up>
+            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">1s / 1s</span>
+            <span class="text-fg-secondary mt-2 text-center">Per-Second Billing</span>
+          </div>
+          <div class="proof-item flex flex-col items-center py-12 px-6 border-r border-border/50" role="listitem" data-reveal-up>
+            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">$0.0015</span>
+            <span class="text-fg-secondary mt-2 text-center">Starting Rate / Min</span>
+          </div>
+          <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
+            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">$25</span>
+            <span class="text-fg-secondary mt-2 text-center">Free Launch Credit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3: NUMBERED PRODUCT ARCHITECTURE (001-006) — NIXTIO-STYLE (#060B16 DARK) ===== -->
+    <section id="products" class="products-stage section-xl ambient-canvas" aria-labelledby="products-heading" data-reveal-up>
+      <div class="container" data-reveal-up>
+        <header class="text-center mb-12" data-reveal-up>
+          <h2 id="products-heading" class="display-md text-white font-extrabold mb-3">Six products, one account.</h2>
+          <p class="text-white/70 max-w-2xl mx-auto">Voice API, WhatsApp API, CC Routes, SIP Trunking, Phone Numbers, and Enterprise Voice — all from a single dashboard.</p>
+        </header>
+
+        <div class="space-y-6" role="list">
           {products.map((p) => (
-            <article class="item glass-panel spotlight-card product-card" role="listitem" data-reveal-up>
-              <a href={p.href} class="block h-full p-6 flex flex-col">
-                <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-electric/10 text-electric mb-3" aria-hidden="true" set:html={icons[p.icon]}></div>
-                <h3 class="text-lg font-semibold text-white mb-1">{p.title}</h3>
-                <p class="text-white/70 text-sm mb-4 flex-1">{p.desc}</p>
-                <BentoProductVisuals type={p.visual} />
-                <span class="text-electric hover:underline font-medium self-start mt-auto"><span aria-hidden="true">Explore →</span><span class="sr-only">Details about {p.title}</span></span>
+            <article class="item glass-strong spotlight-card product-card group" role="listitem" data-reveal-up>
+              <a href={p.href} class="block p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
+                <!-- Mono index -->
+                <div class="flex-shrink-0 w-16 md:w-20 text-center">
+                  <span class="inline-block font-mono text-3xl md:text-4xl font-extrabold text-brand-400/80">{p.index}</span>
+                </div>
+
+                <!-- Title & description -->
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">{p.title}</h3>
+                  <p class="text-white/70 text-base md:text-lg mb-4">{p.desc}</p>
+
+                  <!-- Category pills -->
+                  <div class="flex flex-wrap gap-2 mb-4" aria-label="Categories">
+                    {p.category.map((cat) => (
+                      <span class="inline-flex items-center px-3 py-1 rounded-full bg-brand-600/20 border border-brand-500/30 text-brand-300 text-xs font-medium">{cat}</span>
+                    ))}
+                  </div>
+
+                  <span class="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium transition-colors group-hover:gap-3">
+                    <span>Explore</span>
+                    <span set:html={icons.external}></span>
+                    <span class="sr-only">Details about {p.title}</span>
+                  </span>
+                </div>
+
+                <!-- Animated visual viewport -->
+                <div class="flex-shrink-0 w-full md:w-72">
+                  <div class="bpv-viewport">
+                    <BentoProductVisuals type={p.visual} />
+                  </div>
+                </div>
               </a>
             </article>
           ))}
@@ -138,109 +275,97 @@ const apiHost = siteFacts.apiHost;
       </div>
     </section>
 
-    <!-- ===== SECTION 3: USE CASES & PLAYBOOKS SHOWCASE ===== -->
-    <section id="use-cases" class="py-24 bg-bg ambient-canvas" aria-labelledby="usecases-heading" data-reveal-up>
+    <!-- ===== SECTION 4: PROVEN PLAYBOOKS & USE CASES (#F7F8FA LIGHT) ===== -->
+    <section id="use-cases" class="bg-alabaster-50 section-xl ambient-canvas" aria-labelledby="usecases-heading" data-reveal-up>
       <div class="container" data-reveal-up>
-        <h2 id="usecases-heading" class="display-md text-fg font-bold text-center mb-3">Proven playbooks for voice and messaging.</h2>
-        <p class="text-fg-secondary text-center mb-10 max-w-2xl mx-auto">Battle-tested architectures. Copy, adapt, deploy.</p>
+        <header class="text-center mb-12" data-reveal-up>
+          <h2 id="usecases-heading" class="display-md text-ink-950 font-extrabold mb-3">Proven playbooks for voice and messaging.</h2>
+          <p class="text-fg-secondary max-w-2xl mx-auto">Battle-tested architectures. Copy, adapt, deploy.</p>
+        </header>
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {useCases.map((uc) => (
-            <article class="card card-padded glass-panel spotlight-card group" data-reveal-up>
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4" aria-hidden="true" set:html={icons[uc.icon]}></div>
-              <h3 class="text-lg font-semibold text-fg mb-2">{uc.title}</h3>
-              <p class="text-fg-secondary text-sm mb-4">{uc.desc}</p>
-              <a href={uc.href} class="text-electric hover:underline font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-gap"><span>Read playbook</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <article class="card card-padded glass-strong spotlight-card group bg-alabaster-100 border-border/50" data-reveal-up>
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-600/10 text-brand-600 mb-4" aria-hidden="true" set:html={icons[uc.icon]}></div>
+              <h3 class="text-lg font-semibold text-ink-950 mb-2">{uc.title}</h3>
+              <p class="text-fg-secondary text-sm mb-6">{uc.desc}</p>
+              <a href={uc.href} class="inline-flex items-center gap-1 text-brand-600 hover:text-brand-700 font-medium group-hover:gap-2 transition-gap">
+                <span>Read playbook</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
             </article>
           ))}
         </div>
+
         <div class="text-center mt-10" data-reveal-up>
           <a href="/use-cases/" class="btn btn-outline">All playbooks &amp; blueprints →</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 4: OPEN RATE TABLE ===== -->
-    <section id="rates" class="py-24 bg-bg-secondary ambient-canvas" aria-labelledby="rates-heading" data-reveal-up>
+    <!-- ===== SECTION 5: OPEN TERMINATION RATE TABLE + MULTI-TAB QUICKSTART (#FFFFFF & #0B1326) ===== -->
+    <section id="rates" class="bg-alabaster-100 section-xl ambient-canvas" aria-labelledby="rates-heading" data-reveal-up>
       <div class="container" data-reveal-up>
-        <h2 id="rates-heading" class="display-md text-fg font-bold text-center mb-3">The rates are on the page.</h2>
-        <p class="text-fg-secondary text-center mb-10 max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
+        <header class="text-center mb-10" data-reveal-up>
+          <h2 id="rates-heading" class="display-md text-ink-950 font-extrabold mb-3">The rates are on the page.</h2>
+          <p class="text-fg-secondary max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
+        </header>
 
-        <div class="overflow-x-auto rounded-xl border border-border bg-bg" data-reveal-up>
+        <!-- Rate Table -->
+        <div class="overflow-x-auto rounded-xl border border-border bg-alabaster-100 mb-8" data-reveal-up>
           <table class="w-full min-w-[520px]" role="table">
-            <thead class="bg-bg-secondary">
+            <thead class="bg-alabaster-50">
               <tr>
                 <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Destination</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">Landline</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">Mobile</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums">SMS</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums font-mono">Landline</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums font-mono">Mobile</th>
+                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-secondary uppercase tracking-wider tabular-nums font-mono">SMS</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
               {rateData.map((r, i) => (
-                <tr class={i % 2 === 0 ? 'bg-bg' : 'bg-bg-secondary'} onMouseEnter={() => {}} onMouseLeave={() => {}}>
-                  <th scope="row" class="px-5 py-3.5 font-medium text-fg flex items-center gap-2">{flagMap[r.code] || ''}{r.name}</th>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.landline.toFixed(4)}</td>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.mobile.toFixed(4)}</td>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.sms.toFixed(4)}</td>
+                <tr class={i % 2 === 0 ? 'bg-alabaster-100' : 'bg-alabaster-50'}>
+                  <th scope="row" class="px-5 py-3.5 font-medium text-ink-950 flex items-center gap-2">{flagMap[r.code] || ''}{r.name}</th>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-ink-950">${r.landline.toFixed(4)}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-ink-950">${r.mobile.toFixed(4)}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-ink-950">${r.sms.toFixed(4)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8" data-reveal-up>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mb-16" data-reveal-up>
           <a href="/pricing/" class="btn btn-primary">Open the cost calculator</a>
           <a href="/destinations/" class="btn btn-outline">Browse all destinations</a>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION 5: HUMAN + AI AGENT ARCHITECTURE ===== -->
-    <section id="agents" class="py-24 bg-navy ambient-canvas" aria-labelledby="agents-heading" data-reveal-up>
-      <div class="container" data-reveal-up>
-        <h2 id="agents-heading" class="display-md text-white font-bold text-center mb-12">Built for people and for agents.</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <article class="card card-padded bg-navy/50 border border-white/10 spotlight-card" data-reveal-up>
-            <h3 class="text-lg font-semibold text-white mb-2">Agents that place and answer calls</h3>
-            <p class="text-white/70 mb-4">Give an AI voice agent a real phone number and control its calls through the Voice API and SIP trunks.</p>
-            <a href="/developers/quickstarts/" class="text-electric hover:underline font-medium inline-flex items-center gap-1">Read the quickstart <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-          </article>
-          <article class="card card-padded bg-navy/50 border border-white/10 spotlight-card" data-reveal-up>
-            <h3 class="text-lg font-semibold text-white mb-2">Assistants that run your account</h3>
-            <p class="text-white/70 mb-4">Connect an AI assistant to your account through the MCP server and agent skills.</p>
-            <a href="/developers/mcp/" class="text-electric hover:underline font-medium inline-flex items-center gap-1">Connect an assistant <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-          </article>
-        </div>
-        <!-- Agent Workflow Motion Diagram -->
-        <div class="mt-12" data-reveal-up>
-          <AgentWorkflowSvg />
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION 6: INTERACTIVE QUICKSTART CODE PANEL (4 tabs) ===== -->
-    <section id="developers" class="py-24 bg-bg-secondary ambient-canvas" aria-labelledby="dev-heading" data-reveal-up>
-      <div class="container" data-reveal-up>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5" data-reveal-up>
-            <h2 id="dev-heading" class="display-md text-fg font-bold mb-4">Make your first call or WhatsApp message in minutes.</h2>
-            <p class="text-fg-secondary mb-4">Create an account, copy an API key, and send a request. The same account works for AI agents through the MCP server.</p>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <a href="/developers/quickstarts/" class="btn btn-primary">Read the quickstart</a>
-              <a href="/developers/mcp/" class="btn btn-outline">Connect an agent</a>
+        <!-- Multi-Tab Quickstart Code Panel -->
+        <div class="bg-ink-950 rounded-2xl p-6 md:p-8 ambient-canvas" data-reveal-up>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5" data-reveal-up>
+              <h3 class="display-sm text-white font-extrabold mb-4">Make your first call in minutes.</h3>
+              <p class="text-white/70 mb-6">Create an account, copy an API key, and send a request. The same account works for AI agents through the MCP server.</p>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a href="/developers/quickstarts/" class="btn btn-primary">Read the quickstart</a>
+                <a href="/developers/mcp/" class="btn btn-secondary">Connect an agent</a>
+              </div>
+            </div>
+            <div class="lg:col-span-7" data-reveal-up>
+              <TabbedCodePanel />
             </div>
           </div>
-          <div class="lg:col-span-7" data-reveal-up>
-            <TabbedCodePanel />
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 7: FAQ + FINAL CTA + FOOTER ===== -->
-    <section id="faq" class="py-24 bg-bg ambient-canvas" aria-labelledby="faq-heading" data-reveal-up>
+    <!-- ===== SECTION 6: CLEAN ACCORDION FAQ + EDITORIAL CONVERSION BANNER (#060B16) ===== -->
+    <section id="faq" class="bg-ink-950 section-xl ambient-canvas" aria-labelledby="faq-heading" data-reveal-up>
       <div class="container max-w-3xl mx-auto" data-reveal-up>
-        <h2 id="faq-heading" class="display-md text-fg font-bold text-center mb-10">Common questions</h2>
+        <header class="text-center mb-10" data-reveal-up>
+          <h2 id="faq-heading" class="display-md text-white font-extrabold mb-3">Common questions</h2>
+        </header>
+
         <dl class="faq-list space-y-2" aria-labelledby="faq-heading">
           {[
             { q: 'Is there a minimum commit?', a: 'No. There is no minimum commit and no contract.' },
@@ -250,12 +375,12 @@ const apiHost = siteFacts.apiHost;
             { q: 'Can AI agents use SkyTel?', a: 'Yes, through the Voice API, WhatsApp API, SIP trunks, the MCP server and agent skills.' },
             { q: 'Is WhatsApp Business API included?', a: 'Yes. Official WhatsApp Business API with template management, webhooks, and voice-enabled flows.' },
           ].map((faq) => (
-            <details class="group border-b border-border py-4 spotlight-card" data-reveal-up>
-              <summary class="flex items-center justify-between cursor-pointer list-none text-lg font-medium text-fg min-h-[44px]" aria-expanded="false">
+            <details class="group border-b border-white/10 py-4 spotlight-card bg-ink-900/50" data-reveal-up>
+              <summary class="flex items-center justify-between cursor-pointer list-none text-lg font-medium text-white min-h-[44px]" aria-expanded="false">
                 {faq.q}
-                <svg class="w-5 h-5 text-fg-secondary flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg class="w-5 h-5 text-white/50 flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               </summary>
-              <dd class="text-fg-secondary mt-2 pb-2">{faq.a}</dd>
+              <dd class="text-white/70 mt-2 pb-2">{faq.a}</dd>
             </details>
           ))}
         </dl>
@@ -263,9 +388,9 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- Final CTA Band -->
-    <section class="final-cta bg-navy py-16 text-center ambient-canvas" aria-labelledby="final-cta-heading" data-reveal-up>
+    <section class="final-cta bg-ink-950 py-16 text-center ambient-canvas" aria-labelledby="final-cta-heading" data-reveal-up>
       <div class="container" data-reveal-up>
-        <h2 id="final-cta-heading" class="display-md text-white font-bold mb-3">Try it with $25 of credit.</h2>
+        <h2 id="final-cta-heading" class="display-md text-white font-extrabold mb-3">Try it with $25 of credit.</h2>
         <p class="text-white/70 mb-6 max-w-xl mx-auto">No contract and no minimum commit. Cancel any time.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center" data-reveal-up>
           <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
@@ -315,13 +440,13 @@ const apiHost = siteFacts.apiHost;
     syncRateFinder();
   })();
 
-  // --- Spotlight Cursor Tracking for .spotlight-card ---
+  // --- Spotlight Cursor Tracking for .spotlight-card & .btn ---
   (function () {
     if (window.__spotlightBound) return;
     window.__spotlightBound = true;
 
     function trackSpotlight(e) {
-      var cards = document.querySelectorAll('.spotlight-card');
+      var cards = document.querySelectorAll('.spotlight-card, .btn');
       var x = e.clientX;
       var y = e.clientY;
       cards.forEach(function (card) {
@@ -372,7 +497,7 @@ const apiHost = siteFacts.apiHost;
 </script>
 
 <style is:global>
-  /* Hero band deep navy */
+  /* Hero band deep obsidian-navy */
   .hero-band {
     background: radial-gradient(120% 90% at 70% 100%, #0d2342 0%, #07111d 62%);
     color: #f2f6ff;
@@ -418,4 +543,11 @@ const apiHost = siteFacts.apiHost;
   /* Bento grid items */
   .bento-grid-item a { text-decoration: none; color: inherit; }
   .bento-grid-item a:hover { text-decoration: none; }
+
+  /* Proof grid */
+  .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  @media (max-width: 768px) { .proof-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .proof-grid { grid-template-columns: 1fr; } }
+  .proof-item { transition: background-color 0.2s ease; }
+  .proof-item:hover { background-color: var(--color-bg-tertiary); }
 </style>
