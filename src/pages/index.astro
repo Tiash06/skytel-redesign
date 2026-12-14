@@ -185,7 +185,7 @@ const apiHost = siteFacts.apiHost;
               <div><dt class="text-xs text-fg-secondary">Mobile</dt><dd id="r-mobile" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].mobile.toFixed(4) }</dd></div>
               <div><dt class="text-xs text-fg-secondary">SMS</dt><dd id="r-sms" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].sms.toFixed(4) }</dd></div>
             </dl>
-            <p id="rate-note" class="text-xs text-fg-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" class="text-brand-400 hover:underline">Open the cost calculator</a></p>
+            <p id="rate-note" class="text-xs text-fg-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" style="color: #334155;" class="hover:underline">Open the cost calculator</a></p>
           </div>
         </div>
 
@@ -237,9 +237,9 @@ const apiHost = siteFacts.apiHost;
           <p class="products-subhead text-white/70 max-w-2xl">Voice API, WhatsApp API, CC Routes, SIP Trunking, Phone Numbers, and Enterprise Voice — all from a single dashboard.</p>
         </header>
 
-        <div class="products-grid" role="list">
+        <div class="products-grid">
           {products.map((p) => (
-            <article class="product-card-new group relative" role="listitem" data-reveal-up>
+            <article class="product-card-new group relative" data-reveal-up>
               <!-- Stretched link pattern: card is clickable via absolute positioned link -->
               <a href={p.href} class="stretched-link block h-full" aria-label={`Explore ${p.title}`}></a>
               
