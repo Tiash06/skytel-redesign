@@ -811,16 +811,20 @@
     --glass-bg: rgb(255 255 255 / .84);
     --glass-edge: rgb(14 27 44 / .10);
   }
-  /* Dark header (theme) */
+  /* Dark header (theme) — ALWAYS dark navy glass when .dark is active */
   .dark .site-header {
-    --glass-bg: rgb(12 24 42 / .80);
-    --glass-edge: rgb(255 255 255 / .10);
+    color: #f8fafc;
+    --glass-bg: rgb(7 17 29 / .82);
+    --glass-edge: rgba(255 255 255 / .10);
   }
-  /* Over-dark-hero header (both themes) */
-  .site-header.header-over-dark {
+  .dark .site-header::before {
+    border-bottom: 1px solid rgba(255 255 255 / .10);
+  }
+  /* Over-dark-hero header (light theme only): darker tint over hero */
+  :root:not(.dark) .site-header.header-over-dark {
     color: #f2f6ff;
   }
-  .site-header.header-over-dark::before {
+  :root:not(.dark) .site-header.header-over-dark::before {
     --glass-bg: rgb(7 17 29 / .62);
     --glass-edge: rgb(14 27 44 / .15);
   }
@@ -834,8 +838,11 @@
       background: rgb(255 255 255 / .95);
       border-bottom: 1px solid var(--color-border);
     }
-    .dark .site-header::before,
-    .site-header.header-over-dark::before {
+    .dark .site-header::before {
+      background: rgb(7 17 29 / .95);
+      border-bottom: 1px solid rgba(255 255 255 / .10);
+    }
+    :root:not(.dark) .site-header.header-over-dark::before {
       background: rgb(7 17 29 / .95);
       border-bottom: 1px solid var(--color-border);
     }
@@ -850,8 +857,11 @@
       background: rgb(255 255 255 / .95);
       border-bottom: 1px solid var(--color-border);
     }
-    .dark .site-header::before,
-    .site-header.header-over-dark::before {
+    .dark .site-header::before {
+      background: rgb(7 17 29 / .95);
+      border-bottom: 1px solid rgba(255 255 255 / .10);
+    }
+    :root:not(.dark) .site-header.header-over-dark::before {
       background: rgb(7 17 29 / .95);
       border-bottom: 1px solid var(--color-border);
     }
@@ -941,14 +951,14 @@
     inset: 0;
     z-index: -1;
     background: var(--menu-panel-bg);
-    backdrop-filter: blur(24px) saturate(170%);
-    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
     border-radius: 16px;
   }
   /* Light mode panel text colors - explicit to avoid inheritance from header-over-dark */
   :root:not(.dark) .mega-menu-panel,
   :root:not(.dark) .mega-menu-panel * {
-    --menu-panel-bg: rgb(255 255 255 / .92);
+    --menu-panel-bg: rgb(255 255 255 / 0.96);
     --menu-panel-edge: rgb(14 27 44 / .10);
     --fg: #0f172a;
     --fg-muted: #475569;
@@ -960,7 +970,7 @@
   .bg-ink-950 .mega-menu-panel *,
   .bg-ink-900 .mega-menu-panel,
   .bg-ink-900 .mega-menu-panel * {
-    --menu-panel-bg: rgb(13 26 46 / .90);
+    --menu-panel-bg: rgb(11 21 38 / 0.96);
     --menu-panel-edge: rgb(255 255 255 / .10);
     --fg: #f2f6ff;
     --fg-muted: #a9bbd6;
