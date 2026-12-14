@@ -1,0 +1,1287 @@
+{
+  "screenshots": [
+    {
+      "name": "home-375-light",
+      "path": "review-screenshots/home-375-light.png",
+      "viewport": "375x812",
+      "theme": "light"
+    },
+    {
+      "name": "home-375-dark",
+      "path": "review-screenshots/home-375-dark.png",
+      "viewport": "375x812",
+      "theme": "dark"
+    },
+    {
+      "name": "home-768-light",
+      "path": "review-screenshots/home-768-light.png",
+      "viewport": "768x1024",
+      "theme": "light"
+    },
+    {
+      "name": "home-768-dark",
+      "path": "review-screenshots/home-768-dark.png",
+      "viewport": "768x1024",
+      "theme": "dark"
+    },
+    {
+      "name": "home-1440-light",
+      "path": "review-screenshots/home-1440-light.png",
+      "viewport": "1440x900",
+      "theme": "light"
+    },
+    {
+      "name": "home-1440-dark",
+      "path": "review-screenshots/home-1440-dark.png",
+      "viewport": "1440x900",
+      "theme": "dark"
+    },
+    {
+      "name": "home-1440-products-open-light",
+      "path": "review-screenshots/home-1440-products-open-light.png",
+      "viewport": "1440x900",
+      "theme": "light",
+      "menu": "products"
+    },
+    {
+      "name": "home-1440-products-open-dark",
+      "path": "review-screenshots/home-1440-products-open-dark.png",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "menu": "products"
+    },
+    {
+      "name": "home-1440-usecases-open-light",
+      "path": "review-screenshots/home-1440-usecases-open-light.png",
+      "viewport": "1440x900",
+      "theme": "light",
+      "menu": "use-cases"
+    },
+    {
+      "name": "home-1440-usecases-open-dark",
+      "path": "review-screenshots/home-1440-usecases-open-dark.png",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "menu": "use-cases"
+    },
+    {
+      "name": "home-1440-products-open-over-products-light",
+      "path": "review-screenshots/home-1440-products-open-over-products-light.png",
+      "viewport": "1440x900",
+      "theme": "light",
+      "menu": "products",
+      "scroll": "products"
+    },
+    {
+      "name": "products-grid-375-light",
+      "path": "review-screenshots/products-grid-375-light.png",
+      "viewport": "375x812",
+      "theme": "light"
+    },
+    {
+      "name": "products-grid-375-dark",
+      "path": "review-screenshots/products-grid-375-dark.png",
+      "viewport": "375x812",
+      "theme": "dark"
+    },
+    {
+      "name": "products-grid-768-light",
+      "path": "review-screenshots/products-grid-768-light.png",
+      "viewport": "768x1024",
+      "theme": "light"
+    },
+    {
+      "name": "products-grid-768-dark",
+      "path": "review-screenshots/products-grid-768-dark.png",
+      "viewport": "768x1024",
+      "theme": "dark"
+    },
+    {
+      "name": "products-grid-1440-light",
+      "path": "review-screenshots/products-grid-1440-light.png",
+      "viewport": "1440x900",
+      "theme": "light"
+    },
+    {
+      "name": "products-grid-1440-dark",
+      "path": "review-screenshots/products-grid-1440-dark.png",
+      "viewport": "1440x900",
+      "theme": "dark"
+    }
+  ],
+  "acceptance": {
+    "A1_contrast": {
+      "home-1440-products-open-light_menu_name": {
+        "ratio": 1.11,
+        "fg": "rgb(15, 23, 42)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "home-1440-products-open-light_menu_desc": {
+        "ratio": 4.45,
+        "fg": "rgb(100, 116, 139)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "home-1440-products-open-dark_menu_name": {
+        "ratio": 19.8,
+        "fg": "rgb(247, 248, 250)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "home-1440-products-open-dark_menu_desc": {
+        "ratio": 8.33,
+        "fg": "rgb(148, 163, 184)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "home-1440-usecases-open-light_menu_name": {
+        "ratio": 1.11,
+        "fg": "rgb(15, 23, 42)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "home-1440-usecases-open-dark_menu_name": {
+        "ratio": 19.8,
+        "fg": "rgb(247, 248, 250)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hero_headline": {
+        "ratio": 21,
+        "fg": "rgb(0, 0, 0)",
+        "bg": "rgba(255, 255, 255, 0)"
+      },
+      "hero_subcopy": {
+        "ratio": 21,
+        "fg": "rgb(0, 0, 0)",
+        "bg": "rgba(255, 255, 255, 0)"
+      },
+      "hero_headline_dark": {
+        "ratio": 21,
+        "fg": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "A2_scrim_blur": {
+      "home-1440-products-open-light": {
+        "scrimActive": false,
+        "panelOpen": false
+      },
+      "home-1440-products-open-dark": {
+        "scrimActive": true,
+        "panelOpen": true,
+        "scrimBackground": "rgba(5, 12, 22, 0.35)",
+        "scrimBackdropFilter": "none",
+        "panelBeforeBackground": "rgba(12, 24, 42, 0.8) none repeat scroll 0% 0% / auto padding-box border-box",
+        "panelBeforeBackdropFilter": "none",
+        "h1Obscured": true,
+        "panelZIndex": "95",
+        "scrimZIndex": "90"
+      },
+      "home-1440-usecases-open-light": {
+        "scrimActive": false,
+        "panelOpen": false
+      },
+      "home-1440-usecases-open-dark": {
+        "scrimActive": false,
+        "panelOpen": false
+      }
+    },
+    "A3_horizontal_overflow": {
+      "home-375-light": {
+        "scrollWidth": 365,
+        "clientWidth": 365,
+        "innerWidth": 375,
+        "bodyScrollWidth": 365,
+        "hasOverflow": false
+      },
+      "home-375-dark": {
+        "scrollWidth": 365,
+        "clientWidth": 365,
+        "innerWidth": 375,
+        "bodyScrollWidth": 365,
+        "hasOverflow": false
+      },
+      "home-768-light": {
+        "scrollWidth": 1039,
+        "clientWidth": 758,
+        "innerWidth": 768,
+        "bodyScrollWidth": 1039,
+        "hasOverflow": true
+      },
+      "home-768-dark": {
+        "scrollWidth": 1039,
+        "clientWidth": 758,
+        "innerWidth": 768,
+        "bodyScrollWidth": 1039,
+        "hasOverflow": true
+      },
+      "home-1440-light": {
+        "scrollWidth": 1430,
+        "clientWidth": 1430,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1430,
+        "hasOverflow": false
+      },
+      "home-1440-dark": {
+        "scrollWidth": 1430,
+        "clientWidth": 1430,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1430,
+        "hasOverflow": false
+      },
+      "products-grid-375-light": {
+        "scrollWidth": 365,
+        "clientWidth": 365,
+        "innerWidth": 375,
+        "bodyScrollWidth": 365,
+        "hasOverflow": false
+      },
+      "products-grid-375-dark": {
+        "scrollWidth": 365,
+        "clientWidth": 365,
+        "innerWidth": 375,
+        "bodyScrollWidth": 365,
+        "hasOverflow": false
+      },
+      "products-grid-768-light": {
+        "scrollWidth": 1039,
+        "clientWidth": 758,
+        "innerWidth": 768,
+        "bodyScrollWidth": 1039,
+        "hasOverflow": true
+      },
+      "products-grid-768-dark": {
+        "scrollWidth": 1039,
+        "clientWidth": 758,
+        "innerWidth": 768,
+        "bodyScrollWidth": 1039,
+        "hasOverflow": true
+      },
+      "products-grid-1440-light": {
+        "scrollWidth": 1430,
+        "clientWidth": 1430,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1430,
+        "hasOverflow": false
+      },
+      "products-grid-1440-dark": {
+        "scrollWidth": 1430,
+        "clientWidth": 1430,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1430,
+        "hasOverflow": false
+      }
+    },
+    "A4_product_svgs": {
+      "products-grid-375-light": [
+        {
+          "index": 0,
+          "title": "Voice API",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 1,
+          "title": "WhatsApp API",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 2,
+          "title": "CC Routes",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 3,
+          "title": "SIP Trunking",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 4,
+          "title": "Phone Numbers",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 5,
+          "title": "Enterprise Voice",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        }
+      ],
+      "products-grid-375-dark": [
+        {
+          "index": 0,
+          "title": "Voice API",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 1,
+          "title": "WhatsApp API",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 2,
+          "title": "CC Routes",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 3,
+          "title": "SIP Trunking",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 4,
+          "title": "Phone Numbers",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 5,
+          "title": "Enterprise Voice",
+          "svgWidth": 329,
+          "svgHeight": 158,
+          "diagramWidth": 331,
+          "diagramHeight": 206.875,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        }
+      ],
+      "products-grid-768-light": [
+        {
+          "index": 0,
+          "title": "Voice API",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 1,
+          "title": "WhatsApp API",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 2,
+          "title": "CC Routes",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 3,
+          "title": "SIP Trunking",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 4,
+          "title": "Phone Numbers",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 5,
+          "title": "Enterprise Voice",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        }
+      ],
+      "products-grid-768-dark": [
+        {
+          "index": 0,
+          "title": "Voice API",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 1,
+          "title": "WhatsApp API",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 2,
+          "title": "CC Routes",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 3,
+          "title": "SIP Trunking",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 4,
+          "title": "Phone Numbers",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 5,
+          "title": "Enterprise Voice",
+          "svgWidth": 339,
+          "svgHeight": 158,
+          "diagramWidth": 341,
+          "diagramHeight": 213.125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        }
+      ],
+      "products-grid-1440-light": [
+        {
+          "index": 0,
+          "title": "Voice API",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 1,
+          "title": "WhatsApp API",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 2,
+          "title": "CC Routes",
+          "svgWidth": 353.34375,
+          "svgHeight": 158,
+          "diagramWidth": 355.34375,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 3,
+          "title": "SIP Trunking",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 4,
+          "title": "Phone Numbers",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 5,
+          "title": "Enterprise Voice",
+          "svgWidth": 353.34375,
+          "svgHeight": 158,
+          "diagramWidth": 355.34375,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        }
+      ],
+      "products-grid-1440-dark": [
+        {
+          "index": 0,
+          "title": "Voice API",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 1,
+          "title": "WhatsApp API",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 2,
+          "title": "CC Routes",
+          "svgWidth": 353.34375,
+          "svgHeight": 158,
+          "diagramWidth": 355.34375,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 3,
+          "title": "SIP Trunking",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 4,
+          "title": "Phone Numbers",
+          "svgWidth": 353.328125,
+          "svgHeight": 158,
+          "diagramWidth": 355.328125,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        },
+        {
+          "index": 5,
+          "title": "Enterprise Voice",
+          "svgWidth": 353.34375,
+          "svgHeight": 158,
+          "diagramWidth": 355.34375,
+          "diagramHeight": 222.078125,
+          "unclipped": true,
+          "viewBox": "0 0 360 140",
+          "preserveAspectRatio": "xMidYMid meet"
+        }
+      ]
+    },
+    "A5_header_background": {
+      "home-1440-products-open-over-products-light": {
+        "overLight": {
+          "backgroundColor": "rgba(255, 255, 255, 0.84)",
+          "color": "rgb(15, 23, 42)",
+          "backdropFilter": "none",
+          "classList": [
+            "site-header"
+          ]
+        }
+      }
+    },
+    "A6_keyboard_nav": {
+      "keyboard": {
+        "tabNav": true,
+        "enterOpen": true,
+        "arrows": true,
+        "escapeClose": false
+      }
+    },
+    "A7_axe_reduced": {
+      "axe": {
+        "violations": 6,
+        "critical": 0,
+        "serious": 5,
+        "moderate": 0,
+        "minor": 1,
+        "details": [
+          {
+            "id": "aria-allowed-role",
+            "impact": "minor",
+            "tags": [
+              "cat.aria",
+              "best-practice"
+            ],
+            "description": "Ensures role attribute has an appropriate value for the element",
+            "help": "ARIA role should be appropriate for the element",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.8/aria-allowed-role?application=axeAPI",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "aria-allowed-role",
+                    "data": [
+                      "listitem"
+                    ],
+                    "relatedNodes": [],
+                    "impact": "minor",
+                    "message": "ARIA role listitem is not allowed for given element"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "minor",
+                "html": "<article class=\"product-card-new group revealed\" role=\"listitem\" data-reveal-up=\"\">",
+                "target": [
+                  ".product-card-new:nth-child(1)"
+                ],
+                "failureSummary": "Fix any of the following:\n  ARIA role listitem is not allowed for given element"
+              },
+              {
+                "any": [
+                  {
+                    "id": "aria-allowed-role",
+                    "data": [
+                      "listitem"
+                    ],
+                    "relatedNodes": [],
+                    "impact": "minor",
+                    "message": "ARIA role listitem is not allowed for given element"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "minor",
+                "html": "<article class=\"product-card-new group revealed\" role=\"listitem\" data-reveal-up=\"\">",
+                "target": [
+                  ".product-card-new:nth-child(2)"
+                ],
+                "failureSummary": "Fix any of the following:\n  ARIA role listitem is not allowed for given element"
+              },
+              {
+                "any": [
+                  {
+                    "id": "aria-allowed-role",
+                    "data": [
+                      "listitem"
+                    ],
+                    "relatedNodes": [],
+                    "impact": "minor",
+                    "message": "ARIA role listitem is not allowed for given element"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "minor",
+                "html": "<article class=\"product-card-new group revealed\" role=\"listitem\" data-reveal-up=\"\">",
+                "target": [
+                  ".product-card-new:nth-child(3)"
+                ],
+                "failureSummary": "Fix any of the following:\n  ARIA role listitem is not allowed for given element"
+              },
+              {
+                "any": [
+                  {
+                    "id": "aria-allowed-role",
+                    "data": [
+                      "listitem"
+                    ],
+                    "relatedNodes": [],
+                    "impact": "minor",
+                    "message": "ARIA role listitem is not allowed for given element"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "minor",
+                "html": "<article class=\"product-card-new group revealed\" role=\"listitem\" data-reveal-up=\"\">",
+                "target": [
+                  ".product-card-new:nth-child(4)"
+                ],
+                "failureSummary": "Fix any of the following:\n  ARIA role listitem is not allowed for given element"
+              },
+              {
+                "any": [
+                  {
+                    "id": "aria-allowed-role",
+                    "data": [
+                      "listitem"
+                    ],
+                    "relatedNodes": [],
+                    "impact": "minor",
+                    "message": "ARIA role listitem is not allowed for given element"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "minor",
+                "html": "<article class=\"product-card-new group revealed\" role=\"listitem\" data-reveal-up=\"\">",
+                "target": [
+                  ".product-card-new:nth-child(5)"
+                ],
+                "failureSummary": "Fix any of the following:\n  ARIA role listitem is not allowed for given element"
+              },
+              {
+                "any": [
+                  {
+                    "id": "aria-allowed-role",
+                    "data": [
+                      "listitem"
+                    ],
+                    "relatedNodes": [],
+                    "impact": "minor",
+                    "message": "ARIA role listitem is not allowed for given element"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "minor",
+                "html": "<article class=\"product-card-new group revealed\" role=\"listitem\" data-reveal-up=\"\">",
+                "target": [
+                  ".product-card-new:nth-child(6)"
+                ],
+                "failureSummary": "Fix any of the following:\n  ARIA role listitem is not allowed for given element"
+              }
+            ]
+          },
+          {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2"
+            ],
+            "description": "Ensures aria-hidden elements are not focusable nor contain focusable elements",
+            "help": "ARIA hidden element must not be focusable or contain focusable elements",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.8/aria-hidden-focus?application=axeAPI",
+            "nodes": [
+              {
+                "any": [],
+                "all": [
+                  {
+                    "id": "focusable-not-tabbable",
+                    "data": null,
+                    "relatedNodes": [
+                      {
+                        "html": "<a key=\"/products/voice-api/\" href=\"/products/voice-api/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/products/voice-api/\"][href$=\"voice-api/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/products/whatsapp-api/\" href=\"/products/whatsapp-api/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/products/whatsapp-api/\"][href$=\"whatsapp-api/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/products/cc-routes/\" href=\"/products/cc-routes/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/products/cc-routes/\"][href$=\"cc-routes/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/products/sip-trunking/\" href=\"/products/sip-trunking/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/products/sip-trunking/\"][href$=\"sip-trunking/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/products/phone-numbers/\" href=\"/products/phone-numbers/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/products/phone-numbers/\"][href$=\"phone-numbers/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/products/enterprise-voice/\" href=\"/products/enterprise-voice/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/products/enterprise-voice/\"][href$=\"enterprise-voice/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a href=\"/products/\" class=\"mega-menu-footer-link\"> View all products <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"> <path d=\"M5 12h14M12 5l7 7-7 7\"></path> </svg> </a>",
+                        "target": [
+                          "a[href$=\"products/\"]"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+                  }
+                ],
+                "none": [],
+                "impact": "serious",
+                "html": "<div id=\"mega-content-products\" role=\"menu\" aria-hidden=\"true\" class=\"mega-menu-panel\">",
+                "target": [
+                  "#mega-content-products"
+                ],
+                "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+              },
+              {
+                "any": [],
+                "all": [
+                  {
+                    "id": "focusable-not-tabbable",
+                    "data": null,
+                    "relatedNodes": [
+                      {
+                        "html": "<a key=\"/use-cases/ai-voice-whatsapp-agents/\" href=\"/use-cases/ai-voice-whatsapp-agents/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          "#mega-content-use-cases > .mega-menu-grid > .mega-menu-item[role=\"menuitem\"]:nth-child(1)"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/use-cases/outbound-contact-centers/\" href=\"/use-cases/outbound-contact-centers/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          "#mega-content-use-cases > .mega-menu-grid > .mega-menu-item[role=\"menuitem\"]:nth-child(2)"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/use-cases/number-masking/\" href=\"/use-cases/number-masking/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/use-cases/number-masking/\"][href$=\"number-masking/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/use-cases/omnichannel-verification/\" href=\"/use-cases/omnichannel-verification/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          "#mega-content-use-cases > .mega-menu-grid > .mega-menu-item[role=\"menuitem\"]:nth-child(4)"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/use-cases/enterprise-sip-migration/\" href=\"/use-cases/enterprise-sip-migration/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          "#mega-content-use-cases > .mega-menu-grid > .mega-menu-item[role=\"menuitem\"]:nth-child(5)"
+                        ]
+                      },
+                      {
+                        "html": "<a key=\"/use-cases/\" href=\"/use-cases/\" role=\"menuitem\" class=\"mega-menu-item\">",
+                        "target": [
+                          ".mega-menu-item[key=\"/use-cases/\"][href$=\"use-cases/\"]"
+                        ]
+                      },
+                      {
+                        "html": "<a href=\"/\" class=\"mega-menu-footer-link\"> View all playbooks <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"> <path d=\"M5 12h14M12 5l7 7-7 7\"></path> </svg> </a>",
+                        "target": [
+                          ".mega-menu-footer-link[href=\"/\"]"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+                  }
+                ],
+                "none": [],
+                "impact": "serious",
+                "html": "<div id=\"mega-content-use-cases\" role=\"menu\" aria-hidden=\"true\" class=\"mega-menu-panel\">",
+                "target": [
+                  "#mega-content-use-cases"
+                ],
+                "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+              },
+              {
+                "any": [],
+                "all": [
+                  {
+                    "id": "focusable-not-tabbable",
+                    "data": null,
+                    "relatedNodes": [
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"na\" tabindex=\"0\" aria-label=\"US (Ashburn) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"US (Ashburn) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"latam\" tabindex=\"0\" aria-label=\"Brazil (S\u00e3o Paulo) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[data-region=\"latam\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"eu\" tabindex=\"0\" aria-label=\"UK (London) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"UK (London) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"eu\" tabindex=\"0\" aria-label=\"Germany (Frankfurt) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"Germany (Frankfurt) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"me\" tabindex=\"0\" aria-label=\"UAE (Dubai) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"UAE (Dubai) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"apac\" tabindex=\"0\" aria-label=\"Pakistan (Karachi) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"Pakistan (Karachi) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"apac\" tabindex=\"0\" aria-label=\"India (Mumbai) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"India (Mumbai) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"apac\" tabindex=\"0\" aria-label=\"Philippines (Manila) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"Philippines (Manila) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"africa\" tabindex=\"0\" aria-label=\"Zimbabwe (Harare) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          "g[aria-label=\"Zimbabwe (Harare) PoP\"]"
+                        ]
+                      },
+                      {
+                        "html": "<g class=\"pop-node\" data-region=\"africa\" tabindex=\"0\" aria-label=\"South Africa (Johannesburg) PoP\" data-astro-cid-lnypjao3=\"\">",
+                        "target": [
+                          ".pop-node[data-region=\"africa\"]:nth-child(10)"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+                  }
+                ],
+                "none": [],
+                "impact": "serious",
+                "html": "<svg class=\"fabric-svg\" viewBox=\"0 0 1000 412\" preserveAspectRatio=\"xMidYMid meet\" aria-hidden=\"true\" focusable=\"false\" data-astro-cid-lnypjao3=\"\">",
+                "target": [
+                  ".fabric-svg"
+                ],
+                "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT"
+            ],
+            "description": "Ensures the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.8/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#59a6ff",
+                      "bgColor": "#ffffff",
+                      "contrastRatio": 2.52,
+                      "fontSize": "9.0pt (12px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1",
+                      "shadowColor": null
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<body class=\"font-sans antialiased\">",
+                        "target": [
+                          "body"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 2.52 (foreground color: #59a6ff, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/pricing/\" class=\"text-brand-400 hover:underline\">Open the cost calculator</a>",
+                "target": [
+                  ".text-brand-400"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #59a6ff, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "definition-list",
+            "impact": "serious",
+            "tags": [
+              "cat.structure",
+              "wcag2a",
+              "wcag131",
+              "EN-301-549",
+              "EN-9.1.3.1"
+            ],
+            "description": "Ensures <dl> elements are structured correctly",
+            "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.8/definition-list?application=axeAPI",
+            "nodes": [
+              {
+                "any": [],
+                "all": [],
+                "none": [
+                  {
+                    "id": "only-dlitems",
+                    "data": {
+                      "values": "details"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<details class=\"group border-b border-white/10 py-4 spotlight-card bg-ink-900/50 revealed\" data-reveal-up=\"\">",
+                        "target": [
+                          "details:nth-child(1)"
+                        ]
+                      },
+                      {
+                        "html": "<details class=\"group border-b border-white/10 py-4 spotlight-card bg-ink-900/50 revealed\" data-reveal-up=\"\">",
+                        "target": [
+                          "details:nth-child(2)"
+                        ]
+                      },
+                      {
+                        "html": "<details class=\"group border-b border-white/10 py-4 spotlight-card bg-ink-900/50 revealed\" data-reveal-up=\"\">",
+                        "target": [
+                          "details:nth-child(3)"
+                        ]
+                      },
+                      {
+                        "html": "<details class=\"group border-b border-white/10 py-4 spotlight-card bg-ink-900/50 revealed\" data-reveal-up=\"\">",
+                        "target": [
+                          "details:nth-child(4)"
+                        ]
+                      },
+                      {
+                        "html": "<details class=\"group border-b border-white/10 py-4 spotlight-card bg-ink-900/50 revealed\" data-reveal-up=\"\">",
+                        "target": [
+                          "details:nth-child(5)"
+                        ]
+                      },
+                      {
+                        "html": "<details class=\"group border-b border-white/10 py-4 spotlight-card bg-ink-900/50 revealed\" data-reveal-up=\"\">",
+                        "target": [
+                          "details:nth-child(6)"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "dl element has direct children that are not allowed: details"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<dl class=\"faq-list space-y-2\" aria-labelledby=\"faq-heading\">",
+                "target": [
+                  ".faq-list"
+                ],
+                "failureSummary": "Fix all of the following:\n  dl element has direct children that are not allowed: details"
+              }
+            ]
+          },
+          {
+            "id": "nested-interactive",
+            "impact": "serious",
+            "tags": [
+              "cat.keyboard",
+              "wcag2a",
+              "wcag412",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2"
+            ],
+            "description": "Ensures interactive controls are not nested as they are not always announced by screen readers or can cause focus problems for assistive technologies",
+            "help": "Interactive controls must not be nested",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.8/nested-interactive?application=axeAPI",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "no-focusable-content",
+                    "data": null,
+                    "relatedNodes": [
+                      {
+                        "html": "<button type=\"button\" class=\"fabric-toggle\" data-fabric-toggle=\"\" aria-pressed=\"false\" aria-label=\"Pause animation\" data-astro-cid-lnypjao3=\"\" data-bound=\"true\">",
+                        "target": [
+                          ".fabric-toggle"
+                        ]
+                      },
+                      {
+                        "html": "<button type=\"button\" class=\"region-pill active\" data-region=\"all\" aria-pressed=\"true\" data-astro-cid-lnypjao3=\"\">All</button>",
+                        "target": [
+                          ".active"
+                        ]
+                      },
+                      {
+                        "html": "<button type=\"button\" class=\"region-pill \" data-region=\"na\" aria-pressed=\"false\" data-astro-cid-lnypjao3=\"\">North America</button>",
+                        "target": [
+                          ".region-pill[data-region=\"na\"][type=\"button\"]"
+                        ]
+                      },
+                      {
+                        "html": "<button type=\"button\" class=\"region-pill \" data-region=\"eu\" aria-pressed=\"false\" data-astro-cid-lnypjao3=\"\">Europe</button>",
+                        "target": [
+                          ".region-pill[data-region=\"eu\"][type=\"button\"]"
+                        ]
+                      },
+                      {
+                        "html": "<button type=\"button\" class=\"region-pill \" data-region=\"me\" aria-pressed=\"false\" data-astro-cid-lnypjao3=\"\">Middle East</button>",
+                        "target": [
+                          ".region-pill[data-region=\"me\"][type=\"button\"]"
+                        ]
+                      },
+                      {
+                        "html": "<button type=\"button\" class=\"region-pill \" data-region=\"africa\" aria-pressed=\"false\" data-astro-cid-lnypjao3=\"\">Africa</button>",
+                        "target": [
+                          ".region-pill[data-region=\"africa\"][type=\"button\"]"
+                        ]
+                      },
+                      {
+                        "html": "<button type=\"button\" class=\"region-pill \" data-region=\"apac\" aria-pressed=\"false\" data-astro-cid-lnypjao3=\"\">Asia-Pacific</button>",
+                        "target": [
+                          ".region-pill[data-region=\"apac\"][type=\"button\"]"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has focusable descendants"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<div class=\"hero-global-fabric\" data-hero-fabric=\"\" role=\"img\" aria-labelledby=\"fabric-title fabric-desc\" data-astro-cid-lnypjao3=\"\">",
+                "target": [
+                  ".hero-global-fabric"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has focusable descendants"
+              }
+            ]
+          }
+        ]
+      },
+      "axe_dark": {
+        "violations": 5,
+        "critical": 0,
+        "serious": 4
+      }
+    }
+  }
+}
