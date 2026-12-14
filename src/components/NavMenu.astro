@@ -21,7 +21,7 @@ function getIconForItem(label: string): string {
 ---
 
 <header class="site-header" role="banner" aria-label="Site navigation" data-over="dark" data-nav-root>
-  <div class="container mx-auto px-6">
+  <div class="container mx-auto px-6 relative">
     <div class="flex items-center justify-between h-16">
       <a href="/" class="flex items-center gap-2 nav-link" aria-label="SkyTel Services Home">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="text-primary">
@@ -122,55 +122,55 @@ function getIconForItem(label: string): string {
         </svg>
       </button>
     </div>
-  </div>
 
-  <!-- Mega Menu Panels (rendered at header level for correct positioning) -->
-  {navigation.map((item) => {
-    const hasChildren = item.children && item.children.length > 0;
-    const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
-    const isMegaMenu = item.label === 'Products' || item.label === 'Use Cases';
-    if (hasChildren && isMegaMenu) {
-      return (
-        <div
-          id={`mega-content-${itemId}`}
-          role="menu"
-          aria-hidden="true"
-          class="mega-menu-panel"
-        >
-          <div class="mega-menu-grid">
-            {item.children.map((child) => (
-              <a
-                key={child.href}
-                href={child.href}
-                role="menuitem"
-                class="mega-menu-item"
-              >
-                <span class="mega-menu-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    {getIconForItem(child.label)}
-                  </svg>
-                </span>
-                <span class="mega-menu-text">
-                  <span class="mega-menu-name">{child.label}</span>
-                  {child.description && <span class="mega-menu-desc">{child.description}</span>}
-                </span>
+    <!-- Mega Menu Panels (rendered inside positioned header container for correct relative positioning) -->
+    {navigation.map((item) => {
+      const hasChildren = item.children && item.children.length > 0;
+      const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
+      const isMegaMenu = item.label === 'Products' || item.label === 'Use Cases';
+      if (hasChildren && isMegaMenu) {
+        return (
+          <div
+            id={`mega-content-${itemId}`}
+            role="menu"
+            aria-hidden="true"
+            class="mega-menu-panel"
+          >
+            <div class="mega-menu-grid">
+              {item.children.map((child) => (
+                <a
+                  key={child.href}
+                  href={child.href}
+                  role="menuitem"
+                  class="mega-menu-item"
+                >
+                  <span class="mega-menu-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      {getIconForItem(child.label)}
+                    </svg>
+                  </span>
+                  <span class="mega-menu-text">
+                    <span class="mega-menu-name">{child.label}</span>
+                    {child.description && <span class="mega-menu-desc">{child.description}</span>}
+                  </span>
+                </a>
+              ))}
+            </div>
+            <div class="mega-menu-footer">
+              <a href={item.children[item.children.length - 1]?.href?.replace(/\/[^/]+\/?$/, '/') || '/'} class="mega-menu-footer-link">
+                {item.label === 'Products' ? 'View all products' : 'View all playbooks'}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
               </a>
-            ))}
+            </div>
           </div>
-          <div class="mega-menu-footer">
-            <a href={item.children[item.children.length - 1]?.href?.replace(/\/[^/]+\/?$/, '/') || '/'} class="mega-menu-footer-link">
-              {item.label === 'Products' ? 'View all products' : 'View all playbooks'}
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      );
-    }
-    return null;
-  })}
+        );
+      }
+      return null;
+    })}
 
+  </div>
 </header>
 
 <!-- Critical header-over-dark styles (inlined to ensure Tailwind includes them) -->
@@ -293,6 +293,9 @@ function getIconForItem(label: string): string {
         panel.style.opacity = '0';
         panel.style.visibility = 'hidden';
         panel.style.transform = 'translateY(6px)';
+        // Reset left position
+        panel.style.left = '';
+        panel.style.right = '';
       }
     }
 
@@ -330,6 +333,23 @@ function getIconForItem(label: string): string {
       trigger.setAttribute('aria-expanded', 'true');
       setPanel(panel, true);
       setScrim(true);
+      
+      // Viewport clamping: ensure panel stays within viewport with 16px margins
+      var container = header.querySelector('.container');
+      if (container) {
+        var containerRect = container.getBoundingClientRect();
+        var panelRect = panel.getBoundingClientRect();
+        var panelWidth = panelRect.width;
+        var maxLeft = window.innerWidth - panelWidth - 16;
+        var desiredLeft = containerRect.left;
+        if (desiredLeft < 16) desiredLeft = 16;
+        if (desiredLeft > maxLeft) desiredLeft = maxLeft;
+        // Position relative to container (which is position: relative)
+        var relativeLeft = desiredLeft - containerRect.left;
+        panel.style.left = relativeLeft + 'px';
+        panel.style.right = 'auto';
+      }
+      
       var firstItem = panel.querySelector('.mega-menu-item');
       if (firstItem) firstItem.focus();
     }
