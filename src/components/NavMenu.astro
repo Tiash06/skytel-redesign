@@ -1,11 +1,29 @@
 ---
 import { navigation } from '../data/nav';
+
+// Icons for mega menu items (Lucide-style inline SVGs)
+function getIconForItem(label: string): string {
+  const icons: Record<string, string> = {
+    'Voice API': '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
+    'WhatsApp API': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>',
+    'CC Routes': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>',
+    'SIP Trunking': '<rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>',
+    'Phone Numbers': '<line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="9" y1="4" x2="9" y2="20"></line><line x1="15" y1="4" x2="15" y2="20"></line>',
+    'Enterprise Voice': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
+    'AI Voice & WhatsApp Agents': '<rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line><line x1="20" y1="15" x2="23" y2="15"></line>',
+    'Outbound Contact Centers & Dialers': '<path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3z"></path>',
+    'Global Number Masking & Privacy': '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+    'Omnichannel 2FA': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>',
+    'Enterprise SIP & Teams Migration': '<rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>',
+  };
+  return icons[label] || '<circle cx="12" cy="12" r="10"></circle>';
+}
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-[200] bg-bg/80 backdrop-blur-md border-b border-border" aria-label="Site navigation">
+<header class="site-header" role="banner" aria-label="Site navigation">
   <div class="container mx-auto px-6">
     <div class="flex items-center justify-between h-16">
-      <a href="/" class="flex items-center gap-2" aria-label="SkyTel Services Home">
+      <a href="/" class="flex items-center gap-2 nav-link" aria-label="SkyTel Services Home">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="text-primary">
           <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" />
           <path d="M16 6v20M6 16h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -14,55 +32,111 @@ import { navigation } from '../data/nav';
         <span class="font-display font-bold text-xl text-fg">SkyTel</span>
       </a>
 
-      <div class="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
+      <nav class="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
         {navigation.map((item) => {
           const hasChildren = item.children && item.children.length > 0;
           const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
-          return (
-            <div class="relative group desktop-nav-item" aria-haspopup={hasChildren ? 'true' : 'false'}>
-              {hasChildren ? (
-                <>
-                  <button
-                    id={`nav-toggle-${itemId}`}
-                    data-nav-toggle
-                    aria-expanded="false"
-                    aria-controls={`nav-content-${itemId}`}
-                    class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg transition-colors rounded-lg"
-                  >
-                    {item.label}
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </button>
-                  <div
-                    id={`nav-content-${itemId}`}
-                    data-nav-content
-                    aria-hidden="true"
-                    class="hidden absolute top-full left-0 pt-2 w-80 z-[100] group-hover:block group-focus-within:block"
-                  >
-                    <div class="glass-panel p-3 shadow-xl" data-entering>
-                      {item.children.map((child) => (
-                        <a
-                          key={child.href}
-                          href={child.href}
-                          class="block px-3 py-2.5 text-sm rounded-lg hover:bg-muted transition-colors"
-                        >
-                          <span class="font-medium text-fg">{child.label}</span>
-                          {child.description && (
-                            <span class="block text-xs text-fg-muted mt-0.5">{child.description}</span>
-                          )}
-                        </a>
-                      ))}
-                    </div>
+          const isMegaMenu = item.label === 'Products' || item.label === 'Use Cases';
+          
+          if (hasChildren && isMegaMenu) {
+            // Mega menu for Products and Use Cases
+            return (
+              <div class="relative mega-menu-trigger" data-mega-menu>
+                <button
+                  id={`mega-toggle-${itemId}`}
+                  aria-expanded="false"
+                  aria-controls={`mega-content-${itemId}`}
+                  aria-haspopup="true"
+                  class="nav-link flex items-center gap-1 px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg"
+                >
+                  {item.label}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <div
+                  id={`mega-content-${itemId}`}
+                  role="menu"
+                  aria-hidden="true"
+                  class="mega-menu-panel"
+                >
+                  <div class="mega-menu-grid">
+                    {item.children.map((child) => (
+                      <a
+                        key={child.href}
+                        href={child.href}
+                        role="menuitem"
+                        class="mega-menu-item"
+                      >
+                        <span class="mega-menu-icon" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            {getIconForItem(child.label)}
+                          </svg>
+                        </span>
+                        <span class="mega-menu-text">
+                          <span class="mega-menu-name">{child.label}</span>
+                          {child.description && <span class="mega-menu-desc">{child.description}</span>}
+                        </span>
+                      </a>
+                    ))}
                   </div>
-                </>
-              ) : (
-                <a href={item.href} class="px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg transition-colors rounded-lg">{item.label}</a>
-              )}
-            </div>
-          );
+                  <div class="mega-menu-footer">
+                    <a href={item.children[item.children.length - 1]?.href?.replace(/\/[^/]+\/?$/, '/') || '/'} class="mega-menu-footer-link">
+                      {item.label === 'Products' ? 'View all products' : 'View all playbooks'}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          } else if (hasChildren) {
+            // Simple dropdown for other items (though currently only Products and Use Cases have children)
+            return (
+              <div class="relative group desktop-nav-item" aria-haspopup="true">
+                <button
+                  id={`nav-toggle-${itemId}`}
+                  data-nav-toggle
+                  aria-expanded="false"
+                  aria-controls={`nav-content-${itemId}`}
+                  class="nav-link flex items-center gap-1 px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg"
+                >
+                  {item.label}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <div
+                  id={`nav-content-${itemId}`}
+                  data-nav-content
+                  aria-hidden="true"
+                  class="hidden absolute top-full left-0 pt-2 w-56 z-[100]"
+                >
+                  <div class="glass-surface p-2 shadow-xl rounded-xl" data-entering>
+                    {item.children.map((child) => (
+                      <a
+                        key={child.href}
+                        href={child.href}
+                        class="block px-3 py-2 text-sm rounded-lg hover:bg-muted transition-colors"
+                      >
+                        <span class="font-medium text-fg">{child.label}</span>
+                        {child.description && (
+                          <span class="block text-xs text-fg-muted mt-0.5">{child.description}</span>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          } else {
+            return (
+              <a href={item.href} class="nav-link px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg">{item.label}</a>
+            );
+          }
         })}
-      </div>
+      </nav>
 
       <div class="hidden md:flex items-center gap-4">
         <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle" aria-pressed="false" data-theme-toggle>
@@ -83,98 +157,328 @@ import { navigation } from '../data/nav';
         </svg>
       </button>
     </div>
+  </div>
+</header>
 
-    <div id="mobile-menu" hidden class="md:hidden fixed inset-0 z-[500] bg-bg border-t border-border" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile navigation">
-      <div class="container py-8 px-6">
-        <nav role="navigation" aria-label="Mobile main navigation">
-          {navigation.map((item) => {
-            const hasChildren = item.children && item.children.length > 0;
-            const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
-            return (
-              <div>
-                {hasChildren ? (
-                  <>
-                    <button data-mobile-toggle aria-expanded="false" aria-controls={`mobile-nav-content-${itemId}`} class="flex items-center justify-between w-full px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">
-                      {item.label}
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform">
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </button>
-                    <div id={`mobile-nav-content-${itemId}`} class="hidden pl-4 mt-2 border-l-2 border-border/50 space-y-1">
-                      {item.children.map((child) => (
-                        <a key={child.href} href={child.href} class="block px-3 py-2 text-sm text-fg-secondary hover:text-fg rounded-lg transition-colors">
-                          {child.label}
-                          {child.description && <span class="block text-xs text-fg-muted">{child.description}</span>}
-                        </a>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <a href={item.href} class="block px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">{item.label}</a>
-                )}
-              </div>
-            );
-          })}
-        </nav>
-        <div class="mt-8 pt-4 border-t border-border space-y-4">
-          <button data-theme-toggle aria-pressed="false" class="w-full text-left px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">Theme</button>
-          <a href="/contact/" class="btn btn-secondary btn-full">Contact sales</a>
-          <a href="/signup/" class="btn btn-primary btn-full">Start free, $25 credit</a>
-        </div>
-      </div>
+<!-- Mobile menu drawer -->
+<div id="mobile-menu" hidden class="md:hidden fixed inset-0 z-[500] bg-bg border-t border-border" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile navigation">
+  <div class="container py-8 px-6">
+    <nav role="navigation" aria-label="Mobile main navigation">
+      {navigation.map((item) => {
+        const hasChildren = item.children && item.children.length > 0;
+        const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
+        return (
+          <div>
+            {hasChildren ? (
+              <>
+                <button data-mobile-toggle aria-expanded="false" aria-controls={`mobile-nav-content-${itemId}`} class="flex items-center justify-between w-full px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">
+                  {item.label}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <div id={`mobile-nav-content-${itemId}`} class="hidden pl-4 mt-2 border-l-2 border-border/50 space-y-1">
+                  {item.children.map((child) => (
+                    <a key={child.href} href={child.href} class="block px-3 py-2 text-sm text-fg-secondary hover:text-fg rounded-lg transition-colors">
+                      {child.label}
+                      {child.description && <span class="block text-xs text-fg-muted">{child.description}</span>}
+                    </a>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <a href={item.href} class="block px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">{item.label}</a>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+    <div class="mt-8 pt-4 border-t border-border space-y-4">
+      <button data-theme-toggle aria-pressed="false" class="w-full text-left px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">Theme</button>
+      <a href="/contact/" class="btn btn-secondary btn-full">Contact sales</a>
+      <a href="/signup/" class="btn btn-primary btn-full">Start free, $25 credit</a>
     </div>
   </div>
-</nav>
+</div>
+
+<!-- Scrim layer for mega menus -->
+<div class="mega-menu-scrim" aria-hidden="true" hidden></div>
 
 <script is:inline>
-  // Nav dropdown behavior: global event delegation via window.__navBound
-  // Works across Astro View Transitions without duplicating listeners.
+  // Mega Menu & Header behavior
+  (function () {
+    if (window.__megaMenuBound) return;
+    window.__megaMenuBound = true;
 
-  function panelFor(toggle) {
-    var id = toggle.getAttribute('aria-controls');
-    return id ? document.getElementById(id) : null;
-  }
+    var header = document.querySelector('.site-header');
+    var scrim = document.querySelector('.mega-menu-scrim');
+    var openMenu = null;
+    var openTrigger = null;
+    var closeTimer = null;
+    var bridgeTimer = null;
 
-  function setPanel(panel, open) {
-    if (!panel) return;
-    panel.classList.toggle('hidden', !open);
-    panel.setAttribute('aria-hidden', String(!open));
-  }
+    // --- IntersectionObserver for adaptive header tint (hero behind header) ---
+    function initHeaderTint() {
+      var hero = document.querySelector('.hero-band, #hero, section[aria-labelledby="hero-heading"]');
+      if (!hero || !header) return;
 
-  function closeAllDropdowns(exceptPanel) {
-    document.querySelectorAll('[data-nav-content]').forEach(function (panel) {
-      if (panel !== exceptPanel) setPanel(panel, false);
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          // When hero is intersecting (visible), we're over the hero
+          // When hero is NOT intersecting (scrolled past), we're not over hero
+          if (entry.isIntersecting) {
+            header.classList.add('header-over-dark');
+            header.setAttribute('data-over', 'dark');
+          } else {
+            header.classList.remove('header-over-dark');
+            header.setAttribute('data-over', 'light');
+          }
+        });
+      }, { rootMargin: '-64px 0px 0px 0px', threshold: 0.1 });
+
+      observer.observe(hero);
+    }
+
+    // --- Mega Menu Helpers ---
+    function getPanel(trigger) {
+      var id = trigger.getAttribute('aria-controls');
+      return id ? document.getElementById(id) : null;
+    }
+
+    function setPanel(panel, open) {
+      if (!panel) return;
+      panel.setAttribute('aria-hidden', String(!open));
+      if (open) {
+        panel.style.opacity = '';
+        panel.style.visibility = '';
+        panel.style.transform = '';
+      } else {
+        panel.style.opacity = '0';
+        panel.style.visibility = 'hidden';
+        panel.style.transform = 'translateY(6px)';
+      }
+    }
+
+    function setScrim(active) {
+      if (!scrim) return;
+      if (active) {
+        scrim.hidden = false;
+        requestAnimationFrame(function () {
+          scrim.classList.add('active');
+        });
+      } else {
+        scrim.classList.remove('active');
+        setTimeout(function () { scrim.hidden = true; }, 160);
+      }
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll('[data-mega-menu]').forEach(function (trigger) {
+        var panel = getPanel(trigger);
+        if (panel) setPanel(panel, false);
+        trigger.setAttribute('aria-expanded', 'false');
+      });
+      setScrim(false);
+      openMenu = null;
+      openTrigger = null;
+    }
+
+    function openMenuAt(trigger) {
+      var panel = getPanel(trigger);
+      if (!panel) return;
+      closeAllMenus();
+      openMenu = panel;
+      openTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      setPanel(panel, true);
+      setScrim(true);
+      // Move focus to first item
+      var firstItem = panel.querySelector('.mega-menu-item');
+      if (firstItem) firstItem.focus();
+    }
+
+    // --- Hover Intent (80ms open, 150ms close grace with invisible bridge) ---
+    function scheduleOpen(trigger) {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () { openMenuAt(trigger); }, 80);
+    }
+
+    function scheduleClose() {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () { closeAllMenus(); }, 150);
+    }
+
+    // Bridge: keep menu open while moving from trigger to panel
+    function startBridge() {
+      clearTimeout(bridgeTimer);
+      bridgeTimer = setTimeout(function () {
+        if (openMenu && !isMouseInMenu()) scheduleClose();
+      }, 50);
+    }
+
+    function isMouseInMenu() {
+      if (!openMenu) return false;
+      var rect = openMenu.getBoundingClientRect();
+      // We can't easily detect mouse position here without event, 
+      // but the hover on panel itself will keep it open
+      return true;
+    }
+
+    // --- Event Delegation ---
+    document.addEventListener('mouseover', function (e) {
+      var trigger = e.target.closest('[data-mega-menu] > button[aria-haspopup="true"]');
+      if (trigger) {
+        scheduleOpen(trigger);
+        return;
+      }
+      // Hover over panel keeps it open
+      if (e.target.closest('.mega-menu-panel')) {
+        clearTimeout(closeTimer);
+        clearTimeout(bridgeTimer);
+      }
     });
-    document.querySelectorAll('[data-nav-toggle]').forEach(function (toggle) {
-      if (panelFor(toggle) !== exceptPanel) toggle.setAttribute('aria-expanded', 'false');
+
+    document.addEventListener('mouseout', function (e) {
+      var trigger = e.target.closest('[data-mega-menu] > button[aria-haspopup="true"]');
+      var panel = e.target.closest('.mega-menu-panel');
+      if (trigger && !panel) {
+        // Left trigger, not entering panel
+        scheduleClose();
+      } else if (panel) {
+        // Left panel
+        startBridge();
+      }
     });
-  }
 
-  function closeMobileMenu() {
-    var menu = document.getElementById('mobile-menu');
-    var btn = document.getElementById('mobile-menu-button');
-    if (menu) { menu.hidden = true; menu.setAttribute('aria-hidden', 'true'); }
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  }
+    // Click to toggle (for touch)
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('[data-mega-menu] > button[aria-haspopup="true"]');
+      if (trigger) {
+        e.preventDefault();
+        var expanded = trigger.getAttribute('aria-expanded') === 'true';
+        if (expanded) {
+          closeAllMenus();
+        } else {
+          openMenuAt(trigger);
+        }
+        return;
+      }
 
-  function syncThemeButtons() {
-    var dark = document.documentElement.classList.contains('dark');
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(dark));
+      // Close on scrim click
+      if (e.target === scrim) {
+        closeAllMenus();
+      }
+
+      // Close on outside click
+      if (!e.target.closest('[data-mega-menu]') && !e.target.closest('.mega-menu-panel')) {
+        closeAllMenus();
+      }
     });
-  }
 
-  function initNav() {
+    // Keyboard navigation
+    document.addEventListener('keydown', function (e) {
+      // Escape closes
+      if (e.key === 'Escape') {
+        closeAllMenus();
+        if (openTrigger) openTrigger.focus();
+        return;
+      }
+
+      if (!openMenu) return;
+
+      var items = Array.from(openMenu.querySelectorAll('.mega-menu-item'));
+      var focusedIndex = items.findIndex(function (item) { return item === document.activeElement; });
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = items[(focusedIndex + 1) % items.length];
+        next?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = items[(focusedIndex - 1 + items.length) % items.length];
+        prev?.focus();
+      } else if (e.key === 'Tab' && focusedIndex === -1) {
+        // Tab into menu from trigger
+        e.preventDefault();
+        items[0]?.focus();
+      }
+    });
+
+    // --- Init ---
+    function init() {
+      initHeaderTint();
+      // Ensure header starts with correct tint
+      var hero = document.querySelector('.hero-band, #hero, section[aria-labelledby="hero-heading"]');
+      if (hero && header) {
+        var heroRect = hero.getBoundingClientRect();
+        if (heroRect.bottom > 64) {
+          header.classList.add('header-over-dark');
+          header.setAttribute('data-over', 'dark');
+        }
+      }
+    }
+
+    document.addEventListener('astro:page-load', init);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    // Cleanup on page swap
+    document.addEventListener('astro:before-swap', function () {
+      closeAllMenus();
+    });
+  })();
+</script>
+
+<script is:inline>
+  // Existing nav dropdown behavior (for simple dropdowns) + mobile menu + theme toggle
+  (function () {
     if (window.__navBound) return;
     window.__navBound = true;
 
-    // Desktop dropdown toggle + outside-click close (single delegated listener)
-    document.addEventListener('click', (e) => {
-      const toggle = e.target.closest('[data-nav-toggle]');
+    function panelFor(toggle) {
+      var id = toggle.getAttribute('aria-controls');
+      return id ? document.getElementById(id) : null;
+    }
+
+    function setPanel(panel, open) {
+      if (!panel) return;
+      panel.classList.toggle('hidden', !open);
+      panel.setAttribute('aria-hidden', String(!open));
+    }
+
+    function closeAllDropdowns(exceptPanel) {
+      document.querySelectorAll('[data-nav-content]').forEach(function (panel) {
+        if (panel !== exceptPanel) setPanel(panel, false);
+      });
+      document.querySelectorAll('[data-nav-toggle]').forEach(function (toggle) {
+        if (panelFor(toggle) !== exceptPanel) toggle.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function closeMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      var btn = document.getElementById('mobile-menu-button');
+      if (menu) { menu.hidden = true; menu.setAttribute('aria-hidden', 'true'); }
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function syncThemeButtons() {
+      var dark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(dark));
+      });
+    }
+
+    // Desktop simple dropdown toggle + outside-click close
+    document.addEventListener('click', function (e) {
+      var toggle = e.target.closest('[data-nav-toggle]');
       if (toggle) {
-        const panel = panelFor(toggle);
+        var panel = panelFor(toggle);
         if (!panel) return;
-        const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+        var willOpen = toggle.getAttribute('aria-expanded') !== 'true';
         closeAllDropdowns(panel);
         setPanel(panel, willOpen);
         toggle.setAttribute('aria-expanded', String(willOpen));
@@ -186,7 +490,7 @@ import { navigation } from '../data/nav';
     });
 
     // Global Escape: close dropdowns + mobile drawer
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeAllDropdowns(null);
         closeMobileMenu();
@@ -194,23 +498,23 @@ import { navigation } from '../data/nav';
     });
 
     // Mobile menu toggles (data-mobile-toggle)
-    document.addEventListener('click', (e) => {
-      const toggle = e.target.closest('[data-mobile-toggle]');
+    document.addEventListener('click', function (e) {
+      var toggle = e.target.closest('[data-mobile-toggle]');
       if (toggle) {
-        const contentId = toggle.getAttribute('aria-controls');
-        const content = document.getElementById(contentId);
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        var contentId = toggle.getAttribute('aria-controls');
+        var content = document.getElementById(contentId);
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
         if (content) content.classList.toggle('hidden', expanded);
       }
     });
 
-    // Mobile menu drawer open/close (delegated: survives view transitions)
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('#mobile-menu-button');
+    // Mobile menu drawer open/close
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('#mobile-menu-button');
       if (!btn) return;
-      const menu = document.getElementById('mobile-menu');
-      const open = btn.getAttribute('aria-expanded') === 'true';
+      var menu = document.getElementById('mobile-menu');
+      var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
       if (menu) {
         menu.hidden = open;
@@ -218,29 +522,17 @@ import { navigation } from '../data/nav';
       }
     });
 
-    // Theme toggle (delegated; syncs all toggle buttons)
-    document.addEventListener('click', (e) => {
+    // Theme toggle
+    document.addEventListener('click', function (e) {
       if (!e.target.closest('[data-theme-toggle]')) return;
-      const html = document.documentElement;
-      const dark = !html.classList.contains('dark');
+      var html = document.documentElement;
+      var dark = !html.classList.contains('dark');
       if (dark) html.classList.add('dark'); else html.classList.remove('dark');
       try { localStorage.setItem('skytel-theme', dark ? 'dark' : 'light'); } catch (err) {}
       syncThemeButtons();
     });
-  }
 
-  // Initialize on page load (Astro view transitions + full loads)
-  document.addEventListener('astro:page-load', initNav);
-  // Also initialize on DOMContentLoaded for static builds
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initNav);
-  } else {
-    initNav();
-  }
-  document.addEventListener('astro:before-swap', () => {
-    closeAllDropdowns(null);
-    closeMobileMenu();
-    // window.__navBound stays true: document listeners persist across swaps.
-  });
-  document.addEventListener('astro:page-load', syncThemeButtons);
+    // Initialize
+    document.addEventListener('astro:page-load', syncThemeButtons);
+  })();
 </script>

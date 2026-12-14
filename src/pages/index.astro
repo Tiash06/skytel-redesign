@@ -138,27 +138,30 @@ const apiHost = siteFacts.apiHost;
 ---
 
 <BaseLayout title="SkyTel Services: worldwide voice &amp; WhatsApp connectivity, priced in the open" description="Global SIP trunking, local DIDs, programmable Voice API, and official WhatsApp Business API—connected on one carrier-grade platform with published per-second rates.">
+  <script is:inline>
+    // Add .js class to html for reveal animations (hide-until-revealed only under .js)
+    document.documentElement.classList.add('js');
+    // Fallback reveal after 1.5s if JS fails
+    setTimeout(function () {
+      document.documentElement.classList.remove('no-js');
+    }, 0);
+  </script>
   <NavMenu />
 
   <main id="main-content">
     <!-- ===== SECTION 1: MONUMENTAL HERO + GLOBAL CONNECTIVITY STAGE (#060B16 DARK) ===== -->
-    <section class="hero-band bg-ink-950 ambient-canvas section-xl" aria-labelledby="hero-heading" data-reveal-up>
+    <section class="hero-band bg-ink-950 ambient-canvas section-lg on-dark" aria-labelledby="hero-heading" data-reveal-up>
       <div class="container">
         <div class="hero-grid" data-reveal-up>
           <div class="hero-content">
-            <!-- Eyebrow pill -->
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-600/20 border border-brand-500/30 text-brand-300 text-sm font-medium mb-6" aria-hidden="true">
-              GLOBAL VOICE · WHATSAPP API · AI DIALER
-            </span>
-
             <!-- Monumental H1 -->
-            <h1 id="hero-heading" class="display-hero text-white font-extrabold mb-4 text-balance">
-              Worldwide voice &amp; WhatsApp infrastructure built to scale.
+            <h1 id="hero-heading" class="display-hero text-white font-extrabold mb-4 text-balance hero-headline">
+              Global voice, priced in the open.
             </h1>
 
-            <!-- Value proposition -->
+            <!-- Published rate sub-copy -->
             <p class="lead text-white/80 mb-8 max-w-2xl">
-              Global SIP trunking, local DIDs, programmable Voice API, and official WhatsApp Business API — connected on one carrier-grade platform with published per-second rates.
+              Per-second billing. No minimums. Rates published for 150+ destinations.
             </p>
 
             <!-- Dual pill CTAs -->
@@ -187,7 +190,7 @@ const apiHost = siteFacts.apiHost;
         </div>
 
         <!-- Worldwide Connectivity Visual (HeroGlobalFabric) -->
-        <div class="container mt-8" data-reveal-up>
+        <div class="container mt-6" data-reveal-up>
           <HeroGlobalFabric />
 
           <!-- Global Reach Stat Strip -->
@@ -226,47 +229,38 @@ const apiHost = siteFacts.apiHost;
       </div>
     </section>
 
-    <!-- ===== SECTION 3: NUMBERED PRODUCT ARCHITECTURE (001-006) — NIXTIO-STYLE (#060B16 DARK) ===== -->
-    <section id="products" class="products-stage section-xl ambient-canvas" aria-labelledby="products-heading" data-reveal-up>
+    <!-- ===== SECTION 3: PRODUCT GRID — responsive 3/2/1 cols (#060B16 DARK) ===== -->
+    <section id="products" class="products-stage section-xl ambient-canvas on-dark" aria-labelledby="products-heading" data-reveal-up>
       <div class="container" data-reveal-up>
-        <header class="text-center mb-12" data-reveal-up>
+        <header class="products-heading" data-reveal-up>
           <h2 id="products-heading" class="display-md text-white font-extrabold mb-3">Six products, one account.</h2>
-          <p class="text-white/70 max-w-2xl mx-auto">Voice API, WhatsApp API, CC Routes, SIP Trunking, Phone Numbers, and Enterprise Voice — all from a single dashboard.</p>
+          <p class="products-subhead text-white/70 max-w-2xl">Voice API, WhatsApp API, CC Routes, SIP Trunking, Phone Numbers, and Enterprise Voice — all from a single dashboard.</p>
         </header>
 
-        <div class="space-y-6" role="list">
+        <div class="products-grid" role="list">
           {products.map((p) => (
-            <article class="item glass-strong spotlight-card product-card group" role="listitem" data-reveal-up>
-              <a href={p.href} class="block p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
-                <!-- Mono index -->
-                <div class="flex-shrink-0 w-16 md:w-20 text-center">
-                  <span class="inline-block font-mono text-3xl md:text-4xl font-extrabold text-brand-400/80">{p.index}</span>
+            <article class="product-card-new group" role="listitem" data-reveal-up>
+              <a href={p.href} class="block h-full">
+                <!-- Diagram (16:10 aspect ratio) -->
+                <div class="product-card-diagram" aria-hidden="true">
+                  <BentoProductVisuals type={p.visual} />
                 </div>
 
-                <!-- Title & description -->
-                <div class="flex-1 min-w-0">
-                  <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">{p.title}</h3>
-                  <p class="text-white/70 text-base md:text-lg mb-4">{p.desc}</p>
+                <!-- Content -->
+                <div class="product-card-content">
+                  <h3 class="product-card-title">{p.title}</h3>
+                  <p class="product-card-desc">{p.desc}</p>
 
-                  <!-- Category pills -->
-                  <div class="flex flex-wrap gap-2 mb-4" aria-label="Categories">
+                  <div class="product-card-tags" aria-label="Categories">
                     {p.category.map((cat) => (
-                      <span class="inline-flex items-center px-3 py-1 rounded-full bg-brand-600/20 border border-brand-500/30 text-brand-300 text-xs font-medium">{cat}</span>
+                      <span class="product-card-tag">{cat}</span>
                     ))}
                   </div>
 
-                  <span class="inline-flex items-center gap-1.5 text-brand-400 hover:text-brand-300 font-medium transition-colors group-hover:gap-3">
-                    <span>Explore</span>
-                    <span set:html={icons.external}></span>
-                    <span class="sr-only">Details about {p.title}</span>
+                  <span class="product-card-link">
+                    <span>Explore {p.title}</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
-                </div>
-
-                <!-- Animated visual viewport -->
-                <div class="flex-shrink-0 w-full md:w-72">
-                  <div class="bpv-viewport">
-                    <BentoProductVisuals type={p.visual} />
-                  </div>
                 </div>
               </a>
             </article>
