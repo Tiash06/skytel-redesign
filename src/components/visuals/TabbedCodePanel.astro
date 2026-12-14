@@ -12,18 +12,18 @@ import { curlCode, nodeCode, pythonCode, whatsappCode, snippets } from './codeSn
   <button role="button" class="code-copy ml-auto px-4 py-2 text-sm text-fg-muted hover:text-fg transition-colors" data-copy aria-label="Copy code to clipboard">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
   </button>
-  <div class="code-body p-4 bg-ink-950/80 min-h-[180px] relative" style="--transition-duration: 200ms;">
-    <div role="tabpanel" id="panel-curl" aria-labelledby="tab-curl" class="code-panel-content" data-panel="curl" style="position: absolute; inset: 0; opacity: 1; transition: opacity var(--transition-duration) ease;">
-      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{curlCode}</code></pre>
+  <div class="code-body p-4 bg-ink-950/80 min-h-[180px] relative max-w-full" style="--transition-duration: 200ms;">
+    <div role="tabpanel" id="panel-curl" aria-labelledby="tab-curl" class="code-panel-content" data-panel="curl" style="display: block; opacity: 1; transition: opacity var(--transition-duration) ease;">
+      <pre tabindex="0" class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{curlCode}</code></pre>
     </div>
-    <div role="tabpanel" id="panel-node" aria-labelledby="tab-node" class="code-panel-content" data-panel="node" style="position: absolute; inset: 0; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
-      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{nodeCode}</code></pre>
+    <div role="tabpanel" id="panel-node" aria-labelledby="tab-node" class="code-panel-content" data-panel="node" style="display: none; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
+      <pre tabindex="0" class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{nodeCode}</code></pre>
     </div>
-    <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" class="code-panel-content" data-panel="python" style="position: absolute; inset: 0; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
-      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{pythonCode}</code></pre>
+    <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" class="code-panel-content" data-panel="python" style="display: none; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
+      <pre tabindex="0" class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{pythonCode}</code></pre>
     </div>
-    <div role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" class="code-panel-content" data-panel="whatsapp" style="position: absolute; inset: 0; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
-      <pre class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{whatsappCode}</code></pre>
+    <div role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" class="code-panel-content" data-panel="whatsapp" style="display: none; opacity: 0; transition: opacity var(--transition-duration) ease; pointer-events: none;">
+      <pre tabindex="0" class="text-sm text-fg-muted font-mono leading-relaxed overflow-x-auto"><code data-code-content>{whatsappCode}</code></pre>
     </div>
   </div>
 </div>
@@ -49,8 +49,8 @@ import { curlCode, nodeCode, pythonCode, whatsappCode, snippets } from './codeSn
         });
         panels.forEach((panel) => {
           const isActive = panel.dataset.panel === targetTab;
+          panel.style.display = isActive ? 'block' : 'none';
           panel.style.opacity = isActive ? '1' : '0';
-          panel.style.transition = `opacity ${duration}ms ease`;
           panel.style.pointerEvents = isActive ? 'auto' : 'none';
         });
         current = targetTab;

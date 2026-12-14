@@ -467,6 +467,17 @@
   }
 
   .tabular-nums { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+  /* Stretched link pattern for cards */
+  .stretched-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .stretched-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 }
 
 /* ============================================================
@@ -478,6 +489,8 @@
     width: 100%; max-width: var(--container-max);
     margin-left: auto; margin-right: auto;
     padding-left: var(--container-padding); padding-right: var(--container-padding);
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
   .container-narrow { max-width: 720px; }
   .container-wide { max-width: 1440px; }
@@ -500,7 +513,7 @@
   .cluster-lg { gap: var(--space-6); }
   .cluster-xl { gap: var(--space-8); }
 
-  .grid { display: grid; gap: var(--space-6); }
+  .grid { display: grid; gap: var(--space-6); max-width: 100%; }
   .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
   .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
   .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -882,6 +895,7 @@
      MEGA MENU (Products & Use Cases Dropdowns)
      Panel: width min(560px, 100vw - 32px), 2-column grid, radius 16px
      Blur on panel::before, not on panel itself
+     Panel background MUST be transparent for ::before blur to work
      Scrim: z-index 90, rgb(5 12 22 / .35) with blur(4px)
      ------------------------------------------------------------------ */
   .mega-menu-trigger {
@@ -902,11 +916,16 @@
     visibility: hidden;
     transform: translateY(6px);
     transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 160ms ease-out;
+    /* Panel MUST have transparent background for ::before blur to show through */
+    background: transparent;
+    /* Hidden by default - use display:none to prevent layout overflow */
+    display: none;
   }
   .mega-menu-panel[aria-hidden="false"] {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+    display: block;
   }
   @media (prefers-reduced-motion: reduce) {
     .mega-menu-panel {
@@ -922,10 +941,31 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--glass-bg);
+    background: var(--menu-panel-bg);
     backdrop-filter: blur(24px) saturate(170%);
     -webkit-backdrop-filter: blur(24px) saturate(170%);
     border-radius: 16px;
+  }
+  /* Light mode panel text colors - explicit to avoid inheritance from header-over-dark */
+  :root:not(.dark) .mega-menu-panel,
+  :root:not(.dark) .mega-menu-panel * {
+    --menu-panel-bg: rgb(255 255 255 / .92);
+    --menu-panel-edge: rgb(14 27 44 / .10);
+    --fg: #0f172a;
+    --fg-muted: #475569;
+    color: #0f172a !important;
+  }
+  .dark .mega-menu-panel,
+  .dark .mega-menu-panel *,
+  .bg-ink-950 .mega-menu-panel,
+  .bg-ink-950 .mega-menu-panel *,
+  .bg-ink-900 .mega-menu-panel,
+  .bg-ink-900 .mega-menu-panel * {
+    --menu-panel-bg: rgb(13 26 46 / .90);
+    --menu-panel-edge: rgb(255 255 255 / .10);
+    --fg: #f2f6ff;
+    --fg-muted: #a9bbd6;
+    color: #f2f6ff !important;
   }
   .mega-menu-grid {
     display: grid;
@@ -940,7 +980,7 @@
     padding: var(--space-3);
     border-radius: 8px;
     text-decoration: none;
-    color: var(--color-fg);
+    color: var(--fg);
     transition: background-color 120ms ease;
   }
   .mega-menu-item:hover,
@@ -975,7 +1015,7 @@
   .mega-menu-desc {
     display: block;
     font-size: var(--text-xs);
-    color: var(--color-fg-muted);
+    color: var(--fg-muted);
     line-height: 1.4;
     margin-top: 2px;
   }
@@ -1472,22 +1512,16 @@
 
 /* Hero map pause button visible label */
 .fabric-toggle-label {
-  position: absolute;
-  left: calc(100% + 8px);
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
   font-size: var(--text-xs);
   color: var(--color-fg-muted);
   pointer-events: none;
 }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .fabric-toggle-label {
-    position: static;
-    transform: none;
     display: block;
-    margin-top: var(--space-2);
     text-align: center;
+    width: 100%;
+    margin-top: var(--space-2);
   }
 }
 

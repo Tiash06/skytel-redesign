@@ -138,7 +138,7 @@ function getIconForItem(label: string): string {
         })}
       </nav>
 
-      <div class="hidden md:flex items-center gap-4">
+      <div class="hidden lg:flex items-center gap-4">
         <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle" aria-pressed="false" data-theme-toggle>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5" />
@@ -377,10 +377,18 @@ function getIconForItem(label: string): string {
 
     // Keyboard navigation
     document.addEventListener('keydown', function (e) {
-      // Escape closes
+      // Escape closes - check both openMenu variable and DOM state
       if (e.key === 'Escape') {
-        closeAllMenus();
-        if (openTrigger) openTrigger.focus();
+        var anyOpenPanel = document.querySelector('.mega-menu-panel[aria-hidden="false"]');
+        if (anyOpenPanel || openMenu) {
+          closeAllMenus();
+          if (openTrigger) openTrigger.focus();
+          else if (anyOpenPanel) {
+            var triggerId = anyOpenPanel.getAttribute('id')?.replace('mega-content-', 'mega-toggle-');
+            var trigger = triggerId ? document.getElementById(triggerId) : null;
+            if (trigger) trigger.focus();
+          }
+        }
         return;
       }
 

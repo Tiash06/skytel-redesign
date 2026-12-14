@@ -67,14 +67,18 @@ async def wait_for_reveals(page):
         await new Promise(r => setTimeout(r, 600));
     }""")
 
-async def measure_contrast(page, fg_selector, bg_selector=None):
+async def measure_contrast(page, fg_selector, bg_selector=None, use_pseudo_before=False):
     """Measure contrast ratio between text and its background"""
+    pseudo_code = "window.getComputedStyle(bgEl, '::before')" if use_pseudo_before else "window.getComputedStyle(bgEl)"
     return await page.evaluate(f"""() => {{
         const el = document.querySelector('{fg_selector}');
         if (!el) return null;
         const style = window.getComputedStyle(el);
         const color = style.color;
-        const bgColor = {f"document.querySelector('{bg_selector}')" if bg_selector else "el"}?.style?.backgroundColor || style.backgroundColor;
+        const bgEl = {f"document.querySelector('{bg_selector}')" if bg_selector else "el"};
+        if (!bgEl) return null;
+        const bgStyle = {pseudo_code};
+        const bgColor = bgStyle.backgroundColor || bgStyle.background || style.backgroundColor;
         // Parse RGB
         const parseRgb = (str) => {{
             const m = str.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
@@ -352,9 +356,9 @@ async def main():
             await capture_page(page, path, name)
             results["screenshots"].append({"name": name, "path": path, "viewport": "1440x900", "theme": scheme, "menu": "products"})
             
-            # Measure A1: contrast for menu text
-            contrast_menu = await measure_contrast(page, '.mega-menu-name', '.mega-menu-panel')
-            contrast_desc = await measure_contrast(page, '.mega-menu-desc', '.mega-menu-panel')
+            # Measure A1: contrast for menu text (use pseudo-element for panel background)
+            contrast_menu = await measure_contrast(page, '.mega-menu-name', '.mega-menu-panel', use_pseudo_before=True)
+            contrast_desc = await measure_contrast(page, '.mega-menu-desc', '.mega-menu-panel', use_pseudo_before=True)
             results["acceptance"]["A1_contrast"][f"{name}_menu_name"] = contrast_menu
             results["acceptance"]["A1_contrast"][f"{name}_menu_desc"] = contrast_desc
             
@@ -390,7 +394,7 @@ async def main():
             results["screenshots"].append({"name": name, "path": path, "viewport": "1440x900", "theme": scheme, "menu": "use-cases"})
             
             # Measure A1, A2
-            contrast_menu = await measure_contrast(page, '.mega-menu-name', '.mega-menu-panel')
+            contrast_menu = await measure_contrast(page, '.mega-menu-name', '.mega-menu-panel', use_pseudo_before=True)
             scrim = await check_scrim_and_blur(page)
             results["acceptance"]["A1_contrast"][f"{name}_menu_name"] = contrast_menu
             results["acceptance"]["A2_scrim_blur"][f"{name}"] = scrim
@@ -407,6 +411,12 @@ async def main():
         await page.goto(BASE_URL, wait_until="networkidle")
         await step_scroll(page)
         await wait_for_reveals(page)
+        
+        # Measure A5: header background OVER HERO (before scrolling)
+        await page.evaluate("""() => window.scrollTo(0, 0)""")
+        await page.wait_for_timeout(200)
+        header_bg_over_hero = await measure_header_background(page)
+        results["acceptance"]["A5_header_background"]["home-1440-over-hero-light"] = header_bg_over_hero
         
         # Open Products menu
         products_trigger = page.locator('[data-mega-menu] button:has-text("Products")').first
@@ -428,9 +438,9 @@ async def main():
         await capture_page(page, path, name)
         results["screenshots"].append({"name": name, "path": path, "viewport": "1440x900", "theme": "light", "menu": "products", "scroll": "products"})
         
-        # Measure A5: header background over hero vs light section
-        header_bg = await measure_header_background(page)
-        results["acceptance"]["A5_header_background"][name] = header_bg
+        # Measure A5: header background over light section
+        header_bg_over_light = await measure_header_background(page)
+        results["acceptance"]["A5_header_background"]["home-1440-over-products-light"] = header_bg_over_light
         
         await page.close()
         
