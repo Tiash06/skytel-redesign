@@ -300,21 +300,15 @@
   --glass-edge: rgb(255 255 255 / .10);
 }
 
-/* Over-dark-hero header (both themes): darker tint, white text */
-.header-over-dark::before {
-  --glass-bg: rgb(7 17 29 / .62);
-  --glass-edge: rgb(14 27 44 / .15);
-}
-
-/* Menu panel: light 0.92, dark 0.90 */
+/* Menu panel: light 0.96, dark 0.96 */
 :root:not(.dark) .glass-menu-panel::before {
-  --glass-bg: rgb(255 255 255 / .92);
+  --glass-bg: rgb(255 255 255 / 0.96);
   --glass-edge: rgb(14 27 44 / .10);
 }
 .dark .glass-menu-panel::before,
 .bg-ink-950 .glass-menu-panel::before,
 .bg-ink-900 .glass-menu-panel::before {
-  --glass-bg: rgb(13 26 46 / .90);
+  --glass-bg: rgb(11 21 38 / 0.96);
   --glass-edge: rgb(255 255 255 / .10);
 }
 
@@ -822,11 +816,19 @@
   }
   /* Over-dark-hero header (light theme only): darker tint over hero */
   :root:not(.dark) .site-header.header-over-dark {
-    color: #f2f6ff;
+    color: #f8fafc;
   }
   :root:not(.dark) .site-header.header-over-dark::before {
-    --glass-bg: rgb(7 17 29 / .62);
-    --glass-edge: rgb(14 27 44 / .15);
+    --glass-bg: rgba(7, 17, 29, 0.72);
+    --glass-edge: rgba(255, 255, 255, 0.12);
+  }
+  /* Nav link colors when header is over dark hero (light theme) - ALL links white */
+  :root:not(.dark) .site-header.header-over-dark .nav-link {
+    color: #f8fafc !important;
+  }
+  :root:not(.dark) .site-header.header-over-dark .nav-link:hover,
+  :root:not(.dark) .site-header.header-over-dark .nav-link:focus {
+    color: #60a5fa !important;
   }
   /* Fallback: no backdrop-filter support */
   @supports not (backdrop-filter: blur(1px)) {
@@ -1050,9 +1052,9 @@
     position: fixed;
     inset: 0;
     z-index: var(--z-scrim);
-    background: rgb(5 12 22 / .35);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(5, 12, 22, 0.42);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
     opacity: 0;
     visibility: hidden;
     transition: opacity 160ms ease, visibility 160ms ease;

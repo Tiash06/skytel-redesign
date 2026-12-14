@@ -20,7 +20,7 @@ function getIconForItem(label: string): string {
 }
 ---
 
-<header class="site-header" role="banner" aria-label="Site navigation">
+<header class="site-header" role="banner" aria-label="Site navigation" data-over="dark" data-nav-root>
   <div class="container mx-auto px-6">
     <div class="flex items-center justify-between h-16">
       <a href="/" class="flex items-center gap-2 nav-link" aria-label="SkyTel Services Home">
@@ -41,7 +41,7 @@ function getIconForItem(label: string): string {
           if (hasChildren && isMegaMenu) {
             // Mega menu trigger for Products and Use Cases
             return (
-              <div class="mega-menu-trigger" data-mega-menu>
+              <div class="mega-menu-trigger" data-mega-menu data-menu-id={itemId}>
                 <button
                   id={`mega-toggle-${itemId}`}
                   aria-expanded="false"
@@ -173,6 +173,24 @@ function getIconForItem(label: string): string {
 
 </header>
 
+<!-- Critical header-over-dark styles (inlined to ensure Tailwind includes them) -->
+<style is:inline>
+  :root:not(.dark) .site-header.header-over-dark {
+    color: #f8fafc;
+  }
+  :root:not(.dark) .site-header.header-over-dark::before {
+    --glass-bg: rgba(7, 17, 29, 0.72);
+    --glass-edge: rgba(255, 255, 255, 0.12);
+  }
+  :root:not(.dark) .site-header.header-over-dark .nav-link {
+    color: #f8fafc !important;
+  }
+  :root:not(.dark) .site-header.header-over-dark .nav-link:hover,
+  :root:not(.dark) .site-header.header-over-dark .nav-link:focus {
+    color: #60a5fa !important;
+  }
+</style>
+
 <!-- Mobile menu drawer -->
 <div id="mobile-menu" hidden class="md:hidden fixed inset-0 z-[500] bg-bg border-t border-border" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile navigation">
   <div class="container py-8 px-6">
@@ -218,17 +236,17 @@ function getIconForItem(label: string): string {
 <div class="mega-menu-scrim" aria-hidden="true" hidden></div>
 
 <script is:inline>
-  // Mega Menu & Header behavior
+  // Mega Menu & Header behavior - clean state machine
   (function () {
     if (window.__megaMenuBound) return;
     window.__megaMenuBound = true;
 
     var header = document.querySelector('.site-header');
     var scrim = document.querySelector('.mega-menu-scrim');
-    var openMenu = null;
+    var activeMenuId = null; // 'products' | 'use-cases' | null
     var openTrigger = null;
-    var closeTimer = null;
-    var bridgeTimer = null;
+    var hoverOpenTimer = null;
+    var hoverCloseTimer = null;
 
     // --- IntersectionObserver for adaptive header tint (hero behind header) ---
     function initHeaderTint() {
@@ -237,8 +255,6 @@ function getIconForItem(label: string): string {
 
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          // When hero is intersecting (visible), we're over the hero
-          // When hero is NOT intersecting (scrolled past), we're not over hero
           if (entry.isIntersecting) {
             header.classList.add('header-over-dark');
             header.setAttribute('data-over', 'dark');
@@ -253,9 +269,17 @@ function getIconForItem(label: string): string {
     }
 
     // --- Mega Menu Helpers ---
-    function getPanel(trigger) {
-      var id = trigger.getAttribute('aria-controls');
-      return id ? document.getElementById(id) : null;
+    function getTriggerById(menuId) {
+      return document.querySelector('[data-mega-menu][data-menu-id="' + menuId + '"] > button[aria-haspopup="true"]');
+    }
+    function getPanelById(menuId) {
+      return document.getElementById('mega-content-' + menuId);
+    }
+    function getAllTriggers() {
+      return document.querySelectorAll('[data-mega-menu] > button[aria-haspopup="true"]');
+    }
+    function getAllPanels() {
+      return document.querySelectorAll('.mega-menu-panel');
     }
 
     function setPanel(panel, open) {
@@ -276,9 +300,7 @@ function getIconForItem(label: string): string {
       if (!scrim) return;
       if (active) {
         scrim.hidden = false;
-        requestAnimationFrame(function () {
-          scrim.classList.add('active');
-        });
+        requestAnimationFrame(function () { scrim.classList.add('active'); });
       } else {
         scrim.classList.remove('active');
         setTimeout(function () { scrim.hidden = true; }, 160);
@@ -286,68 +308,67 @@ function getIconForItem(label: string): string {
     }
 
     function closeAllMenus() {
-      document.querySelectorAll('[data-mega-menu]').forEach(function (trigger) {
-        var panel = getPanel(trigger);
-        if (panel) setPanel(panel, false);
+      getAllTriggers().forEach(function (trigger) {
         trigger.setAttribute('aria-expanded', 'false');
       });
+      getAllPanels().forEach(function (panel) {
+        setPanel(panel, false);
+      });
       setScrim(false);
-      openMenu = null;
+      activeMenuId = null;
       openTrigger = null;
     }
 
-    function openMenuAt(trigger) {
-      var panel = getPanel(trigger);
-      if (!panel) return;
+    function openMenu(menuId) {
+      var trigger = getTriggerById(menuId);
+      var panel = getPanelById(menuId);
+      if (!trigger || !panel) return;
+
       closeAllMenus();
-      openMenu = panel;
+      activeMenuId = menuId;
       openTrigger = trigger;
       trigger.setAttribute('aria-expanded', 'true');
       setPanel(panel, true);
       setScrim(true);
-      // Move focus to first item
       var firstItem = panel.querySelector('.mega-menu-item');
       if (firstItem) firstItem.focus();
     }
 
-    // --- Hover Intent (80ms open, 150ms close grace with invisible bridge) ---
-    function scheduleOpen(trigger) {
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(function () { openMenuAt(trigger); }, 80);
+    // --- Hover Intent: 100ms open, cancel any pending close ---
+    function scheduleHoverOpen(menuId) {
+      clearTimeout(hoverCloseTimer);
+      clearTimeout(hoverOpenTimer);
+      hoverOpenTimer = setTimeout(function () {
+        if (activeMenuId !== menuId) openMenu(menuId);
+      }, 100);
     }
 
-    function scheduleClose() {
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(function () { closeAllMenus(); }, 150);
+    function scheduleHoverClose() {
+      clearTimeout(hoverOpenTimer);
+      clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = setTimeout(function () {
+        if (activeMenuId && !isMouseOverAnyMenu()) closeAllMenus();
+      }, 150);
     }
 
-    // Bridge: keep menu open while moving from trigger to panel
-    function startBridge() {
-      clearTimeout(bridgeTimer);
-      bridgeTimer = setTimeout(function () {
-        if (openMenu && !isMouseInMenu()) scheduleClose();
-      }, 50);
-    }
-
-    function isMouseInMenu() {
-      if (!openMenu) return false;
-      var rect = openMenu.getBoundingClientRect();
-      // We can't easily detect mouse position here without event, 
-      // but the hover on panel itself will keep it open
-      return true;
+    function isMouseOverAnyMenu() {
+      // We can't easily check mouse position without event, 
+      // but hover listeners on triggers/panels will cancel the close timer
+      return false;
     }
 
     // --- Event Delegation ---
     document.addEventListener('mouseover', function (e) {
       var trigger = e.target.closest('[data-mega-menu] > button[aria-haspopup="true"]');
       if (trigger) {
-        scheduleOpen(trigger);
+        var menuId = trigger.closest('[data-mega-menu]').getAttribute('data-menu-id');
+        if (menuId) scheduleHoverOpen(menuId);
         return;
       }
       // Hover over panel keeps it open
       if (e.target.closest('.mega-menu-panel')) {
-        clearTimeout(closeTimer);
-        clearTimeout(bridgeTimer);
+        clearTimeout(hoverCloseTimer);
+        clearTimeout(hoverOpenTimer);
       }
     });
 
@@ -356,23 +377,25 @@ function getIconForItem(label: string): string {
       var panel = e.target.closest('.mega-menu-panel');
       if (trigger && !panel) {
         // Left trigger, not entering panel
-        scheduleClose();
+        scheduleHoverClose();
       } else if (panel) {
         // Left panel
-        startBridge();
+        scheduleHoverClose();
       }
     });
 
-    // Click to toggle (for touch)
+    // Click to toggle - cancels all hover timers
     document.addEventListener('click', function (e) {
       var trigger = e.target.closest('[data-mega-menu] > button[aria-haspopup="true"]');
       if (trigger) {
         e.preventDefault();
-        var expanded = trigger.getAttribute('aria-expanded') === 'true';
-        if (expanded) {
+        clearTimeout(hoverOpenTimer);
+        clearTimeout(hoverCloseTimer);
+        var menuId = trigger.closest('[data-mega-menu]').getAttribute('data-menu-id');
+        if (activeMenuId === menuId) {
           closeAllMenus();
         } else {
-          openMenuAt(trigger);
+          openMenu(menuId);
         }
         return;
       }
@@ -382,18 +405,17 @@ function getIconForItem(label: string): string {
         closeAllMenus();
       }
 
-      // Close on outside click
-      if (!e.target.closest('[data-mega-menu]') && !e.target.closest('.mega-menu-panel')) {
+      // Bulletproof outside-click close: any click outside [data-nav-root]
+      if (!e.target.closest('[data-nav-root]')) {
         closeAllMenus();
       }
     });
 
     // Keyboard navigation
     document.addEventListener('keydown', function (e) {
-      // Escape closes - check both openMenu variable and DOM state
       if (e.key === 'Escape') {
         var anyOpenPanel = document.querySelector('.mega-menu-panel[aria-hidden="false"]');
-        if (anyOpenPanel || openMenu) {
+        if (anyOpenPanel || activeMenuId) {
           closeAllMenus();
           if (openTrigger) openTrigger.focus();
           else if (anyOpenPanel) {
@@ -405,9 +427,12 @@ function getIconForItem(label: string): string {
         return;
       }
 
-      if (!openMenu) return;
+      if (!activeMenuId) return;
 
-      var items = Array.from(openMenu.querySelectorAll('.mega-menu-item'));
+      var panel = getPanelById(activeMenuId);
+      if (!panel) return;
+
+      var items = Array.from(panel.querySelectorAll('.mega-menu-item'));
       var focusedIndex = items.findIndex(function (item) { return item === document.activeElement; });
 
       if (e.key === 'ArrowDown') {
@@ -419,7 +444,6 @@ function getIconForItem(label: string): string {
         var prev = items[(focusedIndex - 1 + items.length) % items.length];
         prev?.focus();
       } else if (e.key === 'Tab' && focusedIndex === -1) {
-        // Tab into menu from trigger
         e.preventDefault();
         items[0]?.focus();
       }
@@ -428,7 +452,7 @@ function getIconForItem(label: string): string {
     // --- Init ---
     function init() {
       initHeaderTint();
-      // Ensure header starts with correct tint
+      // Ensure header starts with correct tint (server already sets data-over="dark")
       var hero = document.querySelector('.hero-band, #hero, section[aria-labelledby="hero-heading"]');
       if (hero && header) {
         var heroRect = hero.getBoundingClientRect();
