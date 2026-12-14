@@ -95,13 +95,13 @@ export function Footer() {
 
           <div>
             <h3 className="font-semibold text-fg mb-4">Developers</h3>
-            <Stack gap="sm">
+            <div className="flex flex-col gap-2.5">
               {footerLinks.developers.map((link) => (
                 <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
                   {link.label}
                 </a>
               ))}
-            </Stack>
+            </div>
           </div>
 
           <div>

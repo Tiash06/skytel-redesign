@@ -794,6 +794,7 @@
     z-index: var(--z-header);
     height: 64px;
     /* No filter, opacity < 1, will-change, or backdrop-filter on the header itself */
+    /* Serve as positioning context for mega-menu panels */
   }
   .site-header::before {
     content: '';
@@ -899,15 +900,13 @@
      Scrim: z-index 90, rgb(5 12 22 / .35) with blur(4px)
      ------------------------------------------------------------------ */
   .mega-menu-trigger {
-    position: relative;
   }
   .mega-menu-panel {
     position: absolute;
-    top: 100%;
+    top: 72px; /* 64px header height + 8px gap */
     left: 0;
     z-index: var(--z-menu-panel);
     width: min(560px, calc(100vw - 32px));
-    margin-top: var(--space-2);
     border-radius: 16px;
     border: 1px solid var(--glass-edge);
     box-shadow: 0 16px 40px rgb(0 0 0 / .22);
@@ -1549,4 +1548,56 @@
   .btn, .input, .select, .textarea, .dialog-overlay, .toast, .dropdown-menu, .tooltip { display: none !important; }
   a { text-decoration: none; color: inherit; }
   .container { max-width: none; padding: 0; }
+}
+
+/* ============================================================
+   CODE PANEL TABS
+   ============================================================ */
+.code-tab {
+  position: relative;
+  transition: color 150ms ease;
+}
+.code-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 200ms ease, left 200ms ease;
+}
+.code-tab[aria-selected="true"]::after {
+  width: 100%;
+  left: 0;
+}
+.code-tab[aria-selected="true"] {
+  color: var(--color-fg);
+}
+.code-tab[aria-selected="false"] {
+  color: var(--color-fg-muted);
+}
+
+/* Dark mode tab text colors - higher contrast */
+.dark .code-tab[aria-selected="false"],
+.bg-ink-950 .code-tab[aria-selected="false"],
+.bg-ink-900 .code-tab[aria-selected="false"] {
+  color: #cbd5e1;
+}
+.dark .code-tab[aria-selected="true"],
+.bg-ink-950 .code-tab[aria-selected="true"],
+.bg-ink-900 .code-tab[aria-selected="true"] {
+  color: #ffffff;
+}
+
+/* ============================================================
+   SURFACE UTILITY
+   ============================================================ */
+.surface {
+  background: var(--color-bg);
+}
+.dark .surface,
+.bg-ink-950 .surface,
+.bg-ink-900 .surface {
+  background: var(--color-bg-surface);
 }

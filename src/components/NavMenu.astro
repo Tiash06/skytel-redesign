@@ -39,9 +39,9 @@ function getIconForItem(label: string): string {
           const isMegaMenu = item.label === 'Products' || item.label === 'Use Cases';
           
           if (hasChildren && isMegaMenu) {
-            // Mega menu for Products and Use Cases
+            // Mega menu trigger for Products and Use Cases
             return (
-              <div class="relative mega-menu-trigger" data-mega-menu>
+              <div class="mega-menu-trigger" data-mega-menu>
                 <button
                   id={`mega-toggle-${itemId}`}
                   aria-expanded="false"
@@ -54,41 +54,6 @@ function getIconForItem(label: string): string {
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
                 </button>
-                <div
-                  id={`mega-content-${itemId}`}
-                  role="menu"
-                  aria-hidden="true"
-                  class="mega-menu-panel"
-                >
-                  <div class="mega-menu-grid">
-                    {item.children.map((child) => (
-                      <a
-                        key={child.href}
-                        href={child.href}
-                        role="menuitem"
-                        class="mega-menu-item"
-                      >
-                        <span class="mega-menu-icon" aria-hidden="true">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            {getIconForItem(child.label)}
-                          </svg>
-                        </span>
-                        <span class="mega-menu-text">
-                          <span class="mega-menu-name">{child.label}</span>
-                          {child.description && <span class="mega-menu-desc">{child.description}</span>}
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                  <div class="mega-menu-footer">
-                    <a href={item.children[item.children.length - 1]?.href?.replace(/\/[^/]+\/?$/, '/') || '/'} class="mega-menu-footer-link">
-                      {item.label === 'Products' ? 'View all products' : 'View all playbooks'}
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
               </div>
             );
           } else if (hasChildren) {
@@ -158,6 +123,54 @@ function getIconForItem(label: string): string {
       </button>
     </div>
   </div>
+
+  <!-- Mega Menu Panels (rendered at header level for correct positioning) -->
+  {navigation.map((item) => {
+    const hasChildren = item.children && item.children.length > 0;
+    const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
+    const isMegaMenu = item.label === 'Products' || item.label === 'Use Cases';
+    if (hasChildren && isMegaMenu) {
+      return (
+        <div
+          id={`mega-content-${itemId}`}
+          role="menu"
+          aria-hidden="true"
+          class="mega-menu-panel"
+        >
+          <div class="mega-menu-grid">
+            {item.children.map((child) => (
+              <a
+                key={child.href}
+                href={child.href}
+                role="menuitem"
+                class="mega-menu-item"
+              >
+                <span class="mega-menu-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    {getIconForItem(child.label)}
+                  </svg>
+                </span>
+                <span class="mega-menu-text">
+                  <span class="mega-menu-name">{child.label}</span>
+                  {child.description && <span class="mega-menu-desc">{child.description}</span>}
+                </span>
+              </a>
+            ))}
+          </div>
+          <div class="mega-menu-footer">
+            <a href={item.children[item.children.length - 1]?.href?.replace(/\/[^/]+\/?$/, '/') || '/'} class="mega-menu-footer-link">
+              {item.label === 'Products' ? 'View all products' : 'View all playbooks'}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      );
+    }
+    return null;
+  })}
+
 </header>
 
 <!-- Mobile menu drawer -->
