@@ -1008,12 +1008,13 @@
     align-items: center;
     justify-content: center;
     border-radius: 8px;
+    /* Default fallback colors (overridden by Tailwind utility classes on element) */
     background: rgba(59, 130, 246, 0.1);
     color: #2563eb;
   }
-  .dark .mega-menu-icon,
-  .bg-ink-950 .mega-menu-icon,
-  .bg-ink-900 .mega-menu-icon {
+  .dark .mega-menu-icon:not([class*="bg-"]),
+  .bg-ink-950 .mega-menu-icon:not([class*="bg-"]),
+  .bg-ink-900 .mega-menu-icon:not([class*="bg-"]) {
     background: rgba(96, 165, 250, 0.15);
     color: #60a5fa;
   }
@@ -1492,6 +1493,142 @@
 .bg-ink-950 .product-card-new:hover,
 .bg-ink-900 .product-card-new:hover {
   border-color: var(--color-primary);
+}
+
+/* ============================================================
+   PRODUCT CARD — Distinct Color Identities & Dark-Well Visual
+   Each card gets a signature 2px top border + icon accent color.
+   The diagram viewport is always a dark-navy telemetry screen
+   (#071426 with #1E293B border) so animated SVGs pop in BOTH
+   light and dark modes — Stripe/Linear/Telnyx style.
+   ============================================================ */
+
+/* Force diagram viewport to dark-navy "telemetry screen" in ALL themes */
+.product-card-diagram {
+  background: #071426 !important;
+  border: 1px solid #1e293b;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  margin: -1px -1px 0 -1px; /* overlay card border on top/sides */
+}
+
+/* Voice API — Electric Blue (#2563EB / #38BDF8) */
+.product-card-new[data-product="voice-api"] {
+  border-top: 2px solid #2563eb;
+}
+:root:not(.dark) .product-card-new[data-product="voice-api"]:hover {
+  border-color: #2563eb;
+  box-shadow: 0 12px 32px rgb(37 99 235 / 0.18);
+}
+.dark .product-card-new[data-product="voice-api"]:hover,
+.bg-ink-950 .product-card-new[data-product="voice-api"]:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 12px 32px rgb(56 189 248 / 0.22);
+}
+.product-card-new[data-product="voice-api"] .product-card-link {
+  color: #2563eb;
+}
+.dark .product-card-new[data-product="voice-api"] .product-card-link {
+  color: #38bdf8;
+}
+
+/* WhatsApp API — Emerald Green (#16A34A / #22C55E) */
+.product-card-new[data-product="whatsapp-api"] {
+  border-top: 2px solid #16a34a;
+}
+:root:not(.dark) .product-card-new[data-product="whatsapp-api"]:hover {
+  border-color: #16a34a;
+  box-shadow: 0 12px 32px rgb(22 163 74 / 0.18);
+}
+.dark .product-card-new[data-product="whatsapp-api"]:hover,
+.bg-ink-950 .product-card-new[data-product="whatsapp-api"]:hover {
+  border-color: #22c55e;
+  box-shadow: 0 12px 32px rgb(34 197 94 / 0.22);
+}
+.product-card-new[data-product="whatsapp-api"] .product-card-link {
+  color: #16a34a;
+}
+.dark .product-card-new[data-product="whatsapp-api"] .product-card-link {
+  color: #22c55e;
+}
+
+/* CC Routes — Cyan/Teal (#0891B2 / #22D3EE) */
+.product-card-new[data-product="cc-routes"] {
+  border-top: 2px solid #0891b2;
+}
+:root:not(.dark) .product-card-new[data-product="cc-routes"]:hover {
+  border-color: #0891b2;
+  box-shadow: 0 12px 32px rgb(8 145 178 / 0.18);
+}
+.dark .product-card-new[data-product="cc-routes"]:hover,
+.bg-ink-950 .product-card-new[data-product="cc-routes"]:hover {
+  border-color: #22d3ee;
+  box-shadow: 0 12px 32px rgb(34 211 238 / 0.22);
+}
+.product-card-new[data-product="cc-routes"] .product-card-link {
+  color: #0891b2;
+}
+.dark .product-card-new[data-product="cc-routes"] .product-card-link {
+  color: #22d3ee;
+}
+
+/* SIP Trunking — Indigo (#4F46E5 / #818CF8) */
+.product-card-new[data-product="sip-trunking"] {
+  border-top: 2px solid #4f46e5;
+}
+:root:not(.dark) .product-card-new[data-product="sip-trunking"]:hover {
+  border-color: #4f46e5;
+  box-shadow: 0 12px 32px rgb(79 70 229 / 0.18);
+}
+.dark .product-card-new[data-product="sip-trunking"]:hover,
+.bg-ink-950 .product-card-new[data-product="sip-trunking"]:hover {
+  border-color: #818cf8;
+  box-shadow: 0 12px 32px rgb(129 140 248 / 0.22);
+}
+.product-card-new[data-product="sip-trunking"] .product-card-link {
+  color: #4f46e5;
+}
+.dark .product-card-new[data-product="sip-trunking"] .product-card-link {
+  color: #818cf8;
+}
+
+/* Phone Numbers — Amber/Gold (#D97706 / #FBBF24) */
+.product-card-new[data-product="phone-numbers"] {
+  border-top: 2px solid #d97706;
+}
+:root:not(.dark) .product-card-new[data-product="phone-numbers"]:hover {
+  border-color: #d97706;
+  box-shadow: 0 12px 32px rgb(217 119 6 / 0.18);
+}
+.dark .product-card-new[data-product="phone-numbers"]:hover,
+.bg-ink-950 .product-card-new[data-product="phone-numbers"]:hover {
+  border-color: #fbbf24;
+  box-shadow: 0 12px 32px rgb(251 191 36 / 0.22);
+}
+.product-card-new[data-product="phone-numbers"] .product-card-link {
+  color: #d97706;
+}
+.dark .product-card-new[data-product="phone-numbers"] .product-card-link {
+  color: #fbbf24;
+}
+
+/* Enterprise Voice — Sky/Cobalt (#0284C7 / #60A5FA) */
+.product-card-new[data-product="enterprise-voice"] {
+  border-top: 2px solid #0284c7;
+}
+:root:not(.dark) .product-card-new[data-product="enterprise-voice"]:hover {
+  border-color: #0284c7;
+  box-shadow: 0 12px 32px rgb(2 132 199 / 0.18);
+}
+.dark .product-card-new[data-product="enterprise-voice"]:hover,
+.bg-ink-950 .product-card-new[data-product="enterprise-voice"]:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 12px 32px rgb(96 165 250 / 0.22);
+}
+.product-card-new[data-product="enterprise-voice"] .product-card-link {
+  color: #0284c7;
+}
+.dark .product-card-new[data-product="enterprise-voice"] .product-card-link {
+  color: #60a5fa;
 }
 
 /* Diagram animations only on hover/in-view, disabled under prefers-reduced-motion */

@@ -33,9 +33,21 @@ export const navigation = [
       { label: 'All Playbooks & Blueprints', href: '/use-cases/', description: 'Browse complete implementation guides' },
     ],
   },
-  { label: 'Pricing', href: '/pricing/', simple: true },
-  { label: 'Destinations', href: '/destinations/', simple: true },
-  { label: 'Developers', href: '/developers/', simple: true },
+  {
+      label: 'Industries',
+      children: [
+        { label: 'Hospitality & Travel', href: '/industries/hospitality/', description: 'Automated booking confirmations, concierge voice/WhatsApp bots, global guest DIDs' },
+        { label: 'Logistics & Supply Chain', href: '/industries/logistics/', description: 'Driver-customer number masking, delivery status WhatsApp alerts, dispatch SIP trunks' },
+        { label: 'BPO & Contact Centers', href: '/industries/bpo-contact-centers/', description: 'High-CPS predictive dialer termination, 1s/1s billing, multi-country CLI routes' },
+        { label: 'Financial Services & Fintech', href: '/industries/fintech/', description: 'Voice & WhatsApp OTP fallback, PCI/ISO-aligned call recording, fraud shield' },
+        { label: 'Healthcare & Telemedicine', href: '/industries/healthcare/', description: 'Appointment reminders, HIPAA/GDPR-ready voice workflows, virtual clinic numbers' },
+        { label: 'E-Commerce & Retail', href: '/industries/ecommerce/', description: 'COD order verification calls, abandoned-cart WhatsApp flows, toll-free support' },
+        { label: 'All Industries Overview', href: '/industries/', description: 'Explore all vertical solutions' },
+      ],
+    },
+    { label: 'Pricing', href: '/pricing/', simple: true },
+    { label: 'Destinations', href: '/destinations/', simple: true },
+    { label: 'Developers', href: '/developers/', simple: true },
 ];
 
 // Footer navigation groups (for Footer.astro)
@@ -55,6 +67,15 @@ export const footerNav = {
     { label: 'Omnichannel 2FA', href: '/use-cases/omnichannel-verification/' },
     { label: 'Enterprise SIP & Teams', href: '/use-cases/enterprise-sip-migration/' },
     { label: 'All Playbooks', href: '/use-cases/' },
+  ],
+  industries: [
+    { label: 'Hospitality & Travel', href: '/industries/hospitality/' },
+    { label: 'Logistics & Supply Chain', href: '/industries/logistics/' },
+    { label: 'BPO & Contact Centers', href: '/industries/bpo-contact-centers/' },
+    { label: 'Financial Services & Fintech', href: '/industries/fintech/' },
+    { label: 'Healthcare & Telemedicine', href: '/industries/healthcare/' },
+    { label: 'E-Commerce & Retail', href: '/industries/ecommerce/' },
+    { label: 'All Industries', href: '/industries/' },
   ],
   developers: [
     { label: 'Documentation', href: '/developers/docs/' },

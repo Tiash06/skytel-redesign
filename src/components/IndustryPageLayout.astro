@@ -1,0 +1,164 @@
+---
+/**
+ * IndustryPageLayout — Shared layout component for all /industries/* pages
+ * Provides consistent structure: hero, use cases, products, stats, CTA
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NavMenu from '../components/NavMenu.astro';
+import { Footer } from '../components/composite';
+import BentoProductVisuals from '../components/visuals/BentoProductVisuals.astro';
+import { industries, getIndustry, Industry } from '../data/industries';
+import { products } from '../pages/index.astro';
+
+interface Props {
+  industry: Industry;
+}
+
+const { industry } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const pageTitle = `${industry.label} | SkyTel Industries`;
+const pageDescription = industry.tagline;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalURL={canonicalURL}>
+  <NavMenu />
+
+  <!-- Hero Section -->
+  <section class="industry-hero section-xl ambient-canvas on-dark" aria-labelledby="industry-title">
+    <div class="container">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div data-reveal-up>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-600/10 text-brand-600 text-sm font-medium mb-6">Industry Solution</span>
+          <h1 id="industry-title" class="display-lg text-white font-extrabold mb-4">{industry.label}</h1>
+          <p class="text-white/80 text-lg max-w-xl mb-8">{industry.tagline}</p>
+          <div class="flex flex-wrap gap-3">
+            {industry.products.slice(0, 3).map((pSlug) => {
+              const product = products.find(pr => pr.visual === pSlug);
+              return product ? (
+                <a href={product.href} class="btn btn-outline text-sm" style="--btn-border: var(--color-primary); --btn-text: var(--color-primary);">
+                  {product.title}
+                </a>
+              ) : null;
+            })}
+          </div>
+        </div>
+        <div class="relative" data-reveal-up>
+          <div class="industry-hero-visual">
+            <BentoProductVisuals type={industry.heroVisual as any} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar (if available) -->
+  {industry.stats && industry.stats.length > 0 && (
+    <section class="industry-stats bg-ink-950/50 border-y border-border/50 py-12" aria-label="Key metrics">
+      <div class="container">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+          {industry.stats.map((stat) => (
+            <div class="text-center" data-reveal-up>
+              <div class="display-md text-white font-extrabold tabular-nums font-mono">{stat.value}</div>
+              <div class="text-brand-400 font-medium mt-1">{stat.label}</div>
+              {stat.description && <p class="text-white/60 text-sm mt-2">{stat.description}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Use Cases -->
+  <section class="industry-use-cases section-xl ambient-canvas" aria-labelledby="use-cases-title">
+    <div class="container">
+      <header class="text-center mb-16" data-reveal-up>
+        <h2 id="use-cases-title" class="display-md text-ink-950 dark:text-white font-extrabold mb-4">How {industry.label} uses SkyTel</h2>
+        <p class="text-fg-secondary max-w-2xl mx-auto">Real-world communication workflows built for your vertical.</p>
+      </header>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {industry.useCases.map((uc, i) => (
+          <article class="card card-padded glass-strong spotlight-card group" data-reveal-up style="--delay: {i * 100}ms">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-600/10 text-brand-600 mb-4" aria-hidden="true" set:html={uc.icon}></div>
+            <h3 class="text-lg font-semibold text-fg mb-2">{uc.title}</h3>
+            <p class="text-fg-muted text-sm mb-4">{uc.description}</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              {uc.products.map((pName) => (
+                <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-muted text-fg-muted">{pName}</span>
+              ))}
+            </div>
+            <a href={`/products/${uc.products[0]?.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`} class="inline-flex items-center gap-1 text-brand-600 hover:text-brand-700 font-medium group-hover:gap-2 transition-gap text-sm">
+              <span>See {uc.products[0]}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="industry-products section-xl ambient-canvas on-dark" aria-labelledby="products-title">
+    <div class="container">
+      <header class="text-center mb-12" data-reveal-up>
+        <h2 id="products-title" class="display-md text-white font-extrabold mb-3">Recommended products for {industry.label}</h2>
+        <p class="text-white/70 max-w-2xl mx-auto">The core SkyTel products powering this vertical.</p>
+      </header>
+      <div class="products-grid">
+        {industry.products.map((pSlug) => {
+          const product = products.find(pr => pr.visual === pSlug);
+          if (!product) return null;
+          return (
+            <article class="product-card-new group relative" data-reveal-up>
+              <a href={product.href} class="stretched-link block h-full" aria-label={`Explore ${product.title}`}></a>
+              <div class="product-card-diagram" aria-hidden="true">
+                <BentoProductVisuals type={product.visual} />
+              </div>
+              <div class="product-card-content">
+                <h3 class="product-card-title">{product.title}</h3>
+                <p class="product-card-desc">{product.desc}</p>
+                <div class="product-card-tags" aria-label="Categories">
+                  {product.category.map((cat) => (
+                    <span class="product-card-tag">{cat}</span>
+                  ))}
+                </div>
+                <span class="product-card-link">
+                  <span>Explore {product.title}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="industry-cta section-xl ambient-canvas" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="max-w-3xl mx-auto text-center glass-strong p-8 md:p-12 rounded-2xl" data-reveal-up>
+        <h2 id="cta-title" class="display-md text-ink-950 dark:text-white font-extrabold mb-4">Ready to transform {industry.label.toLowerCase()} communications?</h2>
+        <p class="text-fg-secondary mb-8 max-w-xl mx-auto">Talk to our solutions team about your specific requirements. We'll help you architect the right mix of voice, messaging, and numbering.</p>
+        <a href={industry.cta.href} class="btn btn-primary btn-lg">{industry.cta.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .industry-hero-visual {
+    aspect-ratio: 16 / 9;
+    max-width: 640px;
+    margin: 0 auto;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: rgba(15,23,42,0.3);
+    border: 1px solid rgba(148,163,184,0.14);
+  }
+  .industry-hero-visual .bpv-svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>

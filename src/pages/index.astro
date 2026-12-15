@@ -34,7 +34,7 @@ const flagMap: Record<string, string> = {
 };
 
 // --- 6 Products for numbered architecture ---
-const products = [
+export const products = [
   {
     index: '001',
     title: 'Voice API',
@@ -239,7 +239,7 @@ const apiHost = siteFacts.apiHost;
 
         <div class="products-grid">
           {products.map((p) => (
-            <article class="product-card-new group relative" data-reveal-up>
+            <article class="product-card-new group relative" data-reveal-up data-product={p.visual}>
               <!-- Stretched link pattern: card is clickable via absolute positioned link -->
               <a href={p.href} class="stretched-link block h-full" aria-label={`Explore ${p.title}`}></a>
               

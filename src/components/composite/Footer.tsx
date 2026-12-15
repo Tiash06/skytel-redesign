@@ -2,25 +2,7 @@ import { Container, Stack, Inline, Grid } from '../layout';
 import { Button } from '../ui';
 import { X, Mail, MessageSquare } from 'lucide-react';
 import { siteFacts } from '../../data/site-facts';
-
-const footerLinks = {
-  products: [
-    { label: 'Voice API', href: '/products/voice-api/' },
-    { label: 'CC Routes', href: '/products/cc-routes/' },
-    { label: 'SIP Trunking', href: '/products/sip-trunking/' },
-    { label: 'Phone Numbers', href: '/products/phone-numbers/' },
-    { label: 'Enterprise Voice', href: '/products/enterprise-voice/' },
-  ],
-  developers: [
-    { label: 'Documentation', href: '/developers/docs/' },
-    { label: 'Quickstarts', href: '/developers/quickstarts/' },
-    { label: 'MCP Server', href: '/developers/mcp/' },
-    { label: 'Agent Skills', href: '/developers/agent-skills/' },
-  ],
-  pricing: [
-    { label: 'Calculator', href: '/pricing/' },
-  ],
-};
+import { footerNav } from '../../data/nav';
 
 const legalLinks = [
   { label: 'Privacy Policy', href: '/privacy/', isDraft: true },
@@ -85,7 +67,18 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-fg mb-4">Products</h3>
             <Stack gap="sm">
-              {footerLinks.products.map((link) => (
+              {footerNav.products.map((link) => (
+                <a key={link.href} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
+                  {link.label}
+                </a>
+              ))}
+            </Stack>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-fg mb-4">Industries</h3>
+            <Stack gap="sm">
+              {footerNav.industries.map((link) => (
                 <a key={link.href} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
                   {link.label}
                 </a>
@@ -96,7 +89,7 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-fg mb-4">Developers</h3>
             <div className="flex flex-col gap-2.5">
-              {footerLinks.developers.map((link) => (
+              {footerNav.developers.map((link) => (
                 <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
                   {link.label}
                 </a>
@@ -107,7 +100,7 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-fg mb-4">Pricing</h3>
             <Stack gap="sm">
-              {footerLinks.pricing.map((link) => (
+              {footerNav.pricing.map((link) => (
                 <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
                   {link.label}
                 </a>

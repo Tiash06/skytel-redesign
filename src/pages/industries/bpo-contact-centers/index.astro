@@ -1,0 +1,9 @@
+---
+import IndustryPageLayout from '../../../components/IndustryPageLayout.astro';
+import { getIndustry } from '../../../data/industries';
+
+const industry = getIndustry('bpo-contact-centers');
+if (!industry) throw new Error('Industry not found');
+---
+
+<IndustryPageLayout industry={industry} />
