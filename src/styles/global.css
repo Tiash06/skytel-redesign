@@ -914,8 +914,9 @@
   .mega-menu-trigger {
   }
   .mega-menu-panel {
-    position: absolute;
-    top: 72px; /* 64px header height + 8px gap */
+    position: fixed;
+    top: 74px; /* 64px header height + 10px gap */
+    bottom: auto;
     left: 0;
     z-index: var(--z-menu-panel);
     width: min(560px, calc(100vw - 32px));
@@ -925,8 +926,7 @@
     overflow: hidden;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(6px);
-    transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 160ms ease-out;
+    transition: opacity 160ms ease-out, visibility 160ms ease-out;
     /* Panel MUST have transparent background for ::before blur to show through */
     background: transparent;
     /* Hidden by default - use display:none to prevent layout overflow */
@@ -935,7 +935,6 @@
   .mega-menu-panel[aria-hidden="false"] {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
     display: block;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -943,7 +942,6 @@
       transition: none;
       opacity: 1;
       visibility: visible;
-      transform: none;
     }
   }
   /* Panel blur on ::before, NOT on panel itself */
@@ -1010,8 +1008,14 @@
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background: color-mix(in oklch, var(--color-primary) 15%, transparent);
-    color: var(--color-primary);
+    background: rgba(59, 130, 246, 0.1);
+    color: #2563eb;
+  }
+  .dark .mega-menu-icon,
+  .bg-ink-950 .mega-menu-icon,
+  .bg-ink-900 .mega-menu-icon {
+    background: rgba(96, 165, 250, 0.15);
+    color: #60a5fa;
   }
   .mega-menu-text {
     flex: 1;
