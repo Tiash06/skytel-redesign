@@ -205,32 +205,44 @@ const apiHost = siteFacts.apiHost;
       </div>
     </section>
 
-    <!-- ===== SECTION 2: OVERSIZED PROOF & TRUST METRICS BAND (#FFFFFF LIGHT) ===== -->
-    <section id="proof" class="bg-alabaster-100 section-xl ambient-canvas" aria-labelledby="proof-heading" data-reveal-up>
+    <!-- ===== SECTION 2: OVERSIZED PROOF & TRUST METRICS BAND (Light: white cards + gradient numbers, Dark: stat gradient) ===== -->
+    <section id="proof" class="section-xl ambient-canvas" aria-labelledby="proof-heading" data-reveal-up>
       <div class="container" data-reveal-up>
-        <div class="proof-grid grid grid-cols-1 md:grid-cols-4 gap-0" role="list">
-          <div class="proof-item flex flex-col items-center py-12 px-6 border-r border-border/50 last:border-r-0" role="listitem" data-reveal-up>
-            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">150+</span>
-            <span class="text-fg-secondary mt-2 text-center">Markets Covered</span>
-          </div>
-          <div class="proof-item flex flex-col items-center py-12 px-6 border-r border-border/50" role="listitem" data-reveal-up>
-            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">1s / 1s</span>
-            <span class="text-fg-secondary mt-2 text-center">Per-Second Billing</span>
-          </div>
-          <div class="proof-item flex flex-col items-center py-12 px-6 border-r border-border/50" role="listitem" data-reveal-up>
-            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">$0.0015</span>
-            <span class="text-fg-secondary mt-2 text-center">Starting Rate / Min</span>
+        <div class="proof-grid" role="list">
+          <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
+            <div class="proof-icon blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg>
+            </div>
+            <span class="proof-value text-gradient">150+</span>
+            <span class="proof-label">Markets Covered</span>
           </div>
           <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
-            <span class="display-md text-ink-950 font-extrabold tabular-nums font-mono">$25</span>
-            <span class="text-fg-secondary mt-2 text-center">Free Launch Credit</span>
+            <div class="proof-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <span class="proof-value text-gradient">1s / 1s</span>
+            <span class="proof-label">Per-Second Billing</span>
+          </div>
+          <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
+            <div class="proof-icon violet" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <span class="proof-value text-gradient">$0.0015</span>
+            <span class="proof-label">Starting Rate / Min</span>
+          </div>
+          <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
+            <div class="proof-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <span class="proof-value text-gradient">$25</span>
+            <span class="proof-label">Free Launch Credit</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 3: PRODUCT GRID — responsive 3/2/1 cols (#060B16 DARK) ===== -->
-    <section id="products" class="products-stage section-xl ambient-canvas on-dark" aria-labelledby="products-heading" data-reveal-up>
+    <!-- ===== SECTION 3: PRODUCT GRID — Dark ambient glow orbs, Deep Navy inner viewports, vibrant tags ===== -->
+    <section id="products" class="products-stage section-xl ambient-canvas on-dark ambient-glow-orbs" aria-labelledby="products-heading" data-reveal-up>
       <div class="container" data-reveal-up>
         <header class="products-heading" data-reveal-up>
           <h2 id="products-heading" class="display-md text-white font-extrabold mb-3">Six products, one account.</h2>
@@ -239,11 +251,11 @@ const apiHost = siteFacts.apiHost;
 
         <div class="products-grid">
           {products.map((p) => (
-            <article class="product-card-new group relative" data-reveal-up data-product={p.visual}>
+            <article class="product-card-new group relative card-elevated" data-reveal-up data-product={p.visual}>
               <!-- Stretched link pattern: card is clickable via absolute positioned link -->
               <a href={p.href} class="stretched-link block h-full" aria-label={`Explore ${p.title}`}></a>
               
-              <!-- Diagram (16:10 aspect ratio) -->
+              <!-- Diagram (16:10 aspect ratio) - Deep Navy viewport in BOTH themes -->
               <div class="product-card-diagram" aria-hidden="true">
                 <BentoProductVisuals type={p.visual} />
               </div>
@@ -254,9 +266,15 @@ const apiHost = siteFacts.apiHost;
                 <p class="product-card-desc">{p.desc}</p>
 
                 <div class="product-card-tags" aria-label="Categories">
-                  {p.category.map((cat) => (
-                    <span class="product-card-tag">{cat}</span>
-                  ))}
+                  {p.category.map((cat) => {
+                    let tagClass = '';
+                    const catLower = cat.toLowerCase();
+                    if (catLower.includes('messaging') || catLower.includes('whatsapp')) tagClass = 'whatsapp';
+                    else if (catLower.includes('sip') || catLower.includes('teams') || catLower.includes('pbx') || catLower.includes('cloud')) tagClass = 'sip';
+                    else if (catLower.includes('termination') || catLower.includes('dialer') || catLower.includes('high-cps') || catLower.includes('cc')) tagClass = 'cc';
+                    else if (catLower.includes('did') || catLower.includes('tfn') || catLower.includes('numbers')) tagClass = 'numbers';
+                    return <span class={`product-card-tag ${tagClass}`} data-tag={cat}>{cat}</span>;
+                  })}
                 </div>
 
                 <span class="product-card-link">
@@ -298,18 +316,18 @@ const apiHost = siteFacts.apiHost;
       </div>
     </section>
 
-    <!-- ===== SECTION 5: OPEN TERMINATION RATE TABLE + MULTI-TAB QUICKSTART (#FFFFFF & #0B1326) ===== -->
-    <section id="rates" class="bg-alabaster-100 section-xl ambient-canvas" aria-labelledby="rates-heading" data-reveal-up>
+    <!-- ===== SECTION 5: OPEN TERMINATION RATE TABLE + MULTI-TAB QUICKSTART — Light: zebra/hover, best-rate pills; Dark: glow orbs ===== -->
+    <section id="rates" class="section-xl ambient-canvas" aria-labelledby="rates-heading" data-reveal-up>
       <div class="container" data-reveal-up>
         <header class="text-center mb-10" data-reveal-up>
-          <h2 id="rates-heading" class="display-md text-ink-950 font-extrabold mb-3">The rates are on the page.</h2>
-          <p class="text-fg-secondary max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
+          <h2 id="rates-heading" class="display-md text-ink-950 dark:text-white font-extrabold mb-3">The rates are on the page.</h2>
+          <p class="text-fg-secondary dark:text-white/70 max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
         </header>
 
         <!-- Rate Table -->
-        <div class="overflow-x-auto rounded-xl border border-border mb-8 max-w-full" data-reveal-up>
-          <table class="w-full min-w-[520px] bg-bg surface" role="table">
-            <thead class="bg-bg-secondary">
+        <div class="rate-table-wrapper overflow-x-auto mb-8 max-w-full" data-reveal-up>
+          <table class="rate-table w-full min-w-[520px]" role="table">
+            <thead>
               <tr>
                 <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-muted uppercase tracking-wider">Destination</th>
                 <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-muted uppercase tracking-wider tabular-nums font-mono">Landline</th>
@@ -319,11 +337,11 @@ const apiHost = siteFacts.apiHost;
             </thead>
             <tbody class="divide-y divide-border">
               {rateData.map((r, i) => (
-                <tr class="bg-bg even:bg-bg-secondary odd:bg-bg-tertiary">
+                <tr>
                   <th scope="row" class="px-5 py-3.5 font-medium text-fg flex items-center gap-2">{flagMap[r.code] || ''}{r.name}</th>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.landline.toFixed(4)}</td>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.mobile.toFixed(4)}</td>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${r.sms.toFixed(4)}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.landline.toFixed(4)}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.mobile.toFixed(4)}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.sms.toFixed(4)}</td>
                 </tr>
               ))}
             </tbody>
@@ -335,8 +353,8 @@ const apiHost = siteFacts.apiHost;
           <a href="/destinations/" class="btn btn-outline">Browse all destinations</a>
         </div>
 
-        <!-- Multi-Tab Quickstart Code Panel -->
-        <div class="bg-ink-950 rounded-2xl p-6 md:p-8 ambient-canvas" data-reveal-up>
+        <!-- Multi-Tab Quickstart Code Panel — Dark mode glow orbs -->
+        <div class="bg-ink-950 rounded-2xl p-6 md:p-8 ambient-canvas code-panel-glow" data-reveal-up>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-full">
             <div class="lg:col-span-5" data-reveal-up>
               <h3 class="display-sm text-white font-extrabold mb-4">Make your first call in minutes.</h3>
@@ -354,11 +372,11 @@ const apiHost = siteFacts.apiHost;
       </div>
     </section>
 
-    <!-- ===== SECTION 6: CLEAN ACCORDION FAQ + EDITORIAL CONVERSION BANNER (#060B16) ===== -->
-    <section id="faq" class="bg-ink-950 section-xl ambient-canvas" aria-labelledby="faq-heading" data-reveal-up>
+    <!-- ===== SECTION 6: FAQ ACCORDION — Light: white cards + blue left accent; Dark: violet accent ===== -->
+    <section id="faq" class="section-xl ambient-canvas" aria-labelledby="faq-heading" data-reveal-up>
       <div class="container max-w-3xl mx-auto" data-reveal-up>
         <header class="text-center mb-10" data-reveal-up>
-          <h2 id="faq-heading" class="display-md text-white font-extrabold mb-3">Common questions</h2>
+          <h2 id="faq-heading" class="display-md text-ink-950 dark:text-white font-extrabold mb-3">Common questions</h2>
         </header>
 
         <div class="faq-list space-y-2" aria-labelledby="faq-heading" role="list">
@@ -370,12 +388,12 @@ const apiHost = siteFacts.apiHost;
             { q: 'Can AI agents use SkyTel?', a: 'Yes, through the Voice API, WhatsApp API, SIP trunks, the MCP server and agent skills.' },
             { q: 'Is WhatsApp Business API included?', a: 'Yes. Official WhatsApp Business API with template management, webhooks, and voice-enabled flows.' },
           ].map((faq, index) => (
-            <details class="group border-b border-white/10 bg-ink-900/50 rounded-lg" role="listitem" data-reveal-up open={index === 0}>
-              <summary class="flex items-center justify-between cursor-pointer list-none text-lg font-medium text-white min-h-[44px] px-4 py-4" aria-expanded="true">
+            <details class="group" role="listitem" data-reveal-up open={index === 0}>
+              <summary class="flex items-center justify-between cursor-pointer list-none text-lg font-medium min-h-[44px] px-4 py-4" aria-expanded="true">
                 {faq.q}
-                <svg class="w-5 h-5 text-white/50 flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg class="faq-icon w-5 h-5 flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               </summary>
-              <div class="text-white/70 px-4 pb-4 pt-0">{faq.a}</div>
+              <div class="faq-answer px-4 pb-4 pt-0">{faq.a}</div>
             </details>
           ))}
         </div>
