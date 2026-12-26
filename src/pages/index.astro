@@ -213,28 +213,28 @@ const apiHost = siteFacts.apiHost;
             <div class="proof-icon blue" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg>
             </div>
-            <span class="proof-value text-gradient">150+</span>
+            <span id="stat-markets" class="proof-value text-gradient">150+</span>
             <span class="proof-label">Markets Covered</span>
           </div>
           <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
             <div class="proof-icon emerald" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             </div>
-            <span class="proof-value text-gradient">1s / 1s</span>
+            <span id="stat-billing" class="proof-value text-gradient">1s / 1s</span>
             <span class="proof-label">Per-Second Billing</span>
           </div>
           <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
             <div class="proof-icon violet" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             </div>
-            <span class="proof-value text-gradient">$0.0015</span>
+            <span id="stat-starting-rate" class="proof-value text-gradient">$0.0015</span>
             <span class="proof-label">Starting Rate / Min</span>
           </div>
           <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
             <div class="proof-icon cyan" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             </div>
-            <span class="proof-value text-gradient">$25</span>
+            <span id="stat-free-credit" class="proof-value text-gradient">$25</span>
             <span class="proof-label">Free Launch Credit</span>
           </div>
         </div>
@@ -326,20 +326,20 @@ const apiHost = siteFacts.apiHost;
 
         <!-- Rate Table -->
         <div class="rate-table-wrapper overflow-x-auto mb-8 max-w-full" data-reveal-up>
-          <table class="rate-table w-full min-w-[520px]" role="table">
+          <table class="rate-table table-fixed w-full min-w-[520px]" role="table">
             <thead>
               <tr>
-                <th scope="col" class="px-5 py-3.5 text-left text-xs font-semibold text-fg-muted uppercase tracking-wider">Destination</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-muted uppercase tracking-wider tabular-nums font-mono">Landline</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-muted uppercase tracking-wider tabular-nums font-mono">Mobile</th>
-                <th scope="col" class="px-5 py-3.5 text-right text-xs font-semibold text-fg-muted uppercase tracking-wider tabular-nums font-mono">SMS</th>
+                <th scope="col" class="px-5 py-3.5 w-[40%] text-left text-xs font-semibold text-fg-muted uppercase tracking-wider">Destination</th>
+                <th scope="col" class="px-5 py-3.5 w-[20%] text-right text-xs font-semibold text-fg-muted uppercase tracking-wider tabular-nums font-mono">Landline</th>
+                <th scope="col" class="px-5 py-3.5 w-[20%] text-right text-xs font-semibold text-fg-muted uppercase tracking-wider tabular-nums font-mono">Mobile</th>
+                <th scope="col" class="px-5 py-3.5 w-[20%] text-right text-xs font-semibold text-fg-muted uppercase tracking-wider tabular-nums font-mono">SMS</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
               {rateData.map((r, i) => (
                 <tr>
-                  <th scope="row" class="px-5 py-3.5 font-medium text-fg flex items-center gap-2">{flagMap[r.code] || ''}{r.name}</th>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.landline.toFixed(4)}</td>
+                  <th scope="row" class="px-5 py-3.5 font-medium text-fg flex items-center gap-2">{flagMap[r.code] || ''}<strong class="font-semibold">{r.name}</strong></th>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.landline.toFixed(4)} ${r.landline === minLandlineRate ? '<span class="rate-best">BEST</span>' : ''}</td>
                   <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.mobile.toFixed(4)}</td>
                   <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.sms.toFixed(4)}</td>
                 </tr>
@@ -401,7 +401,7 @@ const apiHost = siteFacts.apiHost;
     </section>
 
     <!-- Final CTA Band -->
-    <section class="final-cta bg-ink-950 py-16 text-center ambient-canvas" aria-labelledby="final-cta-heading" data-reveal-up>
+    <section class="final-cta bg-ink-950 on-dark py-16 text-center ambient-canvas" aria-labelledby="final-cta-heading" data-reveal-up>
       <div class="container" data-reveal-up>
         <h2 id="final-cta-heading" class="display-md text-white font-extrabold mb-3">Try it with $25 of credit.</h2>
         <p class="text-white/70 mb-6 max-w-xl mx-auto">No contract and no minimum commit. Cancel any time.</p>
@@ -507,7 +507,49 @@ const apiHost = siteFacts.apiHost;
     document.addEventListener('astro:page-load', initReveal);
     initReveal();
   })();
-</script>
+
+
+  // --- Proof Stat Count-Up (IntersectionObserver, cubic-out, 1100ms, respects prefers-reduced-motion) ---
+  (function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stats = [
+      { id: 'stat-markets', value: 150, format: function (v) { return Math.floor(v) + '+'; } },
+      { id: 'stat-billing', value: 1, format: function (v) { return v.toFixed(0) + 's / ' + v.toFixed(0) + 's'; } },
+      { id: 'stat-starting-rate', value: 0.0015, format: function (v) { return '$' + v.toFixed(4); } },
+      { id: 'stat-free-credit', value: 25, format: function (v) { return '$' + Math.floor(v); } }
+    ];
+    stats.forEach(function (s) {
+      var el = document.getElementById(s.id);
+      if (!el) return;
+      el.textContent = s.format(0);
+    });
+    var done = {};
+    function run() {
+      stats.forEach(function (s) {
+        var el = document.getElementById(s.id);
+        if (!el || done[s.id]) return;
+        var start = Date.now();
+        var dur = 1100;
+        function tick() {
+          var t = Math.min(1, (Date.now() - start) / dur);
+          var eased = 1 - Math.pow(1 - t, 3); // cubic-out
+          el.textContent = s.format(eased * s.value);
+          if (t < 1) requestAnimationFrame(tick); else done[s.id] = true;
+        }
+        tick();
+      });
+    }
+    if (reduced) {
+      run();
+    } else {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { run(); observer.disconnect(); }
+        });
+      }, { rootMargin: '0px 0px -80px 0px', threshold: 0.2 });
+      observer.observe(document.getElementById('proof'));
+    }
+  })();</script>
 
 <style is:global>
   /* Hero band deep obsidian-navy */
@@ -537,7 +579,7 @@ const apiHost = siteFacts.apiHost;
   #developers { background: var(--color-bg-secondary); }
   #faq { background: var(--color-bg); }
 
-  .final-cta { background: var(--color-navy); }
+  .final-cta { background: #071426; }
 
   /* Rate table */
   .overflow-x-auto table { border-collapse: collapse; }
@@ -563,4 +605,25 @@ const apiHost = siteFacts.apiHost;
   @media (max-width: 480px) { .proof-grid { grid-template-columns: 1fr; } }
   .proof-item { transition: background-color 0.2s ease; }
   .proof-item:hover { background-color: var(--color-bg-tertiary); }
-</style>
+
+
+@media (prefers-reduced-motion: reduce) {
+  #proof::before { animation: none !important; }
+}
+#proof { position: relative; overflow: hidden; }
+@media not (prefers-reduced-motion: reduce) {
+  #proof::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.35), transparent);
+    transform: translateX(-100%);
+    animation: proof-shimmer 3s linear infinite;
+  }
+}
+@keyframes proof-shimmer {
+  to { transform: translateX(100%); }
+}</style>

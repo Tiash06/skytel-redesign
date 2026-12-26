@@ -20,6 +20,7 @@ export const navigation = [
       { label: 'SIP Trunking', href: '/products/sip-trunking/', description: 'Elastic channels & Teams Direct Routing' },
       { label: 'Phone Numbers', href: '/products/phone-numbers/', description: 'Local & toll-free DIDs in 150+ markets' },
       { label: 'Enterprise Voice', href: '/products/enterprise-voice/', description: 'Cloud PBX for teams' },
+      { label: 'AI Transcription', href: '/products/ai-transcription/', description: 'Real-time speech-to-text, call summaries, CRM sync' },
     ],
   },
   {
@@ -30,6 +31,7 @@ export const navigation = [
       { label: 'Global Number Masking & Privacy', href: '/use-cases/number-masking/', description: 'Anonymize caller identity across voice & WhatsApp' },
       { label: '2FA & Omnichannel Verification', href: '/use-cases/omnichannel-verification/', description: 'Voice, SMS & WhatsApp OTP delivery with fallback' },
       { label: 'Enterprise SIP & Teams Migration', href: '/use-cases/enterprise-sip-migration/', description: 'Direct Routing & Operator Connect for Microsoft Teams' },
+      { label: 'AI Call Transcription & Intelligence', href: '/products/ai-transcription/', description: 'Real-time transcription, summaries & CRM sync for every call' },
       { label: 'All Playbooks & Blueprints', href: '/use-cases/', description: 'Browse complete implementation guides' },
     ],
   },

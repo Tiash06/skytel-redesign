@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import NavMenu from "../../../components/NavMenu.astro";
+import { Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from "lucide-react";
+import { siteFacts } from "../../../data/site-facts";
+const { Cpu, Users, Phone, Signal, Shield } = LucideIcons;
+
+const title = "Wholesale & Enterprise VoIP";
+const description = "Wholesale & enterprise voice termination, CC routes, global SIP trunks, 1s/1s billing, high-CPS termination.";
+const siteUrl = siteFacts.siteUrl;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Wholesale & Enterprise VoIP — SkyTel Services",
+  "serviceType": "Wholesale VoIP, SIP Trunking & Call Centre Termination",
+  "description": "Wholesale & enterprise voice termination, CC routes, SIP trunking, 1s/1s billing, and high-CPS termination worldwide.",
+  "provider": { "@type": "Organization", "name": "SkyTel Services", "url": "https://skytelservices.com" },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "description": "Published per-second (1s/1s) rates with no minimum commit and $25 free credit."
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is 1s/1s billing and how much does it save vs 60/60?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1s/1s billing charges calls from the first second with 1-second increments. A 20-second call bills 20 seconds instead of being rounded up to 60 seconds under 60/60 billing." }
+    },
+    {
+      "@type": "Question",
+      "name": "What CPS do you support and how is it upgraded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "CPS limits are set per account or IP and can be upgraded for high-volume call centre and dialer traffic. Contact sales for a higher CPS allocation." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you accept short-duration traffic?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our wholesale routes are built for dialer and CC traffic, including short-duration calls, with transparent per-second billing." }
+    }
+  ]
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://skytelservices.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://skytelservices.com/products/" },
+    { "@type": "ListItem", "position": 3, "name": "Wholesale & Enterprise VoIP", "item": "https://skytelservices.com/products/wholesale-voip/" }
+  ]
+};
+---
+
+<BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/wholesale-voip/`} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
+
+  <NavMenu />
+
+  <main id="main-content">
+    <!-- Direct-Answer Summary Box -->
+    <section class="bg-bg-secondary py-10">
+      <Container>
+        <div class="card card-padded glass-panel max-w-4xl mx-auto">
+          <h2 class="display-sm text-fg mb-3">Wholesale &amp; Enterprise VoIP — Direct Answer</h2>
+          <p class="text-fg-secondary mb-6">
+            Wholesale VoIP is carrier-grade voice termination sold to businesses, carriers and call centres with published rates, per-second (1s/1s) billing and no minimum commitment. SkyTel provides global SIP trunks, CC routes for dialers and 150+ destinations. Compare key attributes below.
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-border">
+            <table class="w-full min-w-[560px] text-left text-sm" role="table">
+              <thead class="bg-bg-secondary">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">Capability</th>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">SkyTel</th>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">Telnyx / Twilio</th>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">DIDWW / AVOXI</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Billing</th><td class="px-4 py-3 text-fg">1s/1s</td><td class="px-4 py-3 text-fg-secondary">60/60 (typical)</td><td class="px-4 py-3 text-fg-secondary">Varies / not verified</td></tr>
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">CPS</th><td class="px-4 py-3 text-fg">High-CPS, upgradeable</td><td class="px-4 py-3 text-fg-secondary">20 default (Telnyx); 1 default (Twilio)</td><td class="px-4 py-3 text-fg-secondary">Not verified</td></tr>
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Minimum commit</th><td class="px-4 py-3 text-fg">None</td><td class="px-4 py-3 text-fg-secondary">None</td><td class="px-4 py-3 text-fg-secondary">Varies</td></tr>
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Uptime SLA</th><td class="px-4 py-3 text-fg">99.99%</td><td class="px-4 py-3 text-fg-secondary">99.95%–99.99%</td><td class="px-4 py-3 text-fg-secondary">99.998% claim</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <Hero
+      title={title}
+      description={description}
+      primaryCTALabel="Start free, $25 credit"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="View Pricing"
+      secondaryCTAHref="/pricing/"
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="wholesale-voip" />
+      </div>
+    </Hero>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Key Features</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Enterprise-grade voice termination built for scale.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Cpu} title="High-CPS Termination" description="Handle thousands of concurrent calls with stable routes." />
+          <FeatureCard icon={Users} title="Global SIP Trunks" description="Elastic channels across 150+ destinations with instant provisioning." />
+          <FeatureCard icon={Phone} title="1s/1s Billing" description="Per-second billing from the first second — no rounding up." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Guarantees</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Built to meet enterprise SLAs.</p>
+        </div>
+        <div class="text-center">
+          <ul class="inline list-disc list-inside text-fg-muted">
+            <li>99.99% uptime SLA</li>
+            <li>1s/1s billing, no minimum</li>
+            <li>LCR + QoS scoring</li>
+            <li>Verified carrier pool</li>
+            <li>Multi-region failover</li>
+          </ul>
+        </div>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24 max-w-4xl mx-auto">
+        <h2 class="display-md text-fg mb-6 text-center">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div class="card card-padded glass-panel">
+            <h3 class="font-semibold text-fg mb-1">What is 1s/1s billing and how much does it save vs 60/60?</h3>
+            <p class="text-fg-secondary text-sm">1s/1s billing charges calls from the first second with 1-second increments. A 20-second call bills 20 seconds instead of being rounded up to 60 seconds under 60/60 billing.</p>
+          </div>
+          <div class="card card-padded glass-panel">
+            <h3 class="font-semibold text-fg mb-1">What CPS do you support and how is it upgraded?</h3>
+            <p class="text-fg-secondary text-sm">CPS limits are set per account or IP and can be upgraded for high-volume call centre and dialer traffic. Contact sales for a higher CPS allocation.</p>
+          </div>
+          <div class="card card-padded glass-panel">
+            <h3 class="font-semibold text-fg mb-1">Do you accept short-duration traffic?</h3>
+            <p class="text-fg-secondary text-sm">Yes. Our wholesale routes are built for dialer and CC traffic, including short-duration calls, with transparent per-second billing.</p>
+          </div>
+        </div>
+        <p class="text-center text-sm text-fg-secondary mt-8">
+          Compare <a href="/products/sip-trunking/" class="text-electric hover:underline">SIP Trunking</a>,
+          <a href="/products/cc-routes/" class="text-electric hover:underline">CC Routes</a>,
+          <a href="/pricing/" class="text-electric hover:underline">Pricing</a>, or browse
+          <a href="/destinations/" class="text-electric hover:underline">Destinations</a>.
+        </p>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build?"
+      description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
+      primaryCTALabel="Start free, $25 credit"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Contact sales"
+      secondaryCTAHref="/contact/"
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>

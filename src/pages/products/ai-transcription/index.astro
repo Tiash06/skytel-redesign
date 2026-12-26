@@ -1,0 +1,158 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import NavMenu from "../../../components/NavMenu.astro";
+import { Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
+import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+import { Container, Grid, Section } from "../../../components/layout";
+import * as LucideIcons from "lucide-react";
+import { siteFacts } from "../../../data/site-facts";
+const { MessageSquare, Phone, Code, CheckCircle } = LucideIcons;
+
+const title = "AI-Driven Call Transcription & Intelligence";
+const description = "Real-time speech-to-text transcription, AI call summaries, sentiment analysis, and CRM integration for voice and WhatsApp calls.";
+const siteUrl = siteFacts.siteUrl;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI-Driven Call Transcription & Intelligence — SkyTel Services",
+  "applicationCategory": "AI / Speech-to-Text",
+  "description": "Real-time speech-to-text transcription, call summaries, sentiment tagging, and CRM sync for voice and WhatsApp calls.",
+  "provider": { "@type": "Organization", "name": "SkyTel Services", "url": "https://skytelservices.com" },
+  "keywords": ["AI transcription", "real-time transcription", "call summaries", "sentiment analysis", "CRM integration", "speech-to-text"]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which CRMs do you sync with natively?",
+      "acceptedAnswer": { "@type": "Answer", "text": "SkyTel syncs call transcripts and summaries with Salesforce, HubSpot, Pipedrive and Zoho via native webhooks and API integrations." }
+    },
+    {
+      "@type": "Question",
+      "name": "Real-time vs post-call transcription — what is the difference?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Real-time transcription streams text while the call is live; post-call transcription processes the recorded audio after the call ends and returns summaries and sentiment tags." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is call audio stored and is consent captured?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Call audio is stored on SkyTel infrastructure with encryption at rest and in transit. Consent is captured per webhook/regulatory requirement and can be audited." }
+    }
+  ]
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://skytelservices.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://skytelservices.com/products/" },
+    { "@type": "ListItem", "position": 3, "name": "AI-Driven Call Transcription & Intelligence", "item": "https://skytelservices.com/products/ai-transcription/" }
+  ]
+};
+---
+
+<BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/ai-transcription/`} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
+
+  <NavMenu />
+
+  <main id="main-content">
+    <!-- Direct-Answer Summary Box -->
+    <section class="bg-bg-secondary py-10">
+      <Container>
+        <div class="card card-padded glass-panel max-w-4xl mx-auto">
+          <h2 class="display-sm text-fg mb-3">AI-Driven Call Transcription &amp; Intelligence — Direct Answer</h2>
+          <p class="text-fg-secondary mb-6">
+            AI-driven call transcription converts voice to text in real time or after each call, generates call summaries, tags sentiment and outcomes, and syncs everything with your CRM — for voice and WhatsApp calls on one SkyTel account.
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-border">
+            <table class="w-full min-w-[560px] text-left text-sm" role="table">
+              <thead class="bg-bg-secondary">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">Feature</th>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">SkyTel</th>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">Twilio / Telnyx</th>
+                  <th scope="col" class="px-4 py-3 font-semibold text-fg-secondary">RingCentral / AVOXI</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Real-time transcription</th><td class="px-4 py-3 text-fg">Yes, per call</td><td class="px-4 py-3 text-fg-secondary">API build required</td><td class="px-4 py-3 text-fg-secondary">Included / verify tier</td></tr>
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Call summaries</th><td class="px-4 py-3 text-fg">Auto-generated</td><td class="px-4 py-3 text-fg-secondary">Build / integrate</td><td class="px-4 py-3 text-fg-secondary">AI assistant tier</td></tr>
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Sentiment tagging</th><td class="px-4 py-3 text-fg">Positive / neutral / negative</td><td class="px-4 py-3 text-fg-secondary">Build</td><td class="px-4 py-3 text-fg-secondary">Verify plan</td></tr>
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">CRM sync</th><td class="px-4 py-3 text-fg">Salesforce, HubSpot, Zoho webhooks</td><td class="px-4 py-3 text-fg-secondary">Build / integrate</td><td class="px-4 py-3 text-fg-secondary">Advanced tier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <Hero
+      title={title}
+      description={description}
+      primaryCTALabel="Start free, $25 credit"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Read the docs"
+      secondaryCTAHref="/developers/docs/ai-transcription/"
+    >
+      <div class="mt-8 w-full">
+        <ProductHeroVisual type="ai-transcription" />
+      </div>
+    </Hero>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <div class="text-center mb-12">
+          <h2 class="display-md text-fg mb-4">Key Features</h2>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">Powerful AI features for voice and WhatsApp communications.</p>
+        </div>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={MessageSquare} title="Real-Time Transcription" description="Live speech-to-text with speaker diarization for multi-speaker conversations." />
+          <FeatureCard icon={Phone} title="AI Call Summaries" description="Automatically generate meeting summaries, call insights, and action items." />
+          <FeatureCard icon={Code} title="CRM Sync" description="Sync transcription data with Salesforce, HubSpot, Pipedrive and Zoho via webhooks." />
+          <FeatureCard icon={CheckCircle} title="Sentiment Analysis" description="Tag calls by sentiment (positive, negative, neutral) for customer insights." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24 max-w-4xl mx-auto">
+        <h2 class="display-md text-fg mb-6 text-center">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div class="card card-padded glass-panel">
+            <h3 class="font-semibold text-fg mb-1">Which CRMs do you sync with natively?</h3>
+            <p class="text-fg-secondary text-sm">SkyTel syncs call transcripts and summaries with Salesforce, HubSpot, Pipedrive and Zoho via native webhooks and API integrations.</p>
+          </div>
+          <div class="card card-padded glass-panel">
+            <h3 class="font-semibold text-fg mb-1">Real-time vs post-call transcription — what is the difference?</h3>
+            <p class="text-fg-secondary text-sm">Real-time transcription streams text while the call is live; post-call transcription processes the recorded audio after the call ends.</p>
+          </div>
+          <div class="card card-padded glass-panel">
+            <h3 class="font-semibold text-fg mb-1">Where is call audio stored and is consent captured?</h3>
+            <p class="text-fg-secondary text-sm">Call audio is stored on SkyTel infrastructure with encryption at rest and in transit. Consent is captured per webhook/regulatory requirement and can be audited.</p>
+          </div>
+        </div>
+        <p class="text-center text-sm text-fg-secondary mt-8">
+          Also explore <a href="/products/wholesale-voip/" class="text-electric hover:underline">Wholesale VoIP</a>,
+          <a href="/products/sip-trunking/" class="text-electric hover:underline">SIP Trunking</a>,
+          <a href="/pricing/" class="text-electric hover:underline">Pricing</a>,
+          <a href="/developers/docs/" class="text-electric hover:underline">Developer docs</a>.
+        </p>
+      </Container>
+    </Section>
+
+    <CTABar
+      title="Ready to Build on AI Transcription?"
+      description="Start with $25 free credit. No contract, no minimum commit, sandbox environment included."
+      primaryCTALabel="Start free, $25 credit"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="Read the docs"
+      secondaryCTAHref="/developers/docs/"
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>

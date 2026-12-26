@@ -859,8 +859,12 @@
   }
   /* Default light header */
   :root:not(.dark) .site-header {
-    --glass-bg: rgb(255 255 255 / .84);
+    --glass-bg: rgb(255 255 255 / 0.92);
     --glass-edge: rgb(14 27 44 / .10);
+  }
+  /* Light header scrolled past dark hero: crisp light frosted glass, dark nav text */
+  :root:not(.dark) .site-header:not(.header-over-dark) .nav-link {
+    color: #0f172a;
   }
   /* Dark header (theme) — ALWAYS dark navy glass when .dark is active */
   .dark .site-header {
@@ -974,7 +978,7 @@
     position: fixed;
     top: 74px; /* 64px header height + 10px gap */
     bottom: auto;
-    left: 0;
+    left: 24px; /* panel never clipped at viewport left edge */
     z-index: var(--z-menu-panel);
     width: min(560px, calc(100vw - 32px));
     border-radius: 16px;
@@ -1979,7 +1983,8 @@
 }
 
 /* ------------------------------------------------------------
-   Rate Table — Zebra stripes, hover highlights, best-rate pills
+   Rate Table — table-fixed column proportions, hairline row dividers,
+   hover highlight, best-rate pill badge
    ------------------------------------------------------------ */
 :root:not(.dark) .rate-table-wrapper {
   border: 1px solid var(--card-border-light);
@@ -2008,17 +2013,10 @@
   padding: var(--space-4) var(--space-5);
   color: var(--color-fg);
   font-size: var(--text-sm);
-  border-bottom: 1px solid var(--card-border-light);
   transition: background-color 0.15s ease;
 }
 :root:not(.dark) .rate-table tbody tr {
   background: var(--color-band-white);
-}
-:root:not(.dark) .rate-table tbody tr:nth-child(even) {
-  background: var(--color-band-indigo);
-}
-:root:not(.dark) .rate-table tbody tr:hover {
-  background: var(--rate-hover-bg);
 }
 :root:not(.dark) .rate-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--radius-xl); }
 :root:not(.dark) .rate-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius-xl); }
@@ -2036,6 +2034,10 @@
   color: var(--color-fg);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+.dark .rate-table .rate-best {
+  background: var(--color-bg-tertiary);
+  color: var(--color-fg-secondary);
 }
 
 /* ------------------------------------------------------------

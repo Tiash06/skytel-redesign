@@ -9,6 +9,7 @@ interface Props extends AstroProps {
   canonical?: string;
   ogImage?: string;
   noIndex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   canonical,
   ogImage = '/og-image.png',
   noIndex = false,
+  jsonLd,
 } = Astro.props;
 
 const siteUrl = siteFacts.siteUrl;
@@ -102,6 +104,9 @@ const baseJsonLd = {
 
     <!-- JSON-LD Structured Data: Organization + WebSite -->
     <script type="application/ld+json" set:html={JSON.stringify(baseJsonLd)} />
+
+    <!-- Page-specific JSON-LD (Service, FAQPage, BreadcrumbList, ...) -->
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <!-- Fonts: Plus Jakarta Sans / Inter (display/body), JetBrains Mono (code) via Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
