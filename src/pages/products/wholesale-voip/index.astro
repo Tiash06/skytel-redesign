@@ -60,7 +60,7 @@ const breadcrumbSchema = {
 import AeoBlocks from "../../../components/AeoBlocks.astro";
 ---
 
-<BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/wholesale-voip/`} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
+<BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/wholesale-voip/`} jsonLd={[serviceSchema]}>
 
   <NavMenu />
 
@@ -100,8 +100,8 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
       description={description}
       primaryCTALabel="Start free, $25 credit"
       primaryCTAHref="/signup/"
-      secondaryCTALabel="View Pricing"
-      secondaryCTAHref="/pricing/"
+      secondaryCTALabel="Contact sales"
+      secondaryCTAHref="/contact/"
     >
       <div class="mt-8 w-full">
         <ProductHeroVisual type="wholesale-voip" />

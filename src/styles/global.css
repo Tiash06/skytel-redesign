@@ -1419,9 +1419,9 @@
 .product-card:hover .did-tile { animation-duration: 1.8s; }
 .product-card:hover .ev-node { animation-duration: 1.3s; }
 
-/* IntersectionObserver Reveal Animations (450ms cubic-bezier) */
-[data-reveal-up] { opacity: 0; transform: translateY(16px); transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1); }
-[data-reveal-up].revealed { opacity: 1; transform: translateY(0); }
+/* IntersectionObserver Reveal Animations (450ms cubic-bezier) — only hide when JS is available (.js) */
+.js [data-reveal-up] { opacity: 0; transform: translateY(16px); transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1); }
+.js [data-reveal-up].revealed { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) { [data-reveal-up] { opacity: 1 !important; transform: none !important; transition: none !important; } }
 
 /* WhatsApp accent helpers */
@@ -2194,4 +2194,28 @@
 .dark .code-panel-glow > * {
   position: relative;
   z-index: 1;
+}
+
+/* Deep-navy internal hero stage (#071426) — consistent across solutions, use cases, destinations, industries */
+.bg-navy,
+.bg-hero,
+.industries-hero,
+.industry-hero,
+.industry-capabilities {
+  background: #071426 !important;
+}
+.deep-navy-hero {
+  background: #071426 !important;
+}
+.deep-navy-hero h1 {
+  color: #ffffff !important;
+}
+.deep-navy-hero .lead,
+.deep-navy-hero > .container > p {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+.deep-navy-hero .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: transparent;
 }

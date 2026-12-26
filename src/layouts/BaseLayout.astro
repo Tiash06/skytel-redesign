@@ -79,6 +79,7 @@ const baseJsonLd = {
     <script is:inline>
       (function () {
         var html = document.documentElement;
+        html.classList.add('js');
         var saved = localStorage.getItem('skytel-theme');
         var dark =
           saved ? saved === 'dark' :
@@ -143,11 +144,12 @@ const baseJsonLd = {
         window.__SKYTEL_INITIALIZED__ = true;
         console.log('[SkyTel] Global initialization complete');
       }
-      // IntersectionObserver scroll-reveal system
+      // IntersectionObserver scroll-reveal system (handles both data-reveal and data-reveal-up)
       (function () {
+        var sel = '[data-reveal]:not(.revealed), [data-reveal-up]:not(.revealed)';
         // Respect prefers-reduced-motion: if enabled, immediately reveal all elements
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.querySelectorAll('[data-reveal]:not(.revealed)').forEach(el => {
+          document.querySelectorAll(sel).forEach(el => {
             el.classList.add('revealed');
             el.style.opacity = '';
             el.style.transform = '';
@@ -168,12 +170,15 @@ const baseJsonLd = {
           },
           { rootMargin: '0px 0px -50px 0px' }
         );
-        document.querySelectorAll('[data-reveal]:not(.revealed)').forEach((el) => {
+        document.querySelectorAll(sel).forEach((el) => {
+          if (el.hasAttribute('data-reveal-up')) return; // CSS .js rule handles initial state
           el.style.opacity = '0';
           el.style.transform = 'translateY(20px)';
           el.style.transition = 'opacity var(--motion-duration-450) ease-out, transform var(--motion-duration-450) ease-out';
           observer.observe(el);
         });
+        // Observe data-reveal-up elements too so they get .revealed
+        document.querySelectorAll('[data-reveal-up]:not(.revealed)').forEach((el) => observer.observe(el));
       })();
     </script>
 

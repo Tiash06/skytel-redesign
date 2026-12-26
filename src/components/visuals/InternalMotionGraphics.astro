@@ -1,0 +1,304 @@
+---
+/**
+ * InternalMotionGraphics — bespoke animated SVG diagrams for internal pages.
+ * GPU-friendly (transform/opacity/stroke-dashoffset), reduced-motion safe, always #071426 frame.
+ */
+interface Props {
+  type: string;
+  label?: string;
+}
+const { type, label } = Astro.props;
+
+const ACC = '#38BDF8';
+const GRN = '#22C55E';
+const VIO = '#A78BFA';
+const AMB = '#F59E0B';
+
+function box(x: number, y: number, w: number, h: number, t: string, sub: string, c = ACC) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#0B1B33" stroke="${c}" stroke-width="1.5"/>
+  <text x="${x + w / 2}" y="${y + h / 2 - 2}" text-anchor="middle" font-size="13" font-weight="600" fill="#E2E8F0">${t}</text>
+  <text x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle" font-size="10" fill="#94A3B8">${sub}</text>`;
+}
+
+const flowBase = (defs: string, body: string) =>
+  `<svg viewBox="0 0 640 220" role="img" aria-label="${label ?? type} diagram" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar-${type}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="${ACC}"/></marker>
+    ${defs}
+  </defs>${body}</svg>`;
+
+const templates: Record<string, string> = {};
+
+// Voice API — equalizer + REST/webhook event flow
+templates['voice-api'] = flowBase('', `
+  ${[0, 1, 2, 3, 4, 5].map((i) => `<rect class="im-bar" x="${22 + i * 16}" y="150" width="10" height="56" rx="5" fill="${ACC}" style="animation-delay:${i * 0.12}s"/>`).join('')}
+  <text x="70" y="196" text-anchor="middle" font-size="10" fill="#94A3B8">live audio</text>
+  ${box(170, 60, 120, 54, 'POST /v1/calls', 'create call', ACC)}
+  ${box(360, 60, 120, 54, 'call.answered', 'webhook event', GRN)}
+  ${box(500, 150, 120, 54, 'call.completed', 'CDR + webhook', VIO)}
+  <path class="im-dash" d="M290 87 H356" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <path class="im-dash" d="M420 114 C440 150 460 170 496 177" stroke="${VIO}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <circle class="im-pulse" cx="170" cy="87" r="5" fill="${ACC}"/>
+  <circle class="im-pulse" cx="360" cy="87" r="5" fill="${GRN}" style="animation-delay:.5s"/>`);
+
+// WhatsApp API — bidirectional template & webhook pulse
+templates['whatsapp-api'] = flowBase('', `
+  ${box(24, 84, 140, 56, 'Business App', 'template send', ACC)}
+  ${box(250, 84, 140, 56, 'SkyTel Cloud', 'WhatsApp BSP', GRN)}
+  ${box(476, 84, 140, 56, 'Customer', 'WhatsApp', GRN)}
+  <path class="im-dash" d="M164 100 H246" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <path class="im-dash" d="M390 100 H472" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <path class="im-dash rev" d="M472 128 H394" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <path class="im-dash rev" d="M246 128 H168" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <text x="205" y="88" text-anchor="middle" font-size="9" fill="#94A3B8">template</text>
+  <text x="432" y="88" text-anchor="middle" font-size="9" fill="#94A3B8">delivered</text>
+  <text x="432" y="150" text-anchor="middle" font-size="9" fill="#94A3B8">reply / status</text>
+  <text x="205" y="150" text-anchor="middle" font-size="9" fill="#94A3B8">webhook</text>
+  <circle class="im-pulse" cx="320" cy="112" r="18" fill="none" stroke="${GRN}" stroke-width="1.5"/>`);
+
+// High-CPS dialer — 5 lanes converging into carrier trunk
+templates['dialer'] = flowBase('', `
+  ${[0, 1, 2, 3, 4].map((i) => {
+    const y = 34 + i * 38;
+    return `<rect x="24" y="${y - 10}" width="86" height="20" rx="6" fill="#0B1B33" stroke="${ACC}" stroke-width="1"/>
+    <text x="67" y="${y + 4}" text-anchor="middle" font-size="9" fill="#CBD5E1">dialer lane ${i + 1}</text>
+    <path class="im-dash" d="M110 ${y} C250 ${y} 330 110 470 110" stroke="${i % 2 ? GRN : ACC}" stroke-width="1.6" fill="none" stroke-dasharray="7 9" style="animation-delay:${i * 0.15}s"/>`;
+  }).join('')}
+  ${box(474, 74, 142, 72, 'Tier-1 Trunk', '5 concurrent streams', GRN)}
+  <circle class="im-pulse" cx="545" cy="110" r="30" fill="none" stroke="${GRN}" stroke-width="1.2" opacity=".5"/>`);
+
+// SIP signaling ladder
+templates['sip-trunking'] = flowBase('', `
+  ${box(24, 24, 150, 50, 'Enterprise PBX', 'customer SBC', ACC)}
+  ${box(245, 24, 150, 50, 'SkyTel SBC', 'session border', GRN)}
+  ${box(466, 24, 150, 50, 'Global Carrier', 'PSTN / SIP', VIO)}
+  <path d="M99 74 V200 M320 74 V200 M541 74 V200" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+  <path class="im-dash" d="M99 96 H315" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <text x="207" y="90" text-anchor="middle" font-size="10" fill="#E2E8F0">INVITE</text>
+  <path class="im-dash rev" d="M315 124 H104" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <text x="207" y="118" text-anchor="middle" font-size="10" fill="#E2E8F0">180 Ringing</text>
+  <path class="im-dash" d="M320 152 H536" stroke="${VIO}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <text x="430" y="146" text-anchor="middle" font-size="10" fill="#E2E8F0">200 OK</text>
+  <path class="im-dash rev" d="M536 182 H104" stroke="${GRN}" stroke-width="2.5" fill="none" marker-end="url(#ar-${type})"/>
+  <text x="320" y="176" text-anchor="middle" font-size="10" fill="#E2E8F0">RTP media (bidirectional)</text>`);
+
+// Global DID / TFN matrix with forwarding arcs
+templates['numbers'] = flowBase('', `
+  <circle cx="320" cy="112" r="46" fill="#0B1B33" stroke="${ACC}" stroke-width="1.5"/>
+  <text x="320" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#E2E8F0">SkyTel</text>
+  <text x="320" y="124" text-anchor="middle" font-size="10" fill="#94A3B8">DID / TFN</text>
+  ${['+1', '+44', '+91', '+27', '+63', '+92', '+263'].map((c, i) => {
+    const a = (i / 7) * Math.PI * 2 - Math.PI / 2;
+    const x = 320 + Math.cos(a) * 210;
+    const y = 112 + Math.sin(a) * 82;
+    return `<path class="im-dash" d="M320 112 L${x.toFixed(0)} ${y.toFixed(0)}" stroke="${i % 2 ? GRN : ACC}" stroke-width="1.4" fill="none" stroke-dasharray="5 9" style="animation-delay:${i * 0.12}s"/>
+    <rect x="${(x - 26).toFixed(0)}" y="${(y - 13).toFixed(0)}" width="52" height="26" rx="13" fill="#0B1B33" stroke="${i % 2 ? GRN : ACC}" stroke-width="1.2"/>
+    <text x="${x.toFixed(0)}" y="${(y + 4).toFixed(0)}" text-anchor="middle" font-size="11" font-weight="600" fill="#E2E8F0">${c}</text>`;
+  }).join('')}`);
+
+// Cloud PBX switchboard
+templates['switchboard'] = flowBase('', `
+  ${box(20, 74, 160, 72, 'Auto Attendant / IVR', 'menus · schedules', ACC)}
+  ${box(240, 74, 160, 72, 'Hunt Groups / Queues', 'ring strategies', GRN)}
+  ${box(460, 74, 160, 72, 'Global Extensions', 'DIDs · mobile · SIP', VIO)}
+  <path class="im-dash" d="M180 110 H236" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <path class="im-dash" d="M400 110 H456" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <circle class="im-pulse" cx="100" cy="110" r="42" fill="none" stroke="${ACC}" stroke-width="1" opacity=".45"/>
+  <circle class="im-pulse" cx="320" cy="110" r="42" fill="none" stroke="${GRN}" stroke-width="1" opacity=".45" style="animation-delay:.6s"/>
+  <circle class="im-pulse" cx="540" cy="110" r="42" fill="none" stroke="${VIO}" stroke-width="1" opacity=".45" style="animation-delay:1.2s"/>`);
+
+// AI transcription — waveform → tokens + CRM summary
+templates['ai-transcription'] = flowBase('', `
+  ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<rect class="im-bar" x="${20 + i * 11}" y="${100 - (i % 3) * 8}" width="7" height="${34 + ((i * 13) % 40)}" rx="3.5" fill="${ACC}" style="animation-delay:${i * 0.1}s"/>`).join('')}
+  <text x="66" y="168" text-anchor="middle" font-size="9" fill="#94A3B8">speech waveform</text>
+  <path class="im-dash" d="M130 112 H190" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <rect x="196" y="52" width="190" height="108" rx="10" fill="#0B1B33" stroke="${GRN}" stroke-width="1.4"/>
+  <text x="208" y="72" font-size="9" fill="#94A3B8">live transcript</text>
+  ${['Speaker A: Hi, I need…', 'Speaker B: Sure — order #…', 'Speaker A: Perfect, thanks'].map((t, i) => `<text class="im-fade" x="208" y="${92 + i * 22}" font-size="10" fill="#E2E8F0" style="animation-delay:${i * 0.8}s">${t}</text>`).join('')}
+  <path class="im-dash" d="M390 112 H450" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <rect x="456" y="66" width="164" height="88" rx="10" fill="#0B1B33" stroke="${VIO}" stroke-width="1.4"/>
+  <text x="470" y="86" font-size="10" font-weight="600" fill="#E2E8F0">CRM summary</text>
+  <text x="470" y="104" font-size="9" fill="#94A3B8">Intent: order status</text>
+  <text x="470" y="120" font-size="9" fill="#94A3B8">Sentiment: positive</text>
+  <text x="470" y="136" font-size="9" fill="#94A3B8">Next step: follow-up</text>`);
+
+// Fraud shield filtering packets
+templates['fraud-protection'] = flowBase('', `
+  <path d="M300 34 L392 66 V122 C392 164 350 190 300 206 C250 190 208 164 208 122 V66 Z" fill="#0B1B33" stroke="${ACC}" stroke-width="1.6"/>
+  <path d="M268 116 L292 140 L338 88" fill="none" stroke="${GRN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${[0, 1, 2, 3].map((i) => `<rect class="im-packet" x="24" y="${64 + i * 30}" width="34" height="16" rx="3" fill="${i === 2 ? '#EF4444' : ACC}" style="animation-delay:${i * 0.55}s"/>`).join('')}
+  <path d="M62 112 H196" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+  <path class="im-dash" d="M396 112 H604" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <text x="500" y="100" font-size="9" fill="#94A3B8">clean traffic → carrier</text>
+  <text class="im-fade" x="120" y="196" font-size="10" fill="#EF4444">flagged packet dropped</text>`);
+
+// Generic product flow
+templates['default'] = flowBase('', `
+  ${box(24, 82, 150, 60, 'Your App', 'REST / webhook', ACC)}
+  ${box(245, 82, 150, 60, 'SkyTel Cloud', 'voice + messaging', GRN)}
+  ${box(466, 82, 150, 60, 'Global Network', 'carrier / PSTN', VIO)}
+  <path class="im-dash" d="M174 112 H241" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <path class="im-dash" d="M395 112 H462" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+  <circle class="im-pulse" cx="320" cy="112" r="32" fill="none" stroke="${GRN}" stroke-width="1.2" opacity=".5"/>`);
+
+// Mapping of route type -> template key
+const ALIASES: Record<string, string> = {
+  'cc-routes': 'dialer',
+  'wholesale-voip': 'dialer',
+  'wholesale-voice': 'dialer',
+  'ai-dialer': 'dialer',
+  'outbound-contact-centers': 'dialer',
+  'telecom-operators': 'dialer',
+  'sip-trunking': 'sip-trunking',
+  'phone-numbers': 'numbers',
+  'call-forwarding': 'numbers',
+  'virtual-numbers': 'numbers',
+  'did-numbers': 'numbers',
+  'toll-free-numbers': 'numbers',
+  'number-management': 'numbers',
+  'number-portability': 'numbers',
+  'number-provisioning': 'numbers',
+  'class-5-calling': 'switchboard',
+  'enterprise-voice': 'switchboard',
+  'cloud-pbx': 'switchboard',
+  'business-voip': 'switchboard',
+  'contact-centers': 'switchboard',
+  'ai-transcription': 'ai-transcription',
+  'fraud-protection': 'fraud-protection',
+  'whatsapp-api': 'whatsapp-api',
+  'voice-api': 'voice-api',
+};
+
+const steps = ['Capture', 'Route', 'Automate', 'Analyze'];
+
+let svg = templates[ALIASES[type] ?? type] ?? '';
+
+// Workflow template for solutions / industries / use-cases
+if (!svg) {
+  let sec = type;
+  let slug = label ?? type;
+  if (type.startsWith('destination-')) {
+    const code = type.replace('destination-', '');
+    const PREFIX: Record<string, string> = { in: '91', pk: '92', ph: '63', za: '27', gb: '44', zw: '263', us: '1' };
+    svg = flowBase('', `
+      ${box(30, 74, 150, 66, 'Global Caller', 'PSTN / SIP', ACC)}
+      ${box(245, 62, 150, 90, '+' + (PREFIX[code] ?? code), 'local DID / TFN', GRN)}
+      ${box(460, 74, 150, 66, 'Your Team / App', 'voice · WhatsApp', VIO)}
+      <path class="im-dash" d="M180 107 H241" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+      <path class="im-dash" d="M395 107 H456" stroke="${GRN}" stroke-width="2" fill="none" marker-end="url(#ar-${type})"/>
+      <text x="320" y="186" text-anchor="middle" font-size="10" fill="#94A3B8">1s/1s per-second billing · published rate card</text>
+      <circle class="im-pulse" cx="320" cy="107" r="46" fill="none" stroke="${GRN}" stroke-width="1" opacity=".4"/>`);
+  } else {
+    if (type.startsWith('industry-')) {
+      const ind = type.replace('industry-', '');
+      steps.splice(0, steps.length, 'Engage', 'Verify', 'Route', 'Report');
+      slug = label ?? ind;
+    }
+    svg = flowBase('', `
+      ${steps.map((s, i) => {
+        const x = 24 + i * 156;
+        return `${box(x, 78, 120, 64, s, `step ${i + 1} of 4`, i % 2 ? GRN : ACC)}
+        ${i < 3 ? `<path class="im-dash" d="M${x + 120} 110 H${x + 152}" stroke="${ACC}" stroke-width="2" fill="none" marker-end="url(#ar-${type})" style="animation-delay:${i * 0.2}s"/>` : ''}`;
+      }).join('')}
+      <text x="320" y="186" text-anchor="middle" font-size="10" fill="#94A3B8">one account · unified webhooks · published rates</text>`);
+  }
+}
+---
+
+<div class="im-frame">
+  <Fragment set:html={svg} />
+</div>
+
+<style>
+  .im-frame {
+    background: #071426;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 14px;
+    overflow: hidden;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .im-frame :global(svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .im-frame :global(.im-dash) {
+    stroke-dasharray: 8 10;
+    animation: im-dash 1.8s linear infinite;
+  }
+  .im-frame :global(.im-dash.rev) {
+    animation-direction: reverse;
+  }
+  .im-frame :global(.im-bar) {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: im-bar 1.1s ease-in-out infinite alternate;
+  }
+  .im-frame :global(.im-pulse) {
+    animation: im-pulse 2.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .im-frame :global(.im-packet) {
+    animation: im-packet 2.6s linear infinite;
+  }
+  .im-frame :global(.im-fade) {
+    animation: im-fade 3.2s ease-in-out infinite;
+  }
+  @keyframes im-dash {
+    to {
+      stroke-dashoffset: -36;
+    }
+  }
+  @keyframes im-bar {
+    from {
+      transform: scaleY(0.35);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes im-pulse {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.92);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+  @keyframes im-packet {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(150px);
+      opacity: 0;
+    }
+  }
+  @keyframes im-fade {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .im-frame :global(*) {
+      animation: none !important;
+    }
+  }
+</style>

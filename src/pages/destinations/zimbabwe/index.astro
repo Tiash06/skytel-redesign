@@ -5,6 +5,8 @@ import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
 import MarketCard from "../../../components/visuals/DestinationCard.astro";
 import { siteFacts } from "../../../data/site-facts";
+import AeoBlocks from "../../../components/AeoBlocks.astro";
+import InternalMotionGraphics from "../../../components/visuals/InternalMotionGraphics.astro";
 const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -20,7 +22,11 @@ const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
       primaryCTAHref="/signup/"
       secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
-    />
+    >
+      <div class="mt-10 max-w-3xl mx-auto">
+        <InternalMotionGraphics type="destination-zw" label="Zimbabwe" />
+      </div>
+    </Hero>
 
   <MarketCard code="zw" />
 
@@ -62,6 +68,7 @@ const { MapPin, Globe, CheckCircle, ArrowRight } = LucideIcons;
       secondaryCTAHref="/contact/"
     />
 
+    <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

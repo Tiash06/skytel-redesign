@@ -19,6 +19,14 @@ const serviceSchema = {
   "applicationCategory": "AI / Speech-to-Text",
   "description": "Real-time speech-to-text transcription, call summaries, sentiment tagging, and CRM sync for voice and WhatsApp calls.",
   "provider": { "@type": "Organization", "name": "SkyTel Services", "url": "https://skytelservices.com" },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 0.0015,
+    "priceSpecification": { "@type": "UnitPriceSpecification", "price": 0.0015, "priceCurrency": "USD", "unitText": "minute", "billingIncrement": 1, "unitCode": "SEC" },
+    "availability": "https://schema.org/InStock",
+    "url": "https://skytelservices.com/pricing/"
+  },
   "keywords": ["AI transcription", "real-time transcription", "call summaries", "sentiment analysis", "CRM integration", "speech-to-text"]
 };
 
@@ -56,7 +64,7 @@ const breadcrumbSchema = {
 import AeoBlocks from "../../../components/AeoBlocks.astro";
 ---
 
-<BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/ai-transcription/`} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
+<BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/ai-transcription/`} jsonLd={[serviceSchema]}>
 
   <NavMenu />
 

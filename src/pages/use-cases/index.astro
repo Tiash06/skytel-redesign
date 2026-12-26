@@ -2,6 +2,8 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { NavMenu, Footer } from "@/components/composite";
 import { Container, Grid, Section } from "@/components/layout";
+import AeoBlocks from "@/components/AeoBlocks.astro";
+import InternalMotionGraphics from "@/components/visuals/InternalMotionGraphics.astro";
 import * as LucideIcons from 'lucide-react';
 const { MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, Users, Settings, ArrowRight, Layers, Mail, Lock, Headphones, Cpu } = LucideIcons;
 const UsersIcon = LucideIcons.Users;
@@ -15,8 +17,11 @@ const UsersIcon = LucideIcons.Users;
         <h1 id="hero-heading" class="display-lg text-white font-bold text-center mb-4">Proven playbooks for voice and messaging.</h1>
         <p class="lead text-white/70 text-center mb-10 max-w-3xl mx-auto">Battle-tested architectures for AI agents, high-CPS contact centers, privacy-preserving number masking, omnichannel verification, and Teams migration. Copy, adapt, deploy.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center" data-reveal-up>
-          <a href="/developers/quickstarts/" class="btn btn-primary btn-lg">View all quickstarts</a>
-          <a href="/contact/" class="btn btn-outline btn-lg">Request custom playbook</a>
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/contact/" class="btn btn-outline btn-lg">Contact sales</a>
+        </div>
+        <div class="mt-10 mx-auto max-w-3xl">
+          <InternalMotionGraphics type="use-cases" label="Use Cases" />
         </div>
       </Container>
     </section>
@@ -159,6 +164,7 @@ const UsersIcon = LucideIcons.Users;
         <a href="/contact/" class="btn btn-secondary btn-lg">Request custom playbook</a>
       </Container>
     </Section>
+    <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

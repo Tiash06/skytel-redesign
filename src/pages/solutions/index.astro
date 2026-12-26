@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavMenu from "../../components/NavMenu.astro";
 import { Footer } from "../../components/composite";
 import AeoBlocks from "../../components/AeoBlocks.astro";
+import InternalMotionGraphics from "../../components/visuals/InternalMotionGraphics.astro";
 
 const solutions = [
   {
@@ -32,11 +33,6 @@ const solutions = [
   },
 ];
 
-const faq = [
-  { q: "What solutions does SkyTel offer?", a: "SkyTel packages its platform into five solutions: AI Dialer, Business VoIP, Contact Centers, Enterprise Voice, and Telecom Operators. All run on the same account with published rates and 1s/1s voice billing." },
-  { q: "Are solutions billed differently from products?", a: "No. Every solution uses the same published list rates (from $0.0015/min) and per-second (1s/1s) voice billing with no minimum commitment. Optional volume tiers discount the same rates." },
-  { q: "How many countries do solutions cover?", a: "SkyTel covers 6 core markets / 15 countries with published rate cards for 9 destinations." },
-];
 ---
 
 <BaseLayout title="Solutions — SkyTel Services" description="SkyTel solutions for AI dialers, business VoIP, contact centers, enterprise voice and telecom operators — published per-second rates, no minimum commit.">
@@ -48,7 +44,10 @@ const faq = [
         <p class="lead text-gray-300 mb-8">Voice, WhatsApp, SIP and numbers packaged for the way your team operates — published per-second rates, no minimum commitment.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
-          <a href="/pricing/" class="btn btn-outline btn-lg">View Pricing</a>
+          <a href="/contact/" class="btn btn-outline btn-lg">Contact sales</a>
+        </div>
+        <div class="mt-10 mx-auto max-w-3xl">
+          <InternalMotionGraphics type="solutions" label="Solutions" />
         </div>
       </div>
     </section>
@@ -79,7 +78,6 @@ const faq = [
         "Contact Centers: voice, WhatsApp and SMS with unified webhooks",
         "Telecom Operators: wholesale termination and DID origination",
       ]}
-      faq={faq}
     />
   </main>
   <Footer />

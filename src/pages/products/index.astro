@@ -6,6 +6,7 @@ import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
 import { siteFacts } from "../../data/site-facts";
 import AeoBlocks from "../../components/AeoBlocks.astro";
+import InternalMotionGraphics from "../../components/visuals/InternalMotionGraphics.astro";
 const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -20,7 +21,11 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
       primaryCTAHref="/signup/"
       secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
-    />
+    >
+      <div class="mt-8 w-full">
+        <InternalMotionGraphics type="products" label="Products" />
+      </div>
+    </Hero>
 
     <Section class="bg-bg-secondary">
       <Container class="py-16 lg:py-24">

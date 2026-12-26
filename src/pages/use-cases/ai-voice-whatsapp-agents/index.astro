@@ -2,6 +2,8 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { NavMenu, Footer } from "@/components/composite";
 import { Container, Section } from "@/components/layout";
+import AeoBlocks from "@/components/AeoBlocks.astro";
+import InternalMotionGraphics from "@/components/visuals/InternalMotionGraphics.astro";
 import * as LucideIcons from 'lucide-react';
 const { Cpu, MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, ArrowLeft, Layers, FileCode, Terminal, Users, Settings } = LucideIcons;
 const GlobeIcon = LucideIcons.Globe;
@@ -51,10 +53,11 @@ console.log('WhatsApp sent:', msg.id);
         <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">AI Voice & WhatsApp Agents</h1>
         <p class="lead text-white/70 max-w-3xl">Build conversational agents that place and receive PSTN calls, send and receive WhatsApp messages, and escalate seamlessly between channels — all from a single LLM tool-call interface.</p>
         <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
-          <a href="/developers/quickstarts/" class="btn btn-primary">Quickstart</a>
-          <a href="/developers/mcp/" class="btn btn-outline">MCP Server Docs</a>
-          <a href="/products/voice-api/" class="btn btn-outline">Voice API</a>
-          <a href="/products/whatsapp-api/" class="btn btn-outline">WhatsApp API</a>
+          <a href="/signup/" class="btn btn-primary">Start free, $25 credit</a>
+          <a href="/contact/" class="btn btn-outline">Contact sales</a>
+        </div>
+        <div class="mt-10 max-w-3xl">
+          <InternalMotionGraphics type="ai-voice-whatsapp-agents" label="AI Voice & WhatsApp Agents" />
         </div>
       </Container>
     </section>
@@ -200,6 +203,7 @@ console.log('WhatsApp sent:', msg.id);
         </div>
       </Container>
     </Section>
+    <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

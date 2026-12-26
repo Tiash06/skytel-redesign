@@ -3,7 +3,7 @@
  * Direct-Answer Summary Box + <details> FAQ accordion for AI answer engines (GEO/AEO).
  * Copy comes from src/data/aeo-content.ts (grounded in site-facts.ts + rates-unified.ts).
  */
-import { getAeoFor } from '../data/aeo-content';
+import { getAeoFor, getComparisonFor, getQuickstartFor, DEFAULT_FAQ } from '../data/aeo-content';
 import { siteFacts } from '../data/site-facts';
 
 interface Props {
@@ -21,11 +21,9 @@ const points = Astro.props.points ?? aeo?.points ?? [
   'Published list rates for 9 destinations across 6 core markets / 15 countries',
   '$25 free credit on signup, no contract',
 ];
-const faq = Astro.props.faq ?? aeo?.faq ?? [
-  { q: 'How is SkyTel billed?', a: 'Voice calls are billed per second (1s/1s) in 1-second increments at published per-minute rates with no minimum commitment and no contract.' },
-  { q: 'Which countries does SkyTel cover?', a: 'SkyTel covers 6 core markets / 15 countries with published rate cards for 9 destinations, starting at $0.0015/min (United States).' },
-  { q: 'How do I start?', a: 'Sign up to get $25 in free credit. Published rates and API keys are available immediately.' },
-];
+const faq = Astro.props.faq ?? aeo?.faq ?? DEFAULT_FAQ;
+const comparison = getComparisonFor(Astro.url.pathname);
+const quickstart = getQuickstartFor(Astro.url.pathname);
 ---
 
 <section class="bg-bg-secondary py-16" aria-labelledby="direct-answer-heading">
@@ -65,6 +63,41 @@ const faq = Astro.props.faq ?? aeo?.faq ?? [
         </div>
       </dl>
     </div>
+  </div>
+</section>
+
+<section class="py-16" aria-labelledby="aeo-compare-heading">
+  <div class="container max-w-4xl mx-auto">
+    <h2 id="aeo-compare-heading" class="display-sm font-bold text-fg mb-6">{comparison.title}</h2>
+    <div class="overflow-x-auto card border border-border rounded-xl bg-bg">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-bg-secondary text-fg">
+          <tr>
+            {comparison.headers.map((h) => (
+              <th scope="col" class="px-4 py-3 font-semibold">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.rows.map((row) => (
+            <tr class="border-t border-border">
+              {row.map((cell, i) => (
+                <td class={`px-4 py-3 ${i === 0 ? 'font-medium text-fg' : 'text-fg-secondary'}`}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {comparison.note && <p class="text-fg-muted text-xs mt-3">{comparison.note}</p>}
+  </div>
+</section>
+
+<section class="bg-bg-secondary py-16" aria-labelledby="aeo-quickstart-heading">
+  <div class="container max-w-3xl mx-auto">
+    <h2 id="aeo-quickstart-heading" class="display-sm font-bold text-fg mb-2">Integration quickstart</h2>
+    <p class="text-fg-muted text-sm mb-6">{quickstart.title} — API host <code class="text-xs">{siteFacts.apiHost}</code>.</p>
+    <pre class="card card-padded border border-border rounded-xl bg-bg overflow-x-auto text-xs"><code>{quickstart.code}</code></pre>
   </div>
 </section>
 

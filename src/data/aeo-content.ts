@@ -25,6 +25,14 @@ export interface AeoEntry {
 const BILLING_VOICE = `Voice usage is billed per second (1s/1s) in 1-second increments at published per-minute rates, with no minimum commitment and no contract.`;
 const PUBLISHED = `SkyTel publishes list rates for ${RATE_CARD_COUNT} destinations, starting at ${LOWEST_RATE}.`;
 
+export const DEFAULT_FAQ: FaqItem[] = [
+  { q: 'How is SkyTel billed?', a: 'Voice calls are billed per second (1s/1s) in 1-second increments at published per-minute rates with no minimum commitment and no contract.' },
+  { q: 'Which countries does SkyTel cover?', a: 'SkyTel covers 6 core markets / 15 countries with published rate cards for 9 destinations, starting at $0.0015/min (United States).' },
+  { q: 'Is there a minimum commitment?', a: 'No. Pay-as-you-go has a $0 minimum, no contract and no monthly spend requirement. Optional volume tiers are available at 100,000+ and 500,000+ min/mo.' },
+  { q: 'What is the lowest published rate?', a: 'Voice rates start at $0.0015/min for United States landline and mobile, billed per second (1s/1s). Published rates cover 9 destinations.' },
+  { q: 'How do I start?', a: 'Sign up to get $25 in free credit. Published rates and API keys are available immediately.' },
+];
+
 const defaultFaq = (name: string, answer: string): FaqItem[] => [
   { q: `What is ${name}?`, a: answer },
   {
@@ -324,7 +332,144 @@ export function getAeoFor(pathname: string): AeoEntry | null {
     const answer = `SkyTel ${name} is an implementation playbook built on SkyTel Voice API, WhatsApp API, SIP trunking and phone numbers, billed per second (1s/1s) at published rates with no minimum commitment.`;
     return { name, answer, points: ['Built on one SkyTel account and API', 'Published rates from $0.0015/min', 'No minimum commitment, $25 free credit'], faq: defaultFaq(name, answer) };
   }
+  if (segs.length === 1 && ['products', 'solutions', 'industries', 'use-cases', 'destinations', 'pricing'].includes(section)) {
+    const roots: Record<string, { name: string; answer: string; points: string[] }> = {
+      products: { name: 'SkyTel Products', answer: 'SkyTel offers Voice API, WhatsApp API, CC Routes, SIP Trunking, Phone Numbers, Enterprise Voice / Cloud PBX, AI Transcription and more on one account, with published rates for 9 destinations, 1s/1s voice billing and no minimum commitment.', points: ['27 products on one account and API', 'Published rates for 9 destinations', '1s/1s billing, no minimum commitment, $25 free credit'] },
+      solutions: { name: 'SkyTel Solutions', answer: 'SkyTel packages voice, WhatsApp, SIP and number products into five solutions — AI Dialer, Business VoIP, Contact Centers, Enterprise Voice and Telecom Operators — all on one account with published rates, 1s/1s voice billing and no minimum commitment.', points: ['Five solutions, one account', 'Published rates for 9 destinations', 'No minimum commitment, $25 free credit'] },
+      industries: { name: 'SkyTel Industries', answer: 'SkyTel provides voice, WhatsApp messaging, local DIDs and Cloud PBX for BPO/contact centers, e-commerce, fintech, healthcare, hospitality and logistics teams, billed per second (1s/1s) at published rates with no minimum commitment.', points: ['Workflows tailored to six verticals', '6 core markets / 15 countries', 'No minimum commitment, $25 free credit'] },
+      'use-cases': { name: 'SkyTel Use Cases', answer: 'SkyTel implementation playbooks cover AI voice and WhatsApp agents, outbound contact centers, number masking, omnichannel verification and enterprise SIP migration, built on one account with published per-second rates.', points: ['Five end-to-end implementation playbooks', 'Built on Voice API, WhatsApp API, SIP and numbers', 'Published rates, 1s/1s billing, no minimum commitment'] },
+      destinations: { name: 'SkyTel Destinations', answer: 'SkyTel serves 6 core markets across 15 countries, with published rate cards for 9 destinations: United States, United Kingdom, India, Pakistan, Germany, Brazil, Philippines, South Africa and Zimbabwe.', points: ['Published rate cards for 9 destinations', '6 core markets / 15 countries', '1s/1s billing, no minimum commitment'] },
+      pricing: { name: 'SkyTel Pricing', answer: 'SkyTel publishes list rates for 9 destinations starting at $0.0015/min (United States landline and mobile), billed per second (1s/1s) with no minimum commitment, no contract and a $25 signup credit.', points: ['Per-second (1s/1s) voice billing', '9 published destination rate cards', 'No minimum commitment; optional volume tiers'] },
+    };
+    const r = roots[section];
+    return { name: r.name, answer: r.answer, points: r.points, faq: DEFAULT_FAQ };
+  }
   return null;
+}
+
+export interface ComparisonTable {
+  title: string;
+  headers: string[];
+  rows: string[][];
+  note?: string;
+}
+
+const destinationRateRows = () =>
+  Object.values(rates).map((r) => [r.name, `$${r.landline.toFixed(4)}`, `$${r.mobile.toFixed(4)}`, `$${r.sms.toFixed(4)}`]);
+
+/** Grounded comparison table for every internal page, keyed by route. */
+export function getComparisonFor(pathname: string): ComparisonTable {
+  const path = normalize(pathname);
+  const [section, slug] = path.split('/').filter(Boolean);
+
+  if (section === 'products' && slug === 'whatsapp-api') {
+    return {
+      title: 'WhatsApp messaging vs voice pricing',
+      headers: ['Channel', 'Billing unit', 'Published price'],
+      rows: [
+        ['WhatsApp service conversation', '24-hour session', '$0.005'],
+        ['WhatsApp marketing conversation', '24-hour session', '$0.015'],
+        ['WhatsApp utility conversation', '24-hour session', '$0.010'],
+        ['WhatsApp authentication conversation', '24-hour session', '$0.012'],
+        ['WhatsApp voice call', 'Per second (1s/1s)', '$0.008/min'],
+        ['SkyTel Voice API call', 'Per second (1s/1s)', 'From $0.0015/min'],
+      ],
+      note: 'First 1,000 user-initiated service sessions per month are free. Messaging is billed per 24-hour session; voice is billed per second (1s/1s).',
+    };
+  }
+
+  const numbersProduct = ['phone-numbers', 'toll-free-numbers', 'call-forwarding', 'number-management', 'number-portability', 'number-provisioning'].includes(slug ?? '');
+  if ((section === 'products' && numbersProduct) || ['virtual-numbers', 'did-numbers'].includes(section)) {
+    return {
+      title: 'DID vs Toll-Free Number (TFN)',
+      headers: ['Feature', 'Local DID', 'Toll-Free Number (TFN)'],
+      rows: [
+        ['Inbound calls', 'Local number, local presence', 'Toll-free line for inbound callers'],
+        ['Outbound caller ID', 'Yes, where regulation allows', 'Yes'],
+        ['Provisioning', 'Dashboard or API', 'Dashboard or API, subject to availability'],
+        ['Porting', 'Number portability supported', 'Supported where available'],
+        ['Best for', 'Local presence, 2FA, number masking', 'Support and sales lines'],
+        ['Usage billing', 'Per second (1s/1s) at published rates', 'Per second (1s/1s) at published rates'],
+      ],
+      note: `Coverage: ${COVERAGE_LINE} with published rate cards for ${RATE_CARD_COUNT} destinations.`,
+    };
+  }
+
+  const pbxProduct = ['class-5-calling', 'enterprise-voice', 'cloud-pbx'].includes(slug ?? '');
+  const pbxSolution = section === 'solutions' && ['business-voip', 'enterprise-voice', 'contact-centers'].includes(slug ?? '');
+  if ((section === 'products' && pbxProduct) || pbxSolution) {
+    return {
+      title: 'Cloud PBX feature matrix',
+      headers: ['Capability', 'What it does', 'Included'],
+      rows: [
+        ['Auto attendant / IVR', 'Multi-level menus, schedules, time-based routing', 'Yes'],
+        ['Hunt groups & call queues', 'Ring strategies, queues, caller wait handling', 'Yes'],
+        ['Global extensions', 'DIDs, mobile, SIP devices and web apps', 'Yes'],
+        ['Voicemail-to-email', 'Voicemail delivered to inbox', 'Yes'],
+        ['Call recording', 'Consent-aware recording and storage', 'Yes'],
+        ['Call analytics', 'Real-time dashboards and CDRs', 'Yes'],
+        ['CRM integrations', 'Sync calls and contacts with your CRM', 'Yes'],
+        ['Conferencing', 'Multi-party calling', 'Yes'],
+      ],
+      note: 'Cloud PBX is part of the Enterprise Voice / Class 5 product stack, billed per second (1s/1s) with no minimum commitment.',
+    };
+  }
+
+  if (section === 'destinations') {
+    return {
+      title: 'Published rate card — 9 destinations',
+      headers: ['Destination', 'Landline ($/min)', 'Mobile ($/min)', 'SMS ($/msg)'],
+      rows: destinationRateRows(),
+      note: `Voice is billed per second (1s/1s) at the published per-minute rate. Lowest rate: ${LOWEST_RATE}.`,
+    };
+  }
+
+  return {
+    title: 'Per-second (1s/1s) vs 60s/60s billing math',
+    headers: ['Call length', 'SkyTel 1s/1s @ $0.0015/min', '60s/60s @ $0.0015/min'],
+    rows: [
+      ['3 seconds', '$0.000075', '$0.0015'],
+      ['15 seconds', '$0.000375', '$0.0015'],
+      ['30 seconds', '$0.00075', '$0.0015'],
+      ['60 seconds', '$0.0015', '$0.0015'],
+    ],
+    note: 'Formula: rate per minute ÷ 60 × billable seconds, 1-second minimum. No minimum commitment and no contract.',
+  };
+}
+
+const DEST_CODES: Record<string, string> = {
+  india: 'IN',
+  pakistan: 'PK',
+  philippines: 'PH',
+  'south-africa': 'ZA',
+  'united-kingdom': 'GB',
+  zimbabwe: 'ZW',
+};
+
+/** Grounded quickstart cURL/JSON snippet for every internal page, keyed by route. */
+export function getQuickstartFor(pathname: string): { title: string; code: string } {
+  const path = normalize(pathname);
+  const [section, slug] = path.split('/').filter(Boolean);
+
+  if (section === 'products' && slug === 'whatsapp-api') {
+    return {
+      title: 'Send a WhatsApp template message',
+      code: `curl -X POST ${siteFacts.apiHost}/v1/messages/whatsapp \\\n  -H "Authorization: Bearer $SKYTEL_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"from":"+14155550123","to":"+447700900123","template":"order_update","variables":["ORD-1042"]}'`,
+    };
+  }
+
+  if (section === 'destinations' && slug) {
+    const cc = DEST_CODES[slug] ?? 'US';
+    return {
+      title: 'Provision a local DID',
+      code: `curl -X POST ${siteFacts.apiHost}/v1/numbers \\\n  -H "Authorization: Bearer $SKYTEL_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"country":"${cc}","type":"local","capabilities":["voice","sms"]}'`,
+    };
+  }
+
+  return {
+    title: 'Create an outbound call',
+    code: `curl -X POST ${siteFacts.apiHost}/v1/calls \\\n  -H "Authorization: Bearer $SKYTEL_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"from":"+14155550123","to":"+447700900123","webhook_url":"https://app.example.com/webhooks/calls"}'`,
+  };
 }
 
 export const aeoEntries = { productCopy, solutionCopy };

@@ -2,6 +2,8 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { NavMenu, Footer } from "@/components/composite";
 import { Container, Section } from "@/components/layout";
+import AeoBlocks from "@/components/AeoBlocks.astro";
+import InternalMotionGraphics from "@/components/visuals/InternalMotionGraphics.astro";
 import * as LucideIcons from 'lucide-react';
 const { Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, Users, Settings, Activity, BarChart3, RotateCcw, TrendingUp } = LucideIcons;
 
@@ -23,10 +25,12 @@ const apiControlCode = `PATCH /routes/{id} { priority, max_rate }`;
         </nav>
         <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">Outbound Contact Centers & Dialers</h1>
         <p class="lead text-white/70 max-w-3xl">High-CPS termination with real-time routing control, per-second billing, and dialer-friendly webhooks for predictive, preview, and progressive dialing modes.</p>
-        <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
-          <a href="/products/cc-routes/" class="btn btn-primary">CC Routes Product</a>
-          <a href="/pricing/" class="btn btn-outline">Pricing Calculator</a>
-          <a href="/developers/docs/" class="btn btn-outline">API Docs</a>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a href="/signup/" class="btn btn-primary">Start free, $25 credit</a>
+          <a href="/contact/" class="btn btn-outline">Contact sales</a>
+        </div>
+        <div class="mt-10 max-w-3xl">
+          <InternalMotionGraphics type="outbound-contact-centers" label="outbound-contact-centers" />
         </div>
       </Container>
     </section>
@@ -138,6 +142,7 @@ const apiControlCode = `PATCH /routes/{id} { priority, max_rate }`;
         </div>
       </Container>
     </Section>
+    <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

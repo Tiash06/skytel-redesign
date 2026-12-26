@@ -5,7 +5,7 @@
  */
 import { siteFacts } from '../data/site-facts';
 import { rates } from '../data/rates-unified';
-import { getAeoFor, COVERAGE_LINE, RATE_CARD_COUNT, LOWEST_RATE, type FaqItem } from '../data/aeo-content';
+import { getAeoFor, COVERAGE_LINE, RATE_CARD_COUNT, LOWEST_RATE, DEFAULT_FAQ, type FaqItem } from '../data/aeo-content';
 
 const SITE = siteFacts.siteUrl;
 
@@ -119,8 +119,8 @@ export function buildPageSchema({ pathname, title, description }: PageSchemaInpu
   };
 
   const entitySections = ['products', 'solutions', 'industries', 'use-cases', 'destinations', 'wholesale-voip'];
-  if (entitySections.includes(section) && slug) {
-    const isSoftware = section === 'products' && SOFTWARE_PRODUCTS.has(slug);
+  if (entitySections.includes(section)) {
+    const isSoftware = section === 'products' && SOFTWARE_PRODUCTS.has(slug ?? '');
     const entity: Record<string, unknown> = {
       '@type': isSoftware ? 'SoftwareApplication' : 'Service',
       '@id': `${url}#service`,
@@ -136,9 +136,31 @@ export function buildPageSchema({ pathname, title, description }: PageSchemaInpu
       entity.operatingSystem = 'Web, REST API';
     }
     graph.push(entity);
+  } else if (section !== 'pricing') {
+    // Generic domain entity so every remaining page carries Service + Offer schema.
+    graph.push({
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: aeo?.name ?? name,
+      description: aeo?.answer ?? description,
+      provider: { '@id': `${SITE}/#organization` },
+      areaServed,
+      url,
+      offers: baseOffer,
+    });
   }
 
   if (section === 'pricing') {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: aeo?.name ?? name,
+      description: aeo?.answer ?? description,
+      provider: { '@id': `${SITE}/#organization` },
+      areaServed,
+      url,
+      offers: baseOffer,
+    });
     graph.push({
       '@type': 'OfferCatalog',
       '@id': `${url}#rate-card`,
@@ -188,11 +210,45 @@ export function buildPageSchema({ pathname, title, description }: PageSchemaInpu
     });
   }
 
+  if (path === '/') {
+    // Matches the visible FAQ accordion on the homepage.
+    const homeFaqs: FaqItem[] = [
+      { q: 'Is there a minimum commit?', a: 'No. Pay-as-you-go has a $0 minimum and no contract. Optional volume tiers (5% off at 100,000+ min/month, 10% off at 500,000+ min/month) discount the same published rates.' },
+      { q: 'How is billing calculated?', a: 'Voice calls are billed per second (1s/1s): published per-minute rate \u00f7 60 \u00d7 billable seconds, 1-second minimum. WhatsApp messaging is billed per 24-hour conversation session by category; WhatsApp voice calls use 1s/1s billing.' },
+      { q: 'Can I see rates before I sign up?', a: 'Yes. The rate table and cost calculator are public.' },
+      { q: 'What do I get when I sign up?', a: '$25 in free credit to test the network.' },
+      { q: 'Can AI agents use SkyTel?', a: 'Yes, through the Voice API, WhatsApp API, SIP trunks, the MCP server and agent skills.' },
+      { q: 'Is WhatsApp Business API included?', a: 'Yes. Official WhatsApp Business API with template management, webhooks, and voice-enabled flows.' },
+    ];
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: homeFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
+
   if (aeo?.faq?.length) {
     graph.push({
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
       mainEntity: aeo.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
+
+  // Every remaining page renders the shared AEO FAQ block, so its FAQPage schema matches visible copy.
+  if (!graph.some((n) => n['@type'] === 'FAQPage')) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: DEFAULT_FAQ.map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },

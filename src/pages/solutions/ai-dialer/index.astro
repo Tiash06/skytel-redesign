@@ -4,6 +4,7 @@ import NavMenu from "../../../components/NavMenu.astro";
 import { Footer } from "../../../components/composite";
 const title = "AI Dialer";
 import AeoBlocks from "../../../components/AeoBlocks.astro";
+import InternalMotionGraphics from "../../../components/visuals/InternalMotionGraphics.astro";
 ---
 <BaseLayout title={`${title} — SkyTel Services`} description={`${title} — enterprise voice, numbers and intelligent calling on one SkyTel platform.`}>
   <NavMenu />
@@ -13,8 +14,11 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
         <h1 class="display-lg text-white font-bold mb-4">{title}</h1>
         <p class="lead text-gray-300 mb-8">Enterprise voice, global numbers, and intelligent calling — connected in one powerful communications platform.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/contact/" class="btn btn-primary btn-lg">Talk to Sales</a>
-          <a href="/pricing/" class="btn btn-outline btn-lg">View Pricing</a>
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/contact/" class="btn btn-outline btn-lg">Contact sales</a>
+        </div>
+        <div class="mt-10">
+          <InternalMotionGraphics type="ai-dialer" label="ai-dialer" />
         </div>
       </div>
     </section>
