@@ -53,6 +53,7 @@ const breadcrumbSchema = {
     { "@type": "ListItem", "position": 3, "name": "AI-Driven Call Transcription & Intelligence", "item": "https://skytelservices.com/products/ai-transcription/" }
   ]
 };
+import AeoBlocks from "../../../components/AeoBlocks.astro";
 ---
 
 <BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/ai-transcription/`} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
@@ -64,7 +65,7 @@ const breadcrumbSchema = {
     <section class="bg-bg-secondary py-10">
       <Container>
         <div class="card card-padded glass-panel max-w-4xl mx-auto">
-          <h2 class="display-sm text-fg mb-3">AI-Driven Call Transcription &amp; Intelligence — Direct Answer</h2>
+          <h2 class="display-sm text-fg mb-3">AI-Driven Call Transcription & Intelligence — Direct Answer</h2>
           <p class="text-fg-secondary mb-6">
             AI-driven call transcription converts voice to text in real time or after each call, generates call summaries, tags sentiment and outcomes, and syncs everything with your CRM — for voice and WhatsApp calls on one SkyTel account.
           </p>
@@ -152,6 +153,7 @@ const breadcrumbSchema = {
       secondaryCTALabel="Read the docs"
       secondaryCTAHref="/developers/docs/"
     />
+      <AeoBlocks />
   </main>
 
   <Footer />

@@ -57,6 +57,7 @@ const breadcrumbSchema = {
     { "@type": "ListItem", "position": 3, "name": "Wholesale & Enterprise VoIP", "item": "https://skytelservices.com/products/wholesale-voip/" }
   ]
 };
+import AeoBlocks from "../../../components/AeoBlocks.astro";
 ---
 
 <BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/wholesale-voip/`} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
@@ -68,9 +69,9 @@ const breadcrumbSchema = {
     <section class="bg-bg-secondary py-10">
       <Container>
         <div class="card card-padded glass-panel max-w-4xl mx-auto">
-          <h2 class="display-sm text-fg mb-3">Wholesale &amp; Enterprise VoIP — Direct Answer</h2>
+          <h2 class="display-sm text-fg mb-3">Wholesale & Enterprise VoIP — Direct Answer</h2>
           <p class="text-fg-secondary mb-6">
-            Wholesale VoIP is carrier-grade voice termination sold to businesses, carriers and call centres with published rates, per-second (1s/1s) billing and no minimum commitment. SkyTel provides global SIP trunks, CC routes for dialers and 150+ destinations. Compare key attributes below.
+            Wholesale VoIP is carrier-grade voice termination sold to businesses, carriers and call centres with published rates, per-second (1s/1s) billing and no minimum commitment. SkyTel provides global SIP trunks, CC routes for dialers and 15 countries. Compare key attributes below.
           </p>
           <div class="overflow-x-auto rounded-xl border border-border">
             <table class="w-full min-w-[560px] text-left text-sm" role="table">
@@ -86,7 +87,7 @@ const breadcrumbSchema = {
                 <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Billing</th><td class="px-4 py-3 text-fg">1s/1s</td><td class="px-4 py-3 text-fg-secondary">60/60 (typical)</td><td class="px-4 py-3 text-fg-secondary">Varies / not verified</td></tr>
                 <tr><th scope="row" class="px-4 py-3 font-medium text-fg">CPS</th><td class="px-4 py-3 text-fg">High-CPS, upgradeable</td><td class="px-4 py-3 text-fg-secondary">20 default (Telnyx); 1 default (Twilio)</td><td class="px-4 py-3 text-fg-secondary">Not verified</td></tr>
                 <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Minimum commit</th><td class="px-4 py-3 text-fg">None</td><td class="px-4 py-3 text-fg-secondary">None</td><td class="px-4 py-3 text-fg-secondary">Varies</td></tr>
-                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Uptime SLA</th><td class="px-4 py-3 text-fg">99.99%</td><td class="px-4 py-3 text-fg-secondary">99.95%–99.99%</td><td class="px-4 py-3 text-fg-secondary">99.998% claim</td></tr>
+                <tr><th scope="row" class="px-4 py-3 font-medium text-fg">Uptime SLA</th><td class="px-4 py-3 text-fg">Not published</td><td class="px-4 py-3 text-fg-secondary">Not published</td><td class="px-4 py-3 text-fg-secondary">Not published</td></tr>
               </tbody>
             </table>
           </div>
@@ -115,7 +116,7 @@ const breadcrumbSchema = {
         </div>
         <Grid cols={3} gap="lg">
           <FeatureCard icon={Cpu} title="High-CPS Termination" description="Handle thousands of concurrent calls with stable routes." />
-          <FeatureCard icon={Users} title="Global SIP Trunks" description="Elastic channels across 150+ destinations with instant provisioning." />
+          <FeatureCard icon={Users} title="Global SIP Trunks" description="Elastic channels across 15 countries with instant provisioning." />
           <FeatureCard icon={Phone} title="1s/1s Billing" description="Per-second billing from the first second — no rounding up." />
         </Grid>
       </Container>
@@ -129,7 +130,7 @@ const breadcrumbSchema = {
         </div>
         <div class="text-center">
           <ul class="inline list-disc list-inside text-fg-muted">
-            <li>99.99% uptime SLA</li>
+            <li>Carrier-grade routes with 1s/1s billing</li>
             <li>1s/1s billing, no minimum</li>
             <li>LCR + QoS scoring</li>
             <li>Verified carrier pool</li>
@@ -173,6 +174,7 @@ const breadcrumbSchema = {
       secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
     />
+      <AeoBlocks />
   </main>
 
   <Footer />

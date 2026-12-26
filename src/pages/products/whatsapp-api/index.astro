@@ -4,6 +4,7 @@ import ProductHeroVisual from "@/components/visuals/ProductHeroVisual.astro";
 import ProductSpotArt from "@/components/visuals/ProductSpotArt.astro";
 import { NavMenu, Footer, Hero, FeatureCard } from "@/components/composite";
 import { Container, Grid, Section } from "@/components/layout";
+import AeoBlocks from "@/components/AeoBlocks.astro";
 import * as LucideIcons from 'lucide-react';
 const { MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, Users, Settings, ArrowRight, Layers } = LucideIcons;
 
@@ -39,7 +40,7 @@ const templateVariables = `// Body with variables
           <FeatureCard icon={Layers} title="Template Management" description="Create, submit, and manage WhatsApp message templates with real-time approval status. Version control and A/B testing built-in." />
           <FeatureCard icon={Phone} title="Voice-Enabled Flows" description="Seamlessly escalate WhatsApp chats to voice calls. Unified orchestration with Voice API — same call control, same webhooks." />
           <FeatureCard icon={Zap} title="Real-time Webhooks" description="Delivery receipts, read receipts, inbound messages, and template status changes delivered instantly to your endpoints." />
-          <FeatureCard icon={Shield} title="Compliance &amp; Opt-in" description="Built-in consent management, opt-out handling, and 24-hour customer care window enforcement. GDPR and TCPA ready." />
+          <FeatureCard icon={Shield} title="Compliance & Opt-in" description="Built-in consent management, opt-out handling, and 24-hour customer care window enforcement. GDPR and TCPA ready." />
           <FeatureCard icon={Code} title="Developer Experience" description="SDKs for Node.js, Python, Go. Interactive API explorer. Sandbox environment with test WhatsApp numbers." />
         </Grid>
       </Container>
@@ -49,7 +50,7 @@ const templateVariables = `// Body with variables
       <Container class="py-16 lg:py-24">
         <div class="text-center mb-12">
           <h2 class="display-md text-fg mb-4">Unified Voice + WhatsApp Orchestration</h2>
-          <p class="lead text-fg-muted max-w-2xl mx-auto">SkyTel is the only platform where Voice API and WhatsApp API share the same account, same webhooks, and same call control logic.</p>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">SkyTel is a platform where Voice API and WhatsApp API share the same account, same webhooks, and same call control logic.</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
           <div class="card card-padded glass-panel spotlight-card">
@@ -66,7 +67,7 @@ const templateVariables = `// Body with variables
           </div>
           <div class="card card-padded glass-panel spotlight-card">
             <h3 class="text-lg font-semibold text-fg mb-3 flex items-center gap-2"><Globe class="w-5 h-5 text-electric" /> Global reach, one contract</h3>
-            <p class="text-fg-secondary">WhatsApp Business API available in 180+ countries through SkyTel's direct META partnership. Same per-second billing, same $25 free credit, same no-minimum-commit terms.</p>
+            <p class="text-fg-secondary">Same account, same webhooks and same $25 free credit as Voice API. WhatsApp voice calls are billed per second (1s/1s) with no minimum commit; messaging is billed per 24-hour conversation session.</p>
           </div>
         </div>
       </Container>
@@ -80,7 +81,7 @@ const templateVariables = `// Body with variables
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           <div class="card card-padded glass-panel spotlight-card">
-            <h3 class="text-lg font-semibold text-fg mb-2">Create &amp; Submit</h3>
+            <h3 class="text-lg font-semibold text-fg mb-2">Create & Submit</h3>
             <p class="text-fg-secondary mb-4">Create templates via API or dashboard. Automatic validation against META guidelines before submission.</p>
             <ul class="space-y-2 text-sm text-fg-secondary">
               <li>✓ Header (text, image, video, document, location)</li>
@@ -147,7 +148,10 @@ const templateVariables = `// Body with variables
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-fg-secondary text-center mt-4">Rates are indicative. Volume discounts available. <a href="/pricing/" class="text-electric hover:underline">Open full calculator</a></p>
+        <p class="text-xs text-fg-secondary text-center mt-4">USD list rates per 24-hour conversation session. Messaging is charged per session by Meta category (first 1,000 user-initiated service sessions/month free); WhatsApp voice calls are charged per second (1s/1s) at $0.008/min. No monthly platform fee and no minimum commitment. <a href="/pricing/" class="text-electric hover:underline">Open full calculator</a></p>
+        <div class="card card-bordered p-6 mt-8 max-w-3xl mx-auto text-sm text-fg-secondary space-y-2">
+          <p><strong class="text-fg">Billing clarity.</strong> WhatsApp API is not billed with voice pulse increments: each 24-hour conversation session is charged once at the category rate above, and message volume drives session count. Voice calls placed via WhatsApp use the same 1s/1s per-second billing as Voice API ($0.008/min). The $0 minimum, no-contract terms, and optional volume tiers (5% at 100,000+ min/mo, 10% at 500,000+ min/mo) apply to the same SkyTel account.</p>
+        </div>
       </Container>
     </Section>
 
@@ -161,6 +165,7 @@ const templateVariables = `// Body with variables
         </div>
       </Container>
     </Section>
+      <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

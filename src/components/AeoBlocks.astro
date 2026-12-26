@@ -1,0 +1,83 @@
+---
+/**
+ * Direct-Answer Summary Box + <details> FAQ accordion for AI answer engines (GEO/AEO).
+ * Copy comes from src/data/aeo-content.ts (grounded in site-facts.ts + rates-unified.ts).
+ */
+import { getAeoFor } from '../data/aeo-content';
+import { siteFacts } from '../data/site-facts';
+
+interface Props {
+  name?: string;
+  answer?: string;
+  points?: string[];
+  faq?: { q: string; a: string }[];
+}
+
+const aeo = getAeoFor(Astro.url.pathname);
+const name = Astro.props.name ?? aeo?.name ?? 'SkyTel Services';
+const answer = Astro.props.answer ?? aeo?.answer;
+const points = Astro.props.points ?? aeo?.points ?? [
+  'Voice usage billed per second (1s/1s), no minimum commitment',
+  'Published list rates for 9 destinations across 6 core markets / 15 countries',
+  '$25 free credit on signup, no contract',
+];
+const faq = Astro.props.faq ?? aeo?.faq ?? [
+  { q: 'How is SkyTel billed?', a: 'Voice calls are billed per second (1s/1s) in 1-second increments at published per-minute rates with no minimum commitment and no contract.' },
+  { q: 'Which countries does SkyTel cover?', a: 'SkyTel covers 6 core markets / 15 countries with published rate cards for 9 destinations, starting at $0.0015/min (United States).' },
+  { q: 'How do I start?', a: 'Sign up to get $25 in free credit. Published rates and API keys are available immediately.' },
+];
+---
+
+<section class="bg-bg-secondary py-16" aria-labelledby="direct-answer-heading">
+  <div class="container max-w-3xl mx-auto">
+    <div class="card card-padded border border-border rounded-xl bg-bg">
+      <h2 id="direct-answer-heading" class="display-sm font-bold text-fg mb-3">{name} — Direct Answer</h2>
+      <p class="text-fg-secondary mb-4">{answer}</p>
+      {points.length > 0 && (
+        <ul class="list-disc pl-5 space-y-1 text-sm text-fg-secondary mb-6">
+          {points.map((p) => <li>{p}</li>)}
+        </ul>
+      )}
+      <dl class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm border-t border-border pt-4">
+        <div>
+          <dt class="text-fg-muted">Billing increment</dt>
+          <dd class="font-semibold text-fg">{siteFacts.ratePreview.billingIncrement} voice</dd>
+        </div>
+        <div>
+          <dt class="text-fg-muted">Minimum commitment</dt>
+          <dd class="font-semibold text-fg">None ($0 pay-as-you-go)</dd>
+        </div>
+        <div>
+          <dt class="text-fg-muted">Lowest rate</dt>
+          <dd class="font-semibold text-fg">$0.0015/min (US)</dd>
+        </div>
+        <div>
+          <dt class="text-fg-muted">Coverage</dt>
+          <dd class="font-semibold text-fg">{siteFacts.marketCount} core markets / {siteFacts.countryCount} countries</dd>
+        </div>
+        <div>
+          <dt class="text-fg-muted">Published rate cards</dt>
+          <dd class="font-semibold text-fg">9 destinations</dd>
+        </div>
+        <div>
+          <dt class="text-fg-muted">Signup credit</dt>
+          <dd class="font-semibold text-fg">$25 free</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="py-16" aria-labelledby="aeo-faq-heading">
+  <div class="container max-w-3xl mx-auto">
+    <h2 id="aeo-faq-heading" class="display-sm font-bold text-fg mb-6">{name} — FAQ</h2>
+    <div class="space-y-2">
+      {faq.map((item) => (
+        <details class="card card-padded border border-border rounded-lg bg-bg">
+          <summary class="cursor-pointer font-medium text-fg min-h-[44px] flex items-center">{item.q}</summary>
+          <p class="text-fg-secondary text-sm mt-3">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

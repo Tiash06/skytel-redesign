@@ -5,6 +5,7 @@ import { Container } from "../../components/layout";
 import { Button } from "../../components/ui";
 import { rates, maxRate } from "../../data/pricing";
 import { siteFacts } from "../../data/site-facts";
+import AeoBlocks from "../../components/AeoBlocks.astro";
 
 const entries = Object.entries(rates);
 ---
@@ -16,7 +17,19 @@ const entries = Object.entries(rates);
     <section class="section-xl hero-glow grid_bg">
       <Container class="text-center">
         <h1 class="display-lg text-fg mb-6">Pricing</h1>
-        <p class="lead text-fg-muted max-w-3xl mx-auto">Published per-minute rates, {siteFacts.marketCount} markets, 1s/1s billing and no minimum commit.</p>
+        <p class="lead text-fg-muted max-w-3xl mx-auto">Published per-minute list rates for {entries.length} destinations across {siteFacts.marketCount} core markets / {siteFacts.countryCount} countries. Voice is billed per second (1s/1s) with no minimum commit.</p>
+      </Container>
+    </section>
+
+    <section class="py-16 lg:py-24" aria-labelledby="billing-heading">
+      <Container class="max-w-3xl mx-auto">
+        <h2 id="billing-heading" class="display-md text-fg mb-4 text-center">How billing works</h2>
+        <div class="card card-bordered p-6 space-y-4 text-sm text-fg-secondary">
+          <p><strong class="text-fg">Voice: 1s/1s per-second pulse billing.</strong> Rates are quoted per minute in USD. Each call is charged as published rate ÷ 60 × billable seconds, with a 1-second minimum. Example: a 12-second call to the United States at $0.0015/min costs $0.0015 ÷ 60 × 12 = $0.0003. There is no minimum commitment and no contract; pay-as-you-go starts at a $0 minimum.</p>
+          <p><strong class="text-fg">Optional volume tiers.</strong> Growth (5% off) applies at 100,000+ min/month and Scale (10% off) at 500,000+ min/month. These are optional discounts on the same published list rates — they do not change the $0 pay-as-you-go minimum. Enterprise pricing is custom.</p>
+          <p><strong class="text-fg">WhatsApp API: conversation/session + per-message tiering.</strong> WhatsApp messaging is not pulse-billed: it is charged per 24-hour conversation session by Meta category — service (user-initiated) $0.005, marketing $0.015, utility $0.010, authentication $0.012 — with the first 1,000 user-initiated service sessions per month free. WhatsApp voice calls are $0.008/min and use the same per-second (1s/1s) billing as Voice API. See <a href="/products/whatsapp-api/" class="underline hover:text-brand-600">WhatsApp API</a> for the full table.</p>
+          <p><strong class="text-fg">Fees.</strong> No setup fee is listed. Number rental, transcription and PBX fees are not published on this page — contact sales for a quote.</p>
+        </div>
       </Container>
     </section>
 
@@ -68,7 +81,7 @@ const entries = Object.entries(rates);
               ))}
             </fieldset>
             <div class="flex flex-col gap-2 pt-2">
-              <label for="tier-select" class="text-sm font-medium text-fg">Commit tier</label>
+              <label for="tier-select" class="text-sm font-medium text-fg">Optional volume tier (discount on list rate; base is $0 minimum)</label>
               <select id="tier-select" class="border border-border rounded-md px-3 py-2 w-full bg-bg text-fg">
                 <option value="1.0">Standard — list rate</option>
                 <option value="0.95">Growth — 5% off (100k+ min/mo)</option>
@@ -137,6 +150,17 @@ const entries = Object.entries(rates);
         </div>
       </Container>
     </section>
+
+    <AeoBlocks
+      name="SkyTel Pricing"
+      answer="SkyTel publishes list rates for 9 destinations: voice is billed per second (1s/1s) at the published per-minute rate with a 1-second minimum, no minimum commitment and no contract. Optional volume tiers discount the same rates (5% off at 100,000+ min/month, 10% off at 500,000+ min/month). WhatsApp messaging is billed per 24-hour conversation session, while WhatsApp voice calls use per-second billing."
+      points={[
+        "Lowest voice rate: $0.0015/min (United States landline and mobile)",
+        "Coverage: 6 core markets / 15 countries, 9 published rate cards",
+        "No minimum commitment, $0 pay-as-you-go minimum, $25 free signup credit",
+        "WhatsApp API: per-session messaging (service $0.005 / marketing $0.015 / utility $0.010 / auth $0.012); WhatsApp voice $0.008/min per second",
+      ]}
+    />
 
     <CTABar
           title="Ready to Launch?"

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import type { AstroProps } from 'astro';
 import { siteFacts } from '../data/site-facts';
+import { buildPageSchema, collectTypes } from '../lib/schema';
 
 interface Props extends AstroProps {
   title?: string;
@@ -26,6 +27,14 @@ const siteUrl = siteFacts.siteUrl;
 // og:image stays absolute (Open Graph requires it) on the production host.
 const canonicalUrl = canonical ?? Astro.url.pathname;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+
+// Auto page-level schema: WebPage + BreadcrumbList + domain entity + FAQPage.
+// Skip node types a page already declares via its own jsonLd prop to avoid duplicates.
+const customTypes = collectTypes(jsonLd);
+const autoSchema = buildPageSchema({ pathname: Astro.url.pathname, title, description });
+autoSchema['@graph'] = (autoSchema['@graph'] as Record<string, unknown>[]).filter(
+  (node) => node['@type'] === 'WebPage' || !customTypes.has(String(node['@type']))
+);
 
 // Base structured data applied to every page: Organization + WebSite
 const baseJsonLd = {
@@ -104,6 +113,9 @@ const baseJsonLd = {
 
     <!-- JSON-LD Structured Data: Organization + WebSite -->
     <script type="application/ld+json" set:html={JSON.stringify(baseJsonLd)} />
+
+    <!-- Page-level JSON-LD: WebPage, BreadcrumbList, Service/SoftwareApplication/OfferCatalog, FAQPage -->
+    <script type="application/ld+json" set:html={JSON.stringify(autoSchema)} />
 
     <!-- Page-specific JSON-LD (Service, FAQPage, BreadcrumbList, ...) -->
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

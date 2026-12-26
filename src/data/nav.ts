@@ -18,7 +18,7 @@ export const navigation = [
       { label: 'WhatsApp API', href: '/products/whatsapp-api/', description: 'Programmable WhatsApp messaging, templates & voice-enabled flows' },
       { label: 'CC Routes', href: '/products/cc-routes/', description: 'High-CPS termination for dialers' },
       { label: 'SIP Trunking', href: '/products/sip-trunking/', description: 'Elastic channels & Teams Direct Routing' },
-      { label: 'Phone Numbers', href: '/products/phone-numbers/', description: 'Local & toll-free DIDs in 150+ markets' },
+      { label: 'Phone Numbers', href: '/products/phone-numbers/', description: 'Local & toll-free DIDs in 15 countries' },
       { label: 'Enterprise Voice', href: '/products/enterprise-voice/', description: 'Cloud PBX for teams' },
       { label: 'AI Transcription', href: '/products/ai-transcription/', description: 'Real-time speech-to-text, call summaries, CRM sync' },
     ],

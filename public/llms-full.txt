@@ -1,0 +1,111 @@
+# SkyTel Services — Full Text Index (llms-full.txt)
+
+Source of truth: src/data/site-facts.ts and src/data/rates-unified.ts. Generated 2026-12-26.
+Canonical site: https://skytelservices.com | API host: https://api.skytelservices.com
+
+## Company and commercial terms
+
+SkyTel Services is a global voice and WhatsApp communications provider offering retail VoIP termination, CC routes, SIP trunking, phone numbers (DID and toll-free), hosted Cloud PBX (Enterprise Voice), and programmable Voice/WhatsApp APIs.
+
+- Billing increment: 1s/1s (per-second voice billing, 1-second minimum)
+- Minimum commitment: none — $0 pay-as-you-go minimum, no contract
+- Optional volume tiers (discount the same published list rates; pay-as-you-go stays at $0 minimum): Growth 5% off at 100,000+ min/mo; Scale 10% off at 500,000+ min/mo; Enterprise custom pricing
+- Signup offer: $25 free credit
+- Currency: USD
+- Coverage: 6 core markets / 15 countries
+- Published rate cards: 9 destinations (table below)
+- Lowest voice rate: $0.0015/min (United States landline and mobile)
+
+### How billing works
+
+Voice calls (Voice API, CC Routes, SIP Trunking, Class 5 Calling, Cloud PBX, WhatsApp voice calls) are charged at the published per-minute rate divided by 60, multiplied by the billable seconds, with a 1-second minimum. Example: a 12-second call to the United States at $0.0015/min costs $0.0015 / 60 × 12 = $0.0003.
+
+WhatsApp messaging is different: WhatsApp API conversations are billed per 24-hour session by category — service (user-initiated) $0.005, marketing $0.015, utility $0.010, authentication $0.012 — with the first 1,000 user-initiated service sessions per month free. WhatsApp voice calls are $0.008/min with per-second (1s/1s) billing. WhatsApp message pricing is charged per session/message per Meta's conversation categories, separate from voice pulse billing.
+
+## Published voice and SMS list rates (USD per minute; SMS per message)
+
+| Destination | Landline | Mobile | SMS |
+|---|---|---|---|
+| United States | 0.0015 | 0.0015 | 0.0075 |
+| United Kingdom | 0.0020 | 0.0085 | 0.0075 |
+| India | 0.0018 | 0.0018 | 0.0050 |
+| Pakistan | 0.0018 | 0.0018 | 0.0050 |
+| Germany | 0.0025 | 0.0120 | 0.0075 |
+| Brazil | 0.0030 | 0.0150 | 0.0100 |
+| Philippines | 0.0030 | 0.0050 | 0.0040 |
+| South Africa | 0.0022 | 0.0100 | 0.0030 |
+| Zimbabwe | 0.0025 | 0.0120 | 0.0035 |
+
+## Products
+
+### Voice API (/products/voice-api/)
+Programmable call control, real-time media, SIP integration, webhooks and recordings. REST endpoints: POST /v1/calls (from, to, route, webhook_url; returns call ID), call hangup, recordings, transcripts. Auth: API key (X-API-Key / Bearer), OAuth 2.0 client credentials, mTLS. SDKs for Node.js, Python and Go. Shares one account and webhook stream with WhatsApp API. Billed per second (1s/1s), no minimum commit.
+
+### WhatsApp API (/products/whatsapp-api/)
+Official WhatsApp Business API: text, media, location, contacts and interactive messages; template creation, approval status, versioning and A/B testing; delivery/read webhooks; sandbox; voice-enabled escalation to Voice API with shared calls.create() control. Billing: per 24-hour conversation session (service $0.005, marketing $0.015, utility $0.010, authentication $0.012; first 1,000 service sessions/month free); WhatsApp voice $0.008/min billed per second (1s/1s). No monthly platform fee; no minimum commitment.
+
+### Class 5 Calling (/products/class-5-calling/)
+Enterprise voice and hosted Cloud PBX calling over SkyTel's carrier network at published rates. Cloud PBX feature matrix: auto-attendant/multi-level IVR, skills-based call queues with callback, call recording (on-demand or always-on), conferencing (up to 50 participants), music on hold, voicemail-to-email with transcription, find-me/follow-me ringing, number porting (7–21 days), SIP trunking, webhooks, extension and role management, real-time analytics and CDR exports, CRM integrations (Salesforce, HubSpot, Pipedrive, Zoho), zero hardware. Billed per second (1s/1s), no minimum commitment.
+
+### CC Routes (/products/cc-routes/)
+High-CPS termination for predictive, progressive and preview dialers; premium CLI; real-time routing control; carrier-grade audio. Published rates from $0.0015/min, 1s/1s billing, no minimum commit.
+
+### SIP Trunking (/products/sip-trunking/)
+Elastic SIP channels, Microsoft Teams Direct Routing and Operator Connect, IP whitelisting, Digest authentication, geo-redundant endpoints, DID origination across 6 core markets / 15 countries. 1s/1s billing, no minimum commit.
+
+### Phone Numbers (/products/phone-numbers/)
+Local, national, mobile and toll-free DIDs across 6 core markets / 15 countries (United States, United Kingdom, India, Pakistan, South Africa, Zimbabwe among them). Instant provisioning, porting API, KYC/regulatory support. Provisioning across the dashboard or REST API.
+
+### Enterprise Voice / Cloud PBX (/products/enterprise-voice/, /products/cloud-pbx/)
+Hosted PBX with 50+ calling features: auto-attendant/IVR, call queues, recording, voicemail-to-email, find-me/follow-me, conferencing, call analytics, multi-user management, CRM integrations, number porting, SIP trunking and webhooks. Zero hardware. Pay-as-you-go terms: no contract, no minimum commit, $25 free credit.
+
+### AI Call Transcription (/products/ai-transcription/)
+Real-time speech-to-text, speaker diarization, automated call summaries, sentiment classification, CRM sync (Salesforce, HubSpot, Pipedrive, Zoho). Available on the same Voice API account.
+
+### AI Calling Workflows (/products/ai-calling-workflows/)
+Programmable voice flows combining REST call control, real-time transcription and webhooks; supported by the MCP server and agent skills.
+
+### Wholesale & Enterprise VoIP (/products/wholesale-voip/)
+Carrier-grade voice termination and SIP trunks for businesses, carriers and call centers. Published rates, 1s/1s billing, no minimum commitment, 6 core markets / 15 countries.
+
+### Other products
+Toll-Free Numbers (/products/toll-free-numbers/), Number Portability (/products/number-portability/), Number Management (/products/number-management/), Number Provisioning (/products/number-provisioning/), Call Forwarding (/products/call-forwarding/), Call Transfer (/products/call-transfer/), Call Waiting (/products/call-waiting/), Voicemail (/products/voicemail/), Call Analytics (/products/call-analytics/), Multi-User Calling (/products/multi-user-calling/), Voice Origination (/products/voice-origination/), Voice Termination (/products/voice-termination/), Global Voice Routing (/products/global-voice-routing/), Wholesale Voice (/products/wholesale-voice/), Fraud Protection (/products/fraud-protection/), Automated Call Management (/products/automated-call-management/).
+
+## Solutions
+
+- AI Dialer (/solutions/ai-dialer/): high-CPS CC Routes with Voice API routing control for predictive/progressive/preview dialing.
+- Business VoIP (/solutions/business-voip/): hosted Cloud PBX with IVR, queues, recording, voicemail and CRM integrations.
+- Contact Centers (/solutions/contact-centers/): voice, WhatsApp and SMS on one account with high-CPS termination.
+- Enterprise Voice (/solutions/enterprise-voice/): Cloud PBX, SIP trunks (Teams Direct Routing / Operator Connect), DIDs and number porting.
+- Telecom Operators (/solutions/telecom-operators/): wholesale termination, carrier interconnect and DID origination.
+
+## Industries
+
+BPO & Contact Centers (/industries/bpo-contact-centers/), Ecommerce & Retail (/industries/ecommerce/), Fintech (/industries/fintech/), Healthcare & Telemedicine (/industries/healthcare/), Hospitality & Travel (/industries/hospitality/), Logistics & Supply Chain (/industries/logistics/). All use the same published rates and 1s/1s billing.
+
+## Use cases
+
+AI Voice & WhatsApp Agents (/use-cases/ai-voice-whatsapp-agents/), Outbound Contact Centers & Dialers (/use-cases/outbound-contact-centers/), Number Masking (/use-cases/number-masking/), Omnichannel 2FA (/use-cases/omnichannel-verification/), Enterprise SIP & Teams Migration (/use-cases/enterprise-sip-migration/).
+
+## Developers
+
+- Docs index: /developers/ ; quickstarts: /developers/quickstarts/ ; API keys: /developers/api-keys/
+- Auth: OAuth 2.0 (/developers/auth/oauth/), GitHub (/developers/auth/github/); server-to-server: API key (X-API-Key) or mTLS
+- CLI: /developers/cli/ ; MCP server: /developers/mcp/ (endpoint https://api.skytelservices.com/v2/mcp) ; Agent skills: /developers/agent-skills/
+- Voice API example: POST https://api.skytelservices.com/v1/calls with Bearer key, JSON body { "from", "to", "route", "webhook_url" }
+- WhatsApp example: POST https://api.skytelservices.com/v1/messages/whatsapp with sender, recipient, template, language, parameters
+
+## Machine-readable endpoints
+
+- /ai/pricing.json — rate deck with billing increment and volume tiers
+- /ai/capabilities.json — product capabilities
+- /ai/coverage.json — destination coverage
+- /.well-known/agent-access.json — agent discovery
+- /sitemap-index.xml — full page index (81 pages)
+- /llms.txt — concise index (this file is the full version)
+
+## Unverified / pending items
+
+- Compliance certifications (ISO 27001, PCI DSS, GDPR/CCPA, POPIA, TRAI, PTA, POTRAZ) are unverified in site-facts.ts; see /trust/ for current status.
+- No published DID rental, setup, transcription or PBX fees; no uptime SLA or legal entity address.
+- India and Pakistan share identical published rates in the current source data and are marked for human verification.

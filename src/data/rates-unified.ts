@@ -18,7 +18,6 @@ export interface Rate {
  */
 export const rates: Record<string, Rate> = {
   us: { landline: 0.0015, mobile: 0.0015, sms: 0.0075, name: 'United States' },
-  uk: { landline: 0.0020, mobile: 0.0085, sms: 0.0075, name: 'United Kingdom' },
   in: { landline: 0.0018, mobile: 0.0018, sms: 0.0050, name: 'India', _needsHumanInput: true },
   pk: { landline: 0.0018, mobile: 0.0018, sms: 0.0050, name: 'Pakistan', _needsHumanInput: true },
   de: { landline: 0.0025, mobile: 0.0120, sms: 0.0075, name: 'Germany' },

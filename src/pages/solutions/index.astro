@@ -1,4 +1,86 @@
 ---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavMenu from "../../components/NavMenu.astro";
+import { Footer } from "../../components/composite";
+import AeoBlocks from "../../components/AeoBlocks.astro";
+
+const solutions = [
+  {
+    title: "AI Dialer",
+    href: "/solutions/ai-dialer/",
+    desc: "High-CPS CC Routes with programmable Voice API routing control for predictive, progressive and preview dialing.",
+  },
+  {
+    title: "Business VoIP",
+    href: "/solutions/business-voip/",
+    desc: "Hosted Cloud PBX with IVR, call queues, recording, voicemail, analytics and CRM integrations — no hardware.",
+  },
+  {
+    title: "Contact Centers",
+    href: "/solutions/contact-centers/",
+    desc: "Voice, WhatsApp and SMS on one account with high-CPS termination, unified webhooks and Cloud PBX queueing.",
+  },
+  {
+    title: "Enterprise Voice",
+    href: "/solutions/enterprise-voice/",
+    desc: "Cloud PBX, SIP trunks (Teams Direct Routing / Operator Connect), local DIDs and number porting for enterprises.",
+  },
+  {
+    title: "Telecom Operators",
+    href: "/solutions/telecom-operators/",
+    desc: "Wholesale voice termination, carrier interconnect and DID origination at published per-second rates.",
+  },
+];
+
+const faq = [
+  { q: "What solutions does SkyTel offer?", a: "SkyTel packages its platform into five solutions: AI Dialer, Business VoIP, Contact Centers, Enterprise Voice, and Telecom Operators. All run on the same account with published rates and 1s/1s voice billing." },
+  { q: "Are solutions billed differently from products?", a: "No. Every solution uses the same published list rates (from $0.0015/min) and per-second (1s/1s) voice billing with no minimum commitment. Optional volume tiers discount the same rates." },
+  { q: "How many countries do solutions cover?", a: "SkyTel covers 6 core markets / 15 countries with published rate cards for 9 destinations." },
+];
 ---
 
-<h1>Solutions</h1>
+<BaseLayout title="Solutions — SkyTel Services" description="SkyTel solutions for AI dialers, business VoIP, contact centers, enterprise voice and telecom operators — published per-second rates, no minimum commit.">
+  <NavMenu />
+  <main id="main-content">
+    <section class="bg-hero py-24 pt-32">
+      <div class="container max-w-3xl mx-auto text-center">
+        <h1 class="display-lg text-white font-bold mb-4">Solutions</h1>
+        <p class="lead text-gray-300 mb-8">Voice, WhatsApp, SIP and numbers packaged for the way your team operates — published per-second rates, no minimum commitment.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/pricing/" class="btn btn-outline btn-lg">View Pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-light-section py-16">
+      <div class="container max-w-5xl mx-auto">
+        <h2 class="display-md font-bold mb-8 text-center">Five solutions, one platform</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {solutions.map((s) => (
+            <article class="card card-padded border border-border rounded-xl bg-bg">
+              <h3 class="text-xl font-semibold text-fg mb-2">
+                <a href={s.href} class="hover:underline">{s.title}</a>
+              </h3>
+              <p class="text-fg-muted text-sm mb-4">{s.desc}</p>
+              <a href={s.href} class="text-brand-600 font-medium text-sm">Explore {s.title} →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <AeoBlocks
+      name="SkyTel Solutions"
+      answer="SkyTel packages voice, WhatsApp, SIP and number products into five solutions — AI Dialer, Business VoIP, Contact Centers, Enterprise Voice and Telecom Operators — all on one account with published rates, 1s/1s voice billing and no minimum commitment."
+      points={[
+        "AI Dialer: high-CPS termination with API routing control",
+        "Business VoIP and Enterprise Voice: hosted Cloud PBX, SIP trunks, DIDs and porting",
+        "Contact Centers: voice, WhatsApp and SMS with unified webhooks",
+        "Telecom Operators: wholesale termination and DID origination",
+      ]}
+      faq={faq}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

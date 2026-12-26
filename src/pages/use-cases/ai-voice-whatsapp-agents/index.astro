@@ -36,7 +36,7 @@ console.log('WhatsApp sent:', msg.id);
 // POST /webhooks/whatsapp → { event: 'message.delivered', channel: 'whatsapp', message_id: '...' }`;
 ---
 
-<BaseLayout title="AI Voice &amp; WhatsApp Agents — Playbook" description="Build conversational agents that place/receive calls and send WhatsApp messages. MCP server integration, unified webhooks, real-time media streaming.">
+<BaseLayout title="AI Voice & WhatsApp Agents — Playbook" description="Build conversational agents that place/receive calls and send WhatsApp messages. MCP server integration, unified webhooks, real-time media streaming.">
   <NavMenu />
   <main id="main-content">
     <section class="py-16 bg-navy tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
@@ -45,10 +45,10 @@ console.log('WhatsApp sent:', msg.id);
           <ol class="flex items-center gap-2 text-sm text-white/60">
             <li><a href="/use-cases/" class="hover:text-white">Playbooks</a></li>
             <li class="text-white/40">/</li>
-            <li class="text-white" aria-current="page">AI Voice &amp; WhatsApp Agents</li>
+            <li class="text-white" aria-current="page">AI Voice & WhatsApp Agents</li>
           </ol>
         </nav>
-        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">AI Voice &amp; WhatsApp Agents</h1>
+        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">AI Voice & WhatsApp Agents</h1>
         <p class="lead text-white/70 max-w-3xl">Build conversational agents that place and receive PSTN calls, send and receive WhatsApp messages, and escalate seamlessly between channels — all from a single LLM tool-call interface.</p>
         <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
           <a href="/developers/quickstarts/" class="btn btn-primary">Quickstart</a>
@@ -67,7 +67,7 @@ console.log('WhatsApp sent:', msg.id);
             <h3 class="text-lg font-semibold text-fg mb-4 flex items-center gap-2"><Cpu class="w-5 h-5 text-electric" /> How it works</h3>
             <ol class="space-y-4 text-fg-secondary">
               <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">1</span><div><strong>LLM invokes tool</strong> — <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">place_call</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">send_whatsapp</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">escalate_to_voice</code> via MCP server</div></li>
-              <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">2</span><div><strong>MCP validates &amp; routes</strong> — Checks permissions, rate limits, converts to SkyTel API calls</div></li>
+              <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">2</span><div><strong>MCP validates & routes</strong> — Checks permissions, rate limits, converts to SkyTel API calls</div></li>
               <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">3</span><div><strong>SkyTel executes</strong> — Places PSTN call via SIP or sends WhatsApp message via META</div></li>
               <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">4</span><div><strong>Real-time events stream back</strong> — <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.answered</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">message.delivered</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">call.recording_ready</code> via webhooks</div></li>
               <li class="flex gap-3"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-electric/10 text-electric flex items-center justify-center font-bold text-sm">5</span><div><strong>Agent decides next action</strong> — LLM receives webhook, invokes next tool, loop continues</div></li>

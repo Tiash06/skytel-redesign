@@ -45,7 +45,7 @@ Your verification code is {{1}}. Valid for {{2}} minutes.
 Your verification code is <say-as interpret-as="digits">{{1}}</say-as>. I repeat: <say-as interpret-as="digits">{{1}}</say-as>.`;
 ---
 
-<BaseLayout title="2FA &amp; Omnichannel Verification — Playbook" description="Deliver OTPs via voice call, SMS, and WhatsApp with intelligent fallback. Template management, rate limiting, and fraud signals included.">
+<BaseLayout title="2FA & Omnichannel Verification — Playbook" description="Deliver OTPs via voice call, SMS, and WhatsApp with intelligent fallback. Template management, rate limiting, and fraud signals included.">
   <NavMenu />
   <main id="main-content">
     <section class="py-16 bg-navy tech-grid-bg" aria-labelledby="hero-heading" data-reveal-up>
@@ -54,10 +54,10 @@ Your verification code is <say-as interpret-as="digits">{{1}}</say-as>. I repeat
           <ol class="flex items-center gap-2 text-sm text-white/60">
             <li><a href="/use-cases/" class="hover:text-white">Playbooks</a></li>
             <li class="text-white/40">/</li>
-            <li class="text-white" aria-current="page">2FA &amp; Omnichannel Verification</li>
+            <li class="text-white" aria-current="page">2FA & Omnichannel Verification</li>
           </ol>
         </nav>
-        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">2FA &amp; Omnichannel Verification</h1>
+        <h1 id="hero-heading" class="display-lg text-white font-bold mb-4">2FA & Omnichannel Verification</h1>
         <p class="lead text-white/70 max-w-3xl">Deliver one-time passwords via voice call (TTS), SMS, and WhatsApp with intelligent fallback routing. Template management, rate limiting, and fraud signals included.</p>
         <div class="flex flex-wrap gap-3 mt-6" data-reveal-up>
           <a href="/products/voice-api/" class="btn btn-primary">Voice API</a>
@@ -73,7 +73,7 @@ Your verification code is <say-as interpret-as="digits">{{1}}</say-as>. I repeat
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { channel: 'WhatsApp', icon: MessageSquare, color: 'text-whatsapp', badge: 'Primary', desc: 'Rich templates, read receipts, interactive buttons. Lowest cost per delivery. 60+ languages.', features: ['Template-based (META approved)', 'Read receipts + delivery confirm', 'Interactive buttons (CTA, quick reply)', 'Media support (images, docs)'] },
-            { channel: 'SMS', icon: Smartphone, color: 'text-blue-500', badge: 'Fallback 1', desc: 'Universal reach. No app required. Works on feature phones. High deliverability.', features: ['Global coverage (190+ countries)', 'Concatenated messages >160 chars', 'Alphanumeric sender ID (where allowed)', 'DLT/REG compliance built-in'] },
+            { channel: 'SMS', icon: Smartphone, color: 'text-blue-500', badge: 'Fallback 1', desc: 'Universal reach. No app required. Works on feature phones. High deliverability.', features: ['Coverage in 6 core markets / 15 countries', 'Concatenated messages >160 chars', 'Alphanumeric sender ID (where allowed)', 'DLT/REG compliance built-in'] },
             { channel: 'Voice (TTS)', icon: Phone, color: 'text-electric', badge: 'Fallback 2', desc: 'Text-to-speech calls. Works on landlines. Accessibility-friendly. Caller ID control.', features: ['Neural TTS (50+ voices)', 'Repeat/DTMF capture options', 'Answering machine detection', 'Per-second billing'] },
           ].map((item) => (
             <article class="card card-padded glass-panel spotlight-card">
@@ -120,7 +120,7 @@ Your verification code is <say-as interpret-as="digits">{{1}}</say-as>. I repeat
 
     <Section class="bg-bg" aria-labelledby="fraud-heading" data-reveal-up>
       <Container data-reveal-up>
-        <h2 id="fraud-heading" class="display-md text-fg font-bold mb-8">Fraud Signals &amp; Rate Limiting</h2>
+        <h2 id="fraud-heading" class="display-md text-fg font-bold mb-8">Fraud Signals & Rate Limiting</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             { title: 'Velocity Limits', icon: Activity, desc: 'Per-phone, per-IP, per-account limits. Sliding windows: 1/min, 5/hr, 20/day. Configurable per use case.', badge: 'Rate Limiting' },

@@ -35,7 +35,7 @@ export const industries: Industry[] = [
     slug: 'hospitality',
     label: 'Hospitality & Travel',
     tagline: 'Automated booking confirmations, concierge voice/WhatsApp bots, global guest DIDs',
-    description: 'From boutique hotels to global chains, SkyTel powers guest communications at every touchpoint. Automate booking confirmations via WhatsApp, deploy AI concierge agents for 24/7 support, and provision local DIDs in 150+ markets so guests always reach you on familiar numbers.',
+    description: 'From boutique hotels to global chains, SkyTel powers guest communications at every touchpoint. Automate booking confirmations via WhatsApp, deploy AI concierge agents for 24/7 support, and provision local DIDs in 15 countries so guests always reach you on familiar numbers.',
     heroVisual: 'phone-numbers',
     useCases: [
       {
@@ -52,7 +52,7 @@ export const industries: Industry[] = [
       },
       {
         title: 'Global Guest DIDs & Toll-Free',
-        description: 'Provision local numbers in 150+ markets so international guests call familiar numbers. Instant provisioning, number porting, and KYC handled.',
+        description: 'Provision local numbers in 15 countries so international guests call familiar numbers. Instant provisioning, number porting, and KYC handled.',
         icon: 'phone',
         products: ['Phone Numbers', 'SIP Trunking'],
       },
@@ -65,7 +65,7 @@ export const industries: Industry[] = [
     ],
     products: ['voice-api', 'whatsapp-api', 'phone-numbers', 'sip-trunking', 'enterprise-voice'],
     stats: [
-      { label: 'Markets covered', value: '150+', description: 'Local DIDs in every major destination' },
+      { label: 'Markets covered', value: '15', description: 'Countries across 6 core markets' },
       { label: 'Languages supported', value: '50+', description: 'AI agents speak your guests\' language' },
       { label: 'Uptime SLA', value: '99.999%', description: 'Carrier-grade reliability for guest communications' },
     ],
@@ -115,7 +115,7 @@ export const industries: Industry[] = [
     slug: 'bpo-contact-centers',
     label: 'BPO & Contact Centers',
     tagline: 'High-CPS predictive dialer termination, 1s/1s billing, multi-country CLI routes',
-    description: 'Power your outbound and inbound operations with carrier-grade termination built for predictive dialers. Premium CLI, true per-second billing, and local CLI in 60+ countries — so your agents always present a local presence.',
+    description: 'Power your outbound and inbound operations with carrier-grade termination built for predictive dialers. Premium CLI, true per-second billing, and local CLI in 15 countries — so your agents always present a local presence.',
     heroVisual: 'voice-api',
     useCases: [
       {
@@ -125,7 +125,7 @@ export const industries: Industry[] = [
         products: ['CC Routes', 'Voice API'],
       },
       {
-        title: 'Local CLI in 60+ Countries',
+        title: 'Local CLI across 15 Countries',
         description: 'Present local caller ID in every market. Improve answer rates by 300% with in-country CLI. Fully compliant, registered routes.',
         icon: 'globe',
         products: ['Phone Numbers', 'CC Routes'],
@@ -145,7 +145,7 @@ export const industries: Industry[] = [
     ],
     products: ['cc-routes', 'voice-api', 'phone-numbers', 'enterprise-voice', 'whatsapp-api'],
     stats: [
-      { label: 'Countries with local CLI', value: '60+', description: 'Boost answer rates with local presence' },
+      { label: 'Countries with local CLI', value: '15', description: 'Countries covered with local presence' },
       { label: 'Billing granularity', value: '1 second', description: 'True per-second — no minimums' },
       { label: 'Concurrent CPS', value: '5,000+', description: 'Carrier-grade capacity for dialers' },
     ],
@@ -252,7 +252,7 @@ export const industries: Industry[] = [
       },
       {
         title: 'Global Toll-Free Support',
-        description: 'Toll-free numbers in 50+ markets. Intelligent IVR routes to local language agents. Queue callbacks, WhatsApp handoff, CRM screen-pop.',
+        description: 'Toll-free numbers in 15 countries. Intelligent IVR routes to local language agents. Queue callbacks, WhatsApp handoff, CRM screen-pop.',
         icon: 'headset',
         products: ['Phone Numbers', 'Enterprise Voice', 'SIP Trunking'],
       },
@@ -267,7 +267,7 @@ export const industries: Industry[] = [
     stats: [
       { label: 'RTO reduction (COD)', value: '50%', description: 'Automated verification calls before dispatch' },
       { label: 'Cart recovery rate', value: '20-30%', description: 'WhatsApp abandoned cart flows' },
-      { label: 'Toll-free markets', value: '50+', description: 'Local support numbers globally' },
+      { label: 'Toll-free countries', value: '15', description: 'Local support numbers globally' },
     ],
     cta: { label: 'Grow E-Commerce Revenue', href: '/contact/?industry=ecommerce' },
   },

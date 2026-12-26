@@ -6,6 +6,7 @@ import * as LucideIcons from 'lucide-react';
 import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
 import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = LucideIcons;
+import AeoBlocks from "../../../components/AeoBlocks.astro";
 ---
 
 <BaseLayout title="CC Routes — SkyTel Services" description="High-CPS termination for predictive dialers and high-volume routing">
@@ -13,7 +14,7 @@ const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = Lucide
   <main id="main-content">
     <Hero
       title="CC Routes"
-      description="High-CPS termination for dialers. 99.99% uptime SLA, 1s/1s billing, no minimum commit."
+      description="High-CPS termination for dialers. 1s/1s billing, no minimum commit."
       primaryCTALabel="Start free, $25 credit"
       primaryCTAHref="/signup/"
       secondaryCTALabel="View Pricing"
@@ -49,7 +50,7 @@ const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = Lucide
         </div>
         <div class="text-center">
           <ul class="inline list-disc list-inside text-fg-muted">
-            <li>99.99% uptime SLA</li>
+            <li>Carrier-grade routes with 1s/1s billing</li>
             <li>1s/1s billing, no minimum</li>
             <li>LCR + QoS scoring</li>
             <li>Verified carrier pool</li>
@@ -67,6 +68,7 @@ const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = Lucide
       secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
     />
+      <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

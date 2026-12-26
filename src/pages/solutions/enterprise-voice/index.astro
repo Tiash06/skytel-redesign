@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import NavMenu from "../../../components/NavMenu.astro";
 import { Footer } from "../../../components/composite";
 const title = "Enterprise Voice";
+import AeoBlocks from "../../../components/AeoBlocks.astro";
 ---
 <BaseLayout title={`${title} — SkyTel Services`} description={`${title} — enterprise voice, numbers and intelligent calling on one SkyTel platform.`}>
   <NavMenu />
@@ -22,6 +23,7 @@ const title = "Enterprise Voice";
         <p class="text-text-secondary">Talk to our team about enterprise voice for your business, or explore pricing and destinations to get started.</p>
       </div>
     </section>
+      <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

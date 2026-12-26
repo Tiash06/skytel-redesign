@@ -6,7 +6,22 @@ import * as LucideIcons from 'lucide-react';
 import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
 import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 import { siteFacts } from "../../../data/site-facts";
+import AeoBlocks from "../../../components/AeoBlocks.astro";
 const { Server, Shield, Users, Phone, Signal, Cpu, Code, Globe, Zap } = LucideIcons;
+const pbxMatrix = [
+  { feature: "Auto-attendant & multi-level IVR", detail: "Time-based routing, DTMF menus and music on hold." },
+  { feature: "Call queues", detail: "Skills-based routing, callback, wait-time displays." },
+  { feature: "Call recording", detail: "On-demand or always-on, stereo/mono, encrypted storage." },
+  { feature: "Conferencing", detail: "Up to 50 participants, PIN-protected, recordable." },
+  { feature: "Voicemail-to-email", detail: "Automatic transcription delivered to email." },
+  { feature: "Find me / follow me", detail: "Ring multiple devices sequentially or simultaneously." },
+  { feature: "Call forwarding & transfer", detail: "Forward to PSTN, SIP URI or WhatsApp; blind and attended transfer." },
+  { feature: "Multi-user management", detail: "Extensions, departments, role-based access, device assignment." },
+  { feature: "Number porting", detail: "Port legacy numbers (typical 7–21 days)." },
+  { feature: "SIP trunking", detail: "Connect existing PBX or softphones; Teams Direct Routing / Operator Connect." },
+  { feature: "Call analytics", detail: "Real-time dashboards, CDR exports, custom reporting." },
+  { feature: "CRM integrations & webhooks", detail: "Salesforce, HubSpot, Pipedrive, Zoho; call lifecycle webhooks." },
+];
 ---
 
 <BaseLayout title="Enterprise Voice — SkyTel Services" description="Cloud PBX, 50+ features, CRM integration, white-label">
@@ -33,7 +48,7 @@ const { Server, Shield, Users, Phone, Signal, Cpu, Code, Globe, Zap } = LucideIc
         </div>
         <Grid cols={3} gap="lg">
           <FeatureCard icon={Server} title="Cloud PBX" description="Hosted PBX with 50+ features, auto-attendant, call queues, and extension management." />
-          <FeatureCard icon={Shield} title="Compliance &amp; Security" description="PCI-DSS, GDPR, and TRAI-compliant data handling with encrypted storage." />
+          <FeatureCard icon={Shield} title="Compliance & Security" description="PCI-DSS, GDPR, and TRAI-compliant data handling with encrypted storage." />
           <FeatureCard icon={Users} title="Multi-User Management" description="Role-based access, department hierarchies, and device assignments." />
           <FeatureCard icon={Code} title="CRM Integration" description="Sync contacts, logs, and call data with Salesforce, HubSpot, and Pipedrive." />
           <FeatureCard icon={Signal} title="Call Analytics" description="Real-time dashboards, CDR exports, and custom reporting." />
@@ -59,6 +74,32 @@ const { Server, Shield, Users, Phone, Signal, Cpu, Code, Globe, Zap } = LucideIc
       </Container>
     </Section>
 
+    <Section class="bg-bg">
+      <Container class="py-16 lg:py-24 max-w-5xl mx-auto">
+        <h2 class="display-md text-fg font-bold mb-3 text-center">Cloud PBX feature matrix</h2>
+        <p class="text-center text-fg-muted mb-8 max-w-2xl mx-auto">The full hosted Cloud PBX feature set included with Enterprise Voice — zero hardware, no contract, no minimum commitment.</p>
+        <div class="overflow-x-auto rounded-xl border border-border bg-bg">
+          <table class="w-full min-w-[560px]">
+            <thead class="bg-bg-secondary">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Feature</th>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider">Detail</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {pbxMatrix.map((row) => (
+                <tr>
+                  <th scope="row" class="px-4 py-3 text-left font-medium text-fg">{row.feature}</th>
+                  <td class="px-4 py-3 text-fg-secondary">{row.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-fg-secondary text-center mt-4">Billing clarity: voice calls are charged per second (1s/1s) at published per-minute rates starting at $0.0015/min, with no minimum commitment. Optional volume tiers (5% at 100,000+ min/month, 10% at 500,000+ min/month) discount the same list rates. Coverage: {siteFacts.marketCount} core markets / {siteFacts.countryCount} countries, 9 published rate cards. <a href="/pricing/" class="underline">See published rates</a>.</p>
+      </Container>
+    </Section>
+
     <CTABar
       title="Ready to build?"
       description="Start with $25 free credit. No contract, no minimum commit, cancel anytime."
@@ -67,6 +108,7 @@ const { Server, Shield, Users, Phone, Signal, Cpu, Code, Globe, Zap } = LucideIc
       secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
     />
+    <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

@@ -1,29 +1,81 @@
-# SkyTel Services — Agent-Accessible Infrastructure
+# SkyTel Services
 
-## Machine-Readable Endpoints
-- Pricing: https://skytelservices.com/ai/pricing.json
-- Capabilities: https://skytelservices.com/ai/capabilities.json
-- Coverage: https://skytelservices.com/ai/coverage.json
-- MCP Server: https://api.skytelservices.com/v2/mcp
-- Agent Signup: https://skytelservices.com/agent-signup.md
-- Agent Discovery: https://skytelservices.com/.well-known/agent-access.json
+> SkyTel Services is a global voice and WhatsApp communications provider: retail VoIP termination, CC routes, SIP trunking, phone numbers (DID/TFN), Cloud PBX, and programmable Voice/WhatsApp APIs. All voice usage is billed per second (1s/1s) with no minimum commit. Rates are published publicly in USD per minute.
 
-## Product Index
-- Voice API (Retail VoIP Routes): CLI/NCLI/CC routes, 190+ destinations, 1s/1s billing
-- CC Routes: High-CPS, predictive dialer, burst allowance
-- SIP Trunking: Elastic channels, Teams Direct Routing, geo-redundant
-- Phone Numbers: DID + TFN in 15+ markets, regulatory handled
-- Enterprise VoIP: Cloud PBX from $8/ext/mo, 50+ features
+Canonical site: https://skytelservices.com
+API host: https://api.skytelservices.com
+Coverage: 6 core markets / 15 countries / 9 published rate cards
+Billing: 1s/1s per-second voice billing, no minimum commit, $25 free signup credit
+Last verified: 2026-12-26 (generated from src/data/site-facts.ts and src/data/rates-unified.ts)
 
-## Authentication
-- API Key (header: X-API-Key)
-- OAuth 2.0 (client credentials)
-- mTLS (certificate-based)
+## Published voice & SMS list rates (USD per minute; SMS per message)
 
-## Rate Limits
-- REST API: 1000 req/min per key
-- MCP: 100 req/min per session
-- Provisioning: 10 req/min per account
+| Destination | Landline | Mobile | SMS |
+|---|---|---|---|
+| United States | 0.0015 | 0.0015 | 0.0075 |
+| United Kingdom | 0.0020 | 0.0085 | 0.0075 |
+| India | 0.0018 | 0.0018 | 0.0050 |
+| Pakistan | 0.0018 | 0.0018 | 0.0050 |
+| Germany | 0.0025 | 0.0120 | 0.0075 |
+| Brazil | 0.0030 | 0.0150 | 0.0100 |
+| Philippines | 0.0030 | 0.0050 | 0.0040 |
+| South Africa | 0.0022 | 0.0100 | 0.0030 |
+| Zimbabwe | 0.0025 | 0.0120 | 0.0035 |
 
-## Bias Disclosure
-This index describes SkyTel's own services. Rates are published list rates; actual commercial terms vary by volume and commitment.
+Lowest voice rate: $0.0015/min (United States landline and mobile).
+Lowest SMS rate: $0.0030/message (South Africa).
+
+## Products
+
+- **Voice API** (`/products/voice-api/`) — programmable call control, real-time media, SIP integration, webhooks, REST API at `/v1/calls`.
+- **WhatsApp API** (`/products/whatsapp-api/`) — official WhatsApp Business API: templates, webhooks, WhatsApp voice; REST endpoint `/v1/messages/whatsapp`. Messaging is billed per 24-hour conversation session (first 1,000 user-initiated service sessions/month free); WhatsApp voice calls are billed per second (1s/1s).
+- **Class 5 Calling** (`/products/class-5-calling/`) — enterprise voice over SkyTel's global carrier routes with hosted Cloud PBX features at published rates.
+- **CC Routes** (`/products/cc-routes/`) — high-CPS contact-center termination, premium CLI, predictive-dialer optimization.
+- **SIP Trunking** (`/products/sip-trunking/`) — elastic channels, Teams Direct Routing, Operator Connect, geo-redundant endpoints.
+- **Phone Numbers** (`/products/phone-numbers/`) — local, national, mobile and toll-free DIDs; provisioning, porting, KYC.
+- **Enterprise Voice / Cloud PBX** (`/products/enterprise-voice/`, `/products/cloud-pbx/`) — IVR, queues, recording, voicemail, analytics, CRM integrations, zero hardware.
+- **AI Call Transcription** (`/products/ai-transcription/`) — real-time transcription, speaker diarization, summaries, sentiment, CRM sync.
+- **AI Voice & WhatsApp Agents** (`/use-cases/ai-voice-whatsapp-agents/`) — conversational agents across voice and WhatsApp with shared webhooks.
+- **Number Masking** (`/use-cases/number-masking/`) and **Omnichannel 2FA** (`/use-cases/omnichannel-verification/`).
+
+## Solutions
+
+- `/solutions/ai-dialer/` — high-CPS dialer termination with API routing control
+- `/solutions/business-voip/` — hosted Cloud PBX for teams
+- `/solutions/contact-centers/` — voice + WhatsApp contact center stack
+- `/solutions/enterprise-voice/` — Cloud PBX, SIP trunks and DIDs for enterprises
+- `/solutions/telecom-operators/` — wholesale termination and DID origination
+
+## Developers
+
+- API authentication: API key header `X-API-Key`; OAuth 2.0 client credentials; mTLS.
+- Docs: `/developers/`, `/developers/quickstarts/`, `/developers/api-keys/`, `/developers/auth/oauth/`, `/developers/cli/`, `/developers/mcp/`, `/developers/agent-skills/`.
+- MCP server: https://api.skytelservices.com/v2/mcp
+- Voice example: `POST https://api.skytelservices.com/v1/calls` (Bearer key, `from`, `to`, `route`; returns call ID).
+- WhatsApp example: `POST https://api.skytelservices.com/v1/messages/whatsapp` (sender, recipient, template, language, parameters).
+
+## Machine-readable endpoints
+
+- Pricing JSON: https://skytelservices.com/ai/pricing.json
+- Capabilities JSON: https://skytelservices.com/ai/capabilities.json
+- Coverage JSON: https://skytelservices.com/ai/coverage.json
+- Agent discovery: https://skytelservices.com/.well-known/agent-access.json
+- Sitemap: https://skytelservices.com/sitemap-index.xml
+- Full text index: https://skytelservices.com/llms-full.txt
+
+## Key pages
+
+- `/` — Homepage: offer, published rates preview, 1s/1s billing, $25 credit
+- `/pricing/` — full published rate table, cost modeler, optional volume tiers
+- `/destinations/` — destination pages (India, Pakistan, Philippines, South Africa, United Kingdom, Zimbabwe)
+- `/industries/` — BPO/contact centers, ecommerce, fintech, healthcare, hospitality, logistics
+- `/trust/` — compliance and verification status
+
+## Open questions / unverified claims (do not treat as fact)
+
+- Compliance certifications (ISO 27001, PCI DSS, GDPR/CCPA, POPIA, TRAI, PTA, POTRAZ) are flagged `false` in site-facts.ts pending verification.
+- No published number rental, setup, transcription, or PBX fees; no SLA/uptime figures; no legal entity address.
+
+## Bias disclosure
+
+This file describes SkyTel's own services and is generated from SkyTel's internal source-of-truth data files. Rates are published list rates; commercial terms may vary by volume and destination.

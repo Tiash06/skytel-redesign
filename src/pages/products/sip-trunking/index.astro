@@ -6,6 +6,7 @@ import { NavMenu, Footer, Hero, FeatureCard, CTABar } from "../../../components/
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from 'lucide-react';
 const { Wifi, Server, Signal, Link2, Globe, CheckCircle, Users, Phone } = LucideIcons;
+import AeoBlocks from "../../../components/AeoBlocks.astro";
 ---
 
 <BaseLayout title="SIP Trunking — SkyTel Services" description="Elastic SIP trunks with Teams Direct Routing, emergency services">
@@ -55,6 +56,7 @@ const { Wifi, Server, Signal, Link2, Globe, CheckCircle, Users, Phone } = Lucide
       secondaryCTALabel="Contact sales"
       secondaryCTAHref="/contact/"
     />
+      <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

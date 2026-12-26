@@ -5,6 +5,7 @@ import { Container, Stack, Grid, Section, Inline } from "../../components/layout
 import { Button, Badge, Card, CardContent } from "../../components/ui";
 import * as LucideIcons from 'lucide-react';
 import { siteFacts } from "../../data/site-facts";
+import AeoBlocks from "../../components/AeoBlocks.astro";
 const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight } = LucideIcons;
 ---
 
@@ -25,38 +26,38 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
       <Container class="py-16 lg:py-24">
         <div class="text-center mb-12">
           <h2 class="display-md text-fg mb-4">Our Product Suite</h2>
-          <p class="lead text-fg-muted max-w-2xl mx-auto">Five products, one network. Mix and match to fit your use case.</p>
+          <p class="lead text-fg-muted max-w-2xl mx-auto">One network, one account, one published rate card. Mix and match to fit your use case.</p>
         </div>
         <Grid cols={3} gap="lg">
           <ProductDetail
             icon={Code}
             title="Voice API"
             description="Programmatic call control, media forking, recording, transcription, and DTMF — all via REST and WebSocket."
-            price="Pay per minute"
+            price="Per second (1s/1s), from $0.0015/min"
             href="/products/voice-api/"
             features={["Real-time media streaming", "Call recording & transcription", "DTMF detection", "Webhook notifications"]}
           />
           <ProductDetail
             icon={Phone}
             title="CC Routes"
-            description="High-CPS termination for predictive dialers. 99.99% uptime SLA, 1s/1s billing, no minimum commit."
-            price="From $0.001/min"
+            description="High-CPS termination for predictive dialers. 1s/1s billing, no minimum commit."
+            price="Per second (1s/1s), from $0.0015/min"
             href="/products/cc-routes/"
-            features={["10,000+ CPS capacity", "Local caller ID in 15+ countries", "Real-time CDR streaming", "Fraud protection included"]}
+            features={["High-CPS dialer capacity", "Local caller ID in 15 countries", "Real-time CDR streaming", "Fraud protection included"]}
           />
           <ProductDetail
             icon={Server}
             title="SIP Trunking"
             description="Elastic SIP trunks with Teams Direct Routing, emergency services, and number porting."
-            price="From $5/channel/mo"
+            price="Per second (1s/1s), no minimum commit"
             href="/products/sip-trunking/"
-            features={["Unlimited concurrent calls", "Microsoft Teams certified", "E911 & emergency routing", "Instant channel scaling"]}
+            features={["Elastic channel capacity", "Microsoft Teams Direct Routing", "Operator Connect", "Instant channel scaling"]}
           />
           <ProductDetail
             icon={Globe}
             title="Phone Numbers"
-            description={`DID and toll-free numbers in ${siteFacts.marketCount} markets. Instant provisioning, porting API, and regulatory compliance.`}
-            price="From $0.50/mo"
+            description={`DID and toll-free numbers across ${siteFacts.marketCount} core markets / ${siteFacts.countryCount} countries. Instant provisioning, porting API, and regulatory compliance.`}
+            price="Provisioning via dashboard or API"
             href="/products/phone-numbers/"
             features={["Local & toll-free numbers", "Instant API provisioning", "Porting automation", "Regulatory handling"]}
           />
@@ -64,7 +65,7 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
             icon={Users}
             title="Enterprise Voice"
             description="Cloud PBX with 50+ features: IVR, queues, conferencing, voicemail-to-email, and CRM integrations."
-            price="From $15/user/mo"
+            price="1s/1s billing, no minimum commit"
             href="/products/enterprise-voice/"
             features={["Visual IVR builder", "Call queues & routing", "CRM integrations", "Analytics dashboard"]}
           />
@@ -96,6 +97,11 @@ const { Globe, Users, Server, Phone, Code, Shield, Zap, CheckCircle, ArrowRight 
         </Grid>
       </Container>
     </Section>
+
+    <AeoBlocks
+      name="SkyTel Products"
+      answer="SkyTel offers Voice API, WhatsApp API, CC Routes, SIP Trunking, Phone Numbers, Enterprise Voice / Cloud PBX, AI Transcription and more on one account, with published rates for 9 destinations, 1s/1s voice billing and no minimum commitment."
+    />
 
     <CTABar
       title="Ready to Build?"

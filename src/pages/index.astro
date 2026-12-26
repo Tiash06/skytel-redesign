@@ -9,7 +9,7 @@ import { rates, getRate } from "../data/rates-unified";
 import { siteFacts } from "../data/site-facts";
 
 // --- Rate data for hero finder & rate table ---
-const rateCodes = ['us', 'uk', 'in', 'de', 'br', 'pk', 'ph', 'za'];
+const rateCodes = ['us', 'gb', 'in', 'de', 'br', 'pk', 'ph', 'za'];
 const rateData = rateCodes.map((code) => {
   const r = getRate(code);
   return r ? { code, ...r } : null;
@@ -74,7 +74,7 @@ export const products = [
   {
     index: '005',
     title: 'Phone Numbers',
-    desc: 'Local, national, mobile, and toll-free DIDs in 150+ markets. Instant provisioning, porting, and KYC.',
+    desc: 'Local, national, mobile, and toll-free DIDs in 15 countries. Instant provisioning, porting, and KYC.',
     href: '/products/phone-numbers/',
     icon: 'hash',
     visual: 'phone-numbers' as const,
@@ -137,7 +137,7 @@ const icons = {
 const apiHost = siteFacts.apiHost;
 ---
 
-<BaseLayout title="SkyTel Services: worldwide voice &amp; WhatsApp connectivity, priced in the open" description="Global SIP trunking, local DIDs, programmable Voice API, and official WhatsApp Business API—connected on one carrier-grade platform with published per-second rates.">
+<BaseLayout title="SkyTel Services: worldwide voice & WhatsApp connectivity, priced in the open" description="Global SIP trunking, local DIDs, programmable Voice API, and official WhatsApp Business API—connected on one carrier-grade platform with published per-second rates.">
   <script is:inline>
     // Add .js class to html for reveal animations (hide-until-revealed only under .js)
     document.documentElement.classList.add('js');
@@ -161,7 +161,7 @@ const apiHost = siteFacts.apiHost;
 
             <!-- Published rate sub-copy -->
             <p class="lead text-white/80 mb-8 max-w-2xl">
-              Per-second billing. No minimums. Rates published for 150+ destinations.
+              Per-second billing. No minimums. Published rate cards for 9 destinations.
             </p>
 
             <!-- Dual pill CTAs -->
@@ -213,8 +213,8 @@ const apiHost = siteFacts.apiHost;
             <div class="proof-icon blue" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg>
             </div>
-            <span id="stat-markets" class="proof-value text-gradient">150+</span>
-            <span class="proof-label">Markets Covered</span>
+            <span id="stat-markets" class="proof-value text-gradient">6</span>
+            <span class="proof-label">Core Markets</span>
           </div>
           <div class="proof-item flex flex-col items-center py-12 px-6" role="listitem" data-reveal-up>
             <div class="proof-icon emerald" aria-hidden="true">
@@ -311,7 +311,7 @@ const apiHost = siteFacts.apiHost;
         </div>
 
         <div class="text-center mt-10" data-reveal-up>
-          <a href="/use-cases/" class="btn btn-outline">All playbooks &amp; blueprints →</a>
+          <a href="/use-cases/" class="btn btn-outline">All playbooks & blueprints →</a>
         </div>
       </div>
     </section>
@@ -339,7 +339,7 @@ const apiHost = siteFacts.apiHost;
               {rateData.map((r, i) => (
                 <tr>
                   <th scope="row" class="px-5 py-3.5 font-medium text-fg flex items-center gap-2">{flagMap[r.code] || ''}<strong class="font-semibold">{r.name}</strong></th>
-                  <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.landline.toFixed(4)} ${r.landline === minLandlineRate ? '<span class="rate-best">BEST</span>' : ''}</td>
+                  <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.landline.toFixed(4)} {r.landline === minLandlineRate && <span class="rate-best">Lowest</span>}</td>
                   <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.mobile.toFixed(4)}</td>
                   <td class="px-5 py-3.5 text-right font-mono tabular-nums rate-value">${r.sms.toFixed(4)}</td>
                 </tr>
@@ -372,6 +372,19 @@ const apiHost = siteFacts.apiHost;
       </div>
     </section>
 
+    <!-- ===== BILLING CLARITY (AI-extractable) ===== -->
+    <section id="billing" class="section-xl ambient-canvas" aria-labelledby="billing-clarity-heading" data-reveal-up>
+      <div class="container max-w-3xl mx-auto" data-reveal-up>
+        <h2 id="billing-clarity-heading" class="display-md text-ink-950 dark:text-white font-extrabold mb-4 text-center">How SkyTel billing works</h2>
+        <div class="card card-padded border border-border rounded-xl bg-bg text-sm text-fg-secondary space-y-3">
+          <p><strong class="text-fg">Voice: 1s/1s per-second pulse billing.</strong> Published rates are per minute in USD; each call costs rate ÷ 60 × billable seconds with a 1-second minimum (for example, 12 seconds to the US at $0.0015/min = $0.0003). No minimum commitment, no contract, $0 pay-as-you-go minimum.</p>
+          <p><strong class="text-fg">Optional volume tiers.</strong> 5% off at 100,000+ min/month and 10% off at 500,000+ min/month discount the same list rates; they are optional and do not change the $0 minimum.</p>
+          <p><strong class="text-fg">WhatsApp API: session/message tiering.</strong> WhatsApp messaging is billed per 24-hour conversation session (service $0.005, marketing $0.015, utility $0.010, authentication $0.012; first 1,000 user-initiated service sessions/month free), while WhatsApp voice calls are $0.008/min with 1s/1s per-second billing. <a href="/products/whatsapp-api/" class="underline">Full WhatsApp pricing</a>.</p>
+          <p>Coverage: 6 core markets / 15 countries, with published rate cards for 9 destinations.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SECTION 6: FAQ ACCORDION — Light: white cards + blue left accent; Dark: violet accent ===== -->
     <section id="faq" class="section-xl ambient-canvas" aria-labelledby="faq-heading" data-reveal-up>
       <div class="container max-w-3xl mx-auto" data-reveal-up>
@@ -381,8 +394,8 @@ const apiHost = siteFacts.apiHost;
 
         <div class="faq-list space-y-2" aria-labelledby="faq-heading" role="list">
           {[
-            { q: 'Is there a minimum commit?', a: 'No. There is no minimum commit and no contract.' },
-            { q: 'How is billing calculated?', a: 'Per second, at the published rates.' },
+            { q: 'Is there a minimum commit?', a: 'No. Pay-as-you-go has a $0 minimum and no contract. Optional volume tiers (5% off at 100,000+ min/month, 10% off at 500,000+ min/month) discount the same published rates.' },
+            { q: 'How is billing calculated?', a: 'Voice calls are billed per second (1s/1s): published per-minute rate ÷ 60 × billable seconds, 1-second minimum. WhatsApp messaging is billed per 24-hour conversation session by category; WhatsApp voice calls use 1s/1s billing.' },
             { q: 'Can I see rates before I sign up?', a: 'Yes. The rate table and cost calculator are public.' },
             { q: 'What do I get when I sign up?', a: '$25 in free credit to test the network.' },
             { q: 'Can AI agents use SkyTel?', a: 'Yes, through the Voice API, WhatsApp API, SIP trunks, the MCP server and agent skills.' },
@@ -422,7 +435,7 @@ const apiHost = siteFacts.apiHost;
   (function () {
     var RATE_DATA = {
       us: { landline: 0.0015, mobile: 0.0015, sms: 0.0075 },
-      uk: { landline: 0.0020, mobile: 0.0085, sms: 0.0075 },
+      gb: { landline: 0.0020, mobile: 0.0085, sms: 0.0075 },
       in: { landline: 0.0018, mobile: 0.0018, sms: 0.0050 },
       de: { landline: 0.0025, mobile: 0.0120, sms: 0.0075 },
       br: { landline: 0.0030, mobile: 0.0150, sms: 0.0100 },
