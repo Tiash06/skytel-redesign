@@ -1,20 +1,38 @@
 ---
 import AeoBlocks from "../../components/AeoBlocks.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { NavMenu, Footer, Hero, CTABar } from "../../components/composite";
+import { NavMenu, Footer, Hero } from "../../components/composite";
+import { Container } from "../../components/layout";
+import LeadCaptureForm from "../../components/LeadCaptureForm.astro";
 ---
 
-<BaseLayout title="Contact Us — SkyTel Services" description="Reach out to our sales team for voice integration quotes and pricing.">
+<BaseLayout title="Contact Us — SkyTel Services" description="Contact SkyTel Sales for custom Tier-1 voice, WhatsApp API, SIP trunking and number rates. $25 free credit on signup.">
   <NavMenu />
   <main id="main-content">
     <Hero
       title="Get in Touch"
-      description="Contact Sales for a free quote on your voice application."
+      description="Tell us your volume, corridors and use case. Our team replies with custom Tier-1 rates — or start free with $25 credit."
       primaryCTALabel="Start free, $25 credit"
-      primaryCTAHref="/contact/"
-      secondaryCTALabel="Read Docs"
-      secondaryCTAHref="/developers/docs/"
+      primaryCTAHref="/signup/"
+      secondaryCTALabel="See published rates"
+      secondaryCTAHref="/pricing/"
     />
+
+    <section class="py-16 lg:py-20" aria-labelledby="contact-form-heading">
+      <Container class="max-w-3xl">
+        <div class="text-center mb-8">
+          <h2 id="contact-form-heading" class="display-md text-fg mb-3">Talk to sales</h2>
+          <p class="text-fg-secondary">One short form. We reply within one business day with rates for your corridors.</p>
+        </div>
+        <LeadCaptureForm
+          variant="full"
+          title="Request a quote"
+          description="Published 1s/1s billing, no minimum commitment, $25 free credit included."
+          submitLabel="Send my request"
+        />
+      </Container>
+    </section>
+
     <AeoBlocks />
   </main>
   <Footer />

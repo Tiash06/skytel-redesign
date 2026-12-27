@@ -9,6 +9,7 @@ const { Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, Users, Setting
 
 // Code samples with curly braces that would be parsed by Astro
 const apiControlCode = `PATCH /routes/{id} { priority, max_rate }`;
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="Outbound Contact Centers & Dialers — Playbook" description="High-CPS termination with real-time routing control, per-second billing, and dialer-friendly webhooks for predictive, preview, and progressive modes.">
@@ -143,6 +144,7 @@ const apiControlCode = `PATCH /routes/{id} { priority, max_rate }`;
       </Container>
     </Section>
     <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Outbound Contact Centers & Dialers`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

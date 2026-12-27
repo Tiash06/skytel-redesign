@@ -1,0 +1,38 @@
+---
+/**
+ * Contextual inline lead bar for product / industry / use-case pages.
+ * Compact 2-field form; interest_product is pre-filled from the page context.
+ */
+import LeadCaptureForm from './LeadCaptureForm.astro';
+
+interface Props {
+  heading?: string;
+  interest?: string;
+}
+
+const { heading = 'Get custom Tier-1 rates for this use case', interest = 'Other' } = Astro.props;
+---
+
+<section class="py-12 lg:py-16" aria-label="Get custom rates">
+  <div class="container max-w-4xl mx-auto">
+    <div class="grid lg:grid-cols-[1fr_1.1fr] gap-6 items-center rounded-2xl border border-border bg-bg-secondary p-6 md:p-8" data-lead-bar>
+      <div>
+        <h2 class="display-sm text-fg mb-2">{heading}</h2>
+        <p class="text-sm text-fg-secondary mb-3">
+          Published 1s/1s rates, no minimum commitment, $25 free credit on signup.
+        </p>
+        <ul class="text-xs text-fg-muted space-y-1">
+          <li>• Reply from our sales team within one business day</li>
+          <li>• Custom Tier-1 routes for your corridors</li>
+        </ul>
+      </div>
+      <LeadCaptureForm
+        variant="compact"
+        endpoint="/api/lead"
+        sourcePage={Astro.url.pathname}
+        interest={interest}
+        submitLabel="Get custom rates"
+      />
+    </div>
+  </div>
+</section>

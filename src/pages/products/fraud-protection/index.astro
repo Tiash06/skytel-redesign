@@ -7,6 +7,7 @@ import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.ast
 import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 const { Zap, Shield, AlertCircle, Clock, Users, Settings } = LucideIcons;
 import AeoBlocks from "../../../components/AeoBlocks.astro";
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="Fraud Protection — SkyTel Services" description="Real-time fraud detection and prevention for voice traffic">
@@ -91,6 +92,7 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
       secondaryCTAHref="/contact/"
     />
       <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Fraud Protection`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

@@ -45,6 +45,7 @@ Your verification code is {{1}}. Valid for {{2}} minutes.
 
 // Voice:
 Your verification code is <say-as interpret-as="digits">{{1}}</say-as>. I repeat: <say-as interpret-as="digits">{{1}}</say-as>.`;
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="2FA & Omnichannel Verification — Playbook" description="Deliver OTPs via voice call, SMS, and WhatsApp with intelligent fallback. Template management, rate limiting, and fraud signals included.">
@@ -178,6 +179,7 @@ Your verification code is <say-as interpret-as="digits">{{1}}</say-as>. I repeat
       </Container>
     </Section>
     <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for 2FA & Omnichannel Verification`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

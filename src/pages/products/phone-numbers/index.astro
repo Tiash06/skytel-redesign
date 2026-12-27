@@ -9,6 +9,7 @@ import * as LucideIcons from 'lucide-react';
 import { siteFacts } from "../../../data/site-facts";
 const { MapPin, Phone, Globe, CheckCircle, Shield, Settings } = LucideIcons;
 import AeoBlocks from "../../../components/AeoBlocks.astro";
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="Phone Numbers — SkyTel Services" description={`DID + Toll-free in ${siteFacts.marketCount} markets with instant provisioning and porting API`}>
@@ -60,6 +61,7 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
       secondaryCTAHref="/contact/"
     />
       <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Phone Numbers`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

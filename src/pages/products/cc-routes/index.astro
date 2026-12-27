@@ -7,6 +7,7 @@ import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.ast
 import ProductSpotArt from "../../../components/visuals/ProductSpotArt.astro";
 const { Cpu, Users, Shield, Phone, Zap, CheckCircle, ArrowRight, Code } = LucideIcons;
 import AeoBlocks from "../../../components/AeoBlocks.astro";
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="CC Routes — SkyTel Services" description="High-CPS termination for predictive dialers and high-volume routing">
@@ -69,6 +70,7 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
       secondaryCTAHref="/contact/"
     />
       <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for CC Routes`} interest="CC Routes" />
   </main>
   <Footer />
 </BaseLayout>

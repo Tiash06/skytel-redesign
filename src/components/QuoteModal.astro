@@ -1,0 +1,49 @@
+---
+/**
+ * Pricing calculator lead magnet: opens the quote form in a native <dialog>.
+ * The pricing page writes the computed quote into input[name="quote_summary"].
+ */
+import LeadCaptureForm from './LeadCaptureForm.astro';
+---
+
+<section class="py-16 lg:py-20" aria-labelledby="quote-cta-heading" id="quote-cta">
+  <div class="container max-w-3xl mx-auto">
+    <div class="rounded-2xl border border-border bg-bg-secondary p-8 md:p-10 text-center">
+      <h2 id="quote-cta-heading" class="display-md text-fg mb-3">Email Me This Custom Quote</h2>
+      <p class="text-fg-secondary mb-6 max-w-xl mx-auto">
+        Send your modeled quote to your inbox and unlock your <strong class="text-fg">$25 Free Sandbox Credit</strong> to test the network.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg" data-quote-open>Email Me This Custom Quote</button>
+    </div>
+  </div>
+</section>
+
+<dialog id="quote-modal" class="w-[min(680px,calc(100vw-2rem))] max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-bg p-0 backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+  <div class="relative p-4">
+    <button type="button" class="absolute right-4 top-4 text-fg-muted hover:text-fg text-xl leading-none" data-quote-close aria-label="Close quote form">×</button>
+    <LeadCaptureForm
+      variant="quote"
+      endpoint="/api/quote"
+      sourcePage={Astro.url.pathname}
+      title="Email Me This Custom Quote"
+      description="We'll send this quote to your inbox and include your $25 Free Sandbox Credit."
+      submitLabel="Email my quote + $25 credit"
+    />
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    const dialog = document.getElementById('quote-modal') as HTMLDialogElement | null;
+    if (!dialog) return;
+    document.querySelectorAll('[data-quote-open]').forEach((btn) =>
+      btn.addEventListener('click', () => dialog.showModal())
+    );
+    dialog.querySelectorAll('[data-quote-close]').forEach((btn) =>
+      btn.addEventListener('click', () => dialog.close())
+    );
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  })();
+</script>

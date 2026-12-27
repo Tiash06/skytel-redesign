@@ -20,6 +20,7 @@ const cloudPbxMatrix = [
   { feature: "Call analytics", category: "Reporting", detail: "Real-time dashboards, CDR exports and custom reports." },
   { feature: "CRM integrations & webhooks", category: "Integration", detail: "Salesforce, HubSpot, Pipedrive, Zoho; real-time call lifecycle webhooks." },
 ];
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title={`${title} — SkyTel Services`} description={`${title} — enterprise voice and hosted Cloud PBX over SkyTel's global carrier network. Published rates, 1s/1s per-second billing, no minimum commitment.`}>
@@ -90,6 +91,7 @@ const cloudPbxMatrix = [
     </section>
 
     <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Class 5 Calling`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

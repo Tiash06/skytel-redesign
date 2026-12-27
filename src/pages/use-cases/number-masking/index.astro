@@ -36,6 +36,7 @@ const session = await client.masking.whatsapp.create({
 
 console.log('Proxy WhatsApp:', session.proxy_number);
 console.log('Session ID:', session.id);`;
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="Global Number Masking & Privacy — Playbook" description="Anonymize caller identity across voice and WhatsApp. Dynamic proxy numbers with configurable TTL, geo-matching, and call recording controls.">
@@ -186,6 +187,7 @@ console.log('Session ID:', session.id);`;
       </Container>
     </Section>
     <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Global Number Masking & Privacy`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

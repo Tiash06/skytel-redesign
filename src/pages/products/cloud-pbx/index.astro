@@ -6,6 +6,7 @@ import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.ast
 import TabbedCodePanel from "../../../components/visuals/TabbedCodePanel.astro";
 const title = "Cloud PBX";
 import AeoBlocks from "../../../components/AeoBlocks.astro";
+import LeadBar from "@/components/LeadBar.astro";
 ---
 <BaseLayout title={`${title} — SkyTel Services`} description={`${title} — enterprise voice, numbers and intelligent calling on one SkyTel platform.`}>
   <NavMenu />
@@ -50,6 +51,7 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
       </div>
     </section>
       <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Cloud PBX`} interest="Cloud PBX" />
   </main>
   <Footer />
 </BaseLayout>

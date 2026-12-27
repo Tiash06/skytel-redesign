@@ -58,6 +58,7 @@ const breadcrumbSchema = {
   ]
 };
 import AeoBlocks from "../../../components/AeoBlocks.astro";
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title={`${title} — SkyTel Services`} description={description} canonical={`${siteUrl}/products/wholesale-voip/`} jsonLd={[serviceSchema]}>
@@ -175,6 +176,7 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
       secondaryCTAHref="/contact/"
     />
       <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Wholesale VoIP`} interest="Other" />
   </main>
 
   <Footer />

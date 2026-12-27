@@ -100,6 +100,7 @@ const examples = [
   { title: 'SIP config', code: snippetSip },
 ];
 import AeoBlocks from "../../../components/AeoBlocks.astro";
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="Voice API — SkyTel Services" description="Programmatic call control and media with REST and WebSocket endpoints">
@@ -183,6 +184,7 @@ import AeoBlocks from "../../../components/AeoBlocks.astro";
       secondaryCTAHref="/contact/"
     />
       <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Voice API`} interest="Voice API" />
   </main>
   <Footer />
 </BaseLayout>

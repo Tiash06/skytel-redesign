@@ -1,0 +1,125 @@
+# Pages CMS configuration — edit content from https://app.pagescms.org
+# Connect the Tiash06/skytel-redesign repository (branch: main) and each entry
+# below commits Markdown/YAML straight to GitHub.
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: blog
+    label: Blog articles
+    path: src/content/blog
+    type: collection
+    format: frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Meta description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publish date
+        type: date
+        required: true
+      - name: updatedDate
+        label: Updated date
+        type: date
+      - name: author
+        label: Author
+        type: string
+        default: SkyTel Team
+      - name: category
+        label: Category
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: takeaways
+        label: Key takeaways
+        type: string
+        list: true
+      - name: faq
+        label: FAQ
+        type: object
+        list: true
+        fields:
+          - name: q
+            label: Question
+            type: string
+          - name: a
+            label: Answer
+            type: text
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: guides
+    label: Guides
+    path: src/content/guides
+    type: collection
+    format: frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Meta description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publish date
+        type: date
+        required: true
+      - name: author
+        label: Author
+        type: string
+        default: SkyTel Team
+      - name: category
+        label: Category
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: announcements
+    label: Announcements
+    path: src/content/announcements
+    type: collection
+    format: frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Meta description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publish date
+        type: date
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text

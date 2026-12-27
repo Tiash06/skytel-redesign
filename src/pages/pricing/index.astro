@@ -6,6 +6,7 @@ import { Button } from "../../components/ui";
 import { rates, maxRate } from "../../data/pricing";
 import { siteFacts } from "../../data/site-facts";
 import AeoBlocks from "../../components/AeoBlocks.astro";
+import QuoteModal from "../../components/QuoteModal.astro";
 
 const entries = Object.entries(rates);
 ---
@@ -170,21 +171,25 @@ const entries = Object.entries(rates);
           secondaryCTALabel="Contact sales"
           secondaryCTAHref="/contact/"
         />
+    <QuoteModal />
   </main>
   <Footer />
 </BaseLayout>
 
 <script>
   function calcTotal(form: HTMLFormElement) {
-    const rows = form.querySelector<HTMLTableSectionElement>('#calc-rows');
-    const totalEl = form.querySelector<HTMLSpanElement>('#calc-total');
-    const empty = form.querySelector<HTMLDivElement>('#calc-empty');
-    const result = form.querySelector<HTMLDivElement>('#calc-result');
+    // #calc-rows / #calc-result live outside the <form>, so look them up on the document
+    const rows = document.getElementById('calc-rows') as HTMLTableSectionElement | null;
+    const totalEl = document.getElementById('calc-total') as HTMLSpanElement | null;
+    const empty = document.getElementById('calc-empty') as HTMLDivElement | null;
+    const result = document.getElementById('calc-result') as HTMLDivElement | null;
     if (!rows || !totalEl || !result) return;
     const tierSelect = form.querySelector<HTMLSelectElement>('#tier-select');
     const tier = parseFloat(tierSelect?.value || '1') || 1;
     let total = 0;
     const lines: string[] = [];
+    const summary: string[] = [];
+    if (tierSelect) summary.push(`Tier: ${tierSelect.options[tierSelect.selectedIndex]?.text ?? 'Standard'}`);
     form.querySelectorAll<HTMLInputElement>('.dest-check').forEach((cb) => {
       if (!cb.checked) return;
       const name = cb.dataset.name || cb.dataset.code || '';
@@ -205,6 +210,7 @@ const entries = Object.entries(rates);
         `<td class="py-1 pr-2 text-right text-fg-muted">$${mbCost.toFixed(2)}</td>` +
         `<td class="py-1 text-right text-fg">$${subtotal.toFixed(2)}</td></tr>`
       );
+      summary.push(`${name}: ${llMin} landline min + ${mbMin} mobile min = $${subtotal.toFixed(2)}/mo`);
     });
     if (lines.length === 0) {
       result.classList.add('hidden');
@@ -215,6 +221,10 @@ const entries = Object.entries(rates);
     rows.innerHTML = lines.join('');
     totalEl.textContent = total.toFixed(2);
     result.classList.remove('hidden');
+    const quoteInput = document.querySelector<HTMLInputElement>('#quote-modal input[name="quote_summary"]');
+    if (quoteInput) {
+      quoteInput.value = `${summary.join('\n')}\nEstimated total: $${total.toFixed(2)}/mo (USD, per-second billing)`;
+    }
   }
 
   function initCalc() {

@@ -9,6 +9,7 @@ import { Footer } from '../components/composite';
 import BentoProductVisuals from '../components/visuals/BentoProductVisuals.astro';
 import InternalMotionGraphics from './visuals/InternalMotionGraphics.astro';
 import AeoBlocks from './AeoBlocks.astro';
+import LeadBar from './LeadBar.astro';
 import { industries, getIndustry, Industry } from '../data/industries';
 import { products } from '../pages/index.astro';
 
@@ -142,6 +143,8 @@ const pageDescription = industry.tagline;
       </div>
     </div>
   </section>
+
+    <LeadBar heading={`Get custom Tier-1 rates for ${industry.label}`} interest="Other" />
 
   </main>
   <Footer />

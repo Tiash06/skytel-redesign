@@ -1,0 +1,81 @@
+# Decap CMS — GitHub backend for Tiash06/skytel-redesign (main)
+# Edits commit Markdown directly to src/content/*; the Astro build picks them up.
+# GitHub OAuth: register an OAuth app and point base_url at an OAuth broker
+# (e.g. a small Cloudflare Worker using the GitHub OAuth flow), or use Netlify
+# Identity's gateway. See the setup checklist in Slack.
+backend:
+  name: github
+  repo: Tiash06/skytel-redesign
+  branch: main
+  # base_url: https://<your-oauth-broker>.workers.dev   # set before going live
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "blog"
+    label: "Blog articles"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { name: "title", label: "Title", widget: "string" }
+      - { name: "description", label: "Meta description", widget: "text" }
+      - { name: "pubDate", label: "Publish date", widget: "datetime" }
+      - { name: "updatedDate", label: "Updated date", widget: "datetime", required: false }
+      - { name: "author", label: "Author", widget: "string", default: "SkyTel Team" }
+      - { name: "category", label: "Category", widget: "string", default: "Guides" }
+      - { name: "tags", label: "Tags", widget: "list", required: false }
+      - { name: "draft", label: "Draft", widget: "boolean", default: false }
+      - { name: "takeaways", label: "Key takeaways", widget: "list", required: false }
+      - name: "faq"
+        label: "FAQ"
+        widget: "list"
+        required: false
+        fields:
+          - { name: "q", label: "Question", widget: "string" }
+          - { name: "a", label: "Answer", widget: "text" }
+      - { name: "body", label: "Body", widget: "markdown" }
+
+  - name: "guides"
+    label: "Guides"
+    folder: "src/content/guides"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { name: "title", label: "Title", widget: "string" }
+      - { name: "description", label: "Meta description", widget: "text" }
+      - { name: "pubDate", label: "Publish date", widget: "datetime" }
+      - { name: "author", label: "Author", widget: "string", default: "SkyTel Team" }
+      - { name: "category", label: "Category", widget: "string", default: "Guides" }
+      - { name: "tags", label: "Tags", widget: "list", required: false }
+      - { name: "draft", label: "Draft", widget: "boolean", default: false }
+      - { name: "takeaways", label: "Key takeaways", widget: "list", required: false }
+      - name: "faq"
+        label: "FAQ"
+        widget: "list"
+        required: false
+        fields:
+          - { name: "q", label: "Question", widget: "string" }
+          - { name: "a", label: "Answer", widget: "text" }
+      - { name: "body", label: "Body", widget: "markdown" }
+
+  - name: "announcements"
+    label: "Announcements"
+    folder: "src/content/announcements"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { name: "title", label: "Title", widget: "string" }
+      - { name: "description", label: "Meta description", widget: "text" }
+      - { name: "pubDate", label: "Publish date", widget: "datetime" }
+      - { name: "author", label: "Author", widget: "string", default: "SkyTel Team" }
+      - { name: "category", label: "Category", widget: "string", default: "Announcements" }
+      - { name: "draft", label: "Draft", widget: "boolean", default: false }
+      - { name: "body", label: "Body", widget: "markdown" }

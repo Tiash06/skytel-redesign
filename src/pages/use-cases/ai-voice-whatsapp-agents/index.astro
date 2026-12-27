@@ -36,6 +36,7 @@ console.log('WhatsApp sent:', msg.id);
 // 3. Listen for unified webhooks (both voice + WhatsApp)
 // POST /webhooks/voice → { event: 'call.answered', channel: 'voice', call_id: '...' }
 // POST /webhooks/whatsapp → { event: 'message.delivered', channel: 'whatsapp', message_id: '...' }`;
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="AI Voice & WhatsApp Agents — Playbook" description="Build conversational agents that place/receive calls and send WhatsApp messages. MCP server integration, unified webhooks, real-time media streaming.">
@@ -204,6 +205,7 @@ console.log('WhatsApp sent:', msg.id);
       </Container>
     </Section>
     <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for AI Voice & WhatsApp Agents`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

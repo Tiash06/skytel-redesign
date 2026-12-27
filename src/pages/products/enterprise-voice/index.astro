@@ -22,6 +22,7 @@ const pbxMatrix = [
   { feature: "Call analytics", detail: "Real-time dashboards, CDR exports, custom reporting." },
   { feature: "CRM integrations & webhooks", detail: "Salesforce, HubSpot, Pipedrive, Zoho; call lifecycle webhooks." },
 ];
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="Enterprise Voice — SkyTel Services" description="Cloud PBX, 50+ features, CRM integration, white-label">
@@ -109,6 +110,7 @@ const pbxMatrix = [
       secondaryCTAHref="/contact/"
     />
     <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Enterprise Voice`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

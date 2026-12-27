@@ -6,6 +6,7 @@ import AeoBlocks from "@/components/AeoBlocks.astro";
 import InternalMotionGraphics from "@/components/visuals/InternalMotionGraphics.astro";
 import * as LucideIcons from 'lucide-react';
 const { Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, Users, Settings, Server, Layers, HardDrive, Wifi, Link2, RotateCcw, Activity } = LucideIcons;
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="Enterprise SIP & Teams Migration — Playbook" description="Direct Routing and Operator Connect for Microsoft Teams. Elastic SIP trunks with emergency services, number porting, and hybrid coexistence.">
@@ -144,6 +145,7 @@ const { Phone, Code, Zap, Shield, Globe, CheckCircle, ArrowRight, Users, Setting
       </Container>
     </Section>
     <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for Enterprise SIP & Teams Migration`} interest="Other" />
   </main>
   <Footer />
 </BaseLayout>

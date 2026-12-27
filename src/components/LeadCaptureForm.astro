@@ -1,0 +1,189 @@
+---
+/**
+ * Reusable lead capture form — posts JSON to the edge Worker (/api/lead or /api/quote).
+ * Variants: full (contact page), compact (inline lead bar), quote (pricing modal).
+ * Hidden fields capture page + UTM/referrer attribution client-side.
+ */
+interface Props {
+  variant?: 'full' | 'compact' | 'quote';
+  endpoint?: string;
+  sourcePage?: string;
+  interest?: string;
+  submitLabel?: string;
+  showInterest?: boolean;
+  showMarkets?: boolean;
+  showDetails?: boolean;
+  title?: string;
+  description?: string;
+}
+
+const {
+  variant = 'full',
+  endpoint = '/api/lead',
+  sourcePage = Astro.url.pathname,
+  interest = '',
+  submitLabel = 'Request custom rates',
+  showInterest = variant !== 'compact',
+  showMarkets = variant !== 'compact',
+  showDetails = variant !== 'compact',
+  title = '',
+  description = '',
+} = Astro.props;
+
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const compact = variant === 'compact';
+const quote = variant === 'quote';
+
+const markets = ['India', 'UK', 'Pakistan', 'Philippines', 'South Africa', 'Zimbabwe', 'US'];
+const products = ['Voice API', 'WhatsApp API', 'CC Routes', 'SIP Trunking', 'Cloud PBX', 'DID/TFN'];
+const volumes = [
+  ['lt10k', 'Under 10,000 min/mo'],
+  ['10k-100k', '10,000 – 100,000 min/mo'],
+  ['100k-500k', '100,000 – 500,000 min/mo'],
+  ['500k-1m', '500,000 – 1M min/mo'],
+  ['1m+', '1M+ min/mo'],
+];
+---
+
+<div class="rounded-2xl border border-border bg-bg/85 backdrop-blur-xl shadow-lg p-6 md:p-8">
+  {title && <h2 class="display-sm text-fg mb-2">{title}</h2>}
+  {description && <p class="text-sm text-fg-secondary mb-5">{description}</p>}
+
+  <form class="lead-form space-y-4" data-endpoint={endpoint} novalidate>
+    <input type="hidden" name="source_page" value={sourcePage} />
+    <input type="hidden" name="utm_source" value="" />
+    <input type="hidden" name="utm_medium" value="" />
+    <input type="hidden" name="utm_campaign" value="" />
+    <input type="hidden" name="referrer_page" value="" />
+    {quote && <input type="hidden" name="quote_summary" value="" />}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {!compact && (
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-fg-muted">Full name *</span>
+          <input name="full_name" type="text" required autocomplete="name" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Jane Smith" />
+        </label>
+      )}
+      <label class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-fg-muted">Work email *</span>
+        <input name="work_email" type="email" required autocomplete="email" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="jane@company.com" />
+      </label>
+      {!compact && (
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-fg-muted">Company *</span>
+          <input name="company" type="text" required autocomplete="organization" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Acme Telecom" />
+        </label>
+      )}
+      {!compact && (
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-fg-muted">Phone / WhatsApp</span>
+          <input name="phone_whatsapp" type="tel" autocomplete="tel" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="+1 555 010 0000" />
+        </label>
+      )}
+      <label class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-fg-muted">Monthly voice/WhatsApp volume</span>
+        <select name="monthly_volume" class="border border-border rounded-md px-3 py-2 bg-bg text-fg">
+          {volumes.map(([v, l]) => <option value={l} selected={v === '10k-100k'}>{l}</option>)}
+        </select>
+      </label>
+      {showInterest && (
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-fg-muted">Use case *</span>
+          <select name="interest_product" required class="border border-border rounded-md px-3 py-2 bg-bg text-fg">
+            {products.map((p) => <option value={p} selected={p === interest}>{p}</option>)}
+            {interest && !products.includes(interest) && <option value={interest} selected>{interest}</option>}
+          </select>
+        </label>
+      )}
+      {!showInterest && interest && <input type="hidden" name="interest_product" value={interest} />}
+    </div>
+
+    {showMarkets && (
+      <fieldset>
+        <legend class="text-xs font-medium text-fg-muted mb-2">Target corridors</legend>
+        <div class="flex flex-wrap gap-x-4 gap-y-2">
+          {markets.map((m) => (
+            <label class="inline-flex items-center gap-1.5 text-sm text-fg">
+              <input type="checkbox" name="target_markets" value={m} class="h-4 w-4" /> {m}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+
+    {showDetails && (
+      <label class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-fg-muted">Anything we should know?</span>
+        <textarea name="details" rows="3" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Corridors, CLI needs, go-live timeline…"></textarea>
+      </label>
+    )}
+
+    {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
+
+    <button type="submit" class="btn btn-primary w-full">{submitLabel}</button>
+    <p class="form-status text-sm min-h-5" role="status" aria-live="polite"></p>
+    <p class="text-[11px] text-fg-muted">We use your details only to respond to this request. No spam.</p>
+  </form>
+</div>
+
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
+      const setHidden = (name: string, value: string) => {
+        const el = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+        if (el) el.value = value;
+      };
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => setHidden(k, params.get(k) || ''));
+      setHidden('referrer_page', document.referrer || 'direct');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('.form-status');
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        const fd = new FormData(form);
+        const payload: Record<string, unknown> = {};
+        fd.forEach((v, k) => {
+          if (k === 'target_markets') return;
+          payload[k] = v;
+        });
+        payload.target_markets = fd.getAll('target_markets');
+        const ts = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+        if (ts?.value) payload.turnstile_token = ts.value;
+
+        if (status) {
+          status.textContent = 'Sending…';
+          status.className = 'form-status text-sm min-h-5 text-fg-muted';
+        }
+        if (btn) btn.disabled = true;
+        try {
+          const res = await fetch(form.dataset.endpoint || '/api/lead', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({ ok: false, error: 'Unexpected response.' }));
+          if (res.ok && data.ok) {
+            if (status) {
+              status.textContent = data.message || 'Thanks — we will be in touch shortly.';
+              status.className = 'form-status text-sm min-h-5 text-signal-600 font-medium';
+            }
+            form.reset();
+          } else {
+            if (status) {
+              status.textContent = data.error || 'Something went wrong. Please try again.';
+              status.className = 'form-status text-sm min-h-5 text-destructive';
+            }
+            if (btn) btn.disabled = false;
+          }
+        } catch {
+          if (status) {
+            status.textContent = 'Network error. Please email hello@skytelservices.com.';
+            status.className = 'form-status text-sm min-h-5 text-destructive';
+          }
+          if (btn) btn.disabled = false;
+        }
+      });
+    });
+  })();
+</script>

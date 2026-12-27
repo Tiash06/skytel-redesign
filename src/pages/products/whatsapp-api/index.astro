@@ -11,6 +11,7 @@ const { MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, Users, Sett
 // Template code sample
 const templateVariables = `// Body with variables
 {{1}} = 6-digit code, {{2}} = expiry minutes`;
+import LeadBar from "@/components/LeadBar.astro";
 ---
 
 <BaseLayout title="WhatsApp API — SkyTel Services" description="Official WhatsApp Business API with programmable messaging, templates, voice-enabled flows, and unified voice+WhatsApp orchestration.">
@@ -166,6 +167,7 @@ const templateVariables = `// Body with variables
       </Container>
     </Section>
       <AeoBlocks />
+    <LeadBar heading={`Get custom Tier-1 rates for WhatsApp API`} interest="WhatsApp API" />
   </main>
   <Footer />
 </BaseLayout>
