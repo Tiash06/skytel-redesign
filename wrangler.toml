@@ -12,5 +12,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "skytel-leads"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "7594c3a0-3c9e-4ef5-a252-f5506c5c1824"
 migrations_dir = "migrations"
