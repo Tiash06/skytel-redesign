@@ -19,7 +19,7 @@
   --color-brand-300: oklch(0.80 0.12 255);
   --color-brand-400: oklch(0.72 0.16 255);
   --color-brand-500: oklch(0.64 0.20 255);
-  --color-brand-600: oklch(0.56 0.22 255);  /* #2563EB */
+  --color-brand-600: oklch(0.52 0.20 255);  /* AA with white text and on white */
   --color-brand-700: oklch(0.48 0.22 255);
   --color-brand-800: oklch(0.40 0.20 255);
   --color-brand-900: oklch(0.32 0.16 255);
@@ -72,7 +72,7 @@
   /* Signal — active/live indicators */
   --color-signal: #22d3a6;
   --color-signal-100: #d1fae5;
-  --color-signal-600: #059669;
+  --color-signal-600: #036847;
 
   /* Surface */
   --color-bg: #ffffff;
@@ -313,6 +313,9 @@
     --color-signal: #22d3a6;
     --color-signal-100: #0a3b2e;
     --color-signal-600: #22d3a6;
+    /* Dark tints: light-surface utilities (bg-brand-50/100/200) must not stay white in dark theme */
+    --color-brand-50: oklch(0.22 0.04 255);
+    --color-brand-100: oklch(0.27 0.06 255);
   }
 }
 
@@ -576,19 +579,6 @@
   .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
   .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
-
-  @media (max-width: 1024px) {
-    .lg\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
-    .lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (max-width: 768px) {
-    .md\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
-    .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .sm\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
-  }
 
   .sidebar { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-8); }
   @media (max-width: 1024px) { .sidebar { grid-template-columns: 1fr; } }
@@ -2014,7 +2004,7 @@
 :root:not(.dark) .product-card-tag[data-tag="Dialer"],
 :root:not(.dark) .product-card-tag[data-tag="High-CPS"] {
   background: #fef3c7;
-  color: #b45309;
+  color: #92400e;
   border: 1px solid #fde68a;
 }
 :root:not(.dark) .product-card-tag.numbers,
@@ -2022,7 +2012,7 @@
 :root:not(.dark) .product-card-tag[data-tag="TFN"],
 :root:not(.dark) .product-card-tag[data-tag="Numbers"] {
   background: #fef3c7;
-  color: #b45309;
+  color: #92400e;
   border: 1px solid #fde68a;
 }
 
@@ -2347,6 +2337,12 @@
   background: #071426;
 }
 
+
+/* Dark theme: brand-colored text tokens stay light on dark surfaces */
+.dark .text-brand-600 { color: #60a5fa; }
+.dark .text-brand-600:hover { color: #93c5fd; }
+.dark .surface-light .text-brand-600,
+.dark .surface-light .text-brand-600:hover { color: #0b5cd5; }
 
 /* Dark-theme default product/brand links must stay light on dark cards */
 .dark .product-card-new .product-card-link,

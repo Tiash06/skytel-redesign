@@ -12,7 +12,7 @@ const { name, slug, flag, rates, silhouette } = market;
 const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
 ---
 
-<div class="dest-card glass rounded-xl p-6" data-dest-card>
+<div class="dest-card rounded-xl p-6" data-dest-card>
   <div class="flex items-center gap-4 mb-6">
     <div class="w-16 h-16 rounded-xl bg-brand-100/30 flex items-center justify-center overflow-hidden" aria-hidden="true">
       <svg viewBox="0 0 48 48" class="w-full h-full" fill="currentColor" style="color: var(--color-brand-500);">
@@ -26,7 +26,7 @@ const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-    <div class="p-4 min-w-0 rounded-lg bg-brand-50 border border-brand-200/50">
+    <div class="p-4 min-w-0 rounded-lg bg-brand-50 border border-brand-200/50 dark:bg-brand-100/60">
       <div class="flex items-center justify-between mb-2">
         <span class="text-xs text-fg-muted">Landline</span>
         <span class="text-sm font-mono tabular-nums text-brand-600">${rates.landline.toFixed(4)}</span>
@@ -40,7 +40,7 @@ const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
       </svg>
     </div>
 
-    <div class="p-4 min-w-0 rounded-lg bg-signal-50 border border-signal-200/50">
+    <div class="p-4 min-w-0 rounded-lg bg-signal-100/60 border border-signal-100 dark:bg-signal-100/20 dark:border-signal-600/40">
       <div class="flex items-center justify-between mb-2">
         <span class="text-xs text-fg-muted">Mobile</span>
         <span class="text-sm font-mono tabular-nums text-signal">${rates.mobile.toFixed(4)}</span>
@@ -54,7 +54,7 @@ const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
       </svg>
     </div>
 
-    <div class="p-4 min-w-0 rounded-lg bg-accent-50 border border-accent-200/50">
+    <div class="p-4 min-w-0 rounded-lg bg-cyan-400/10 border border-cyan-400/25">
       <div class="flex items-center justify-between mb-2">
         <span class="text-xs text-fg-muted">SMS</span>
         <span class="text-sm font-mono tabular-nums text-accent">${rates.sms.toFixed(4)}</span>
@@ -75,6 +75,7 @@ const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
 </div>
 
 <style>
-  .dest-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .dest-card { background: #ffffff; border: 1px solid #e2e8f0; color: #0f172a; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  :global(.dark) .dest-card { background: #0b1326; border-color: #1f334f; color: #f8fafc; }
   .dest-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 </style>

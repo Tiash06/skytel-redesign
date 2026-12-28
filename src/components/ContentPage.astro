@@ -33,6 +33,19 @@ interface Props { content: PageContent; }
 const { content: c } = Astro.props;
 const pageTitle = c.metaTitle ?? `${c.title} — SkyTel Services`;
 const boxes = c.workflow.slice(0, 4);
+
+// Wrap diagram labels so long workflow steps stay inside their 194px box.
+function wrapLabel(text: string, max = 21): string[] {
+  const lines: string[] = [];
+  let cur = '';
+  for (const word of text.split(/\s+/)) {
+    if ((cur + ' ' + word).trim().length <= max) cur = (cur + ' ' + word).trim();
+    else { if (cur) lines.push(cur); cur = word; }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > 2) lines.splice(1, 2, lines.slice(1).join(' '));
+  return lines;
+}
 ---
 
 <BaseLayout title={pageTitle} description={c.metaDescription}>
@@ -64,9 +77,9 @@ const boxes = c.workflow.slice(0, 4);
                 <g>
                   <rect x={x} y={y} width="194" height="70" rx="12" fill="rgba(37,99,235,0.16)" stroke="#3b82f6" stroke-width="1.5" />
                   <circle cx={x + 22} cy={y + 22} r="7" fill="#60a5fa" />
-                  <text x={x + 40} y={y + 27} fill="#e2e8f0" font-size="13" font-family="Inter, sans-serif" font-weight="600">{label}</text>
-                  <line x1={x + 22} y1={y + 44} x2={x + 168} y2={y + 44} stroke="rgba(148,163,184,0.35)" stroke-width="1" />
-                  <text x={x + 22} y={y + 59} fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">SkyTel network</text>
+                  <text x={x + 38} y={y + 27} fill="#e2e8f0" font-size="12" font-family="Inter, sans-serif" font-weight="600">{wrapLabel(label).map((ln, li, arr) => <tspan x={x + 38} dy={li === 0 ? (arr.length > 1 ? 0 : 4) : 14}>{ln}{li < arr.length - 1 ? ' ' : ''}</tspan>)}</text>
+                  <line x1={x + 22} y1={y + 50} x2={x + 168} y2={y + 50} stroke="rgba(148,163,184,0.35)" stroke-width="1" />
+                  <text x={x + 22} y={y + 63} fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">SkyTel network</text>
                 </g>
               );
             })}
