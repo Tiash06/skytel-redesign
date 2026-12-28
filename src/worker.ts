@@ -7,10 +7,15 @@
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   run(): Promise<unknown>;
+  all<T = unknown>(): Promise<{ results?: T[] }>;
 }
 
 interface D1Database {
   prepare(query: string): D1PreparedStatement;
+}
+
+interface ExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
 }
 
 export interface Env {
@@ -56,6 +61,40 @@ const PRODUCTS = new Set([
 ]);
 
 const MARKETS = new Set(['India', 'UK', 'Pakistan', 'Philippines', 'South Africa', 'Zimbabwe', 'US']);
+
+const LEAD_COLUMNS: Array<[string, string]> = [
+  ['id', 'TEXT'],
+  ['created_at', 'TEXT'],
+  ['full_name', 'TEXT'],
+  ['work_email', 'TEXT'],
+  ['company', 'TEXT'],
+  ['phone_whatsapp', 'TEXT'],
+  ['monthly_volume', 'TEXT'],
+  ['interest_product', 'TEXT'],
+  ['target_markets', 'TEXT'],
+  ['source_page', 'TEXT'],
+  ['utm_source', 'TEXT'],
+  ['utm_medium', 'TEXT'],
+  ['utm_campaign', 'TEXT'],
+  ['referrer_page', 'TEXT'],
+  ['details', 'TEXT'],
+  ['status', "TEXT DEFAULT 'new'"],
+];
+
+const CREATE_LEADS_SQL = `CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, ${LEAD_COLUMNS.filter(
+  ([name]) => name !== 'id'
+)
+  .map(([name, def]) => `${name} ${def}`)
+  .join(', ')})`;
+
+async function ensureLeadsSchema(db: D1Database): Promise<void> {
+  await db.prepare(CREATE_LEADS_SQL).run();
+  const info = await db.prepare('PRAGMA table_info(leads)').all<{ name: string }>();
+  const existing = new Set((info.results ?? []).map((col) => col.name));
+  for (const [name, def] of LEAD_COLUMNS) {
+    if (!existing.has(name)) await db.prepare(`ALTER TABLE leads ADD COLUMN ${name} ${def}`).run();
+  }
+}
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -159,7 +198,7 @@ async function sendConfirmation(env: Env, lead: Record<string, string>): Promise
   }
 }
 
-async function handleLead(request: Request, env: Env, kind: 'lead' | 'quote'): Promise<Response> {
+async function handleLead(request: Request, env: Env, ctx: ExecutionContext | undefined, kind: 'lead' | 'quote'): Promise<Response> {
   let body: LeadInput;
   try {
     const text = await request.text();
@@ -232,6 +271,7 @@ async function handleLead(request: Request, env: Env, kind: 'lead' | 'quote'): P
 
   if (env.DB) {
     try {
+      await ensureLeadsSchema(env.DB);
       await env.DB.prepare(
         `INSERT INTO leads (id, created_at, full_name, work_email, company, phone_whatsapp,
           monthly_volume, interest_product, target_markets, source_page, utm_source,
@@ -246,14 +286,16 @@ async function handleLead(request: Request, env: Env, kind: 'lead' | 'quote'): P
         )
         .run();
     } catch (err) {
-      console.error('d1 insert failed', err);
-      return json({ ok: false, error: 'Could not save your request. Please email hello@skytelservices.com.' }, 500);
+      console.error("LEAD_API_ERROR:", err);
+      return json({ ok: false, error: err instanceof Error ? err.message : String(err) }, 500);
     }
   } else {
     console.warn('DB binding missing — lead not persisted');
   }
 
-  await Promise.all([notifySlack(env, lead), sendConfirmation(env, lead)]);
+  const notifications = Promise.all([notifySlack(env, lead), sendConfirmation(env, lead)]);
+  if (ctx?.waitUntil) ctx.waitUntil(notifications);
+  else await notifications;
   const message =
     kind === 'quote'
       ? 'Quote sent — check your inbox and claim your $25 Free Sandbox Credit.'
@@ -262,12 +304,17 @@ async function handleLead(request: Request, env: Env, kind: 'lead' | 'quote'): P
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
-    if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed.' }, 405);
-    if (url.pathname === '/api/lead') return handleLead(request, env, 'lead');
-    if (url.pathname === '/api/quote') return handleLead(request, env, 'quote');
-    return json({ ok: false, error: 'Not found.' }, 404);
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    try {
+      const url = new URL(request.url);
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
+      if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed.' }, 405);
+      if (url.pathname === '/api/lead') return await handleLead(request, env, ctx, 'lead');
+      if (url.pathname === '/api/quote') return await handleLead(request, env, ctx, 'quote');
+      return json({ ok: false, error: 'Not found.' }, 404);
+    } catch (err) {
+      console.error("LEAD_API_ERROR:", err);
+      return json({ ok: false, error: err instanceof Error ? err.message : String(err) }, 500);
+    }
   },
 };

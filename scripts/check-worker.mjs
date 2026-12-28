@@ -14,11 +14,27 @@ globalThis.fetch = async (url, init) => {
   return new Response('{}', { status: 200 });
 };
 
+const existingColumns = new Set([
+  'id', 'created_at', 'full_name', 'work_email', 'company', 'phone_whatsapp',
+  'monthly_volume', 'interest_product', 'target_markets', 'source_page', 'utm_source', 'status',
+]);
+
 const fakeDB = {
   prepare(sql) {
     return {
       bind(...args) { this.args = args; return this; },
-      async run() { calls.db.push({ sql, args: this.args }); return { success: true }; },
+      async run() {
+        calls.db.push({ sql, args: this.args });
+        const added = sql.match(/^ALTER TABLE leads ADD COLUMN (\w+)/i);
+        if (added) existingColumns.add(added[1]);
+        return { success: true };
+      },
+      async all() {
+        if (/PRAGMA table_info\(leads\)/i.test(sql)) {
+          return { results: [...existingColumns].map((name) => ({ name })) };
+        }
+        return { results: [] };
+      },
     };
   },
 };
@@ -56,9 +72,13 @@ let res = await post('/api/lead', validLead);
 let json = await res.json();
 assert.equal(res.status, 200);
 assert.equal(json.ok, true);
-assert.equal(calls.db.length, 1);
-assert.equal(calls.db[0].args[2], 'Jane Smith');
-assert.equal(calls.db[0].args[8], 'India, UK');
+const firstInserts = calls.db.filter((c) => c.sql.includes('INSERT INTO leads'));
+assert.equal(firstInserts.length, 1);
+assert.equal(firstInserts[0].args[2], 'Jane Smith');
+assert.equal(firstInserts[0].args[8], 'India, UK');
+for (const col of ['utm_medium', 'utm_campaign', 'referrer_page', 'details']) {
+  assert.ok(calls.db.some((c) => c.sql === `ALTER TABLE leads ADD COLUMN ${col} TEXT`), `added missing column ${col}`);
+}
 const slack = calls.fetch.find((c) => c.url.includes('hooks.slack.test'));
 assert.ok(slack, 'slack webhook called');
 assert.ok(String(slack.body).includes('Jane Smith'));
@@ -79,7 +99,7 @@ assert.equal(res.status, 400);
 res = await post('/api/quote', { ...validLead, quote_summary: 'United States: $12.00/mo' });
 json = await res.json();
 assert.equal(res.status, 200);
-assert.equal(calls.db.at(-1).args[7], 'Pricing Quote');
+assert.equal(calls.db.filter((c) => c.sql.includes('INSERT INTO leads')).at(-1).args[7], 'Pricing Quote');
 
 // 6. turnstile enforced when secret set
 const secureEnv = { ...env, TURNSTILE_SECRET_KEY: 'secret' };
