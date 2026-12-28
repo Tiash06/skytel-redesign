@@ -50,7 +50,7 @@ const volumes = [
   {title && <h2 class="display-sm text-fg mb-2">{title}</h2>}
   {description && <p class="text-sm text-fg-secondary mb-5">{description}</p>}
 
-  <form class="lead-form space-y-4 min-w-0 w-full" data-endpoint={endpoint} novalidate>
+  <form class={`lead-form space-y-4 min-w-0 w-full ${compact ? 'max-w-md mx-auto' : ''}`} data-endpoint={endpoint} novalidate>
     <input type="hidden" name="source_page" value={sourcePage} />
     <input type="hidden" name="utm_source" value="" />
     <input type="hidden" name="utm_medium" value="" />
@@ -58,7 +58,7 @@ const volumes = [
     <input type="hidden" name="referrer_page" value="" />
     {quote && <input type="hidden" name="quote_summary" value="" />}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
+    <div class={compact ? 'flex flex-col gap-3.5 w-full max-w-md mx-auto' : 'grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0'}>
       {!compact && (
         <label class="flex flex-col gap-1">
           <span class="text-xs font-medium text-fg-muted">Full name *</span>
@@ -119,7 +119,7 @@ const volumes = [
       </label>
     )}
 
-    {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
+    {turnstileKey && <div class={`cf-turnstile ${compact ? 'min-h-[65px] flex justify-center' : ''}`} data-sitekey={turnstileKey}></div>}
 
     <button type="submit" class="btn btn-primary w-full">{submitLabel}</button>
     <p class="form-status text-sm min-h-5" role="status" aria-live="polite"></p>

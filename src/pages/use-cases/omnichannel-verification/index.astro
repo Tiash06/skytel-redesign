@@ -129,16 +129,23 @@ import LeadBar from "@/components/LeadBar.astro";
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             { title: 'Velocity Limits', icon: Activity, desc: 'Per-phone, per-IP, per-account limits. Sliding windows: 1/min, 5/hr, 20/day. Configurable per use case.', badge: 'Rate Limiting' },
-            { title: 'SIM Swap Detection', icon: Shield, desc: 'Real-time SIM change signals via MNO partnerships. Block OTP delivery on recent swap. Webhook: <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.sim_swap</code>.', badge: 'Fraud Signal' },
+            { title: 'SIM Swap Detection', icon: Shield, desc: 'Real-time SIM change signals via MNO partnerships. Block OTP delivery on recent swap. Webhook:', events: ['fraud.sim_swap'], badge: 'Fraud Signal' },
             { title: 'VoIP/Virtual Number Detect', icon: Smartphone, desc: 'Identify virtual/VoIP numbers (Google Voice, TextNow, etc.). Force voice channel or block. Carrier type in lookup API.', badge: 'Fraud Signal' },
             { title: 'Geo-Velocity', icon: Globe, desc: 'Impossible travel detection. OTP requested from NYC then London in 10 min = block. Configurable radius/speed.', badge: 'Fraud Signal' },
             { title: 'Failed Attempt Tracking', icon: Key, desc: 'Track failed verifications per user. Progressive delays: 1s, 5s, 30s, 5min. Lockout after 5 failures.', badge: 'Rate Limiting' },
-            { title: 'Webhook Fraud Events', icon: Zap, desc: 'Real-time: <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.velocity_exceeded</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.sim_swap</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.voip_detected</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">fraud.geo_anomaly</code>.', badge: 'Integration' },
+            { title: 'Webhook Fraud Events', icon: Zap, desc: 'Real-time events delivered to your webhook endpoint:', events: ['fraud.velocity_exceeded', 'fraud.sim_swap', 'fraud.voip_detected', 'fraud.geo_anomaly'], badge: 'Integration' },
           ].map((item) => (
             <article class="card card-padded glass-panel spotlight-card">
               <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-electric/10 text-electric mb-4"><item.icon class="w-6 h-6" /></div>
               <h3 class="text-lg font-semibold text-fg mb-2">{item.title}</h3>
               <p class="text-fg-secondary mb-3">{item.desc}</p>
+              {'events' in item && item.events && (
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  {item.events.map((ev: string) => (
+                    <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono text-fg-secondary">{ev}</code>
+                  ))}
+                </div>
+              )}
               <span class="badge badge-primary text-xs">{item.badge}</span>
             </article>
           ))}
