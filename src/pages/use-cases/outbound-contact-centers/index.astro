@@ -30,13 +30,13 @@ import LeadBar from "@/components/LeadBar.astro";
           <a href="/signup/" class="btn btn-primary">Start free, $25 credit</a>
           <a href="/contact/" class="btn btn-outline">Contact sales</a>
         </div>
-        <div class="mt-10 max-w-3xl">
+        <div class="mt-10 w-full min-w-0 max-w-3xl">
           <InternalMotionGraphics type="outbound-contact-centers" label="outbound-contact-centers" />
         </div>
       </Container>
     </section>
 
-    <Section class="bg-bg tech-grid-bg" aria-labelledby="modes-heading" data-reveal-up>
+    <Section className="bg-bg tech-grid-bg" aria-labelledby="modes-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="modes-heading" class="display-md text-fg font-bold mb-8">Dialing Modes Supported</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -58,7 +58,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg-secondary" aria-labelledby="routing-heading" data-reveal-up>
+    <Section className="bg-bg-secondary" aria-labelledby="routing-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="routing-heading" class="display-md text-fg font-bold mb-8">Real-time Routing Control</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -106,7 +106,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg" aria-labelledby="pricing-heading" data-reveal-up>
+    <Section className="bg-bg" aria-labelledby="pricing-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="pricing-heading" class="display-md text-fg font-bold mb-8">Per-Second Billing — No Minimums</h2>
         <div class="overflow-x-auto rounded-xl border border-border bg-bg">
@@ -133,8 +133,8 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
-      <Container class="text-center" data-reveal-up>
+    <Section className="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
+      <Container className="text-center" data-reveal-up>
         <h2 id="next-heading" class="display-md text-white font-bold mb-4">Launch your contact center today</h2>
         <p class="text-white/70 mb-6 max-w-xl mx-auto">$25 free credit. No contract. Instant SIP credentials. CC routes live in minutes.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">

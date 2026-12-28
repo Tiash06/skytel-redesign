@@ -51,7 +51,7 @@ const jsonLd = faqLd ? [articleLd, faqLd] : articleLd;
   <NavMenu />
   <main id="main-content">
     <section class="py-12 bg-bg-secondary border-b border-border">
-      <Container class="max-w-3xl">
+      <Container className="max-w-3xl">
         <nav aria-label="Breadcrumb" class="mb-6">
           <ol class="flex items-center gap-2 text-sm text-fg-muted">
             <li><a href="/" class="hover:text-fg">Home</a></li>
@@ -68,7 +68,7 @@ const jsonLd = faqLd ? [articleLd, faqLd] : articleLd;
     </section>
 
     <article class="py-12 lg:py-16">
-      <Container class="max-w-3xl">
+      <Container className="max-w-3xl">
         {post.data.takeaways.length > 0 && (
           <aside class="card card-bordered p-6 mb-8 bg-bg-secondary" aria-label="Key takeaways">
             <h2 class="text-sm font-semibold text-fg mb-3">Key takeaways</h2>

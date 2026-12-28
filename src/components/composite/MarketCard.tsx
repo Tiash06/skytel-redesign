@@ -12,13 +12,13 @@ export const MarketCard = forwardRef<HTMLDivElement, MarketCardProps>(
     <div
       ref={ref}
       className={cn(
-        'p-4 rounded-lg bg-white border border-border/50 text-center hover:border-brand-500/50 transition-colors',
+        'p-4 rounded-lg bg-white surface-light border border-border/50 text-center hover:border-brand-500/50 transition-colors',
         className
       )}
       {...props}
     >
       {flag && <span className="mb-2 block"><Flag code={flag} /></span>}
-      <span className="font-medium text-foreground">{name}</span>
+      <span className="font-medium text-fg">{name}</span>
     </div>
   )
 );

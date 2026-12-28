@@ -16,7 +16,7 @@ const entries = Object.entries(rates);
 
   <main id="main-content">
     <section class="section-xl hero-glow grid_bg">
-      <Container class="text-center">
+      <Container className="text-center">
         <h1 class="display-lg text-fg mb-6">Pricing</h1>
         <p class="lead text-fg-muted max-w-3xl mx-auto">Published per-minute list rates for {entries.length} destinations across {siteFacts.marketCount} core markets / {siteFacts.countryCount} countries. Voice is billed per second (1s/1s) with no minimum commit.</p>
         <p class="text-sm text-fg-muted max-w-2xl mx-auto mt-4">{siteFacts.coverageNote}</p>
@@ -24,7 +24,7 @@ const entries = Object.entries(rates);
     </section>
 
     <section class="py-16 lg:py-24" aria-labelledby="billing-heading">
-      <Container class="max-w-3xl mx-auto">
+      <Container className="max-w-3xl mx-auto">
         <h2 id="billing-heading" class="display-md text-fg mb-4 text-center">How billing works</h2>
         <div class="card card-bordered p-6 space-y-4 text-sm text-fg-secondary">
           <p><strong class="text-fg">Voice: 1s/1s per-second pulse billing.</strong> Rates are quoted per minute in USD. Each call is charged as published rate ÷ 60 × billable seconds, with a 1-second minimum. Example: a 12-second call to the United States at $0.0015/min costs $0.0015 ÷ 60 × 12 = $0.0003. There is no minimum commitment and no contract; pay-as-you-go starts at a $0 minimum.</p>
@@ -92,7 +92,7 @@ const entries = Object.entries(rates);
               </select>
               <p class="text-xs text-fg-muted">A discount tier only applies when total monthly minutes meet its threshold; otherwise the list rate is used.</p>
             </div>
-            <Button variant="primary" type="submit" id="calc-btn" class="w-full">Calculate cost</Button>
+            <Button variant="primary" type="submit" id="calc-btn" className="w-full">Calculate cost</Button>
           </form>
 
           <div id="calc-empty" class="mt-6 rounded-lg border border-dashed border-border p-6 text-center text-sm text-fg-muted">

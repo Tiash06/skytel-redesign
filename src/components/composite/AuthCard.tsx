@@ -19,11 +19,11 @@ export const AuthCard = forwardRef<HTMLDivElement, AuthCardProps>(
         <div className="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
           {Icon && <Icon size={24} />}
         </div>
-        <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
-        <p className="text-muted-foreground text-sm mb-4 flex-1">{description}</p>
+        <h3 className="text-lg font-semibold text-fg mb-2">{title}</h3>
+        <p className="text-fg-muted text-sm mb-4 flex-1">{description}</p>
         <ul className="space-y-2 mb-6 flex-1">
           {features.map((feature, i) => (
-            <li key={i} className="text-sm text-muted-foreground flex items-center gap-2">
+            <li key={i} className="text-sm text-fg-muted flex items-center gap-2">
               <Check size={16} />
               {feature}
             </li>

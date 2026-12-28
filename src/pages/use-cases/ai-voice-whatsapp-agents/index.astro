@@ -57,13 +57,13 @@ import LeadBar from "@/components/LeadBar.astro";
           <a href="/signup/" class="btn btn-primary">Start free, $25 credit</a>
           <a href="/contact/" class="btn btn-outline">Contact sales</a>
         </div>
-        <div class="mt-10 max-w-3xl">
+        <div class="mt-10 w-full min-w-0 max-w-3xl">
           <InternalMotionGraphics type="ai-voice-whatsapp-agents" label="AI Voice & WhatsApp Agents" />
         </div>
       </Container>
     </section>
 
-    <Section class="bg-bg tech-grid-bg" aria-labelledby="overview-heading" data-reveal-up>
+    <Section className="bg-bg tech-grid-bg" aria-labelledby="overview-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="overview-heading" class="display-md text-fg font-bold mb-8">Architecture Overview</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -94,7 +94,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg-secondary" aria-labelledby="tools-heading" data-reveal-up>
+    <Section className="bg-bg-secondary" aria-labelledby="tools-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="tools-heading" class="display-md text-fg font-bold mb-8">Available MCP Tools</h2>
         <div class="overflow-x-auto rounded-xl border border-border bg-bg">
@@ -125,7 +125,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg" aria-labelledby="code-heading" data-reveal-up>
+    <Section className="bg-bg" aria-labelledby="code-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="code-heading" class="display-md text-fg font-bold mb-8">Quickstart: Your First Agent</h2>
         <div class="card card-padded glass-panel spotlight-card">
@@ -141,7 +141,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg-secondary" aria-labelledby="media-heading" data-reveal-up>
+    <Section className="bg-bg-secondary" aria-labelledby="media-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="media-heading" class="display-md text-fg font-bold mb-8">Real-time Media Streams (STT/TTS)</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -172,7 +172,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg" aria-labelledby="skills-heading" data-reveal-up>
+    <Section className="bg-bg" aria-labelledby="skills-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="skills-heading" class="display-md text-fg font-bold mb-8">Agent Skills (Pre-built Workflows)</h2>
         <p class="text-fg-secondary mb-8 max-w-2xl">Install ready-made skill packages that handle common conversational patterns end-to-end.</p>
@@ -194,8 +194,8 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
-      <Container class="text-center" data-reveal-up>
+    <Section className="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
+      <Container className="text-center" data-reveal-up>
         <h2 id="next-heading" class="display-md text-white font-bold mb-4">Ready to build your first agent?</h2>
         <p class="text-white/70 mb-6 max-w-xl mx-auto">Start with $25 free credit. MCP server, sandbox numbers, and agent skills included.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">

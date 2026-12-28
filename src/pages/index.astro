@@ -185,7 +185,7 @@ const apiHost = siteFacts.apiHost;
               <div><dt class="text-xs text-fg-secondary">Mobile</dt><dd id="r-mobile" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].mobile.toFixed(4) }</dd></div>
               <div><dt class="text-xs text-fg-secondary">SMS</dt><dd id="r-sms" class="text-xl font-mono font-semibold tabular-nums text-fg">{ '$' + rateData[0].sms.toFixed(4) }</dd></div>
             </dl>
-            <p id="rate-note" class="text-xs text-fg-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" style="color: #334155;" class="hover:underline">Open the cost calculator</a></p>
+            <p id="rate-note" class="text-xs text-fg-secondary mt-2">Per minute, SMS per message. Billed per second. <a href="/pricing/" class="text-fg-secondary hover:underline">Open the cost calculator</a></p>
           </div>
         </div>
 
@@ -292,7 +292,7 @@ const apiHost = siteFacts.apiHost;
     <section id="use-cases" class="bg-alabaster-50 section-xl ambient-canvas" aria-labelledby="usecases-heading" data-reveal-up>
       <div class="container" data-reveal-up>
         <header class="text-center mb-12" data-reveal-up>
-          <h2 id="usecases-heading" class="display-md text-ink-950 font-extrabold mb-3">Proven playbooks for voice and messaging.</h2>
+          <h2 id="usecases-heading" class="display-md text-fg font-extrabold mb-3">Proven playbooks for voice and messaging.</h2>
           <p class="text-fg-secondary max-w-2xl mx-auto">Battle-tested architectures. Copy, adapt, deploy.</p>
         </header>
 
@@ -320,7 +320,7 @@ const apiHost = siteFacts.apiHost;
     <section id="rates" class="section-xl ambient-canvas" aria-labelledby="rates-heading" data-reveal-up>
       <div class="container" data-reveal-up>
         <header class="text-center mb-10" data-reveal-up>
-          <h2 id="rates-heading" class="display-md text-ink-950 dark:text-white font-extrabold mb-3">The rates are on the page.</h2>
+          <h2 id="rates-heading" class="display-md text-fg dark:text-white font-extrabold mb-3">The rates are on the page.</h2>
           <p class="text-fg-secondary dark:text-white/70 max-w-2xl mx-auto">Per-minute termination rates, shown before you sign up. Billing is per second.</p>
         </header>
 
@@ -375,7 +375,7 @@ const apiHost = siteFacts.apiHost;
     <!-- ===== BILLING CLARITY (AI-extractable) ===== -->
     <section id="billing" class="section-xl ambient-canvas" aria-labelledby="billing-clarity-heading" data-reveal-up>
       <div class="container max-w-3xl mx-auto" data-reveal-up>
-        <h2 id="billing-clarity-heading" class="display-md text-ink-950 dark:text-white font-extrabold mb-4 text-center">How SkyTel billing works</h2>
+        <h2 id="billing-clarity-heading" class="display-md text-fg dark:text-white font-extrabold mb-4 text-center">How SkyTel billing works</h2>
         <div class="card card-padded border border-border rounded-xl bg-bg text-sm text-fg-secondary space-y-3">
           <p><strong class="text-fg">Voice: 1s/1s per-second pulse billing.</strong> Published rates are per minute in USD; each call costs rate ÷ 60 × billable seconds with a 1-second minimum (for example, 12 seconds to the US at $0.0015/min = $0.0003). No minimum commitment, no contract, $0 pay-as-you-go minimum.</p>
           <p><strong class="text-fg">Optional volume tiers.</strong> 5% off at 100,000+ min/month and 10% off at 500,000+ min/month discount the same list rates; they are optional and do not change the $0 minimum.</p>
@@ -389,7 +389,7 @@ const apiHost = siteFacts.apiHost;
     <section id="faq" class="section-xl ambient-canvas" aria-labelledby="faq-heading" data-reveal-up>
       <div class="container max-w-3xl mx-auto" data-reveal-up>
         <header class="text-center mb-10" data-reveal-up>
-          <h2 id="faq-heading" class="display-md text-ink-950 dark:text-white font-extrabold mb-3">Common questions</h2>
+          <h2 id="faq-heading" class="display-md text-fg dark:text-white font-extrabold mb-3">Common questions</h2>
         </header>
 
         <div class="faq-list space-y-2" aria-labelledby="faq-heading" role="list">
@@ -585,7 +585,7 @@ const apiHost = siteFacts.apiHost;
 
   /* Section backgrounds */
   #solutions { background: var(--color-bg); }
-  #products { background: var(--color-bg); }
+  #products { background: #060b16; }
   #use-cases { background: var(--color-bg); }
   #rates { background: var(--color-bg-secondary); }
   #agents { background: var(--color-navy-dark); }

@@ -39,7 +39,7 @@ const pageDescription = 'Voice, messaging, and numbering solutions tailored for 
   <section id="industries-grid" class="industries-grid section-xl ambient-canvas" aria-labelledby="industries-grid-title">
     <div class="container">
       <header class="text-center mb-16" data-reveal-up>
-        <h2 class="display-md text-ink-950 dark:text-white font-extrabold mb-3">Explore by industry</h2>
+        <h2 class="display-md text-fg dark:text-white font-extrabold mb-3">Explore by industry</h2>
         <p class="text-fg-secondary max-w-2xl mx-auto">Each vertical includes pre-built workflows, compliant infrastructure, and dedicated support.</p>
       </header>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -95,8 +95,8 @@ const pageDescription = 'Voice, messaging, and numbering solutions tailored for 
         ].map((cap, i) => (
           <article class="card card-padded glass-strong text-center" data-reveal-up style="--delay: {i * 100}ms">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-brand-600/10 text-brand-600 mb-4 mx-auto" aria-hidden="true" set:html={cap.icon}></div>
-            <h3 class="text-lg font-semibold text-white mb-2">{cap.title}</h3>
-            <p class="text-white/70 text-sm">{cap.desc}</p>
+            <h3 class="text-lg font-semibold text-fg mb-2">{cap.title}</h3>
+            <p class="text-fg-muted text-sm">{cap.desc}</p>
           </article>
         ))}
       </div>
@@ -109,7 +109,7 @@ const pageDescription = 'Voice, messaging, and numbering solutions tailored for 
   <section class="industries-cta section-xl ambient-canvas" aria-labelledby="cta-title">
     <div class="container">
       <div class="max-w-3xl mx-auto text-center glass-strong p-8 md:p-12 rounded-2xl" data-reveal-up>
-        <h2 id="cta-title" class="display-md text-ink-950 dark:text-white font-extrabold mb-4">Don't see your industry?</h2>
+        <h2 id="cta-title" class="display-md text-fg dark:text-white font-extrabold mb-4">Don't see your industry?</h2>
         <p class="text-fg-secondary mb-8 max-w-xl mx-auto">We work with custom verticals too — marketplaces, education, government, real estate, and more. Let's discuss your specific requirements.</p>
         <a href="/contact/" class="btn btn-primary btn-lg">Request custom solution</a>
       </div>

@@ -19,7 +19,7 @@ const nodes = [
 ];
 ---
 <div class="hero-route-map" role="img" aria-label="Route map: Your App calls through the SkyTel API, media path and PSTN">
-  <svg viewBox="0 0 700 180" class="hero-route-map-svg" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 700 180" preserveAspectRatio="xMidYMid meet" class="hero-route-map-svg w-full h-auto max-w-full block" aria-hidden="true" focusable="false">
     <style>
       @media (prefers-reduced-motion: reduce) {
         .hero-route-map .pulse { animation: none !important; }
@@ -47,7 +47,7 @@ const nodes = [
 </div>
 
 <style>
-  .hero-route-map { width: 100%; max-width: 640px; margin: 0 auto; }
+  .hero-route-map { width: 100%; max-width: 640px; margin: 0 auto; min-width: 0; }
   .hero-route-map-svg { width: 100%; height: auto; display: block; }
   @media (prefers-reduced-motion: reduce) {
     .hero-route-map .pulse { animation: none !important; }

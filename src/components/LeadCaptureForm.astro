@@ -50,7 +50,7 @@ const volumes = [
   {title && <h2 class="display-sm text-fg mb-2">{title}</h2>}
   {description && <p class="text-sm text-fg-secondary mb-5">{description}</p>}
 
-  <form class="lead-form space-y-4" data-endpoint={endpoint} novalidate>
+  <form class="lead-form space-y-4 min-w-0 w-full" data-endpoint={endpoint} novalidate>
     <input type="hidden" name="source_page" value={sourcePage} />
     <input type="hidden" name="utm_source" value="" />
     <input type="hidden" name="utm_medium" value="" />
@@ -58,39 +58,39 @@ const volumes = [
     <input type="hidden" name="referrer_page" value="" />
     {quote && <input type="hidden" name="quote_summary" value="" />}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
       {!compact && (
         <label class="flex flex-col gap-1">
           <span class="text-xs font-medium text-fg-muted">Full name *</span>
-          <input name="full_name" type="text" required autocomplete="name" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Jane Smith" />
+          <input name="full_name" type="text" required autocomplete="name" class="w-full min-w-0 border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Jane Smith" />
         </label>
       )}
       <label class="flex flex-col gap-1">
         <span class="text-xs font-medium text-fg-muted">Work email *</span>
-        <input name="work_email" type="email" required autocomplete="email" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="jane@company.com" />
+        <input name="work_email" type="email" required autocomplete="email" class="w-full min-w-0 border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="jane@company.com" />
       </label>
       {!compact && (
         <label class="flex flex-col gap-1">
           <span class="text-xs font-medium text-fg-muted">Company *</span>
-          <input name="company" type="text" required autocomplete="organization" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Acme Telecom" />
+          <input name="company" type="text" required autocomplete="organization" class="w-full min-w-0 border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Acme Telecom" />
         </label>
       )}
       {!compact && (
         <label class="flex flex-col gap-1">
           <span class="text-xs font-medium text-fg-muted">Phone / WhatsApp</span>
-          <input name="phone_whatsapp" type="tel" autocomplete="tel" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="+1 555 010 0000" />
+          <input name="phone_whatsapp" type="tel" autocomplete="tel" class="w-full min-w-0 border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="+1 555 010 0000" />
         </label>
       )}
       <label class="flex flex-col gap-1">
         <span class="text-xs font-medium text-fg-muted">Monthly voice/WhatsApp volume</span>
-        <select name="monthly_volume" class="border border-border rounded-md px-3 py-2 bg-bg text-fg">
+        <select name="monthly_volume" class="w-full min-w-0 border border-border rounded-md px-3 py-2 bg-bg text-fg">
           {volumes.map(([v, l]) => <option value={l} selected={v === '10k-100k'}>{l}</option>)}
         </select>
       </label>
       {showInterest && (
         <label class="flex flex-col gap-1">
           <span class="text-xs font-medium text-fg-muted">Use case *</span>
-          <select name="interest_product" required class="border border-border rounded-md px-3 py-2 bg-bg text-fg">
+          <select name="interest_product" required class="w-full min-w-0 border border-border rounded-md px-3 py-2 bg-bg text-fg">
             {products.map((p) => <option value={p} selected={p === interest}>{p}</option>)}
             {interest && !products.includes(interest) && <option value={interest} selected>{interest}</option>}
           </select>
@@ -115,7 +115,7 @@ const volumes = [
     {showDetails && (
       <label class="flex flex-col gap-1">
         <span class="text-xs font-medium text-fg-muted">Anything we should know?</span>
-        <textarea name="details" rows="3" class="border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Corridors, CLI needs, go-live timeline…"></textarea>
+        <textarea name="details" rows="3" class="w-full min-w-0 border border-border rounded-md px-3 py-2 bg-bg text-fg" placeholder="Corridors, CLI needs, go-live timeline…"></textarea>
       </label>
     )}
 

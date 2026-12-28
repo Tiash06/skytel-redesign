@@ -66,13 +66,13 @@ import LeadBar from "@/components/LeadBar.astro";
           <a href="/signup/" class="btn btn-primary">Start free, $25 credit</a>
           <a href="/contact/" class="btn btn-outline">Contact sales</a>
         </div>
-        <div class="mt-10 max-w-3xl">
+        <div class="mt-10 w-full min-w-0 max-w-3xl">
           <InternalMotionGraphics type="omnichannel-verification" label="2FA & Omnichannel Verification" />
         </div>
       </Container>
     </section>
 
-    <Section class="bg-bg tech-grid-bg" aria-labelledby="channels-heading" data-reveal-up>
+    <Section className="bg-bg tech-grid-bg" aria-labelledby="channels-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="channels-heading" class="display-md text-fg font-bold mb-8">Three Channels, One API</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -94,7 +94,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg-secondary" aria-labelledby="fallback-heading" data-reveal-up>
+    <Section className="bg-bg-secondary" aria-labelledby="fallback-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="fallback-heading" class="display-md text-fg font-bold mb-8">Intelligent Fallback Routing</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -123,7 +123,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg" aria-labelledby="fraud-heading" data-reveal-up>
+    <Section className="bg-bg" aria-labelledby="fraud-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="fraud-heading" class="display-md text-fg font-bold mb-8">Fraud Signals & Rate Limiting</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -146,7 +146,7 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-bg-secondary" aria-labelledby="api-heading" data-reveal-up>
+    <Section className="bg-bg-secondary" aria-labelledby="api-heading" data-reveal-up>
       <Container data-reveal-up>
         <h2 id="api-heading" class="display-md text-fg font-bold mb-8">Verification API</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -168,8 +168,8 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </Section>
 
-    <Section class="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
-      <Container class="text-center" data-reveal-up>
+    <Section className="bg-navy tech-grid-bg" aria-labelledby="next-heading" data-reveal-up>
+      <Container className="text-center" data-reveal-up>
         <h2 id="next-heading" class="display-md text-white font-bold mb-4">Secure your authentication flows</h2>
         <p class="text-white/70 mb-6 max-w-xl mx-auto">$25 free credit. All three channels included. Fraud signals free. Compliance templates ready.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">

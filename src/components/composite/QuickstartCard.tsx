@@ -20,8 +20,8 @@ export const QuickstartCard = forwardRef<HTMLDivElement, QuickstartCardProps>(
         <div className="w-12 h-12 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
           {Icon && <Icon size={24} />}
         </div>
-        <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
-        <p className="text-muted-foreground text-sm mb-4 flex-1">{description}</p>
+        <h3 className="text-lg font-semibold text-fg mb-2">{title}</h3>
+        <p className="text-fg-muted text-sm mb-4 flex-1">{description}</p>
         <div className="flex gap-2 mb-4">
           <Badge variant="outline" className="text-xs">{language}</Badge>
           <Badge variant="outline" className="text-xs">{time}</Badge>
