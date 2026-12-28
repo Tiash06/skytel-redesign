@@ -14,6 +14,29 @@ export interface SiteFacts {
   /** Site URL for canonical/og URLs — single source for absolute URLs */
   siteUrl: string;
 
+  /** Verified contact details used on contact/careers/footer pages */
+  contact: {
+    salesEmail: string;
+    supportEmail: string;
+    legalEntity: string;
+    address: string;
+    jurisdiction: string;
+  };
+
+  /** Canonical promotional offer — one flag for the whole site */
+  promo: {
+    active: boolean;
+    freeCreditUsd: number;
+    label: string;
+    termsNote: string;
+  };
+
+  /** Real external status page URL; empty until a monitoring page exists */
+  statusUrl: string;
+
+  /** Plain-language explanation of how the coverage numbers relate */
+  coverageNote: string;
+
   /** Public API host for code samples and developer docs */
   apiHost: string;
 
@@ -94,6 +117,27 @@ export const siteFacts: SiteFacts = {
   siteUrl: 'https://skytelservices.com',
   apiHost: 'https://api.skytelservices.com',
 
+  contact: {
+    salesEmail: 'hello@skytelservices.com',
+    supportEmail: 'hello@skytelservices.com',
+    // TODO: NEEDS HUMAN INPUT — legal entity, registered address and jurisdiction are placeholders
+    legalEntity: '[Legal entity name]',
+    address: '[Registered address]',
+    jurisdiction: '[Jurisdiction]',
+  },
+
+  promo: {
+    active: true,
+    freeCreditUsd: 25,
+    label: 'Start free, $25 credit',
+    // TODO: NEEDS HUMAN INPUT — credit expiry, eligible products and whether the $25 is a one-time signup credit or recurring
+    termsNote: 'New accounts receive $25 in free credit to test the network. Credit terms, expiry and eligible products require confirmation.',
+  },
+
+  statusUrl: '',
+
+  coverageNote: '6 core markets are our primary operating regions; those sit within 15 countries of total coverage, and 9 destinations currently have published rate cards.',
+
   compliance: {
     iso27001: false, // TODO: Verify and set true when certified
     pciDss: false,   // TODO: Verify and set true when certified
@@ -123,7 +167,7 @@ export const siteFacts: SiteFacts = {
 
   ratePreview: {
     useRealData: true,
-    topDestinationsCount: 8,
+    topDestinationsCount: 9,
     billingIncrement: '1s/1s',
   },
 
@@ -141,24 +185,22 @@ export const siteFacts: SiteFacts = {
 
   footer: {
     company: [
-      { label: 'About', href: '/about/', isDraft: true },
+      { label: 'About Us', href: '/about/', isDraft: false },
+      { label: 'Contact Us', href: '/contact/', isDraft: false },
+      { label: 'Careers', href: '/careers/', isDraft: false },
     ],
     legal: [
       { label: 'Privacy Policy', href: '/privacy/', isDraft: true },
       { label: 'Terms of Service', href: '/terms/', isDraft: true },
       { label: 'Acceptable Use Policy', href: '/acceptable-use/', isDraft: true },
+      { label: 'Cookie Policy', href: '/cookie-policy/', isDraft: true },
       { label: 'SLA', href: '/sla/', isDraft: true },
     ],
     status: [
       { label: 'System Status', href: '/status/', isDraft: true },
     ],
-    social: [
-      { label: 'GitHub', href: 'https://github.com/skytel', icon: 'github', verified: true },
-      { label: 'Twitter', href: 'https://twitter.com/skytel', icon: 'twitter', verified: false },
-      { label: 'LinkedIn', href: 'https://linkedin.com/company/skytel', icon: 'linkedin', verified: true },
-      { label: 'Discord', href: 'https://discord.gg/skytel', icon: 'discord', verified: false },
-      { label: 'Email', href: 'mailto:hello@skytelservices.com', icon: 'mail', verified: false },
-    ],
+    // No social profiles verified — add them to site-facts.ts only once confirmed.
+    social: [],
   },
 };
 

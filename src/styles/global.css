@@ -1187,7 +1187,7 @@
       0 24px 48px -12px rgba(0, 0, 0, 0.55);
   }
 
-  .hero-glow { position: relative; }
+  .hero-glow { position: relative; overflow-x: clip; }
   .hero-glow::before {
     content: '';
     position: absolute; inset: -40%;

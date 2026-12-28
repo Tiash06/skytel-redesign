@@ -6,6 +6,7 @@ import { rates, getRate, needsHumanInput, type Rate } from './rates-unified';
 
 export interface Destination {
   code: string;
+  slug: string;
   name: string;
   flag: string;
   rates: Rate;
@@ -17,6 +18,7 @@ export interface Destination {
 const destinationMeta = [
   {
     code: 'in',
+    slug: 'india',
     name: 'India',
     flag: 'in',
     silhouette:
@@ -24,6 +26,7 @@ const destinationMeta = [
   },
   {
     code: 'pk',
+    slug: 'pakistan',
     name: 'Pakistan',
     flag: 'pk',
     silhouette:
@@ -31,6 +34,7 @@ const destinationMeta = [
   },
   {
     code: 'ph',
+    slug: 'philippines',
     name: 'Philippines',
     flag: 'ph',
     silhouette:
@@ -38,6 +42,7 @@ const destinationMeta = [
   },
   {
     code: 'za',
+    slug: 'south-africa',
     name: 'South Africa',
     flag: 'za',
     silhouette:
@@ -45,6 +50,7 @@ const destinationMeta = [
   },
   {
     code: 'zw',
+    slug: 'zimbabwe',
     name: 'Zimbabwe',
     flag: 'zw',
     silhouette:
@@ -52,10 +58,35 @@ const destinationMeta = [
   },
   {
     code: 'gb',
+    slug: 'united-kingdom',
     name: 'United Kingdom',
     flag: 'gb',
     silhouette:
       'M24 10c-7 0-13 6-13 12h0c0 4 1.6 7.8 4.2 10.6l4.2 10.4c1.4 3.5 4.7 3.5 6.2 0l4.2-10.4c2.6-2.8 4.2-6.6 4.2-10.6h0c0-6-6-12-13-12z',
+  },
+  {
+    code: 'us',
+    slug: 'united-states',
+    name: 'United States',
+    flag: 'us',
+    silhouette:
+      'M24 8c-7 0-13 5.5-13 12h0c0 4 1.6 7.6 4.2 10.2l4.3 10.8c1.4 3.5 4.7 3.5 6.1 0l4.3-10.8c2.6-2.6 4.1-6.2 4.1-10.2h0c0-6.5-6-12-13-12z',
+  },
+  {
+    code: 'de',
+    slug: 'germany',
+    name: 'Germany',
+    flag: 'de',
+    silhouette:
+      'M24 9c-6.6 0-12 5.6-12 12h0c0 3.8 1.5 7.3 3.8 9.9l3.8 9.1c1.4 3.4 4.8 3.4 6.2 0l3.8-9.1c2.3-2.6 3.8-6.1 3.8-9.9h0c0-6.4-5.4-12-12-12z',
+  },
+  {
+    code: 'br',
+    slug: 'brazil',
+    name: 'Brazil',
+    flag: 'br',
+    silhouette:
+      'M24 8c-7.2 0-13 5.8-13 12.5h0c0 4.1 1.6 7.8 4.2 10.5l4.4 10.2c1.4 3.3 4.8 3.3 6.2 0l4.4-10.2c2.6-2.7 4.2-6.4 4.2-10.5h0C34.4 13.8 28.6 8 24 8z',
   },
 ] as const;
 
@@ -66,6 +97,7 @@ export const destinations: Destination[] = destinationMeta.map((meta) => {
   }
   return {
     code: meta.code,
+    slug: meta.slug,
     name: meta.name,
     flag: meta.flag,
     rates: rate,
@@ -76,4 +108,8 @@ export const destinations: Destination[] = destinationMeta.map((meta) => {
 
 export function getDestination(code: string): Destination | undefined {
   return destinations.find((d) => d.code === code);
+}
+
+export function getDestinationBySlug(slug: string): Destination | undefined {
+  return destinations.find((d) => d.slug === slug);
 }

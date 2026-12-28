@@ -1,9 +1,9 @@
-// CI link-check guard: fails build if any internal href in dist/ points to a missing HTML file
+// CI guard: fails the build on any broken internal href or unlinked HTML page in dist/.
 import { readFile, readdir } from 'node:fs/promises';
 import { join, extname, relative } from 'node:path';
 
 const DIST_DIR = join(import.meta.dirname, '..', 'dist');
-const IGNORE_EXT = ['.css', '.js', '.png', '.jpg', '.svg', '.webp', '.json', '.ico', '.webmanifest', '.xml', '.txt'];
+const ORPHAN_ALLOWLIST = new Set(['admin']); // CMS admin tool, intentionally not linked from public nav
 
 async function walk(dir: string): Promise<string[]> {
   const out: string[] = [];
@@ -15,7 +15,7 @@ async function walk(dir: string): Promise<string[]> {
   return out;
 }
 
-// Turn "products/voice-api/index.html" or "/products/voice-api/" into "products/voice-api"
+// Turn "/products/voice-api/" or "products/voice-api/index.html" into "products/voice-api".
 function norm(url: string): string {
   let u = url.replace(/^[/]+/, '').split('?')[0].split('#')[0];
   if (u.endsWith('/index.html')) u = u.slice(0, -'/index.html'.length);
@@ -24,9 +24,19 @@ function norm(url: string): string {
   return u.replace(/\/$/, '');
 }
 
+function isSkippable(url: string): boolean {
+  if (!url || url.startsWith('#')) return true;
+  if (/^(https?:|data:|javascript:|mailto:|tel:)/i.test(url)) return true;
+  // Static assets (anything with a file extension in the last segment) are not routes.
+  const last = url.split('?')[0].split('#')[0].split('/').pop() ?? '';
+  if (/\.[a-z0-9]{2,12}$/i.test(last)) return true;
+  return false;
+}
+
 async function main() {
   const files = await walk(DIST_DIR);
-  const set = new Set(files.map((f) => norm(relative(DIST_DIR, f).replace(/\\/g, '/'))));
+  const routes = new Set(files.map((f) => norm(relative(DIST_DIR, f).replace(/\\/g, '/'))));
+  const linked = new Set<string>();
   const broken: string[] = [];
 
   for (const f of files) {
@@ -34,24 +44,31 @@ async function main() {
     const re = /href=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(html)) !== null) {
-      const url = m[1] ?? m[2] ?? m[3];
-      if (!url) continue;
-      if (/^(https?:|data:|javascript:|mailto:|tel:|#)/.test(url)) continue;
-      if (IGNORE_EXT.some((ext) => url.toLowerCase().endsWith('.' + ext))) continue;
+      const url = (m[1] ?? m[2] ?? m[3] ?? '').trim();
+      if (isSkippable(url)) continue;
       const n = norm(url);
-      // Only check internal HTML links
-      if (!n.endsWith('.html')) continue;
-      if (!set.has(n)) broken.push(`${f}: href="${url}"`);
+      if (!n) { linked.add(''); continue; }
+      if (!routes.has(n)) broken.push(`${relative(DIST_DIR, f)}: href="${url}"`);
+      else linked.add(n);
     }
   }
 
-  if (broken.length) {
-    console.error(`\n=== BROKEN INTERNAL LINKS (${broken.length}) ===`);
-    for (const b of broken.slice(0, 50)) console.error('  - ' + b);
-    if (broken.length > 50) console.error(`  ... and ${broken.length - 50} more`);
+  const orphans = [...routes].filter((r) => r && !linked.has(r) && !ORPHAN_ALLOWLIST.has(r));
+
+  if (broken.length || orphans.length) {
+    if (broken.length) {
+      console.error(`\n=== BROKEN INTERNAL LINKS (${broken.length}) ===`);
+      for (const b of broken.slice(0, 100)) console.error('  - ' + b);
+      if (broken.length > 100) console.error(`  ... and ${broken.length - 100} more`);
+    }
+    if (orphans.length) {
+      console.error(`\n=== ORPHANED PAGES (${orphans.length}) ===`);
+      for (const o of orphans) console.error('  - /' + o + '/');
+    }
     process.exit(1);
   }
-  console.log(`\n=== All internal links valid (${files.length} HTML files) ===`);
+
+  console.log(`\n=== All internal links valid (${files.length} HTML files, 0 broken, 0 orphans) ===`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

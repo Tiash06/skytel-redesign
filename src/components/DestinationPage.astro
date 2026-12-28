@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NavMenu, Footer, Hero, CTABar, FeatureCard } from './composite';
+import { Container, Grid, Section } from './layout';
+import * as LucideIcons from 'lucide-react';
+import MarketCard from './visuals/DestinationCard.astro';
+import AeoBlocks from './AeoBlocks.astro';
+import { siteFacts } from '../data/site-facts';
+import { getDestinationBySlug } from '../data/destinations';
+const { Globe, Phone, Shield, Zap } = LucideIcons;
+
+interface Props { slug: string; }
+const market = getDestinationBySlug(Astro.props.slug);
+if (!market) throw new Error(`Unknown destination slug: ${Astro.props.slug}`);
+const { code, name, rates } = market;
+const title = `${name} VoIP and Messaging`;
+const description = `SkyTel ${name} voice termination, DID numbers and SMS at published rates: landline $${rates.landline.toFixed(4)}/min, mobile $${rates.mobile.toFixed(4)}/min, SMS $${rates.sms.toFixed(4)}.`;
+---
+
+<BaseLayout title={`${title} — SkyTel Services`} description={description}>
+  <NavMenu />
+  <main id="main-content">
+    <Hero
+      title={title}
+      description={`Published ${name} rates with 1s/1s billing, no minimum commitment. Route voice, SMS and local numbers through one account.`}
+      primaryCTALabel={siteFacts.cta.primaryLabel}
+      primaryCTAHref={siteFacts.cta.primaryHref}
+      secondaryCTALabel={siteFacts.cta.secondaryLabel}
+      secondaryCTAHref={siteFacts.cta.secondaryHref}
+    />
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24">
+        <h2 class="display-md text-fg mb-4 text-center">{name} rate card</h2>
+        <p class="lead text-fg-muted max-w-2xl mx-auto text-center mb-10">
+          List rates per minute and per SMS from the unified rate source. Optional volume tiers apply at 100,000+ and 500,000+ minutes per month.
+        </p>
+        <div class="max-w-xl mx-auto">
+          <MarketCard code={code} />
+        </div>
+      </Container>
+    </Section>
+
+    <Section>
+      <Container class="py-16 lg:py-24">
+        <h2 class="display-md text-fg mb-4 text-center">Voice, SMS and numbers in {name}</h2>
+        <p class="lead text-fg-muted max-w-2xl mx-auto text-center mb-10">
+          Use {name} routes for retail VoIP termination, CC traffic, SIP origination and DID delivery. Rates above are the published list rates; custom Tier-1 rates are available for higher volumes.
+        </p>
+        <Grid cols={3} gap="lg">
+          <FeatureCard icon={Phone} title="Voice termination" description={`CLI, NCLI and CC routes to ${name} with 1s/1s billing and no minimum commit.`} />
+          <FeatureCard icon={Globe} title="DID and origination" description={`Local and national number provisioning in ${name}, subject to carrier and regulatory approval.`} />
+          <FeatureCard icon={Zap} title="SMS and messaging" description={`Application-to-person SMS at $${rates.sms.toFixed(4)} per message where available.`} />
+          <FeatureCard icon={Shield} title="Compliance checks" description="Regulatory and KYC requirements depend on traffic type and are confirmed during onboarding." />
+        </Grid>
+      </Container>
+    </Section>
+
+    <Section class="bg-bg-secondary">
+      <Container class="py-16 lg:py-24 max-w-3xl mx-auto">
+        <h2 class="display-md text-fg mb-4">Coverage context</h2>
+        <p class="text-fg-secondary mb-4">{siteFacts.coverageNote}</p>
+        <p class="text-fg-secondary">
+          See all published destinations on the <a href="/destinations/" class="underline text-electric">Global Destinations</a> page, or estimate spend with the <a href="/pricing/" class="underline text-electric">pricing calculator</a>.
+        </p>
+      </Container>
+    </Section>
+
+    <CTABar
+      title={`Talk to sales about ${name}`}
+      description="Ask about volume rates, number availability and regulatory onboarding for your corridor."
+      primaryCTALabel={siteFacts.cta.secondaryLabel}
+      primaryCTAHref={siteFacts.cta.secondaryHref}
+      secondaryCTALabel="See pricing"
+      secondaryCTAHref="/pricing/"
+    />
+    <AeoBlocks />
+  </main>
+  <Footer />
+</BaseLayout>

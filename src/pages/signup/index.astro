@@ -2,18 +2,49 @@
 import AeoBlocks from "../../components/AeoBlocks.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { NavMenu, Footer, Hero, CTABar } from "../../components/composite";
+import { Container } from "../../components/layout";
+import { siteFacts } from "../../data/site-facts";
+const promo = siteFacts.promo;
 ---
 
-<BaseLayout title="Sign Up — SkyTel Services" description="Create your SkyTel account and start building voice applications in minutes.">
+<BaseLayout title="Sign Up — SkyTel Services" description={`Create a SkyTel account and test voice, SIP, numbers and messaging with ${promo.label.toLowerCase()}.`}>
   <NavMenu />
   <main id="main-content">
     <Hero
       title="Create Your Account"
-      description="Start building with 1,000 free minutes/month. No credit card required."
-      primaryCTALabel="Start free, $25 credit"
-      primaryCTAHref="/pricing/"
-      secondaryCTALabel="Contact sales"
-      secondaryCTAHref="/contact/"
+      description={promo.active ? `New accounts receive $${promo.freeCreditUsd} in free credit to test the network. No contract and no minimum commitment.` : 'Create your SkyTel account to access the platform.'}
+      primaryCTALabel="Talk to sales to open an account"
+      primaryCTAHref="/contact/"
+      secondaryCTALabel="See published rates"
+      secondaryCTAHref="/pricing/"
+    />
+    <section class="py-16">
+      <Container class="max-w-3xl mx-auto">
+        <h2 class="display-md text-fg mb-4">How onboarding works</h2>
+        <ol class="space-y-4 text-fg-secondary list-decimal pl-6">
+          <li><strong class="text-fg">Contact sales.</strong> Tell us your use case, target destinations and expected monthly minutes. We confirm your account type and any regulatory or KYC requirements.</li>
+          <li><strong class="text-fg">Account setup.</strong> We create your account and API/SIP credentials once commercial and compliance checks are complete.</li>
+          <li><strong class="text-fg">Fund usage.</strong> Usage is billed in arrears at published rates with 1s/1s voice billing and no minimum commitment. Any promotional credit is applied according to the offer terms.</li>
+          <li><strong class="text-fg">Build and test.</strong> Use the sandbox and docs to test Voice API, WhatsApp API, SIP trunking and number provisioning before sending production traffic.</li>
+        </ol>
+        <div class="card card-bordered p-6 mt-8">
+          <h2 class="text-lg font-semibold text-fg mb-2">Promotional offer</h2>
+          {promo.active ? (
+            <p class="text-fg-secondary mb-2"><strong class="text-fg">{promo.label}.</strong> {promo.termsNote}</p>
+          ) : (
+            <p class="text-fg-secondary mb-2">No promotional offer is currently active. Published rates apply.</p>
+          )}
+          <p class="text-xs text-fg-muted">Free-minutes offers from older drafts are not part of the current site-wide offer. Confirm credit expiry, eligible products and whether the credit is one-time or recurring with sales.</p>
+        </div>
+      </Container>
+    </section>
+    <CTABar
+      title="Ready to talk to sales?"
+      description="Tell us your corridors and volume, and we will confirm account setup and current offer terms."
+      primaryCTALabel={siteFacts.cta.secondaryLabel}
+      primaryCTAHref={siteFacts.cta.secondaryHref}
+      secondaryCTALabel="View pricing"
+      secondaryCTAHref="/pricing/"
     />
     <AeoBlocks />
   </main>

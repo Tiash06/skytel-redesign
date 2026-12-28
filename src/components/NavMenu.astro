@@ -1,5 +1,9 @@
 ---
 import { navigation } from '../data/nav';
+import { siteFacts } from '../data/site-facts';
+
+const currentPath = Astro.url.pathname;
+const cta = siteFacts.cta;
 
 // Icons for mega menu items (Lucide-style inline SVGs)
 function getIconForItem(label: string): string {
@@ -27,9 +31,47 @@ function getIconForItem(label: string): string {
     'All Industries Overview': '<circle cx="12" cy="12" r="10"></circle>',
     '2FA & Omnichannel Verification': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>',
     'All Playbooks & Blueprints': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>',
+    'AI Voice Agents': '<path d="M12 2a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="21"></line><line x1="8" y1="21" x2="16" y2="21"></line>',
+    'Outbound Contact Centers': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>',
+    'Global Number Masking': '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+    'Business Communications': '<path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path>',
+    'AI Voice & WhatsApp Agents': '<path d="M12 2a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path><path d="M5 10a7 7 0 0 0 14 0"></path>',
+    'All Solutions': '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect>',
+    'Documentation': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>',
+    'Quickstarts': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
+    'API Reference': '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
+    'MCP Server': '<rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect>',
+    'Webhooks': '<path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"></path><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"></path><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"></path>',
+    'Integration Guides': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>',
+    'Pricing': '<line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>',
+    'Global Destinations': '<circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>',
+    'Use Cases': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>',
+    'Playbooks': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>',
+    'Blog': '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8z"></path>',
+    'Trust & Compliance': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>',
+    'About Us': '<circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path>',
+    'Contact Us': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>',
+    'Support': '<circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line>',
   };
-  return icons[label] || '<circle cx="12" cy="12" r="10"></circle>';
+  return icons[label] || '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>';
 }
+
+const megaFooterHref: Record<string, string> = {
+  Products: '/products/',
+  Solutions: '/solutions/',
+  'Use Cases': '/use-cases/',
+  Industries: '/industries/',
+  Developers: '/developers/',
+  Resources: '/pricing/',
+};
+const megaFooterLabel: Record<string, string> = {
+  Products: 'View all products',
+  Solutions: 'View all solutions',
+  'Use Cases': 'View all playbooks',
+  Industries: 'View all industries',
+  Developers: 'View all developer resources',
+  Resources: 'Explore resources',
+};
 
 // Color mapping for mega menu icons (per product/industry/usecase)
 const iconColors: Record<string, string> = {
@@ -77,10 +119,11 @@ function getIconColorClass(label: string): string {
         {navigation.map((item) => {
           const hasChildren = item.children && item.children.length > 0;
           const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
-          const isMegaMenu = item.label === 'Products' || item.label === 'Use Cases' || item.label === 'Industries';
+          const isMegaMenu = hasChildren;
           
           if (hasChildren && isMegaMenu) {
-            // Mega menu trigger for Products and Use Cases
+            const sectionHref = megaFooterHref[item.label] ?? '';
+            const isActive = sectionHref && sectionHref !== '/pricing/' && currentPath.startsWith(sectionHref);
             return (
               <div class="mega-menu-trigger" data-mega-menu data-menu-id={itemId}>
                 <button
@@ -88,7 +131,8 @@ function getIconColorClass(label: string): string {
                   aria-expanded="false"
                   aria-controls={`mega-content-${itemId}`}
                   aria-haspopup="true"
-                  class="nav-link flex items-center gap-1 px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg"
+                  aria-current={isActive ? 'page' : undefined}
+                  class={`nav-link flex items-center gap-1 px-3 py-2 text-sm font-medium hover:text-fg ${isActive ? 'text-electric font-semibold' : 'text-fg-secondary'}`}
                 >
                   {item.label}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -122,8 +166,7 @@ function getIconColorClass(label: string): string {
                   <div class="glass-surface p-2 shadow-xl rounded-xl" data-entering>
                     {item.children.map((child) => (
                       <a
-                        key={child.href}
-                        href={child.href}
+                              href={child.href}
                         class="block px-3 py-2 text-sm rounded-lg hover:bg-muted transition-colors"
                       >
                         <span class="font-medium text-fg">{child.label}</span>
@@ -151,8 +194,8 @@ function getIconColorClass(label: string): string {
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
           </svg>
         </button>
-        <a href="/contact/" class="btn btn-secondary">Contact sales</a>
-        <a href="/signup/" class="btn btn-primary">Start free, $25 credit</a>
+        <a href={cta.secondaryHref} class="btn btn-secondary">{cta.secondaryLabel}</a>
+        <a href={cta.primaryHref} class="btn btn-primary">{cta.primaryLabel}</a>
       </div>
 
       <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-muted transition-colors" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -168,7 +211,7 @@ function getIconColorClass(label: string): string {
     {navigation.map((item) => {
       const hasChildren = item.children && item.children.length > 0;
       const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
-      const isMegaMenu = item.label === 'Products' || item.label === 'Use Cases' || item.label === 'Industries';
+      const isMegaMenu = hasChildren;
       if (hasChildren && isMegaMenu) {
         return (
           <div
@@ -180,14 +223,14 @@ function getIconColorClass(label: string): string {
             <div class="mega-menu-grid">
               {item.children.map((child) => (
                 <a
-                  key={child.href}
                   href={child.href}
                   role="menuitem"
-                  class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-blue-50/80 dark:hover:bg-slate-800/80 transition-colors"
+                  aria-current={currentPath === child.href ? 'page' : undefined}
+                  class={`mega-menu-item flex items-start gap-3.5 p-3 rounded-xl hover:bg-blue-50/80 dark:hover:bg-slate-800/80 transition-colors ${currentPath === child.href ? 'bg-blue-50/60 dark:bg-slate-800/60' : ''}`}
                 >
                   <span class="w-9 h-9 min-w-[36px] rounded-lg flex items-center justify-center bg-blue-600/10 text-blue-600 dark:bg-blue-400/15 dark:text-blue-400 border border-blue-600/15" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                      {getIconForItem(child.label)}
+                      <Fragment set:html={getIconForItem(child.label)} />
                     </svg>
                   </span>
                   <span class="mega-menu-text">
@@ -198,8 +241,8 @@ function getIconColorClass(label: string): string {
               ))}
             </div>
             <div class="mega-menu-footer">
-              <a href={item.children[item.children.length - 1]?.href?.replace(/\/[^/]+\/?$/, '/') || '/'} class="mega-menu-footer-link">
-                {item.label === 'Products' ? 'View all products' : item.label === 'Use Cases' ? 'View all playbooks' : 'View all industries'}
+              <a href={megaFooterHref[item.label] ?? '/'} class="mega-menu-footer-link">
+                {megaFooterLabel[item.label] ?? 'View all'}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
@@ -251,7 +294,7 @@ function getIconColorClass(label: string): string {
                 </button>
                 <div id={`mobile-nav-content-${itemId}`} class="hidden pl-4 mt-2 border-l-2 border-border/50 space-y-1">
                   {item.children.map((child) => (
-                    <a key={child.href} href={child.href} class="block px-3 py-2 text-sm text-fg-secondary hover:text-fg rounded-lg transition-colors">
+                    <a href={child.href} class="block px-3 py-2 text-sm text-fg-secondary hover:text-fg rounded-lg transition-colors">
                       {child.label}
                       {child.description && <span class="block text-xs text-fg-muted">{child.description}</span>}
                     </a>
@@ -267,8 +310,8 @@ function getIconColorClass(label: string): string {
     </nav>
     <div class="mt-8 pt-4 border-t border-border space-y-4">
       <button data-theme-toggle aria-pressed="false" class="w-full text-left px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">Theme</button>
-      <a href="/contact/" class="btn btn-secondary btn-full">Contact sales</a>
-      <a href="/signup/" class="btn btn-primary btn-full">Start free, $25 credit</a>
+      <a href={cta.secondaryHref} class="btn btn-secondary btn-full">{cta.secondaryLabel}</a>
+      <a href={cta.primaryHref} class="btn btn-primary btn-full">{cta.primaryLabel}</a>
     </div>
   </div>
 </div>
@@ -474,6 +517,14 @@ function getIconColorClass(label: string): string {
             if (trigger) trigger.focus();
           }
         }
+        return;
+      }
+
+      var triggerEl = e.target.closest ? e.target.closest('[data-mega-menu] > button[aria-haspopup="true"]') : null;
+      if (triggerEl && e.key === 'ArrowDown') {
+        e.preventDefault();
+        var tid = triggerEl.closest('[data-mega-menu]').getAttribute('data-menu-id');
+        if (tid) openMenu(tid);
         return;
       }
 

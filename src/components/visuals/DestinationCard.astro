@@ -8,7 +8,7 @@ const { code } = Astro.props;
 import { destinations, getDestination } from '../../data/destinations';
 const market = getDestination(code);
 if (!market) throw new Error(`Unknown destination: ${code}`);
-const { name, flag, rates, silhouette } = market;
+const { name, slug, flag, rates, silhouette } = market;
 const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
 ---
 
@@ -69,7 +69,7 @@ const maxRate = Math.max(rates.landline, rates.mobile, rates.sms);
     </div>
   </div>
 
-  <a href={`/destinations/${code}/`} class="btn btn-ghost btn-sm w-full mt-4" data-active="false" aria-busy="false">
+  <a href={`/destinations/${slug}/`} class="btn btn-ghost btn-sm w-full mt-4" data-active="false" aria-busy="false">
     View full details →
   </a>
 </div>

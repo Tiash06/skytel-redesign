@@ -1,38 +1,29 @@
-import { Container, Stack, Inline, Grid } from '../layout';
-import { Button } from '../ui';
-import { X, Mail, MessageSquare } from 'lucide-react';
+import { Container, Stack, Inline } from '../layout';
 import { siteFacts } from '../../data/site-facts';
 import { footerNav } from '../../data/nav';
 
-const legalLinks = [
-  { label: 'Privacy Policy', href: '/privacy/', isDraft: true },
-  { label: 'Terms of Service', href: '/terms/', isDraft: true },
-  { label: 'Acceptable Use Policy', href: '/acceptable-use/', isDraft: true },
-  { label: 'SLA', href: '/sla/', isDraft: true },
-];
-
-const GithubIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-  </svg>
-);
-
-const LinkedinIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
+function FooterColumn({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
+  return (
+    <div>
+      <h3 className="font-semibold text-fg mb-4">{title}</h3>
+      <Stack gap="sm">
+        {links.map((link) => (
+          <a key={link.label} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
+            {link.label}
+          </a>
+        ))}
+      </Stack>
+    </div>
+  );
+}
 
 export function Footer() {
   return (
     <footer className="bg-bg-secondary border-t border-border" role="contentinfo">
-      <Container className="py-16 lg:py-24">
-        <Grid cols={4} gap="lg" className="mb-12 lg:mb-16">
-          <div className="lg:col-span-2">
-            <a href="/" className="flex items-center gap-2 mb-6" aria-label="SkyTel Services Home">
+      <Container className="py-16 lg:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
+          <div>
+            <a href="/" className="flex items-center gap-2 mb-5" aria-label="SkyTel Services Home">
               <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="text-primary">
                 <circle cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="2" />
                 <path d="M16 6v20M6 16h20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -40,98 +31,22 @@ export function Footer() {
               </svg>
               <span className="font-display font-bold text-xl text-fg">SkyTel</span>
             </a>
-            <p className="text-fg-secondary max-w-xs mb-6">
-              Infrastructure for global voice connectivity. Retail VoIP routes, CC traffic, SIP trunking, and phone numbers — with published rates, per-second billing, and no minimum commit.
+            <p className="text-sm text-fg-secondary mb-5">
+              Global voice and messaging infrastructure: retail VoIP routes, CC traffic, SIP trunking, numbers and WhatsApp APIs with published rates and no minimum commitment.
             </p>
-            <Inline gap="md">
-              {siteFacts.footer.social
-                .filter((s) => s.verified)
-                .map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    className="inline-flex items-center gap-3 p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-muted transition-colors"
-                    aria-label={social.label}
-                  >
-                    {social.icon === 'github' && <GithubIcon />}
-                    {social.icon === 'twitter' && <X size={20} />}
-                    {social.icon === 'linkedin' && <LinkedinIcon />}
-                    {social.icon === 'discord' && <MessageSquare size={20} />}
-                    {social.icon === 'mail' && <Mail size={20} />}
-                    {social.label}
-                  </a>
-                ))}
-            </Inline>
+            <p className="text-sm text-fg-secondary mb-1">
+              Sales: <a href={`mailto:${siteFacts.contact.salesEmail}`} className="underline hover:text-fg">{siteFacts.contact.salesEmail}</a>
+            </p>
+            <p className="text-sm text-fg-secondary">
+              Support: <a href={`mailto:${siteFacts.contact.supportEmail}`} className="underline hover:text-fg">{siteFacts.contact.supportEmail}</a>
+            </p>
           </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Products</h3>
-            <Stack gap="sm">
-              {footerNav.products.map((link) => (
-                <a key={link.href} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Industries</h3>
-            <Stack gap="sm">
-              {footerNav.industries.map((link) => (
-                <a key={link.href} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Developers</h3>
-            <div className="flex flex-col gap-2.5">
-              {footerNav.developers.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Pricing</h3>
-            <Stack gap="sm">
-              {footerNav.pricing.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Company</h3>
-            <Stack gap="sm">
-              <a href="/about/" className="text-sm text-fg-secondary hover:text-fg transition-colors">About</a>
-              <a href="/careers/" className="text-sm text-fg-secondary hover:text-fg transition-colors">Careers</a>
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Legal</h3>
-            <Stack gap="sm">
-              {legalLinks.map((link) => (
-                <a key={link.label} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
-                  {link.label}
-                </a>
-              ))}
-            </Stack>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-fg mb-4">Status</h3>
-            <a href="/status/" className="text-sm text-fg-secondary hover:text-fg transition-colors">System Status</a>
-          </div>
-        </Grid>
+          <FooterColumn title="Products" links={footerNav.products} />
+          <FooterColumn title="Solutions" links={footerNav.solutions} />
+          <FooterColumn title="Developers" links={footerNav.developers} />
+          <FooterColumn title="Resources" links={footerNav.resources} />
+          <FooterColumn title="Legal & Company" links={footerNav.company} />
+        </div>
 
         <div className="pt-8 border-t border-border">
           <Inline justify="between" align="center" wrap gap="md">
@@ -139,8 +54,9 @@ export function Footer() {
               © {new Date().getFullYear()} SkyTel Services. All rights reserved.
             </p>
             <Inline gap="lg">
-              <a href="/signup/" className="block text-sm text-fg-muted hover:text-fg transition-colors">Start free, $25 credit</a>
-              <a href="/contact/" className="block text-sm text-fg-muted hover:text-fg transition-colors">Contact sales</a>
+              <a href={siteFacts.cta.primaryHref} className="text-sm text-fg-muted hover:text-fg transition-colors">{siteFacts.cta.primaryLabel}</a>
+              <a href={siteFacts.cta.secondaryHref} className="text-sm text-fg-muted hover:text-fg transition-colors">{siteFacts.cta.secondaryLabel}</a>
+              <a href="#" className="text-sm text-fg-muted hover:text-fg transition-colors" aria-label="Back to top">Back to top ↑</a>
             </Inline>
           </Inline>
         </div>

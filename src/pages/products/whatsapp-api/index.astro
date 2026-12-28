@@ -12,6 +12,7 @@ const { MessageSquare, Phone, Code, Zap, Shield, Globe, CheckCircle, Users, Sett
 const templateVariables = `// Body with variables
 {{1}} = 6-digit code, {{2}} = expiry minutes`;
 import LeadBar from "@/components/LeadBar.astro";
+import { whatsappRates, volumeTiers } from "@/data/rates-unified";
 ---
 
 <BaseLayout title="WhatsApp API — SkyTel Services" description="Official WhatsApp Business API with programmable messaging, templates, voice-enabled flows, and unified voice+WhatsApp orchestration.">
@@ -85,10 +86,10 @@ import LeadBar from "@/components/LeadBar.astro";
             <h3 class="text-lg font-semibold text-fg mb-2">Create & Submit</h3>
             <p class="text-fg-secondary mb-4">Create templates via API or dashboard. Automatic validation against META guidelines before submission.</p>
             <ul class="space-y-2 text-sm text-fg-secondary">
-              <li>✓ Header (text, image, video, document, location)</li>
-              <li>✓ Body with variables <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">{templateVariables}</code></li>
-              <li>✓ Footer text</li>
-              <li>✓ Buttons (quick reply, URL, phone number)</li>
+              <li>Header (text, image, video, document, location)</li>
+              <li>Body with variables <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">{templateVariables.replace(/\n/g, " ")}</code></li>
+              <li>Footer text</li>
+              <li>Buttons (quick reply, URL, phone number)</li>
             </ul>
           </div>
           <div class="card card-padded glass-panel spotlight-card">
@@ -141,17 +142,17 @@ import LeadBar from "@/components/LeadBar.astro";
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
-              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">User-initiated (service)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.005</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, first 1,000 free/mo</td></tr>
-              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (marketing)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.015</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, template required</td></tr>
-              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (utility)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.010</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, template required</td></tr>
-              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (authentication)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.012</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, OTP templates</td></tr>
-              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Voice calls via WhatsApp</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">$0.008/min</td><td class="px-5 py-3.5 text-fg-secondary">Per second billing, same as Voice API</td></tr>
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">User-initiated (service)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${whatsappRates.service.toFixed(3)}</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, first {whatsappRates.freeServiceSessionsPerMonth.toLocaleString()} free/mo</td></tr>
+              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (marketing)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${whatsappRates.marketing.toFixed(3)}</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, template required</td></tr>
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (utility)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${whatsappRates.utility.toFixed(3)}</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, template required</td></tr>
+              <tr class="bg-bg-secondary"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Business-initiated (authentication)</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${whatsappRates.authentication.toFixed(3)}</td><td class="px-5 py-3.5 text-fg-secondary">Per 24h session, OTP templates</td></tr>
+              <tr class="bg-bg"><th scope="row" class="px-5 py-3.5 font-medium text-fg">Voice calls via WhatsApp</th><td class="px-5 py-3.5 text-right font-mono tabular-nums text-fg">${whatsappRates.voicePerMin.toFixed(3)}/min</td><td class="px-5 py-3.5 text-fg-secondary">Per second billing, same as Voice API</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-fg-secondary text-center mt-4">USD list rates per 24-hour conversation session. Messaging is charged per session by Meta category (first 1,000 user-initiated service sessions/month free); WhatsApp voice calls are charged per second (1s/1s) at $0.008/min. No monthly platform fee and no minimum commitment. <a href="/pricing/" class="text-electric hover:underline">Open full calculator</a></p>
+        <p class="text-xs text-fg-secondary text-center mt-4">USD list rates per 24-hour conversation session. Messaging is charged per session by Meta category (first 1,000 user-initiated service sessions/month free); WhatsApp voice calls are charged per second (1s/1s) at ${whatsappRates.voicePerMin.toFixed(3)}/min. No monthly platform fee and no minimum commitment. <a href="/pricing/" class="text-electric hover:underline">Open full calculator</a></p>
         <div class="card card-bordered p-6 mt-8 max-w-3xl mx-auto text-sm text-fg-secondary space-y-2">
-          <p><strong class="text-fg">Billing clarity.</strong> WhatsApp API is not billed with voice pulse increments: each 24-hour conversation session is charged once at the category rate above, and message volume drives session count. Voice calls placed via WhatsApp use the same 1s/1s per-second billing as Voice API ($0.008/min). The $0 minimum, no-contract terms, and optional volume tiers (5% at 100,000+ min/mo, 10% at 500,000+ min/mo) apply to the same SkyTel account.</p>
+          <p><strong class="text-fg">Billing clarity.</strong> WhatsApp API is not billed with voice pulse increments: each 24-hour conversation session is charged once at the category rate above, and message volume drives session count. Voice calls placed via WhatsApp use the same 1s/1s per-second billing as Voice API (${whatsappRates.voicePerMin.toFixed(3)}/min). The $0 minimum, no-contract terms, and optional volume tiers ({volumeTiers.filter((t) => t.discount > 0).map((t) => `${Math.round(t.discount * 100)}% at ${t.minMinutes.toLocaleString()}+ min/mo`).join(", ")}) apply to the same SkyTel account.</p>
         </div>
       </Container>
     </Section>

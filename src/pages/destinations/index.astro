@@ -26,6 +26,7 @@ const { Globe, CheckCircle, ArrowRight } = LucideIcons;
         <div class="mb-12 max-w-3xl mx-auto">
           <InternalMotionGraphics type="destinations" label="Global Destinations" />
         </div>
+        <h2 class="sr-only">Published destinations</h2>
         <Grid cols={3} gap="lg">
           {destinations.map((dest) => (
             <div key={dest.code} class="col-span-2 md:col-span-1">

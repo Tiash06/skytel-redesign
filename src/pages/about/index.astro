@@ -1,29 +1,52 @@
 ---
-import AeoBlocks from "../../components/AeoBlocks.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavMenu from "../../components/NavMenu.astro";
 import { Footer } from "../../components/composite";
-const title = "About Skytel";
+import { siteFacts } from "../../data/site-facts";
 ---
-<BaseLayout title={`${title} — SkyTel Services`} description={`${title} — enterprise voice, numbers and intelligent calling on one SkyTel platform.`}>
+
+<BaseLayout title="About SkyTel Services — Voice & Messaging Infrastructure" description="SkyTel Services provides global voice termination, origination, SIP trunking, phone numbers and messaging APIs with published rates and per-second billing.">
   <NavMenu />
   <main id="main-content">
-    <section class="bg-hero py-24 pt-32">
-      <div class="container max-w-3xl mx-auto text-center">
-        <h1 class="display-lg text-white font-bold mb-4">{title}</h1>
-        <p class="lead text-gray-300 mb-8">Enterprise voice, global numbers, and intelligent calling — connected in one powerful communications platform.</p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/contact/" class="btn btn-primary btn-lg">Talk to Sales</a>
-          <a href="/pricing/" class="btn btn-outline btn-lg">View Pricing</a>
+    <section class="bg-hero py-20 pt-32">
+      <div class="container max-w-4xl mx-auto">
+        <h1 class="display-lg text-white font-bold mb-4">About SkyTel Services</h1>
+        <p class="lead text-gray-300">We build the network layer for voice, SIP and messaging products — published rates, per-second billing and API-first controls.</p>
+      </div>
+    </section>
+    <section class="py-16">
+      <div class="container max-w-4xl mx-auto">
+        <h2 class="display-md text-fg mb-4">What we do</h2>
+        <p class="text-fg-secondary mb-4">SkyTel Services supplies retail and wholesale voice termination, inbound origination, SIP trunking, local and toll-free numbers, WhatsApp Business API access and AI transcription hooks. Instead of opaque enterprise contracts, we publish list rates for our core destinations and bill voice usage in one-second increments.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+          <div class="card card-bordered p-5"><h3 class="font-semibold text-fg mb-2">Network</h3><p class="text-sm text-fg-secondary">Voice termination and origination over carrier interconnects, with CLI/NCLI/CC route classes where local rules allow.</p></div>
+          <div class="card card-bordered p-5"><h3 class="font-semibold text-fg mb-2">Numbers</h3><p class="text-sm text-fg-secondary">DID and toll-free provisioning, number porting and inventory management through dashboard and API.</p></div>
+          <div class="card card-bordered p-5"><h3 class="font-semibold text-fg mb-2">APIs</h3><p class="text-sm text-fg-secondary">Voice API, webhooks, media streams and WhatsApp templates on one account with shared billing.</p></div>
         </div>
       </div>
     </section>
-    <section class="bg-light-section py-16">
-      <div class="container max-w-3xl mx-auto text-center">
-        <p class="text-text-secondary">Talk to our team about about skytel for your business, or explore pricing and destinations to get started.</p>
+    <section class="bg-bg-secondary py-16">
+      <div class="container max-w-4xl mx-auto">
+        <h2 class="display-md text-fg mb-4">How we operate</h2>
+        <ul class="list-disc pl-6 space-y-3 text-fg-secondary">
+          <li><strong class="text-fg">Published list rates.</strong> Nine destinations carry public rate cards; other corridors are quoted by sales.</li>
+          <li><strong class="text-fg">Per-second billing.</strong> Voice usage bills 1s/1s with no minimum commitment and no contract.</li>
+          <li><strong class="text-fg">Coverage transparency.</strong> {siteFacts.coverageNote}</li>
+          <li><strong class="text-fg">Verified claims only.</strong> Compliance certifications and licenses are listed on the Trust page only when verified in site-facts.</li>
+        </ul>
       </div>
     </section>
-    <AeoBlocks />
+    <section class="py-16">
+      <div class="container max-w-4xl mx-auto">
+        <h2 class="display-md text-fg mb-4">Contact</h2>
+        <p class="text-fg-secondary mb-2">Sales and general enquiries: <a class="underline text-electric" href={`mailto:${siteFacts.contact.salesEmail}`}>{siteFacts.contact.salesEmail}</a></p>
+        <p class="text-fg-secondary mb-6">Support: <a class="underline text-electric" href={`mailto:${siteFacts.contact.supportEmail}`}>{siteFacts.contact.supportEmail}</a></p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="/contact/" class="btn btn-primary btn-lg">Contact sales</a>
+          <a href="/pricing/" class="btn btn-outline btn-lg">See published rates</a>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>

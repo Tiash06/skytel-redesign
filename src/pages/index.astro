@@ -9,7 +9,7 @@ import { rates, getRate } from "../data/rates-unified";
 import { siteFacts } from "../data/site-facts";
 
 // --- Rate data for hero finder & rate table ---
-const rateCodes = ['us', 'gb', 'in', 'de', 'br', 'pk', 'ph', 'za'];
+const rateCodes = Object.keys(rates);
 const rateData = rateCodes.map((code) => {
   const r = getRate(code);
   return r ? { code, ...r } : null;

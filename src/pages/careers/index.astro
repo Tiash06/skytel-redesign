@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavMenu from "../../components/NavMenu.astro";
+import { Footer } from "../../components/composite";
+import { siteFacts } from "../../data/site-facts";
+---
+<BaseLayout title="Careers — SkyTel Services" description="Careers at SkyTel Services. No open roles are listed at this time; send speculative applications to the verified contact email.">
+  <NavMenu />
+  <main id="main-content">
+    <section class="bg-hero py-20 pt-32">
+      <div class="container max-w-3xl mx-auto">
+        <h1 class="display-lg text-white font-bold mb-4">Careers</h1>
+        <p class="lead text-gray-300">Build telecom infrastructure with us. We are not listing specific open roles today.</p>
+      </div>
+    </section>
+    <section class="py-16">
+      <div class="container max-w-3xl mx-auto">
+        <h2 class="display-sm font-bold text-fg mb-4">Open roles</h2>
+        <p class="text-fg-secondary mb-6">There are currently no advertised openings. We will publish verified roles here when they are approved; we do not list placeholder or invented positions.</p>
+        <h2 class="display-sm font-bold text-fg mb-4">Speculative applications</h2>
+        <p class="text-fg-secondary mb-4">If you work in carrier operations, VoIP engineering, backend development or regulatory compliance, you can send your CV and a short note to <a class="underline text-electric" href={`mailto:${siteFacts.contact.supportEmail}`}>{siteFacts.contact.supportEmail}</a>.</p>
+        <p class="text-sm text-fg-muted">We do not charge application fees and will only contact you from the domain listed on this site.</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -138,10 +138,42 @@ const volumes = [
       ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => setHidden(k, params.get(k) || ''));
       setHidden('referrer_page', document.referrer || 'direct');
 
+      // Clear validation styling as the user edits.
+      form.addEventListener('input', (e) => {
+        const el = e.target as HTMLInputElement;
+        if (el?.removeAttribute) el.removeAttribute('aria-invalid');
+      });
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const status = form.querySelector<HTMLElement>('.form-status');
         const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (!status || !btn) return;
+
+        // Client-side validation (form is novalidate): required fields + email shape.
+        let firstInvalid: HTMLInputElement | HTMLSelectElement | null = null;
+        form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]').forEach((field) => {
+          const value = (field.value || '').trim();
+          const emailBad = field.name === 'work_email' && value !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+          const invalid = !value || emailBad;
+          if (invalid) {
+            field.setAttribute('aria-invalid', 'true');
+            field.classList.add('border-destructive');
+            if (!firstInvalid) firstInvalid = field;
+          } else {
+            field.removeAttribute('aria-invalid');
+            field.classList.remove('border-destructive');
+          }
+        });
+        if (firstInvalid) {
+          status.textContent = firstInvalid.name === 'work_email'
+            ? 'Enter a valid work email address.'
+            : 'Please complete all required fields.';
+          status.className = 'form-status text-sm min-h-5 text-destructive';
+          firstInvalid.focus();
+          return;
+        }
+
         const fd = new FormData(form);
         const payload: Record<string, unknown> = {};
         fd.forEach((v, k) => {
@@ -152,11 +184,11 @@ const volumes = [
         const ts = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
         if (ts?.value) payload.turnstile_token = ts.value;
 
-        if (status) {
-          status.textContent = 'Sending…';
-          status.className = 'form-status text-sm min-h-5 text-fg-muted';
-        }
-        if (btn) btn.disabled = true;
+        const originalLabel = btn.textContent || 'Submit';
+        status.textContent = 'Sending…';
+        status.className = 'form-status text-sm min-h-5 text-fg-muted';
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
         try {
           const res = await fetch(form.dataset.endpoint || '/api/lead', {
             method: 'POST',
@@ -165,24 +197,20 @@ const volumes = [
           });
           const data = await res.json().catch(() => ({ ok: false, error: 'Unexpected response.' }));
           if (res.ok && data.ok) {
-            if (status) {
-              status.textContent = data.message || 'Thanks — we will be in touch shortly.';
-              status.className = 'form-status text-sm min-h-5 text-signal-600 font-medium';
-            }
+            status.textContent = data.message || 'Thanks — we will be in touch shortly.';
+            status.className = 'form-status text-sm min-h-5 text-signal-600 font-medium';
             form.reset();
+            (window as any).turnstile?.reset?.();
           } else {
-            if (status) {
-              status.textContent = data.error || 'Something went wrong. Please try again.';
-              status.className = 'form-status text-sm min-h-5 text-destructive';
-            }
-            if (btn) btn.disabled = false;
-          }
-        } catch {
-          if (status) {
-            status.textContent = 'Network error. Please email hello@skytelservices.com.';
+            status.textContent = data.error || 'Something went wrong. Please try again.';
             status.className = 'form-status text-sm min-h-5 text-destructive';
           }
-          if (btn) btn.disabled = false;
+        } catch {
+          status.textContent = 'Network error. Please email hello@skytelservices.com.';
+          status.className = 'form-status text-sm min-h-5 text-destructive';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
         }
       });
     });

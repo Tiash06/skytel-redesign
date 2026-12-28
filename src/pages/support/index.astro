@@ -1,29 +1,49 @@
 ---
-import AeoBlocks from "../../components/AeoBlocks.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavMenu from "../../components/NavMenu.astro";
 import { Footer } from "../../components/composite";
-const title = "Support";
+import { siteFacts } from "../../data/site-facts";
 ---
-<BaseLayout title={`${title} — SkyTel Services`} description={`${title} — enterprise voice, numbers and intelligent calling on one SkyTel platform.`}>
+
+<BaseLayout title="Support — SkyTel Services" description="Get help with SkyTel voice, SIP, numbers and messaging services. Contact support with call IDs, timestamps and affected routes.">
   <NavMenu />
   <main id="main-content">
-    <section class="bg-hero py-24 pt-32">
-      <div class="container max-w-3xl mx-auto text-center">
-        <h1 class="display-lg text-white font-bold mb-4">{title}</h1>
-        <p class="lead text-gray-300 mb-8">Enterprise voice, global numbers, and intelligent calling — connected in one powerful communications platform.</p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/contact/" class="btn btn-primary btn-lg">Talk to Sales</a>
-          <a href="/pricing/" class="btn btn-outline btn-lg">View Pricing</a>
+    <section class="bg-hero py-20 pt-32">
+      <div class="container max-w-4xl mx-auto">
+        <h1 class="display-lg text-white font-bold mb-4">Support</h1>
+        <p class="lead text-gray-300">How to reach us and what to include so we can trace an issue quickly.</p>
+      </div>
+    </section>
+    <section class="py-16">
+      <div class="container max-w-4xl mx-auto">
+        <h2 class="display-md text-fg mb-4">Contact support</h2>
+        <p class="text-fg-secondary mb-6">Email <a class="underline text-electric" href={`mailto:${siteFacts.contact.supportEmail}`}>{siteFacts.contact.supportEmail}</a>. We do not operate a public phone support line at this time.</p>
+        <h3 class="text-lg font-semibold text-fg mb-3">What to include</h3>
+        <ul class="list-disc pl-6 space-y-2 text-fg-secondary mb-8">
+          <li>Account ID and the product involved (Voice API, SIP Trunking, Numbers, WhatsApp API, etc.).</li>
+          <li>Call/message IDs, SIP Call-ID or order/port reference where available.</li>
+          <li>Timestamps with timezone, source and destination numbers, and example failed attempts.</li>
+          <li>Relevant CDR rows or webhook responses, with sensitive credentials removed.</li>
+        </ul>
+        <h2 class="display-md text-fg mb-4">Self-service links</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="/developers/docs/" class="card card-bordered p-5"><h3 class="font-semibold text-fg mb-1">Documentation</h3><p class="text-sm text-fg-secondary">API reference, webhooks and authentication.</p></a>
+          <a href="/developers/quickstarts/" class="card card-bordered p-5"><h3 class="font-semibold text-fg mb-1">Quickstarts</h3><p class="text-sm text-fg-secondary">Copy-paste integration steps.</p></a>
+          <a href="/status/" class="card card-bordered p-5"><h3 class="font-semibold text-fg mb-1">System status</h3><p class="text-sm text-fg-secondary">Current status information and incident guidance.</p></a>
+          <a href="/contact/" class="card card-bordered p-5"><h3 class="font-semibold text-fg mb-1">Talk to sales</h3><p class="text-sm text-fg-secondary">Rates, onboarding, KYC and porting.</p></a>
         </div>
       </div>
     </section>
-    <section class="bg-light-section py-16">
-      <div class="container max-w-3xl mx-auto text-center">
-        <p class="text-text-secondary">Talk to our team about support for your business, or explore pricing and destinations to get started.</p>
+    <section class="bg-bg-secondary py-16">
+      <div class="container max-w-4xl mx-auto">
+        <h2 class="display-md text-fg mb-4">Support FAQ</h2>
+        <div class="space-y-3">
+          <details class="card card-bordered p-5"><summary class="cursor-pointer font-medium text-fg">What are your support hours?</summary><p class="text-sm text-fg-secondary mt-3">Support hours and response targets are not yet published as a contractual SLA. See the draft SLA page for current status.</p></details>
+          <details class="card card-bordered p-5"><summary class="cursor-pointer font-medium text-fg">Where do I report abuse or fraud?</summary><p class="text-sm text-fg-secondary mt-3">Email the support address with examples, timestamps and account details; urgent fraud traffic should be reported immediately.</p></details>
+          <details class="card card-bordered p-5"><summary class="cursor-pointer font-medium text-fg">My numbers are still pending — why?</summary><p class="text-sm text-fg-secondary mt-3">Some markets require KYC review or carrier approval. Check the order status via the API and contact support with the order reference if it stalls.</p></details>
+        </div>
       </div>
     </section>
-    <AeoBlocks />
   </main>
   <Footer />
 </BaseLayout>

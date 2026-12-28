@@ -30,6 +30,23 @@ export const rates: Record<string, Rate> = {
 
 export const maxRate = Math.max(...Object.values(rates).map(r => r.mobile));
 
+/** Optional volume tiers — the single source for every page that mentions discounts. */
+export const volumeTiers = [
+  { id: 'standard', label: 'Standard — list rate', discount: 0, minMinutes: 0 },
+  { id: 'growth', label: 'Growth — 5% off (100,000+ min/mo)', discount: 0.05, minMinutes: 100_000 },
+  { id: 'scale', label: 'Scale — 10% off (500,000+ min/mo)', discount: 0.10, minMinutes: 500_000 },
+] as const;
+
+/** WhatsApp Business API messaging and voice rates (USD). */
+export const whatsappRates = {
+  service: 0.005,
+  marketing: 0.015,
+  utility: 0.010,
+  authentication: 0.012,
+  voicePerMin: 0.008,
+  freeServiceSessionsPerMonth: 1000,
+} as const;
+
 /**
  * Returns rates for a given market code, flagging if NEEDS_HUMAN_INPUT.
  */

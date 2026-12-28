@@ -23,9 +23,8 @@ const {
 } = Astro.props;
 
 const siteUrl = siteFacts.siteUrl;
-// Relative canonical/og:url so preview hosts don't claim the production URL;
-// og:image stays absolute (Open Graph requires it) on the production host.
-const canonicalUrl = canonical ?? Astro.url.pathname;
+// Absolute canonical URLs for every page, derived from SITE_URL.
+const canonicalUrl = canonical ? (canonical.startsWith('http') ? canonical : `${siteUrl}${canonical}`) : `${siteUrl}${Astro.url.pathname}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
 // Auto page-level schema: WebPage + BreadcrumbList + domain entity + FAQPage.
@@ -47,12 +46,11 @@ const baseJsonLd = {
       url: siteUrl,
       logo: { '@type': 'ImageObject', url: ogImageUrl },
       description,
-      address: { '@type': 'PostalAddress', addressCountry: 'US' },
-      sameAs: [
-        'https://github.com/skytel',
-        'https://twitter.com/skytel',
-        'https://linkedin.com/company/skytel',
-      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: siteFacts.contact.salesEmail,
+      },
     },
     {
       '@type': 'WebSite',
@@ -60,11 +58,6 @@ const baseJsonLd = {
       name: 'SkyTel Services',
       url: siteUrl,
       publisher: { '@id': `${siteUrl}/#organization` },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: `${siteUrl}/search?q={search_term_string}`,
-        'query-input': 'required name=search_term_string',
-      },
     },
   ],
 };
@@ -129,8 +122,16 @@ const baseJsonLd = {
       rel="stylesheet"
     />
 
-    <!-- Cloudflare Turnstile for lead forms -->
-    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <!-- Cloudflare Turnstile for lead forms (skip on local preview hosts to avoid invalid-domain errors) -->
+    <script is:inline>
+      if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) {
+        var ts = document.createElement('script');
+        ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        ts.async = true;
+        ts.defer = true;
+        document.head.appendChild(ts);
+      }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
