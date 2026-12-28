@@ -30,7 +30,8 @@ const {
   description = '',
 } = Astro.props;
 
-const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+// Public site key; fallback keeps the widget on builds where the env var is unset.
+const turnstileKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) || '0x4AAAAAAHD_Fb8LJ132i-HZ';
 const compact = variant === 'compact';
 const quote = variant === 'quote';
 
