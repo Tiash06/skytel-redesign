@@ -87,13 +87,24 @@ const CREATE_LEADS_SQL = `CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY,
   .map(([name, def]) => `${name} ${def}`)
   .join(', ')})`;
 
-async function ensureLeadsSchema(db: D1Database): Promise<void> {
+interface ColumnInfo {
+  name: string;
+  type?: string;
+}
+
+async function ensureLeadsSchema(db: D1Database): Promise<Map<string, string>> {
   await db.prepare(CREATE_LEADS_SQL).run();
-  const info = await db.prepare('PRAGMA table_info(leads)').all<{ name: string }>();
-  const existing = new Set((info.results ?? []).map((col) => col.name));
+  const info = await db.prepare('PRAGMA table_info(leads)').all<ColumnInfo>();
+  const existing = new Map(
+    (info.results ?? []).map((col) => [col.name, (col.type ?? '').toUpperCase()])
+  );
   for (const [name, def] of LEAD_COLUMNS) {
-    if (!existing.has(name)) await db.prepare(`ALTER TABLE leads ADD COLUMN ${name} ${def}`).run();
+    if (!existing.has(name)) {
+      await db.prepare(`ALTER TABLE leads ADD COLUMN ${name} ${def}`).run();
+      existing.set(name, def.split(' ')[0].toUpperCase());
+    }
   }
+  return existing;
 }
 
 function json(data: unknown, status = 200): Response {
@@ -271,19 +282,26 @@ async function handleLead(request: Request, env: Env, ctx: ExecutionContext | un
 
   if (env.DB) {
     try {
-      await ensureLeadsSchema(env.DB);
+      const columnTypes = await ensureLeadsSchema(env.DB);
+      // Live D1 may define id as INTEGER PRIMARY KEY AUTOINCREMENT — omit it so SQLite assigns the rowid.
+      const includeId = !(columnTypes.get('id') ?? '').includes('INT');
+      const columns = [
+        ...(includeId ? ['id'] : []),
+        'created_at', 'full_name', 'work_email', 'company', 'phone_whatsapp',
+        'monthly_volume', 'interest_product', 'target_markets', 'source_page', 'utm_source',
+        'utm_medium', 'utm_campaign', 'referrer_page', 'details', 'status',
+      ];
+      const values = [
+        ...(includeId ? [lead.id] : []),
+        lead.created_at, lead.full_name, lead.work_email, lead.company,
+        lead.phone_whatsapp, lead.monthly_volume, lead.interest_product, lead.target_markets,
+        lead.source_page, lead.utm_source, lead.utm_medium, lead.utm_campaign,
+        lead.referrer_page, lead.details, lead.status,
+      ];
       await env.DB.prepare(
-        `INSERT INTO leads (id, created_at, full_name, work_email, company, phone_whatsapp,
-          monthly_volume, interest_product, target_markets, source_page, utm_source,
-          utm_medium, utm_campaign, referrer_page, details, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO leads (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`
       )
-        .bind(
-          lead.id, lead.created_at, lead.full_name, lead.work_email, lead.company,
-          lead.phone_whatsapp, lead.monthly_volume, lead.interest_product, lead.target_markets,
-          lead.source_page, lead.utm_source, lead.utm_medium, lead.utm_campaign,
-          lead.referrer_page, lead.details, lead.status
-        )
+        .bind(...values)
         .run();
     } catch (err) {
       console.error("LEAD_API_ERROR:", err);

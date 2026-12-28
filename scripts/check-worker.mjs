@@ -14,9 +14,12 @@ globalThis.fetch = async (url, init) => {
   return new Response('{}', { status: 200 });
 };
 
-const existingColumns = new Set([
-  'id', 'created_at', 'full_name', 'work_email', 'company', 'phone_whatsapp',
-  'monthly_volume', 'interest_product', 'target_markets', 'source_page', 'utm_source', 'status',
+// Simulates the live D1 table: INTEGER PRIMARY KEY AUTOINCREMENT + older 12-column schema.
+const existingColumns = new Map([
+  ['id', 'INTEGER'], ['created_at', 'TEXT'], ['full_name', 'TEXT'], ['work_email', 'TEXT'],
+  ['company', 'TEXT'], ['phone_whatsapp', 'TEXT'], ['monthly_volume', 'TEXT'],
+  ['interest_product', 'TEXT'], ['target_markets', 'TEXT'], ['source_page', 'TEXT'],
+  ['utm_source', 'TEXT'], ['status', 'TEXT'],
 ]);
 
 const fakeDB = {
@@ -26,12 +29,12 @@ const fakeDB = {
       async run() {
         calls.db.push({ sql, args: this.args });
         const added = sql.match(/^ALTER TABLE leads ADD COLUMN (\w+)/i);
-        if (added) existingColumns.add(added[1]);
+        if (added) existingColumns.set(added[1], 'TEXT');
         return { success: true };
       },
       async all() {
         if (/PRAGMA table_info\(leads\)/i.test(sql)) {
-          return { results: [...existingColumns].map((name) => ({ name })) };
+          return { results: [...existingColumns].map(([name, type]) => ({ name, type })) };
         }
         return { results: [] };
       },
@@ -74,8 +77,11 @@ assert.equal(res.status, 200);
 assert.equal(json.ok, true);
 const firstInserts = calls.db.filter((c) => c.sql.includes('INSERT INTO leads'));
 assert.equal(firstInserts.length, 1);
-assert.equal(firstInserts[0].args[2], 'Jane Smith');
-assert.equal(firstInserts[0].args[8], 'India, UK');
+// INTEGER PK table: id must be omitted from the INSERT and bound args count 15.
+assert.ok(!/INSERT INTO leads \(id\b/.test(firstInserts[0].sql), 'id omitted for INTEGER PK table');
+assert.equal(firstInserts[0].args.length, 15);
+assert.equal(firstInserts[0].args[1], 'Jane Smith');
+assert.equal(firstInserts[0].args[7], 'India, UK');
 for (const col of ['utm_medium', 'utm_campaign', 'referrer_page', 'details']) {
   assert.ok(calls.db.some((c) => c.sql === `ALTER TABLE leads ADD COLUMN ${col} TEXT`), `added missing column ${col}`);
 }
@@ -99,7 +105,7 @@ assert.equal(res.status, 400);
 res = await post('/api/quote', { ...validLead, quote_summary: 'United States: $12.00/mo' });
 json = await res.json();
 assert.equal(res.status, 200);
-assert.equal(calls.db.filter((c) => c.sql.includes('INSERT INTO leads')).at(-1).args[7], 'Pricing Quote');
+assert.equal(calls.db.filter((c) => c.sql.includes('INSERT INTO leads')).at(-1).args[6], 'Pricing Quote');
 
 // 6. turnstile enforced when secret set
 const secureEnv = { ...env, TURNSTILE_SECRET_KEY: 'secret' };
