@@ -73,34 +73,6 @@ const megaFooterLabel: Record<string, string> = {
   Resources: 'Explore resources',
 };
 
-// Color mapping for mega menu icons (per product/industry/usecase)
-const iconColors: Record<string, string> = {
-  'Voice API': 'blue',
-  'WhatsApp API': 'emerald',
-  'CC Routes': 'cyan',
-  'SIP Trunking': 'indigo',
-  'Phone Numbers': 'amber',
-  'Enterprise Voice': 'sky',
-  'AI Voice & WhatsApp Agents': 'blue',
-  'Outbound Contact Centers & Dialers': 'emerald',
-  'Global Number Masking & Privacy': 'cyan',
-  'Omnichannel 2FA': 'indigo',
-  'Enterprise SIP & Teams Migration': 'amber',
-  'Hospitality & Travel': 'sky',
-  'Logistics & Supply Chain': 'blue',
-  'BPO & Contact Centers': 'emerald',
-  'Financial Services & Fintech': 'cyan',
-  'Healthcare & Telemedicine': 'indigo',
-  'E-Commerce & Retail': 'amber',
-  'All Industries Overview': 'sky',
-  'AI Transcription': 'sky',
-  'AI Call Transcription & Intelligence': 'sky',
-};
-
-function getIconColorClass(label: string): string {
-  const color = iconColors[label] || 'blue';
-  return `bg-${color}-500/15 text-${color}-500 dark:bg-${color}-400/15 dark:text-${color}-400`;
-}
 ---
 
 <header class="site-header" role="banner" aria-label="Site navigation" data-over="dark" data-nav-root>
@@ -139,16 +111,16 @@ function getIconColorClass(label: string): string {
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
                 </button>
-                <div id={`mega-content-${itemId}`} role="menu" aria-hidden="true" class="mega-menu-panel">
+                <div id={`mega-content-${itemId}`} role="menu" aria-hidden="true" class="mega-panel">
                   <div class="mega-menu-grid">
                     {item.children.map((child) => (
                       <a
                         href={child.href}
                         role="menuitem"
                         aria-current={currentPath === child.href ? 'page' : undefined}
-                        class={`mega-menu-item flex items-start gap-3.5 p-3 rounded-xl hover:bg-blue-50/80 dark:hover:bg-slate-800/80 transition-colors ${currentPath === child.href ? 'bg-blue-50/60 dark:bg-slate-800/60' : ''}`}
+                        class={`mega-menu-item${currentPath === child.href ? ' is-current' : ''}`}
                       >
-                        <span class="w-9 h-9 min-w-[36px] rounded-lg flex items-center justify-center bg-blue-600/10 text-blue-600 dark:bg-blue-400/15 dark:text-blue-400 border border-blue-600/15" aria-hidden="true">
+                        <span class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-blue-500/15 text-blue-400" aria-hidden="true">
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                             <Fragment set:html={getIconForItem(child.label)} />
                           </svg>
@@ -354,7 +326,7 @@ function getIconColorClass(label: string): string {
       return document.querySelectorAll('[data-mega-menu] > button[aria-haspopup="true"]');
     }
     function getAllPanels() {
-      return document.querySelectorAll('.mega-menu-panel');
+      return document.querySelectorAll('.mega-panel');
     }
 
     function setPanel(panel, open) {
@@ -427,7 +399,7 @@ function getIconColorClass(label: string): string {
       clearTimeout(hoverOpenTimer);
       hoverOpenTimer = setTimeout(function () {
         if (activeMenuId !== menuId) openMenu(menuId);
-      }, 100);
+      }, 90);
     }
 
     function scheduleHoverClose() {
@@ -435,7 +407,7 @@ function getIconColorClass(label: string): string {
       clearTimeout(hoverCloseTimer);
       hoverCloseTimer = setTimeout(function () {
         if (activeMenuId && !isMouseOverAnyMenu()) closeAllMenus();
-      }, 150);
+      }, 160);
     }
 
     function isMouseOverAnyMenu() {
@@ -453,22 +425,20 @@ function getIconColorClass(label: string): string {
         return;
       }
       // Hover over panel keeps it open
-      if (e.target.closest('.mega-menu-panel')) {
+      if (e.target.closest('.mega-panel')) {
         clearTimeout(hoverCloseTimer);
         clearTimeout(hoverOpenTimer);
       }
     });
 
     if (header) {
-      header.addEventListener('mouseleave', function () {
-        clearTimeout(hoverOpenTimer);
-        closeAllMenus();
-      });
+      // Grace period so the pointer can cross the trigger -> panel gap without flicker
+      header.addEventListener('mouseleave', scheduleHoverClose);
     }
 
-    // Close on meaningful page scroll (>24px) so menus never linger over content.
+    // Close on meaningful page scroll (>30px) so menus never linger over content.
     window.addEventListener('scroll', function () {
-      if (activeMenuId && Math.abs((window.scrollY || 0) - openedAtScrollY) > 24) {
+      if (activeMenuId && Math.abs((window.scrollY || 0) - openedAtScrollY) > 30) {
         closeAllMenus();
       }
     }, { passive: true });
@@ -503,7 +473,7 @@ function getIconColorClass(label: string): string {
     // Keyboard navigation
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        var anyOpenPanel = document.querySelector('.mega-menu-panel[aria-hidden="false"]');
+        var anyOpenPanel = document.querySelector('.mega-panel[aria-hidden="false"]');
         if (anyOpenPanel || activeMenuId) {
           var triggerToFocus = openTrigger;
           if (!triggerToFocus && anyOpenPanel) {
