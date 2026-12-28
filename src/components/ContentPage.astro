@@ -52,7 +52,7 @@ function wrapLabel(text: string, max = 21): string[] {
   <NavMenu />
   <main id="main-content">
     <section class="bg-hero py-20 pt-32">
-      <div class="container max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <div class="min-w-0">
           <p class="text-xs uppercase tracking-widest text-electric font-semibold mb-3">{c.category}</p>
           <h1 class="display-lg text-white font-bold mb-4">{c.title}</h1>
@@ -62,8 +62,8 @@ function wrapLabel(text: string, max = 21): string[] {
             <a href={siteFacts.cta.secondaryHref} class="btn btn-outline btn-lg">{siteFacts.cta.secondaryLabel}</a>
           </div>
         </div>
-        <div class="w-full min-w-0">
-          <svg viewBox="0 0 460 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label={`${c.title} architecture diagram`} class="w-full h-auto max-w-full block">
+        <div class="w-full min-w-0 max-w-2xl mx-auto">
+          <svg viewBox="0 0 460 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label={`${c.title} architecture diagram`} class="w-full h-auto max-h-[340px] max-w-full block">
             <defs>
               <marker id={`arrow-${c.slug}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />

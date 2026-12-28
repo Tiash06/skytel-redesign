@@ -541,18 +541,6 @@
    ============================================================ */
 
 @layer utilities {
-  .container {
-    width: 100%; max-width: 1280px;
-    margin-left: auto; margin-right: auto;
-    padding-left: 1rem; padding-right: 1rem;
-    box-sizing: border-box;
-  }
-  @media (min-width: 640px) {
-    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
-  }
-  @media (min-width: 1024px) {
-    .container { padding-left: 2rem; padding-right: 2rem; }
-  }
   .container-narrow { max-width: 720px; }
   .container-wide { max-width: 1440px; }
 
@@ -574,11 +562,7 @@
   .cluster-lg { gap: var(--space-6); }
   .cluster-xl { gap: var(--space-8); }
 
-  .grid { display: grid; gap: var(--space-6); max-width: 100%; }
-  .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
-  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-  .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid { display: grid; gap: var(--space-6); }
 
   .sidebar { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-8); }
   @media (max-width: 1024px) { .sidebar { grid-template-columns: 1fr; } }
@@ -2330,3 +2314,21 @@
 
 /* Grid items must be allowed to shrink so code/tables/diagrams scroll inside cards */
 .grid > * { min-width: 0; }
+
+
+/* Post-audit container: plain .container is capped at 1280px; explicit max-w-* utilities win */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+@media (min-width: 640px) {
+  .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .container { padding-left: 2rem; padding-right: 2rem; }
+}
+.container:not([class*="max-w-"]) { max-width: 1280px; }

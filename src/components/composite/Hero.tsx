@@ -30,7 +30,7 @@ export const Hero = forwardRef<HTMLDivElement, HeroProps>(
     ref
   ) => (
     <section ref={ref} className={cn('section-xl deep-navy-hero', className)} {...props}>
-      <Container className="text-center">
+      <Container className="text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className={cn('display-lg text-fg mb-6')}>{title}</h1>
         <p className={cn('lead text-fg-muted mb-10 max-w-3xl mx-auto')}>{description}</p>
         {children}

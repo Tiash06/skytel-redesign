@@ -1,4 +1,4 @@
-import { Container, Stack, Inline } from '../layout';
+import { Container, Inline } from '../layout';
 import { siteFacts } from '../../data/site-facts';
 import { footerNav } from '../../data/nav';
 
@@ -6,13 +6,13 @@ function FooterColumn({ title, links }: { title: string; links: readonly { label
   return (
     <div>
       <h3 className="font-semibold text-fg mb-4">{title}</h3>
-      <Stack gap="sm">
+      <div className="flex flex-col gap-1.5">
         {links.map((link) => (
-          <a key={link.label} href={link.href} className="block text-sm text-fg-secondary hover:text-fg transition-colors">
+          <a key={link.label} href={link.href} className="block text-sm leading-5 text-fg-secondary hover:text-fg transition-colors">
             {link.label}
           </a>
         ))}
-      </Stack>
+      </div>
     </div>
   );
 }
@@ -21,7 +21,7 @@ export function Footer() {
   return (
     <footer className="bg-bg-secondary border-t border-border" role="contentinfo">
       <Container className="py-16 lg:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <div>
             <a href="/" className="flex items-center gap-2 mb-5" aria-label="SkyTel Services Home">
               <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="text-primary">
