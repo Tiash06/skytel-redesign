@@ -1,0 +1,490 @@
+---
+/**
+ * 3-stage AI transcription console: live waveform → transcript/intelligence → CRM sync.
+ * Static-first: everything renders complete without JS; JS only adds staged choreography.
+ */
+const barCount = 36;
+const bars = Array.from({ length: barCount }, (_, i) => {
+  const mid = (barCount - 1) / 2;
+  const dist = Math.abs(i - mid) / mid; // 0 center → 1 edge
+  const height = Math.round(118 * Math.pow(1 - dist * 0.82, 1.35) + 6);
+  return {
+    x: 12 + i * 14,
+    y: 75 - height / 2,
+    height,
+    delay: ((i % 2 === 0 ? i : barCount - i) * 0.06).toFixed(2),
+    duration: (0.9 + (i % 5) * 0.14).toFixed(2),
+  };
+});
+---
+
+<section
+  class="ats"
+  data-ats-root
+  aria-label="Three-stage AI transcription workflow preview"
+>
+  <!-- Stage 1 -->
+  <div class="ats-card ats-stage ats-step">
+    <div class="ats-head">
+      <div class="ats-head-text">
+        <span class="ats-eyebrow">Stage 1 · Live Audio Input</span>
+        <h2 class="ats-title">Dual-Channel PCM / WebSocket Stream</h2>
+      </div>
+      <div class="ats-head-actions">
+        <span class="ats-illustrative">Illustrative Workflow Preview</span>
+        <button type="button" class="ats-toggle" data-ats-toggle aria-pressed="false">
+          Pause Signal
+        </button>
+      </div>
+    </div>
+
+    <div class="ats-speakers">
+      <span class="ats-chip ats-chip-a"><i class="ats-dot"></i>Speaker A: Agent</span>
+      <span class="ats-chip ats-chip-b"><i class="ats-dot"></i>Speaker B: Customer</span>
+      <span class="ats-stream ats-chip"><i class="ats-dot ats-dot-pulse"></i>WebSocket packets · receiving</span>
+    </div>
+
+    <div class="ats-wave-frame">
+      <svg
+        class="ats-wave"
+        viewBox="0 0 520 150"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="Symmetrical dual-channel voice waveform"
+      >
+        <defs>
+          <linearGradient id="ats-bar-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22D3EE" />
+            <stop offset="50%" stop-color="#3B82F6" />
+            <stop offset="100%" stop-color="#8B5CF6" />
+          </linearGradient>
+          <linearGradient id="ats-base-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+            <stop offset="25%" stop-color="#22D3EE" stop-opacity="0.85" />
+            <stop offset="50%" stop-color="#3B82F6" stop-opacity="1" />
+            <stop offset="75%" stop-color="#8B5CF6" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="ats-center-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" />
+            <stop offset="60%" stop-color="#22D3EE" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#071426" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect x="0" y="0" width="520" height="150" fill="#071426" />
+        <ellipse cx="260" cy="75" rx="250" ry="72" fill="url(#ats-center-glow)" />
+
+        <g class="ats-bars">
+          {bars.map((bar) => (
+            <rect
+              class="ats-bar"
+              x={bar.x}
+              y={bar.y}
+              width="6"
+              height={bar.height}
+              rx="3"
+              fill="url(#ats-bar-grad)"
+              style={`animation-delay:${bar.delay}s;animation-duration:${bar.duration}s`}
+            />
+          ))}
+        </g>
+
+        <line class="ats-baseline" x1="10" y1="75" x2="510" y2="75" stroke="url(#ats-base-grad)" stroke-width="1.5" />
+
+        <g class="ats-packets" aria-hidden="true">
+          <circle class="ats-packet" cx="40" cy="75" r="3" fill="#22D3EE" />
+          <circle class="ats-packet" cx="40" cy="75" r="3" fill="#3B82F6" style="animation-delay:.9s" />
+          <circle class="ats-packet" cx="40" cy="75" r="3" fill="#8B5CF6" style="animation-delay:1.8s" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Connector 1 → 2 -->
+  <div class="ats-connector ats-step" aria-hidden="true">
+    <svg viewBox="0 0 600 64" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ats-conn1-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#22D3EE" />
+          <stop offset="100%" stop-color="#3B82F6" />
+        </linearGradient>
+      </defs>
+      <path class="ats-conn-track" d="M90 6 C 210 6, 240 58, 360 58 S 500 40, 540 58" fill="none" stroke="url(#ats-conn1-grad)" stroke-width="2" stroke-linecap="round" opacity="0.28" />
+      <path class="ats-conn-pulse" d="M90 6 C 210 6, 240 58, 360 58 S 500 40, 540 58" fill="none" stroke="url(#ats-conn1-grad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 150" />
+    </svg>
+  </div>
+
+  <!-- Stage 2 -->
+  <div class="ats-card ats-card-emerald ats-stage ats-step">
+    <div class="ats-head">
+      <div class="ats-head-text">
+        <span class="ats-eyebrow">Stage 2 · AI Transcription &amp; Intelligence</span>
+        <h2 class="ats-title">Real-Time Diarized Transcript</h2>
+      </div>
+      <span class="ats-streaming"><i class="ats-dot ats-dot-pulse"></i>Streaming</span>
+    </div>
+
+    <div class="ats-transcript">
+      <p class="ats-line ats-line-a ats-step">
+        <span class="ats-speaker ats-speaker-a">Agent</span>
+        <span>“Hi Priya, confirming your international SIP trunk activation...”</span>
+      </p>
+      <p class="ats-line ats-line-b ats-step">
+        <span class="ats-speaker ats-speaker-b">Customer</span>
+        <span>“Great, can we route India and UK traffic with per-second billing?”</span>
+      </p>
+      <p class="ats-line ats-line-a ats-step">
+        <span class="ats-speaker ats-speaker-a">Agent</span>
+        <span>“Yes — 1s/1s billing on both corridors, live in your sandbox today.”</span>
+      </p>
+    </div>
+
+    <div class="ats-meta">
+      <span class="ats-chip">Speaker Diarization</span>
+      <span class="ats-chip">Intent: Trunk Activation &amp; Routing</span>
+      <span class="ats-chip ats-chip-ok">Sentiment: Positive</span>
+    </div>
+  </div>
+
+  <!-- Connector 2 → 3 -->
+  <div class="ats-connector ats-step" aria-hidden="true">
+    <svg viewBox="0 0 600 64" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ats-conn2-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8B5CF6" />
+          <stop offset="100%" stop-color="#10B981" />
+        </linearGradient>
+      </defs>
+      <path class="ats-conn-track" d="M90 58 C 210 58, 240 6, 360 6 S 500 24, 540 6" fill="none" stroke="url(#ats-conn2-grad)" stroke-width="2" stroke-linecap="round" opacity="0.28" />
+      <path class="ats-conn-pulse" d="M90 58 C 210 58, 240 6, 360 6 S 500 24, 540 6" fill="none" stroke="url(#ats-conn2-grad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 150" />
+    </svg>
+  </div>
+
+  <!-- Stage 3 -->
+  <div class="ats-card ats-card-violet ats-stage ats-step">
+    <div class="ats-head">
+      <div class="ats-head-text">
+        <span class="ats-eyebrow">Stage 3 · CRM Intelligence &amp; Sync</span>
+        <h2 class="ats-title">Post-Call Intelligence Record</h2>
+      </div>
+      <span class="ats-chip ats-chip-violet">Webhook Ready · JSON</span>
+    </div>
+
+    <dl class="ats-crm">
+      <div class="ats-crm-row ats-step">
+        <dt>Call Summary</dt>
+        <dd>Priya confirmed IN/UK SIP trunk activation and asked about per-second billing on India and UK routes.</dd>
+      </div>
+      <div class="ats-crm-row ats-step">
+        <dt>Detected Intent</dt>
+        <dd>Trunk Activation &amp; Routing</dd>
+      </div>
+      <div class="ats-crm-row ats-step">
+        <dt>Sentiment Score</dt>
+        <dd>Positive · 0.92</dd>
+      </div>
+      <div class="ats-crm-row ats-step">
+        <dt>Recommended Next Action</dt>
+        <dd>Provision IN/UK DIDs &amp; send sandbox key</dd>
+      </div>
+      <div class="ats-crm-row ats-step">
+        <dt>CRM Sync Payload Status</dt>
+        <dd class="ats-ok">Webhook Ready · JSON</dd>
+      </div>
+    </dl>
+
+    <p class="ats-disclaimer">Illustrative product workflow preview — sample data, not a live customer record.</p>
+  </div>
+</section>
+
+<style>
+  .ats {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    color: #e2e8f0;
+    text-align: left;
+  }
+  .ats-card {
+    background: linear-gradient(160deg, rgba(13, 28, 52, 0.92), rgba(7, 20, 38, 0.96));
+    border: 1px solid rgba(59, 130, 246, 0.28);
+    border-radius: 18px;
+    padding: 1.25rem 1.25rem 1.35rem;
+    box-shadow: 0 18px 50px rgba(2, 8, 20, 0.45);
+    backdrop-filter: blur(14px);
+  }
+  .ats-card-emerald { border-color: rgba(16, 185, 129, 0.3); }
+  .ats-card-violet { border-color: rgba(139, 92, 246, 0.34); }
+
+  .ats-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .ats-eyebrow {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .ats-title { font-size: 1rem; font-weight: 700; color: #f8fafc; margin: 0; line-height: 1.3; }
+  .ats-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .ats-illustrative {
+    font-size: 0.68rem;
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 23, 42, 0.55);
+    border-radius: 999px;
+    padding: 0.25rem 0.55rem;
+    white-space: nowrap;
+  }
+  .ats-toggle {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(37, 99, 235, 0.28);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .ats-toggle:hover { background: rgba(37, 99, 235, 0.42); }
+  .ats-toggle:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+  .ats-speakers { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
+  .ats-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+    padding: 0.3rem 0.65rem;
+  }
+  .ats-chip-a { color: #a5f3fc; border-color: rgba(34, 211, 238, 0.35); }
+  .ats-chip-b { color: #ddd6fe; border-color: rgba(139, 92, 246, 0.38); }
+  .ats-chip-ok { color: #a7f3d0; border-color: rgba(16, 185, 129, 0.4); }
+  .ats-chip-violet { color: #ddd6fe; border-color: rgba(139, 92, 246, 0.45); }
+  .ats-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .ats-chip-a .ats-dot { background: #22d3ee; }
+  .ats-chip-b .ats-dot { background: #8b5cf6; }
+  .ats-dot-pulse { background: #34d399; animation: ats-blink 1.4s ease-in-out infinite; }
+
+  .ats-wave-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #071426;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+  }
+  .ats-wave { display: block; width: 100%; height: auto; }
+
+  .ats-bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: ats-bar;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+  .ats-baseline { filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.75)); }
+  .ats-packet { animation: ats-packet 2.7s linear infinite; opacity: 0; }
+
+  .ats-connector { height: 56px; width: 100%; }
+  .ats-connector svg { display: block; width: 100%; height: 100%; }
+  .ats-conn-pulse {
+    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.8));
+    animation: ats-conn 2.4s linear infinite;
+  }
+
+  .ats-card-emerald .ats-streaming {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #a7f3d0;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(6, 78, 59, 0.3);
+    border-radius: 999px;
+    padding: 0.28rem 0.65rem;
+  }
+
+  .ats-transcript { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.9rem; }
+  .ats-line {
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+  .ats-speaker {
+    flex: none;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+  }
+  .ats-speaker-a { color: #a5f3fc; background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.3); }
+  .ats-speaker-b { color: #ddd6fe; background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.34); }
+
+  .ats-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+  .ats-crm { display: grid; gap: 0.55rem; margin: 0 0 0.8rem; }
+  .ats-crm-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 210px) 1fr;
+    gap: 0.65rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .ats-crm-row dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 600; }
+  .ats-crm-row dd { margin: 0; font-size: 0.84rem; line-height: 1.45; color: #f1f5f9; }
+  .ats-crm-row dd.ats-ok { color: #6ee7b7; font-weight: 600; }
+  .ats-disclaimer { margin: 0; font-size: 0.7rem; color: #94a3b8; }
+
+  @keyframes ats-bar {
+    from { transform: scaleY(0.28); opacity: 0.65; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes ats-packet {
+    0% { transform: translateX(0); opacity: 0; }
+    10% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% { transform: translateX(460px); opacity: 0; }
+  }
+  @keyframes ats-conn {
+    from { stroke-dashoffset: 164; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes ats-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* JS choreography: start hidden, reveal in sequence once active */
+  .ats:global(.ats-js) .ats-step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .ats:global(.ats-js.is-active) .ats-step { opacity: 1; transform: none; }
+  .ats:global(.ats-js) .ats-step:nth-of-type(1) { transition-delay: 0s; }
+  .ats:global(.ats-js) .ats-step:nth-of-type(2) { transition-delay: 0.25s; }
+  .ats:global(.ats-js) .ats-step:nth-of-type(4) { transition-delay: 0.95s; }
+  .ats:global(.ats-js) .ats-connector:nth-of-type(2) .ats-conn-track,
+  .ats:global(.ats-js) .ats-connector:nth-of-type(2) .ats-conn-pulse { transition-delay: 0.25s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(3) { transition-delay: 0.45s; }
+  .ats:global(.ats-js) .ats-connector:nth-of-type(4) .ats-conn-track,
+  .ats:global(.ats-js) .ats-connector:nth-of-type(4) .ats-conn-pulse { transition-delay: 0.95s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(5) { transition-delay: 1.15s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(3) .ats-line:nth-of-type(1) { transition-delay: 0.5s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(3) .ats-line:nth-of-type(2) { transition-delay: 0.72s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(3) .ats-line:nth-of-type(3) { transition-delay: 0.94s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(5) .ats-crm-row:nth-of-type(1) { transition-delay: 1.2s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(5) .ats-crm-row:nth-of-type(2) { transition-delay: 1.32s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(5) .ats-crm-row:nth-of-type(3) { transition-delay: 1.44s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(5) .ats-crm-row:nth-of-type(4) { transition-delay: 1.56s; }
+  .ats:global(.ats-js) .ats-stage:nth-of-type(5) .ats-crm-row:nth-of-type(5) { transition-delay: 1.68s; }
+
+  .ats:global(.ats-js):not(.is-active) .ats-bar,
+  .ats:global(.ats-js):not(.is-active) .ats-packet,
+  .ats:global(.ats-js):not(.is-active) .ats-conn-pulse,
+  .ats:global(.ats-js):not(.is-active) .ats-dot-pulse { animation-play-state: paused; }
+  .ats:global(.is-paused) .ats-bar,
+  .ats:global(.is-paused) .ats-packet,
+  .ats:global(.is-paused) .ats-conn-pulse,
+  .ats:global(.is-paused) .ats-dot-pulse,
+  .ats:global(.is-offscreen) .ats-bar,
+  .ats:global(.is-offscreen) .ats-packet,
+  .ats:global(.is-offscreen) .ats-conn-pulse,
+  .ats:global(.is-offscreen) .ats-dot-pulse { animation-play-state: paused; }
+
+  @media (max-width: 640px) {
+    .ats-card { padding: 1rem 0.85rem 1.1rem; }
+    .ats-crm-row { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ats-step,
+    .ats-bar,
+    .ats-packet,
+    .ats-conn-pulse,
+    .ats-dot-pulse {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .ats-packet { opacity: 0.85 !important; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-ats-root]');
+    if (!root) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var toggle = root.querySelector('[data-ats-toggle]');
+    var paused = false;
+
+    function setActive() {
+      root.classList.add('is-active');
+    }
+
+    if (reduce.matches) {
+      setActive();
+    } else {
+      root.classList.add('ats-js');
+      var once = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActive();
+            once.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      once.observe(root);
+
+      // Pause animation while the console is off-screen
+      var visible = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          root.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+      }, { threshold: 0 });
+      visible.observe(root);
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        paused = !paused;
+        root.classList.toggle('is-paused', paused);
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? 'Play Signal' : 'Pause Signal';
+      });
+    }
+
+    reduce.addEventListener('change', function (e) {
+      if (e.matches) { setActive(); root.classList.remove('ats-js', 'is-paused', 'is-offscreen'); paused = false; }
+    });
+  })();
+</script>

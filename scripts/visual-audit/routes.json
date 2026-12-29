@@ -1,0 +1,736 @@
+{
+  "generatedAt": "2026-12-29T15:44:52.425Z",
+  "baseUrl": "http://127.0.0.1:4321",
+  "priority": [
+    "/",
+    "/products/ai-transcription/",
+    "/products/voice-api/",
+    "/products/whatsapp-api/",
+    "/products/class-5-calling/",
+    "/solutions/",
+    "/use-cases/",
+    "/industries/",
+    "/pricing/",
+    "/contact/",
+    "/destinations/india/"
+  ],
+  "totalRoutes": 95,
+  "routes": [
+    {
+      "path": "/",
+      "priority": 0,
+      "sources": [
+        "sitemap",
+        "priority"
+      ]
+    },
+    {
+      "path": "/products/ai-transcription/",
+      "priority": 1,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/products/voice-api/",
+      "priority": 2,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/products/whatsapp-api/",
+      "priority": 3,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/products/class-5-calling/",
+      "priority": 4,
+      "sources": [
+        "sitemap",
+        "priority"
+      ]
+    },
+    {
+      "path": "/solutions/",
+      "priority": 5,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/use-cases/",
+      "priority": 6,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/industries/",
+      "priority": 7,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/pricing/",
+      "priority": 8,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/contact/",
+      "priority": 9,
+      "sources": [
+        "sitemap",
+        "nav",
+        "priority"
+      ]
+    },
+    {
+      "path": "/destinations/india/",
+      "priority": 10,
+      "sources": [
+        "sitemap",
+        "priority"
+      ]
+    },
+    {
+      "path": "/about/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/acceptable-use/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/australia-voip/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/blog/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/blog/cloud-pbx-class-5-migration/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/blog/whatsapp-business-api-voice-ai-agents/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/blog/wholesale-voip-1s-1s-billing/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/careers/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/cookie-policy/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/destinations/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/destinations/brazil/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/destinations/germany/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/destinations/pakistan/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/destinations/philippines/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/destinations/south-africa/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/destinations/united-kingdom/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/destinations/united-states/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/destinations/zimbabwe/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/developers/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/developers/agent-skills/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/developers/api-keys/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/developers/auth/github/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/developers/auth/oauth/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/developers/cli/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/developers/docs/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/developers/mcp/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/developers/quickstarts/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/did-numbers/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/industries/bpo-contact-centers/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/industries/ecommerce/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/industries/fintech/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/industries/healthcare/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/industries/hospitality/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/industries/logistics/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/integrations/ai/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/integrations/crm/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/privacy/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/products/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/ai-calling-workflows/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/automated-call-management/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/call-analytics/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/call-forwarding/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/call-transfer/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/call-waiting/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/cc-routes/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/products/cloud-pbx/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/enterprise-voice/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/products/fraud-protection/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/global-voice-routing/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/multi-user-calling/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/number-management/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/number-portability/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/number-provisioning/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/phone-numbers/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/products/sip-trunking/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/products/toll-free-numbers/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/voice-origination/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/voice-termination/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/voicemail/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/wholesale-voice/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/products/wholesale-voip/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/signup/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/sla/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/solutions/ai-dialer/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/solutions/business-voip/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/solutions/contact-centers/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/solutions/enterprise-voice/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/solutions/telecom-operators/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/status/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/support/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/terms/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/trust/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/uk-voip/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/unlimited-calling/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/usa-canada-voip/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/use-cases/ai-voice-whatsapp-agents/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/use-cases/enterprise-sip-migration/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/use-cases/number-masking/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/use-cases/omnichannel-verification/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/use-cases/outbound-contact-centers/",
+      "priority": null,
+      "sources": [
+        "sitemap",
+        "nav"
+      ]
+    },
+    {
+      "path": "/virtual-numbers/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/wholesale-voip/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/wholesale-voip/india/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    },
+    {
+      "path": "/wholesale-voip/zimbabwe/",
+      "priority": null,
+      "sources": [
+        "sitemap"
+      ]
+    }
+  ]
+}

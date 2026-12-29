@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import NavMenu from "../../../components/NavMenu.astro";
-import { Footer, Hero, FeatureCard, CTABar } from "../../../components/composite";
-import ProductHeroVisual from "../../../components/visuals/ProductHeroVisual.astro";
+import { Footer, FeatureCard, CTABar } from "../../../components/composite";
+import AiTranscriptionStudio from "../../../components/visuals/AiTranscriptionStudio.astro";
 import { Container, Grid, Section } from "../../../components/layout";
 import * as LucideIcons from "lucide-react";
 import { siteFacts } from "../../../data/site-facts";
@@ -100,18 +100,22 @@ import LeadBar from "@/components/LeadBar.astro";
       </Container>
     </section>
 
-    <Hero
-      title={title}
-      description={description}
-      primaryCTALabel="Start free, $25 credit"
-      primaryCTAHref="/signup/"
-      secondaryCTALabel="Read the docs"
-      secondaryCTAHref="/developers/docs/"
-    >
-      <div class="mt-8 w-full">
-        <ProductHeroVisual type="ai-transcription" />
-      </div>
-    </Hero>
+    <section class="section-xl deep-navy-hero" aria-labelledby="ai-transcription-hero-heading">
+      <Container className="text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 id="ai-transcription-hero-heading" class="display-lg text-fg mb-6">Every Conversation Becomes Intelligence.</h1>
+        <p class="lead text-fg-muted mb-8 max-w-3xl mx-auto">
+          Transform voice conversations into searchable transcripts, actionable insights and connected customer intelligence — in real time.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 mb-10">
+          <a href="/signup/" class="btn btn-primary btn-lg">Start free, $25 credit</a>
+          <a href="/contact/" class="btn btn-outline btn-lg">Contact sales</a>
+        </div>
+        <div class="mb-8 w-full">
+          <AiTranscriptionStudio />
+        </div>
+        <p class="text-sm text-fg-muted">Per-second billing · No minimum commit · Webhook &amp; REST ready</p>
+      </Container>
+    </section>
 
     <Section className="bg-bg-secondary">
       <Container className="py-16 lg:py-24">
