@@ -8,7 +8,12 @@ function FooterColumn({ title, links }: { title: string; links: readonly { label
       <h3 className="font-semibold text-fg mb-4">{title}</h3>
       <div className="flex flex-col gap-1.5">
         {links.map((link) => (
-          <a key={link.label} href={link.href} className="block text-sm leading-5 text-fg-secondary hover:text-fg transition-colors">
+          <a
+            key={link.label}
+            href={link.href}
+            {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="block text-sm leading-5 text-fg-secondary hover:text-fg transition-colors"
+          >
             {link.label}
           </a>
         ))}

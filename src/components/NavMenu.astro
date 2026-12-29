@@ -1,5 +1,5 @@
 ---
-import { navigation } from '../data/nav';
+import { navigation, clientPortal } from '../data/nav';
 import { siteFacts } from '../data/site-facts';
 
 const currentPath = Astro.url.pathname;
@@ -84,7 +84,7 @@ const megaFooterLabel: Record<string, string> = {
         </span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0" role="navigation" aria-label="Main navigation">
+      <nav class="hidden lg:flex items-center gap-0 min-w-0" role="navigation" aria-label="Main navigation">
         {navigation.map((item) => {
           const hasChildren = item.children && item.children.length > 0;
           const itemId = (item.href ?? item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/[^a-z0-9]+/g, '-');
@@ -101,7 +101,7 @@ const megaFooterLabel: Record<string, string> = {
                   aria-controls={`mega-content-${itemId}`}
                   aria-haspopup="true"
                   aria-current={isActive ? 'page' : undefined}
-                  class={`nav-link flex items-center gap-1 px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-medium hover:text-fg whitespace-nowrap ${isActive ? 'text-electric font-semibold' : 'text-fg-secondary'}`}
+                  class={`nav-link flex items-center gap-1 px-1.5 xl:px-1.5 py-2 text-[13px] xl:text-sm font-medium hover:text-fg whitespace-nowrap ${isActive ? 'text-electric font-semibold' : 'text-fg-secondary'}`}
                 >
                   {item.label}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="hidden xl:block shrink-0">
@@ -180,13 +180,21 @@ const megaFooterLabel: Record<string, string> = {
             );
           } else {
             return (
-              <a href={item.href} class="nav-link px-3 py-2 text-sm font-medium text-fg-secondary hover:text-fg">{item.label}</a>
+              <a href={item.href} class="nav-link px-1.5 xl:px-1.5 py-2 text-sm font-medium text-fg-secondary hover:text-fg">{item.label}</a>
             );
           }
         })}
       </nav>
 
-      <div class="hidden lg:flex items-center gap-2 xl:gap-4 shrink-0">
+      <div class="hidden lg:flex items-center gap-1.5 xl:gap-2 shrink-0">
+        <a href={clientPortal.href} target="_blank" rel="noopener noreferrer" class="nav-link inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-fg-secondary hover:text-fg transition-colors px-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          </svg>
+          {clientPortal.label}
+        </a>
         <button class="p-2 rounded-lg hover:bg-muted transition-colors" aria-label="Theme toggle" aria-pressed="false" data-theme-toggle>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5" />
@@ -224,6 +232,24 @@ const megaFooterLabel: Record<string, string> = {
   :root:not(.dark) .site-header.header-over-dark .nav-link:hover,
   :root:not(.dark) .site-header.header-over-dark .nav-link:focus {
     color: #60a5fa !important;
+  }
+  /* Compact desktop header controls so the Client Login link never crowds the nav */
+  @media (min-width: 1024px) {
+    .site-header .btn {
+      height: 38px;
+      padding-left: 0.65rem;
+      padding-right: 0.65rem;
+      font-size: 0.82rem;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .site-header .container {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    .site-header .nav-link {
+      font-size: 12px;
+    }
   }
 </style>
 
@@ -269,6 +295,14 @@ const megaFooterLabel: Record<string, string> = {
     </nav>
     <div class="mt-8 pt-4 border-t border-border space-y-4">
       <button data-theme-toggle aria-pressed="false" class="w-full text-left px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">Theme</button>
+      <a href={clientPortal.href} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3 text-base font-medium text-fg hover:bg-muted rounded-lg transition-colors">
+        {clientPortal.label}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+      </a>
       <a href={cta.secondaryHref} class="btn btn-secondary btn-full">{cta.secondaryLabel}</a>
       <a href={cta.primaryHref} class="btn btn-primary btn-full">{cta.primaryLabel}</a>
     </div>

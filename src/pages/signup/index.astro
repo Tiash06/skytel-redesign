@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { NavMenu, Footer, Hero, CTABar } from "../../components/composite";
 import { Container } from "../../components/layout";
 import { siteFacts } from "../../data/site-facts";
+import { clientPortal } from "../../data/nav";
 const promo = siteFacts.promo;
 ---
 
@@ -20,6 +21,7 @@ const promo = siteFacts.promo;
     />
     <section class="py-16">
       <Container className="max-w-3xl mx-auto">
+        <p class="text-fg-secondary mb-8">Already have a SkyTel account? <a href={clientPortal.href} target="_blank" rel="noopener noreferrer" class="underline text-electric font-medium">Log in to MyCare Portal →</a></p>
         <h2 class="display-md text-fg mb-4">How onboarding works</h2>
         <ol class="space-y-4 text-fg-secondary list-decimal pl-6">
           <li><strong class="text-fg">Contact sales.</strong> Tell us your use case, target destinations and expected monthly minutes. We confirm your account type and any regulatory or KYC requirements.</li>

@@ -2,6 +2,11 @@
  * Single source of truth for site navigation (header + footer).
  * Used by NavMenu.astro (desktop + mobile) and Footer.tsx.
  */
+export const clientPortal = {
+  label: 'Client Login',
+  href: 'https://mycare.skytelservices.com/login',
+};
+
 export interface NavItem {
   label: string;
   href?: string;
@@ -117,6 +122,7 @@ export const footerNav = {
     { label: 'Playbooks', href: '/use-cases/#playbooks' },
     { label: 'Blog', href: '/blog/' },
     { label: 'Trust & Compliance', href: '/trust/' },
+    { label: 'Client Portal Login', href: 'https://mycare.skytelservices.com/login' },
   ],
   company: [
     { label: 'About Us', href: '/about/' },
