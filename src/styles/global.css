@@ -2332,3 +2332,22 @@
   .container { padding-left: 2rem; padding-right: 2rem; }
 }
 .container:not([class*="max-w-"]) { max-width: 1280px; }
+
+
+/* Skytel Digicom logo: pill on dark surfaces, bare on light */
+.skytel-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgb(255 255 255 / 0.95);
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+.skytel-logo { height: 2.25rem; width: auto; display: block; }
+:root:not(.dark) footer .skytel-logo-badge,
+:root:not(.dark) .site-header:not(.header-over-dark) .skytel-logo-badge {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

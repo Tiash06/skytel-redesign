@@ -13,10 +13,10 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-const entity = '[Legal entity name]';
-const address = '[Registered address]';
-const jurisdiction = '[Jurisdiction]';
-const contact = '[legal contact email]';
+const entity = 'Skytel Digicom Pte. Ltd.';
+const address = 'Suite# 8 UBI Road, 2 Zervex #08-10, Singapore, 408538';
+const jurisdiction = 'Republic of Singapore';
+const contact = 'info@skytelservices.com';
 
 export const legalDocs: Record<string, LegalDoc> = {
   privacy: {

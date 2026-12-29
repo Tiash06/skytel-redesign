@@ -23,22 +23,26 @@ export function Footer() {
       <Container className="py-16 lg:py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <div>
-            <a href="/" className="flex items-center gap-2 mb-5" aria-label="SkyTel Services Home">
-              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="text-primary">
-                <circle cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="2" />
-                <path d="M16 6v20M6 16h20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="16" cy="16" r="6" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-              <span className="font-display font-bold text-xl text-fg">SkyTel</span>
+            <a href="/" className="flex items-center gap-2 mb-5" aria-label="Skytel Digicom Home">
+              <span className="skytel-logo-badge">
+                <img src="/images/skytel-logo.png" alt="Skytel Digicom" className="skytel-logo" width="256" height="88" />
+              </span>
             </a>
             <p className="text-sm text-fg-secondary mb-5">
               Global voice and messaging infrastructure: retail VoIP routes, CC traffic, SIP trunking, numbers and WhatsApp APIs with published rates and no minimum commitment.
             </p>
             <p className="text-sm text-fg-secondary mb-1">
-              Sales: <a href={`mailto:${siteFacts.contact.salesEmail}`} className="underline hover:text-fg">{siteFacts.contact.salesEmail}</a>
+              Email: <a href={`mailto:${siteFacts.contact.salesEmail}`} className="underline hover:text-fg">{siteFacts.contact.salesEmail}</a>
+            </p>
+            <p className="text-sm text-fg-secondary mb-1">
+              US / International: <a href="tel:+13212000018" className="underline hover:text-fg">+1-321-200-0018</a>
+            </p>
+            <p className="text-sm text-fg-secondary mb-3">
+              Singapore HQ: <a href="tel:+6531630472" className="underline hover:text-fg">+65-316-30472</a>
             </p>
             <p className="text-sm text-fg-secondary">
-              Support: <a href={`mailto:${siteFacts.contact.supportEmail}`} className="underline hover:text-fg">{siteFacts.contact.supportEmail}</a>
+              {siteFacts.contact.legalEntity}<br />
+              {siteFacts.contact.address}
             </p>
           </div>
           <FooterColumn title="Products" links={footerNav.products} />
@@ -51,7 +55,7 @@ export function Footer() {
         <div className="pt-8 border-t border-border">
           <Inline justify="between" align="center" wrap gap="md">
             <p className="text-sm text-fg-muted">
-              © {new Date().getFullYear()} SkyTel Services. All rights reserved.
+              © 2013–2026 Skytel Digicom Pte. Ltd. All rights reserved.
             </p>
             <Inline gap="lg">
               <a href={siteFacts.cta.primaryHref} className="text-sm text-fg-muted hover:text-fg transition-colors">{siteFacts.cta.primaryLabel}</a>

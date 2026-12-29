@@ -21,6 +21,8 @@ export interface SiteFacts {
     legalEntity: string;
     address: string;
     jurisdiction: string;
+    phoneInternational: string;
+    phoneSingapore: string;
   };
 
   /** Canonical promotional offer — one flag for the whole site */
@@ -118,12 +120,13 @@ export const siteFacts: SiteFacts = {
   apiHost: 'https://api.skytelservices.com',
 
   contact: {
-    salesEmail: 'hello@skytelservices.com',
-    supportEmail: 'hello@skytelservices.com',
-    // TODO: NEEDS HUMAN INPUT — legal entity, registered address and jurisdiction are placeholders
-    legalEntity: '[Legal entity name]',
-    address: '[Registered address]',
-    jurisdiction: '[Jurisdiction]',
+    salesEmail: 'info@skytelservices.com',
+    supportEmail: 'info@skytelservices.com',
+    legalEntity: 'Skytel Digicom Pte. Ltd.',
+    address: 'Suite# 8 UBI Road, 2 Zervex #08-10, Singapore, 408538',
+    jurisdiction: 'Republic of Singapore',
+    phoneInternational: '+1-321-200-0018',
+    phoneSingapore: '+65-316-30472',
   },
 
   promo: {

@@ -40,7 +40,9 @@ import { siteFacts } from "../../data/site-facts";
       <div class="container max-w-4xl mx-auto">
         <h2 class="display-md text-fg mb-4">Contact</h2>
         <p class="text-fg-secondary mb-2">Sales and general enquiries: <a class="underline text-electric" href={`mailto:${siteFacts.contact.salesEmail}`}>{siteFacts.contact.salesEmail}</a></p>
-        <p class="text-fg-secondary mb-6">Support: <a class="underline text-electric" href={`mailto:${siteFacts.contact.supportEmail}`}>{siteFacts.contact.supportEmail}</a></p>
+        <p class="text-fg-secondary mb-2">US / International: <a class="underline text-electric" href="tel:+13212000018">+1-321-200-0018</a></p>
+        <p class="text-fg-secondary mb-2">Singapore HQ: <a class="underline text-electric" href="tel:+6531630472">+65-316-30472</a></p>
+        <p class="text-fg-secondary mb-6">{siteFacts.contact.legalEntity}, {siteFacts.contact.address}</p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="/contact/" class="btn btn-primary btn-lg">Contact sales</a>
           <a href="/pricing/" class="btn btn-outline btn-lg">See published rates</a>

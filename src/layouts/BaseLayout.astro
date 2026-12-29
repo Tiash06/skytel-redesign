@@ -42,15 +42,37 @@ const baseJsonLd = {
     {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
-      name: 'SkyTel Services',
+      name: 'Skytel Digicom Pte. Ltd.',
+      alternateName: 'Skytel Digicom',
+      legalName: 'Skytel Digicom Pte. Ltd.',
       url: siteUrl,
-      logo: { '@type': 'ImageObject', url: ogImageUrl },
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/images/skytel-logo.png` },
       description,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        email: siteFacts.contact.salesEmail,
+      email: siteFacts.contact.salesEmail,
+      telephone: siteFacts.contact.phoneInternational,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Suite# 8 UBI Road, 2 Zervex #08-10',
+        addressLocality: 'Singapore',
+        postalCode: '408538',
+        addressCountry: 'SG',
       },
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          email: siteFacts.contact.salesEmail,
+          telephone: siteFacts.contact.phoneInternational,
+          areaServed: 'US',
+        },
+        {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: siteFacts.contact.supportEmail,
+          telephone: siteFacts.contact.phoneSingapore,
+          areaServed: 'SG',
+        },
+      ],
     },
     {
       '@type': 'WebSite',
@@ -134,9 +156,9 @@ const baseJsonLd = {
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="alternate icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body class="font-sans antialiased">
